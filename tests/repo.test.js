@@ -12,7 +12,7 @@
 const fs = require('fs');
 const path = require('path');
 const { suite, ok, finish } = require('./harness');
-const { ARREL, llegeix, scripts } = require('./carrega');
+const { ARREL, llegeix, scripts, Documents } = require('./carrega');
 
 const llista = carpeta =>
     fs
@@ -41,6 +41,7 @@ cap(
     [
         ...css.flatMap(f => [...llegeix(f).matchAll(/url\('\.\.\/([^']+)'\)/g)].map(m => m[1])),
         ...js.flatMap(f => [...senseComentaris(llegeix(f)).matchAll(/'(img\/[^']+)'/g)].map(m => m[1])),
+        ...Object.keys(Documents).map(id => `img/${id}.webp`), // les del menú
     ].filter(f => !fs.existsSync(path.join(ARREL, f)))
 );
 ok('cap script ni estil a dins, ni cap atribut style', !/<style|<script(?![^>]*\bsrc=)|\sstyle="/.test(html));

@@ -5,7 +5,7 @@ FITXER: css/foto.css
 ROL: La fotografia: l'escena, a mida real (96 píxels per polzada), i el lloc de
      cada full. Les mides surten de tools/foto/geometria.py, que és amb què s'ha
      fet la imatge: si en canvia una, s'ha de canviar l'altra.
-     La càmera (js/ui/foto.js) mou l'escena; el `padding` és el que li tapen.
+     La càmera (js/ui/foto.js) mou l'escena.
      En imprimir no hi ha foto: surt la factura, en dos fulls A4.
 DEPENDÈNCIES: css/tokens.css, img/taula.webp
 ============================================================================
@@ -13,31 +13,23 @@ DEPENDÈNCIES: css/tokens.css, img/taula.webp
 .foto {
     position: relative;
     overflow: clip;
-    padding-top: 44px;
     background: var(--fusta);
     color-scheme: light;
     -webkit-user-select: none;
     user-select: none;
-    touch-action: pan-y pinch-zoom;
+    touch-action: pan-x pan-y; /* el pessic el fem nosaltres: js/ui/foto.js */
 }
-.foto[role='img'] {
-    cursor: pointer;
+.enlaire {
+    cursor: zoom-in;
 }
-.foto.amb-bessona {
-    padding-bottom: 44px; /* el botó per anar a l'altre full */
-}
-.foto.de-prop {
-    cursor: grab;
-    touch-action: pinch-zoom;
-}
-.foto.de-prop:active {
-    cursor: grabbing;
+.enlaire .escena {
+    pointer-events: none;
 }
 .escena {
     position: absolute;
     inset: 0 auto auto 0;
     width: 2116.5px;
-    height: 1398.4px;
+    height: 2040.9px;
     transform-origin: 0 0;
 }
 .escena > img {
@@ -49,61 +41,16 @@ DEPENDÈNCIES: css/tokens.css, img/taula.webp
 .cara {
     position: absolute;
     left: 170px;
-    top: 141.7px;
+    top: 463px;
     width: 793.7px;
     height: 1122.5px;
     rotate: -2.2deg;
 }
 .cara + .cara {
     left: 1031.8px;
-    top: 130.4px;
+    top: 451.7px;
     rotate: 1.5deg;
 }
-/* Els botons de la foto: a dalt, allunyar-se; a baix, anar a l'altre full, si no es veu */
-.boto-foto {
-    position: absolute;
-    right: 0;
-    display: none;
-    align-items: center;
-    gap: 6px;
-    min-height: 44px;
-    padding: 0 14px 0 12px;
-    border: 0;
-    font-weight: 600;
-}
-.allunya {
-    top: 0;
-    border-radius: 0 0 0 10px;
-    background: var(--pissarra);
-    color: var(--guix);
-}
-.passa-full {
-    bottom: 0;
-    padding-left: 18px;
-    border-radius: 10px 0 0;
-    background: var(--paper);
-    box-shadow: var(--ombra);
-    color: var(--impres);
-}
-.passa-full:not(.cap-enrere)::after,
-.passa-full.cap-enrere::before {
-    content: '›';
-    font-size: 24px;
-    line-height: 1;
-    translate: 0 -2px;
-}
-.passa-full.cap-enrere::before {
-    content: '‹';
-}
-.de-prop .allunya,
-.foto:not(.de-prop, .hi-caben-tots) .passa-full,
-.foto.amb-bessona:not(.hi-caben-tots) .passa-full {
-    display: flex;
-}
-.boto-foto:focus-visible {
-    outline-offset: -4px;
-}
-
 /* ── En paper: la factura sola, per repartir-la a classe ───────────────── */
 @media print {
     .taula .foto,
@@ -118,7 +65,6 @@ DEPENDÈNCIES: css/tokens.css, img/taula.webp
     .escena {
         transform: none !important; /* per davant de l'animació de la càmera */
     }
-    .foto > :not(.escena),
     .escena > img {
         display: none !important;
     }
@@ -136,7 +82,8 @@ DEPENDÈNCIES: css/tokens.css, img/taula.webp
     .zona {
         opacity: 1 !important;
     }
-    .cara .nombre span {
+    .cara .nombre,
+    .cara .barra {
         background: none;
         color: inherit;
     }

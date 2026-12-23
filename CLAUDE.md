@@ -34,20 +34,30 @@ repositori, si n'hi ha més avall, manen sobre aquestes quan diuen una altra cos
 offers. Repo `step-quiz/factures`, host `factures.step-quiz.net` (Cloudflare Pages, connected by David). Visible title:
 «Comptes clars». Documents so far: `llum`, `aigua`, `prestec`. David works step by step, human in the loop: one step per
 delivery, shown first in his artifact, merged to `main` only after his OK; questions through the multiple-choice dialog.
-His sentence-by-sentence review of the texts is under way in the artifact
-«Textos de Comptes clars» (claude.ai; collections `canvis`, `comentaris`, `revisats`; answer in `replica`): `cru` is the source text with
-`{id}` placeholders; an untouched sentence is approved.
 
-Core idea 1: a bill is a small graph of numbers. Every number on the paper is a button; tapping it shows what it is,
-which numbers it comes from and what it is used for. Each number is declared **once**; value, explanation, highlighting,
-questions and simulator are all derived from that declaration.
+**Core idea 1: a bill is a small graph of numbers.** Each number is declared **once** (`nodes`); value, explanation, column
+sum, highlighting, questions and simulator are all derived from that declaration.
 
-Core idea 2 (David, 2026-12-23): **never start from a clean table**, it does not look like reality. The experience starts
-with a near-photograph of a bill as it arrives at home, noise and small print included, plus the promise that it will be
-investigated at once. The camera then goes closer, zone by zone, on that same bill. The clean copy («passada a net») is
-only used where numbers move («I si…?»): printed paper does not change. The three documents work like this. In `prestec` the
-two sheets are the offers of two banks, and what the pupil finds on them is noted down on the board (`apunts`): the
-comparison table is the result of the investigation, not its starting point.
+**Core idea 2** (David, 2026-12-23): **never start from a clean table**, it does not look like reality. Everything happens on a
+near-photograph of the bill as it arrives at home, noise and small print included. The clean copy («passada a net») is only
+used where numbers move («I si…?»): printed paper does not change.
+
+**Core idea 3** (David, 2026-12-23, after using the first public version for two minutes): **one thing to do per screen**. He got lost
+among tabs, dots, a draggable photo, «Tot el full», clickable boxes next to dead ones and links inside explanations. So:
+
+1. The first screen is a **menu** with all the activities of all the papers, small. It is the only place where one chooses.
+2. Inside an activity there is one way out (`‹ Menú`) and one thing to do: answer, or go on (`Següent`). «No ho sé» is discreet.
+   Leaving halfway is safe: the activity resumes where it was. No links inside explanations, ever.
+3. A title that looks like a question **is** a question. Nothing looks clickable unless it is: near, **every** printed line of the lit
+   zone can be tapped and the rest is dimmed and dead.
+4. The photo cannot be lost: no dragging. Wheel or pinch = look from afar where you are; any tap = back to the same place.
+5. The page never scrolls (100dvh); credits only in the menu.
+6. No number without its name: a calculation is a column with a name next to each operand (`Comptes`), and everything needed to
+   follow it is on screen at that moment (tested).
+
+**How to write** (same feedback): no obvious or paternalistic advice («comprova que hi hagi prou diners»); explain every unfamiliar term
+and say whether to worry («Mandat SEPA»); realistic examples (nobody is away on holiday for a whole month: an empty flat); no
+generic sentence where it does not apply; ≤ 40 words. Buttons and instructions in 2nd person singular.
 
 ### Hard constraints (same as compas/peces)
 
@@ -57,8 +67,7 @@ comparison table is the result of the investigation, not its starting point.
 - Each JS file defines **one global constant** via an IIFE (`const Model = (() => {…})()`); later scripts see it. Order
   is fixed in `index.html`: `js/motor` → `js/documents` → `js/ui`. No UMD wrapper: `tests/carrega.js` runs the
   non-UI scripts in one `vm` context.
-- Colours only in `css/tokens.css`, declared once with `light-dark()` (the printed bill has fixed ink colours). Texts
-  ≤ 40 words. No personal data.
+- Colours only in `css/tokens.css`, declared once with `light-dark()` (the printed bill has fixed ink colours). No personal data.
 - Formatting: `.prettierrc.json` (copy of compas).
 
 ### Files
@@ -66,88 +75,89 @@ comparison table is the result of the investigation, not its starting point.
 | File | Role |
 |---|---|
 | `js/motor/format.js` | `Format`: Catalan number formatting, decimal-safe rounding, parsing pupil input (`1.234,5`, `8.80`) |
-| `js/motor/operacions.js` | `Operacions[op] = {calcula, signe?, nota?}`: producte, suma, resta, quocient, percentatge, proporcio; blocks: finsA, entre, mesDe, ampliat; loans: quota (French system), tae (bisection). Without `signe` the UI shows the operands and `nota` |
-| `js/motor/model.js` | `Model.crea(nodes, dades)` → immutable `{valor, text, numero, origen, desti, amb}`; memoised DFS; **every op result is rounded to its unit's decimals** (as real bills do) and used rounded downstream |
-| `js/motor/preguntes.js` | `Preguntes.crea(llista, model)`: round state machine, 2 attempts, ±1 last-decimal tolerance |
-| `js/documents/documents.js` | `Documents` registry, `FONTS` (who decides an input), `DADES` (IBAN, invoice number…: name + explanation), helpers `perCada`, `filaDe`, `PartsDelTotal`, `Impres` (blocks shared by all realistic papers) |
-| `js/documents/<id>.js` | one document, data only |
-| `js/documents/<id>-paper.js` | its realistic paper: `Documents.<id>.paper = model => data`, so that even the noise follows the numbers |
-| `js/ui/dom.js` | `el`, `svg`, `boto`, `omplePlantilla` (`{id}` → whatever), `ambValors` (`{id}` → `<b>`), `progres` |
-| `js/ui/nombres.js` | the number buttons shared by both papers: write, highlight, hide one, enable |
+| `js/motor/operacions.js` | `Operacions[op] = {calcula, signe?}`: producte, suma, resta, quocient, percentatge, proporcio; blocks: finsA, entre, mesDe, ampliat; loans: quota (French system), tae (bisection). Without `signe` the calculation is not shown |
+| `js/motor/model.js` | `Model.crea(nodes, dades)` → immutable `{valor, text, numero, origen, amb}`; memoised DFS; **every op result is rounded to its unit's decimals** (as real bills do) and used rounded downstream |
+| `js/motor/linia.js` | `Linia`: what a printed line says, without drawing it: numbers in it, the one it explains, name, explanation. Shared by the screen and the tests |
+| `js/motor/preguntes.js` | `Preguntes.crea(llista, model)`: round state machine, 2 attempts, `rendeix()` («No ho sé»), ±1 last-decimal tolerance (integers: exact) |
+| `js/documents/documents.js` | `Documents` registry, `COMUNES` (lines found on every bill, explained once), helpers `perCada`, `filaDe`, `PartsDelTotal`, `Impres` |
+| `js/documents/<id>.js` | one document, data only: numbers, questions, clean copy |
+| `js/documents/<id>-paper.js` | its realistic paper and the explanation of each line: `Documents.<id>.paper = model => data`, so that even the noise follows the numbers |
+| `js/ui/dom.js` | `el`, `svg`, `boto`, `omplePlantilla` (`{id}` → whatever; joins numbers and units), `ambValors` (`{id}` → `<b>`) |
+| `js/ui/nombres.js` | the numbers of a paper: write, highlight, hide one |
 | `js/ui/full.js`, `grafics.js` | the clean copy: tables and charts (`barres`, `esglaons`, `parts`) |
 | `js/ui/soroll.js` | decorative drawings of a real bill: barcode, QR (encodes nothing), colour strip, A–G labels, waves, advert drawings (symbols of `index.html`) |
-| `js/ui/paper.js` | the realistic papers: zones and print blocks. **Same API as `Full`** (`node, pinta, marca, amaga, activa, ajuda`), so modes do not know which one they drive |
-| `js/ui/foto.js` | the photograph: scene + camera `{x, y, gir, k}`; `sencera(cara)`, `aProp(trossos)`, dragging |
-| `js/ui/formula.js` | "D'on surt": operands + sign + result |
-| `js/ui/mode-*.js` | the three tabs; common contract `crea(ctx) → {node, comenca, toca, mira?}` |
-| `js/ui/app.js` | hash routes: `` and `#aigua-portada` (opening: photograph + promise), `#llum` («Investiga»), `#llum-practica`, `#llum-prova` |
-| `css/paper.css`, `css/empreses.css` | what all printed papers share; how each company prints. One brand colour per company in `tokens.css` (`.de-<marca>`), its shades derived with `color-mix` |
+| `js/ui/foto.js` | the photograph: scene + camera `{x, y, gir, k}`; `sencers(fulls)`, `aProp({cara, lloc, fila})`; reports wheel and pinch |
+| `js/ui/paper.js` | the realistic papers: `mira(on, clares?)`, `marca`, `amaga`, `escolta(fes, allunya?)`. Knows what is lit and what can be tapped |
+| `js/ui/marc.js` | the frame of every activity: way back, progress, paper, board, buttons |
+| `js/ui/comptes.js` | tables on the board: a number's calculation in a column; notes of two papers side by side |
+| `js/ui/respostes.js` | one way of answering per question type: tap, write, choose, move a slider |
+| `js/ui/ronda.js` | flow of `investiga`, `practica` and `prova`: opening → question → explanation → … → end |
+| `js/ui/explica.js` | «Què és cada cosa?»: far, tap a zone; near, tap a line |
+| `js/ui/menu.js`, `app.js` | the menu; hash routes: `` (menu), `#llum`, `#llum-practica`, `#llum-prova`, `#llum-explica` |
+| `css/` | `tokens` (colours), `pagina` (base, layout), `menu`, `pissarra` (board), `nombres`, `full` (clean copy), `foto`, `paper` (what all printed papers share), `empreses` (how each company prints; one brand colour per company in `tokens.css`, `.de-<marca>`, shades with `color-mix`) |
 | `img/taula.webp`, `img/fusta.webp` | rendered table with two **blank** folded sheets; empty table (background of the clean copy) |
-| `tools/foto/` | their generator (own C wood texture + Blender/Cycles through `bpy`): `sh tools/foto/fes.sh` |
+| `img/<id>.webp` | menu thumbnails: `python3 tools/foto/miniatures.py`, after changing a paper |
+| `tools/foto/` | generator of the table (own C wood texture + Blender/Cycles through `bpy`): `sh tools/foto/fes.sh` |
 | `tools/versio.py` | refreshes the `?v=` hashes of `index.html`; run it after editing any CSS or JS (the tests check it) |
 | `.github/workflows/` | `tests`, `unzip-upload`, `comuns`: copies of compas |
 
 ### How the photograph works
 
-The image has no text. `.escena` is the scene at natural size (560 × 370 mm at 96 dpi); the two `.cara` (A4) are live HTML
+The image has no text. `.escena` is the scene at natural size (560 × 540 mm at 96 dpi); the two `.cara` (A4) are live HTML
 placed exactly on the blank sheets (position and rotation in `css/foto.css` = `FULLS` in `tools/foto/geometria.py`; a test
 compares them). So numbers stay sharp at any zoom, are tappable and can change per pupil. The camera is one CSS transform
-animated on `.escena`; it straightens the sheet, never shows anything outside the image, and `padding` on `.foto` is the
-area covered by other elements. Far away, the whole zone is the target (`.lupa`); near, its numbers are. All zones are
-half a sheet wide so that they are readable on a 360 px phone, and detail lines are 24 px high (tap target); only
-adverts with big letters take the whole width.
+animated on `.escena`; near, it straightens the sheet and never shows anything outside the image. The table is much taller than the
+sheets so that both fit on nearly square screens. All zones are half a sheet wide so that they are readable on a 360 px phone, and
+detail lines are 24 px high (tap target).
 
-**Twin zones**: two zones with the same `estil` on different sheets are the same box of two offers. Looking at one looks
-at both: side by side if the scale is ≥ 0.75 (that is why the two bank sheets are mirrored: their forms are adjacent),
-otherwise one, with a button that flips to the other.
+What is lit is a list of zones of one sheet: the detail of a bill is several zones printed as one (`estil: 'detall'`), so a question can
+light only the three or four lines it needs. On a phone the board grows when there is something to explain and the camera
+re-frames: the lit zones must fit at scale ≥ 0.9; otherwise the marked lines are centred.
 
 `@media print` drops the photo and prints the bill on two A4 sheets, to hand out in class.
 
 ### Document schema
 
 ```
-nodes:   id → { nom, que, unitat, decimals? } + ( { valor, font } | { op, de: [ids] } )
-         id → { nom, que, dada: 'text' }   not a number (CUPS, a telephone…): printed, tappable and findable, no operations
-portada: { titol, text, accio }   the opening; {nombres} and {passos} are counted by app.js, accio = text of the button
-full:    [ { tipus, id?, titol?, clau?, columnes?, files: [{ nom, nombres: [id|null], destaca?, suma? }], … } ]
-         tipus: taula | barres {barres: [{id, etiqueta}], mitjana, eix?} | parts {barres: [{nom?, parts: [ids]}]}
-                | esglaons {trams: [{preu, limit?}], gastat, fins}   (step function: painted area = amount)
-         if any column header states a unit (€, %, kWh, m³), cells omit it
-paper:   model => { descripcio, cares: [ { nom, marca, franges: [ band: [ column: [ zone ] ] ] } ] }   two sheets
-         zone: { id, estil? (CSS class + twin rule; default id), titol?, nom?, que, soroll?, cos: [ text | { tipus, … } ] }
-         tipus: files|taula|text|marca|barres|esglaons|tires|codi|qr|escales|ones|dibuix; zone ids must not be node ids
-         texts: {id} = number button, {id:6} = same with six decimals; `soroll` = not needed to understand the price
-lectura: [ { titol, text, groc: [ids], blau?: [ids], mira?: node id | block/zone id | 'tot' | 'net' (whole sheet, noise faded),
-             apunts?: { columnes: [names], files: [[name, id, id]] },   what has been found so far, as a table on the board
-             tria?: [options] } ]   a first-sight choice, no right or wrong yet; a later step answers it with
-                                    text: { [option]: text, cap: text for whoever did not choose }
-practica:[ { text, toca: [ids] } | { falta: id } | { text, escriu: m => x, unitat } | { text, tria: [good, bad, bad] } ] + pista, perque, mira?
-prova:   { mira?, resultats: [{id, nom}], reptes: [{text, fet: (m, inicial) => bool, perque}],
-           mandos: [{id, nom, min, max, pas, canvia?: (x, inicial) => ({node: value, …})}] }   default canvia: {[id]: x}
+nom:       menu heading
+nodes:     id → { nom, que?, unitat, decimals? } + ( { valor } | { op, de: [ids] } )      que: only if some line shows it
+paper:     model => { descripcio, cares: [ { nom, marca, franges: [ band: [ column: [ zone ] ] ] } ] }   two sheets
+           zone: { id, titol?, nom?, estil? (CSS class; default id), que, cal?, cos: [ text | { tipus, … } ] }
+           tipus: files|taula|text|marca|barres|esglaons|tires|codi|qr|escales|ones|dibuix
+           line (files, taula): [ label, value…, { id?, nom?, que?, cal?, classe? } ]; without `que`, that of its number.
+           All the lines of a zone have an explanation, or none (then the zone is tapped whole). Tested.
+           cal: 'sempre' (always look at it) | 'gestions' (only for paperwork) | 'no' (skip it) | '' ; a line inherits its zone's
+           texts: {id} = number, {id:6} = same with six decimals
+investiga: { obre: { titol, text, accio }, preguntes, final: { titol, text | { [vote]: text }, apunts? } }
+practica:  { preguntes, final }
+prova:     { nom, capcalera, full: [ blocks of the clean copy: taula | barres | parts | esglaons, id? ], preguntes, final }
+question:  { text, mira, pista, perque, ajuda?, groc?, blau?, apunts? } + one of
+           toca: [ids]            tap a line that has any of them. mira 'full1'|'full2' = first find the zone (no penalty)
+           falta: id              the number is erased («?») and has to be calculated
+           escriu: m => x, unitat a number that is not on the paper
+           tria: [good, bad, bad] (or m => [...]); the UI sorts them
+           vota: [options]        an opinion; `final.text` answers it at the end
+           mou: { nom, unitat, min, max, pas, inici(m), canvia(x, m) → data }, fet(m, inicial), fins (a solution), resultats: [{ id, nom }]
+           mira: zone id | [zone ids of the same sheet] | 'full1' | 'full2' | 'tot'; in `prova`, id of a block
+           pista must never contain the answer (tested). perque may use {id}, {resposta}, {abans}
 ```
 
-With `paper`, `lectura` and `practica` happen on the photograph and `prova` on `full`; without it, everything on `full`.
-`tria`: the first option is the right one; the UI sorts them alphabetically. `pista` must never contain the answer (tested).
-
-**Adding a document** = one file in `js/documents/`, one `<script>` and one logo `<symbol id="i-…">` in `index.html`, its
-key numbers and one solution per challenge in `ESPERAT` (`tests/documents.test.js`), and removing it from
-`EN_PREPARACIO`. A new kind of calculation = one entry in `Operacions`. **Its realistic paper** = one `<id>-paper.js` with the
-same two-sheet scene (no new render needed), its colour in `tokens.css` and its style in `css/empreses.css`.
-
-Questions that ask to **find** something (David, 2026-12-23: two or three in `llum`) are `toca` with a `dada` as the answer.
-Print several `dada` in the same zone: if only the answer could be tapped, it would give itself away.
+**Adding a document** = two files in `js/documents/`, two `<script>` and one logo `<symbol id="i-…">` in `index.html`, its colour in
+`tokens.css`, its style in `css/empreses.css`, its key numbers in `ESPERAT` (`tests/documents.test.js`) and its thumbnail. A new
+kind of calculation = one entry in `Operacions`. A new way of answering = one entry in `Preguntes` and one in `Respostes`.
 
 ### UI rules
 
-- Three materials: wooden table (page), paper (the document: **official vocabulary**), green board (the panel: plain words,
-  2nd person singular). Four highlighters with fixed meaning: yellow = the number you look at (or move), blue = where it
-  comes from (or what changes as a consequence), green = right, pink = wrong; always with text.
-- Nothing moves by itself: the panel has a constant height per mode; actions stay in place; the camera moves only as an
-  answer to a tap. Landscape (≥ 640 px): table on the left, board on the right, full height; otherwise the board is fixed at
-  the bottom.
-- Attempt 1 wrong → hint naming what was tapped («Això és …») without the answer; attempt 2 wrong → solution.
+- Three materials: wooden table (photo), paper (the document: **official vocabulary**), green board (plain words, 2nd person
+  singular). Four highlighters with fixed meaning: yellow = the number you look at (or move), blue = where it comes from (or what
+  changes as a consequence), green = right, pink = wrong; always with text.
+- The main button is always at the bottom right; «No ho sé» at the bottom left, so that a double tap never skips an explanation.
+- Attempt 1 wrong → «Encara no. Has tocat «…».» + hint; attempt 2 wrong → the answer.
+- Landscape (≥ 640 px): photo on the left, board on the right; otherwise the board is below.
+- Screen readers: dimmed zones are `aria-hidden`; far views without anything to tap are one image with a description; focus goes to the
+  question, then to «Següent».
 - The bill is clearly a sample: invented company, zeros in every code (CUPS, IBAN, NIF, phones), `.example` domain, a QR that
-  encodes nothing, and «Factura de mostra» printed on both sheets. Do not copy logos, layouts or texts of real companies.
+  encodes nothing, and «Paper de mostra» printed on both sheets. Do not copy logos, layouts or texts of real companies.
 
 ### Facts behind the content (checked 2026-12-23)
 
@@ -188,21 +198,24 @@ node tests/run-all.js
 ```
 
 `motor` (against independent calculations: month-by-month loan, unit-by-unit blocks), `documents` (generic, every
-document, plus the noise of each paper: readings, shares, litres per day, amortisation table), `repo` (house rules, ink on
-top of the sheets), `tools/versio.py --comprova`. UI checked by hand with Playwright: axe WCAG 2.1 AA light/dark,
-320–1920 px, phones held sideways, keyboard, CSP, printing (two A4 pages per paper).
+document: every line explained, every question answerable with what is on screen at that moment, hints that give nothing away, sliders that
+can be solved, plus the noise of each paper: readings, shares, litres per day, amortisation table), `repo` (house rules, ink on
+top of the sheets), `tools/versio.py --comprova`. UI checked with Playwright by playing every activity with mistakes at 360×640, 390×780, tablets,
+landscape phones and desktop (nothing scrolls, lit zones fit, tap targets), axe WCAG 2.1 AA light/dark, keyboard, wheel and pinch, CSP,
+printing (two A4 pages per paper).
 
 ### Roadmap
 
-1. ~~Water bill~~, ~~repo, workflows and Cloudflare Pages~~, ~~near-photograph of the electricity bill as the opening~~ done.
-2. ~~The same opening for `aigua` and `prestec`~~, ~~questions that ask to find something~~ done.
-3. **Numbers that differ per pupil** (David, 2026-12-23), like `errades`: different for each pupil or the same for the whole
+1. ~~Water bill~~, ~~repo and Cloudflare Pages~~, ~~near-photograph of the three documents~~, ~~questions that ask to find something~~ done.
+2. ~~Menu first and one thing per screen~~ (2026-12-23): in branch `una-cosa` until David's OK.
+3. A new, shorter sentence-by-sentence review of the texts, once he likes the design (the artifact «Textos de Comptes clars» belongs to
+   the previous design: ignore it).
+4. **Numbers that differ per pupil** (David, 2026-12-23), like `errades`: different for each pupil or the same for the whole
    class, depending on the link. Seeded generator (no `Math.random`) → `model.amb(dades)`. Before that, turn every literal
-   that depends on the data into a function of the model: `tria` options of `llum` («5 kWh més alt») and `aigua` («tram 3»),
-   `toca` answers (`mesGen`, `preuVall`, `preuAigua3`, which bank is cheaper), «: 2 =», «44 m³», «en 3 anys has acabat», the
-   «0,205000» of the reading, and the noise of `llum-paper.js` (meter readings, shares, tolls). The noise of `aigua-paper.js`
-   and `prestec-paper.js` already comes from the model.
-4. Then gas, mortgage, refinancing.
+   that depends on the data into a function of the model: `toca` answers (`mesGen`, `preuVall`, `preuAigua3`…), «més de la meitat», «més del
+   triple», «tram 3», the statements of `prova` (44 m³, 60 €, 2,30 kW), «en 3 anys has acabat», and the noise of `llum-paper.js` (meter
+   readings, shares, tolls, 2,87 kW). The noise of `aigua-paper.js` and `prestec-paper.js` already comes from the model.
+5. Then gas, mortgage, refinancing.
 
 Still pending in other repositories (ask David first): entry in `step-quiz-commons/comuns.json` (`LICENSE`,
 `LLICENCIA.md`; without it `comuns.yml` does nothing) and row in `step-quiz/.github/profile/README.md`.

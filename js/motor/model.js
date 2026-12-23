@@ -6,8 +6,6 @@
  *      resultat d'una operació (`op`) sobre altres nodes (`de`). Es declara una
  *      sola vegada i d'aquí surten el valor, l'explicació («70 × 0,205»), els
  *      nombres que s'han de marcar, les preguntes i el simulador.
- *      També hi pot haver textos (`dada`: el CUPS, un telèfon…): no entren a cap
- *      càlcul, però es toquen i es busquen igual que els nombres.
  * ARQUITECTURA: Un model no canvia mai: `amb({ kwhPunta: 0 })` en dona un de nou.
  * DEPENDÈNCIES: js/motor/format.js, js/motor/operacions.js
  * ============================================================================
@@ -33,11 +31,10 @@ const Model = (() => {
         return {
             nodes,
             valor: id => valors[id],
-            text: id => nodes[id].dada ?? Format.text(valors[id], nodes[id]),
-            numero: id => nodes[id].dada ?? Format.numero(valors[id], nodes[id]),
-            /** D'on surt un nombre i on va a parar: els veïns al graf. */
+            text: id => Format.text(valors[id], nodes[id]),
+            numero: id => Format.numero(valors[id], nodes[id]),
+            /** Els nombres d'on surt. */
             origen: id => nodes[id].de ?? [],
-            desti: id => Object.keys(nodes).filter(altre => nodes[altre].de?.includes(id)),
             amb: canvis => crea(nodes, { ...dades, ...canvis }),
         };
     }

@@ -2,270 +2,286 @@
  * ============================================================================
  * PROJECTE: factures (Step Quiz, vanilla JS)
  * FITXER: tests/documents.test.js
- * ROL: Cada document, un per un i sense saber quin és: el graf és correcte, tot el
- *      que es cita existeix i és al full, les preguntes es poden respondre amb el
- *      que es veu, les pistes no diuen la resposta i els reptes es poden fer.
+ * ROL: Cada document, un per un i sense saber quin és: el graf és correcte, totes les
+ *      línies del paper tenen explicació, les preguntes es poden respondre amb el que es
+ *      veu a la pantalla en aquell moment, les pistes no diuen la resposta i els reptes es
+ *      poden fer. I el paper quadra: també els nombres que només hi fan soroll.
  *      Un document nou només ha d'afegir els seus nombres clau a ESPERAT.
- *      Si té paper de debò (`paper`), la lectura i les preguntes es fan allà, i es
- *      comprova que quadrin fins i tot els nombres que només hi fan soroll.
  * ÚS: node tests/documents.test.js
  * ============================================================================
  */
 'use strict';
 const { suite, ok, eq, finish } = require('./harness');
-const { Format, Operacions, Model, Preguntes, Documents, FONTS } = require('./carrega');
+const { Format, Operacions, Model, Linia, Preguntes, Documents } = require('./carrega');
 
-/** Els nombres clau, calculats a mà, i una manera de fer cada repte de «I si…?». */
+/** Els nombres clau, calculats a mà. */
 const ESPERAT = {
-    llum: {
-        valors: { potencia: 14.9, energia: 32.46, impost: 2.46, iva: 10.79, total: 62.15, mitjana: 225 },
-        reptes: [
-            { kwhPunta: 0, kwhPla: 0, kwhVall: 0 },
-            { kwhPunta: 50, kwhVall: 118 },
-        ],
-    },
-    aigua: {
-        valors: { consum: 22, fix: 34.16, aigua: 29.98, canon: 14.2, iva: 6.73, total: 85.07, perMes: 42.54 },
-        reptes: [{ lecturaAra: 1284 + 44 }, { persones: 5 }],
-    },
+    llum: { potencia: 14.9, energia: 32.46, impost: 2.46, iva: 10.79, total: 62.15, mitjana: 225 },
+    aigua: { consum: 22, fix: 34.16, aigua: 29.98, canon: 14.2, iva: 6.73, total: 85.07, perMes: 42.54 },
     prestec: {
-        valors: {
-            quotaBoira: 117.4,
-            quotaParc: 185.95,
-            totalBoira: 7194,
-            totalParc: 6694.2,
-            taeBoira: 7.83,
-            taeParc: 7.5,
-        },
-        reptes: [{ mesosBoira: 36 }, { mesosBoira: 30 }],
+        quotaBoira: 117.4,
+        quotaParc: 185.95,
+        totalBoira: 7194,
+        totalParc: 6694.2,
+        taeBoira: 7.83,
+        taeParc: 7.5,
     },
 };
 const MAX_PARAULES = 40;
+const CAL = [undefined, '', 'sempre', 'gestions', 'no'];
+const MARQUES_PROPIES = ['nombres', 'passos', 'resposta', 'abans', 'encerts', 'total']; // de js/ui/ronda.js
 
-const cita = text => [...text.matchAll(/\{(\w+)(?::\d)?\}/g)].map(m => m[1]).filter(id => id !== 'resposta');
 const paraules = text => text.split(/\s+/).filter(Boolean).length;
-/** Tots els textos d'un document, vinguin d'on vinguin. */
-function textos(x) {
-    if (typeof x === 'string') return [x];
-    return x && typeof x === 'object' ? Object.values(x).flatMap(textos) : [];
-}
-
 const cap = (nom, dolents) => ok(nom, !dolents.length, dolents.join(', '));
-
-/** El que hi ha a cada paper: els nombres que s'hi veuen i els llocs on es pot anar (`mira`). */
-const delFull = full => ({
-    nombres: new Set(full.flatMap(b => [...b.files.flatMap(f => f.nombres), ...(b.barres ?? []).map(x => x.id)])),
-    llocs: full.map(b => b.id).filter(Boolean),
-});
-const zonesDe = paper => paper.cares.flatMap(({ franges }) => franges.flat(2));
-/** Les etiquetes d'una casella: el que hi ha imprès a l'esquerra, sense els nombres. */
-const etiquetes = zona =>
-    zona.cos.flatMap(b => (b.tipus === 'files' ? b.files.map(([nom]) => nom.replace(/\{.*?\}/g, '')) : []));
-const delPaper = paper => ({
-    nombres: new Set(
-        zonesDe(paper).flatMap(({ cos }) => [
-            ...textos(cos).flatMap(cita),
-            ...cos.flatMap(b => (b.barres ?? []).map(x => x.id)),
-        ])
-    ),
-    llocs: [...zonesDe(paper).map(z => z.id), 'tot', 'net'],
-});
+const repetits = llista => llista.filter((x, i) => llista.indexOf(x) !== i);
+/** Tots els textos que hi ha dins d'unes dades; els que són funció, amb el model. */
+function textos(x, model) {
+    if (typeof x === 'string') return [x];
+    if (typeof x === 'function') return x.length === 1 ? textos(x(model)) : [];
+    return x && typeof x === 'object' ? Object.values(x).flatMap(y => textos(y, model)) : [];
+}
+const zonesDe = paper =>
+    paper.cares.flatMap(({ franges }, i) => franges.flat(2).map(z => ({ ...z, full: `full${i + 1}` })));
+/** Els nombres que hi ha impresos en una zona, també a la lletra petita i als gràfics. */
+const nombresDe = ({ cos }) => [
+    ...textos(cos).flatMap(Linia.cita),
+    ...cos.flatMap(({ barres = [] }) => barres.map(({ id }) => id)),
+];
 
 for (const [id, doc] of Object.entries(Documents)) {
     suite(doc.nom);
-    const { nodes, full, lectura, practica, prova } = doc;
+    const { nodes, investiga, practica, prova } = doc;
     const model = Model.crea(nodes);
-    const paper = doc.paper?.(model);
-    const net = delFull(full);
-    const { nombres: alPaper, llocs } = paper ? delPaper(paper) : net; // on es llegeix i es practica
+    const zones = zonesDe(doc.paper(model));
+    const linies = Object.fromEntries(zones.map(z => [z.id, Linia.deZona(z, nodes)]));
 
-    // El graf
-    const [textuals, nombres] = [true, false].map(si => Object.keys(nodes).filter(n => 'dada' in nodes[n] === si));
+    // ── El graf ────────────────────────────────────────────────────────────
     cap(
-        'cada node té nom i explicació, i els nombres, unitat',
-        Object.keys(nodes).filter(n => !(nodes[n].nom && nodes[n].que && (nodes[n].unitat || nodes[n].dada)))
+        'cada nombre té nom i unitat, i és una dada o una operació coneguda sobre nombres que existeixen',
+        Object.entries(nodes)
+            .filter(([, { nom, unitat, valor, op, de }]) => {
+                const be = op ? op in Operacions && de.every(d => d in nodes) : typeof valor === 'number';
+                return !(nom && unitat && be);
+            })
+            .map(([n]) => n)
     );
-    cap(
-        'cada nombre és una dada amb font o una operació coneguda sobre nombres que existeixen',
-        nombres.filter(n => {
-            const { op, de, valor, font } = nodes[n];
-            return op
-                ? !(op in Operacions && de.every(d => nombres.includes(d)))
-                : !(typeof valor === 'number' && font in FONTS);
-        })
-    );
-    cap(
-        'les dades que no són nombres es poden trobar al paper',
-        textuals.filter(n => !alPaper.has(n))
-    );
-    for (const [n, x] of Object.entries(ESPERAT[id].valors))
-        eq(`${n} = ${Format.text(x, nodes[n])}`, model.valor(n), x);
+    for (const [n, x] of Object.entries(ESPERAT[id])) eq(`${n} = ${Format.text(x, nodes[n])}`, model.valor(n), x);
 
-    // El que es cita existeix, i el que s'ha de tocar o mirar és al full
-    const citats = [
-        ...textos({ lectura, practica, prova }).flatMap(cita),
-        ...lectura.flatMap(p => [...p.groc, ...(p.blau ?? [])]),
-        ...lectura.flatMap(p => p.apunts?.files.flatMap(([, ...ids]) => ids) ?? []),
-        ...practica.flatMap(p => [...(p.toca ?? []), ...(p.falta ? [p.falta] : [])]),
-        ...prova.mandos.flatMap(m => [m.id, ...(m.tambe ?? [])]),
-        ...prova.resultats.map(r => r.id),
-        ...[...net.nombres, ...alPaper].filter(Boolean),
-        ...full.flatMap(b => [b.gastat, b.mitjana, ...(b.trams ?? []).flatMap(t => [t.preu, t.limit])]).filter(Boolean),
-    ];
+    // ── El paper ───────────────────────────────────────────────────────────
+    cap('cap zona no es diu igual que una altra', repetits(zones.map(z => z.id)));
     cap(
-        'tots els nombres citats existeixen',
-        [...new Set(citats)].filter(n => !(n in nodes))
+        'cada zona té nom i explicació, i diu bé si cal mirar-la',
+        zones.filter(z => !((z.nom ?? z.titol) && z.que && CAL.includes(z.cal))).map(z => z.id)
     );
     cap(
-        'la lectura marca nombres que es veuen',
-        lectura.flatMap(p => p.groc).filter(n => !alPaper.has(n))
+        'a cada zona es poden tocar totes les línies, o cap: les que no tenen explicació no despisten',
+        zones
+            .filter(z => {
+                const files = z.cos.flatMap(b => (b.tipus === 'taula' ? b.files.slice(1) : (b.files ?? [])));
+                const barres = z.cos.flatMap(b => b.barres ?? []);
+                return ![0, files.length + barres.length].includes(linies[z.id].length);
+            })
+            .map(z => z.id)
     );
-    cap('«mira» és un lloc o un nombre del paper on es fa', [
-        ...lectura.flatMap(p => p.mira ?? []).filter(on => !llocs.includes(on) && !alPaper.has(on)),
-        ...[prova.mira ?? prova.mandos[0].id].filter(on => !net.llocs.includes(on) && !net.nombres.has(on)),
-    ]);
     cap(
-        `cap text passa de ${MAX_PARAULES} paraules`,
-        textos({ ...doc, paper: paper && zonesDe(paper).map(z => z.que) }).filter(t => paraules(t) > MAX_PARAULES)
+        'cada línia té nom i diu bé si cal mirar-la',
+        Object.values(linies)
+            .flat()
+            .filter(l => !(l.nom && CAL.includes(l.cal)))
+            .map(l => l.id)
     );
-    if (paper) {
-        const zones = zonesDe(paper);
-        cap(
-            'cada zona del paper té nom, explicació i un id que no és de cap altra zona ni de cap nombre',
-            zones
-                .filter(
-                    (z, i) =>
-                        !(z.que && (z.nom ?? z.titol)) || zones.findIndex(a => a.id === z.id) !== i || z.id in nodes
-                )
-                .map(z => z.id)
-        );
-        const bessones = zones.filter(z => z.estil && zones.some(a => a !== z && a.estil === z.estil));
+    {
+        // Si dos fulls són el mateix formulari de dues empreses, demanen el mateix i en el mateix ordre
+        const etiquetes = z => z.cos.flatMap(b => (b.files ?? []).map(([nom]) => String(nom).replace(/\{.*?\}/g, '')));
+        const bessona = z => zones.find(a => a.estil && a.estil === z.estil && a.full !== z.full);
         cap(
             'les mateixes caselles de dues ofertes demanen el mateix, en el mateix ordre',
-            bessones
-                .filter(z => etiquetes(z).join() !== etiquetes(zones.find(a => a.estil === z.estil)).join())
-                .map(z => z.id)
+            zones.filter(z => bessona(z) && etiquetes(z).join() !== etiquetes(bessona(z)).join()).map(z => z.id)
         );
     }
 
-    const opcions = lectura.flatMap(p => p.tria ?? []);
+    // ── Els textos ─────────────────────────────────────────────────────────
+    const preguntes = [investiga, practica, prova].flatMap(activitat => activitat.preguntes);
+    const escrits = [
+        ...textos({ ...investiga, preguntes: [] }),
+        ...textos([practica.final, prova.final]),
+        ...preguntes.flatMap(({ text, ajuda, pista, perque, tria, vota }) =>
+            textos([text, ajuda, pista, perque, tria, vota], model)
+        ),
+        ...Object.values(nodes).flatMap(({ que }) => que ?? []),
+        ...zones.flatMap(z => [z.que, ...linies[z.id].map(l => l.que)]),
+    ];
     cap(
-        'si es tria a primera vista, un pas posterior en parla, també per a qui no ha triat',
-        opcions.length
-            ? [...opcions, 'cap'].filter(o => !lectura.some(p => typeof p.text === 'object' && o in p.text))
-            : lectura.filter(p => typeof p.text !== 'string').map(p => p.titol)
+        `cap text no passa de ${MAX_PARAULES} paraules`,
+        escrits.filter(t => paraules(t) > MAX_PARAULES)
+    );
+    cap(
+        'tots els nombres que surten als textos i al paper existeixen',
+        [...escrits.flatMap(Linia.cita), ...zones.flatMap(nombresDe)].filter(
+            n => !(n in nodes) && !MARQUES_PROPIES.includes(n)
+        )
+    );
+    ok(
+        'si es demana una opinió, al final se’n parla, trïi el que trïi',
+        investiga.preguntes.every(p => !p.vota || p.vota.every(opcio => opcio in investiga.final.text))
     );
 
-    // Les preguntes
-    practica.forEach((p, i) => {
+    // ── Les preguntes sobre el paper ───────────────────────────────────────
+    const nomActivitat = p => (investiga.preguntes.includes(p) ? 'investiga' : 'practica');
+    [...investiga.preguntes, ...practica.preguntes].forEach(p => {
         const tipus = Preguntes.tipus(p);
-        const bona =
-            { toca: () => p.toca[0], tria: () => p.tria[0] }[tipus] ?? (() => Preguntes.esperat(p, model).valor);
-        const dolenta = { toca: 'cap', tria: 'cap' }[tipus] ?? -1;
-        const respon = resposta => Preguntes.crea([p], model).respon(resposta);
-        const nom = `pregunta ${i + 1} (${tipus})`;
-        ok(`${nom}: la bona és bona i la dolenta, no`, respon(bona()) === 'be' && respon(dolenta) === 'pista');
-        ok(`${nom}: té pista i explicació`, Boolean(p.pista && (p.falta || p.perque)));
-        if (p.toca)
+        const nom = `${nomActivitat(p)}, «${(p.text ?? p.falta).slice(0, 40)}…»`;
+        const respon = (...respostes) => {
+            const ronda = Preguntes.crea([p], model);
+            return respostes.map(ronda.respon).at(-1);
+        };
+        const tot = p.mira === 'tot';
+        const mirades = zones.filter(z => tot || z.full === p.mira || [p.mira].flat().includes(z.id));
+        const visibles = mirades.flatMap(nombresDe);
+        const tocables = mirades.flatMap(z => linies[z.id]);
+        ok(
+            `${nom}: el paper va a un lloc que existeix, d’un sol full`,
+            tot || (mirades.length > 0 && new Set(mirades.map(z => z.full)).size === 1)
+        );
+        ok(`${nom}: té explicació i, si es pot fallar, pista`, (p.perque || p.falta) && (p.pista || p.vota));
+        cap(
+            `${nom}: el que s’hi ressalta es veu`,
+            [p.groc, p.blau].flatMap(ids => ids ?? []).filter(n => !visibles.includes(n))
+        );
+
+        if (tipus === 'toca') {
+            const bones = tocables.filter(l => l.ids.some(i => p.toca.includes(i)));
+            const dolentes = tocables.filter(l => !bones.includes(l));
+            ok(`${nom}: hi ha una línia bona`, bones.length > 0 && bones.every(l => respon(l.ids) === 'be'));
+            ok(`${nom}: i de dolentes`, dolentes.length > 0 && dolentes.every(l => respon(l.ids) === 'pista'));
             cap(
-                `${nom}: les respostes es veuen`,
-                p.toca.filter(n => !alPaper.has(n))
+                `${nom}: tot el que es dona per bo és a la vista`,
+                p.toca.filter(i => !tocables.some(l => l.ids.includes(i)))
             );
-        if (p.falta)
-            cap(
-                `${nom}: es pot calcular amb el que es veu`,
-                [p.falta, ...nodes[p.falta].de].filter(n => !alPaper.has(n))
-            );
-        if (tipus !== 'tria') {
-            const { valor, node } = p.toca ? {} : Preguntes.esperat(p, model);
-            const solucio = p.toca ? model.numero(p.toca[0]) : Format.numero(valor, node);
-            ok(`${nom}: la pista no diu la resposta`, !p.pista.includes(solucio));
+            if (/^full/.test(p.mira))
+                eq(
+                    `${nom}: és en una sola zona`,
+                    mirades.filter(z => linies[z.id].some(l => bones.includes(l))).length,
+                    1
+                );
         }
+        if (tipus === 'falta' || tipus === 'escriu') {
+            const { valor, node } = Preguntes.esperat(p, model);
+            ok(`${nom}: el nombre bo és bo i un altre, no`, respon(valor) === 'be' && respon(valor + 1) === 'pista');
+            const calen = p.falta ? [p.falta, ...model.origen(p.falta)] : p.blau;
+            cap(
+                `${nom}: tots els nombres que calen per fer el compte són a la vista`,
+                calen.filter(n => !visibles.includes(n))
+            );
+            ok(`${nom}: la pista no diu la resposta`, !textos(p.pista, model)[0].includes(Format.numero(valor, node)));
+        }
+        if (tipus === 'tria') {
+            const opcions = Preguntes.opcions(p, model);
+            ok(`${nom}: tres opcions diferents`, opcions.length === 3 && !repetits(opcions).length);
+            ok(`${nom}: la primera és la bona`, respon(opcions[0]) === 'be' && respon(opcions[1]) === 'pista');
+        }
+        if (tipus !== 'vota') eq(`${nom}: al segon error es dona la solució`, respon([], []), 'solucio');
     });
 
-    // «I si…?»
-    for (const { id: m, min, max, pas } of prova.mandos) {
-        const passos = (model.valor(m) - min) / pas;
+    // ── «I si…?» ───────────────────────────────────────────────────────────
+    const blocs = prova.full.map(b => b.id).filter(Boolean);
+    const delFull = prova.full.flatMap(b => [
+        ...b.files.flatMap(f => f.nombres),
+        ...(b.barres ?? []).flatMap(({ id: i, parts }) => parts ?? [i]),
+        ...(b.trams ?? []).flatMap(t => [t.preu, t.limit]),
+        b.gastat,
+        b.mitjana,
+    ]);
+    cap(
+        'tots els nombres de la còpia neta existeixen',
+        delFull.filter(n => n && !(n in nodes))
+    );
+    prova.preguntes.forEach((p, i) => {
+        const { min, max, pas, inici, canvia } = p.mou;
+        const posa = x => model.amb(canvia(x, model));
+        const enUnPas = x => x >= min && x <= max && Math.abs((x - min) / pas - Math.round((x - min) / pas)) < 1e-9;
+        const nom = `repte ${i + 1}`;
         ok(
-            `mando ${m}: comença en un valor del recorregut`,
-            model.valor(m) <= max && Math.abs(passos - Math.round(passos)) < 1e-9
+            `${nom}: el mando comença on és la factura`,
+            enUnPas(inici(model)) && Object.keys(nodes).every(n => posa(inici(model)).valor(n) === model.valor(n))
         );
-    }
-    prova.reptes.forEach((repte, i) => {
         ok(
-            `repte ${i + 1}: no és fet d'entrada i es pot fer`,
-            !repte.fet(model, model) && repte.fet(model.amb(ESPERAT[id].reptes[i]), model)
+            `${nom}: no és fet d’entrada i es pot fer`,
+            !p.fet(model, model) && enUnPas(p.fins) && p.fet(posa(p.fins), model)
+        );
+        ok(
+            `${nom}: va a un bloc de la còpia neta i els resultats existeixen`,
+            blocs.includes(p.mira) && p.resultats.every(r => r.id in nodes)
         );
     });
 }
 
 // Un paper de debò quadra tot: també els nombres que aquí només fan soroll
-/** Per mirar un paper zona per zona: zona(id), el seu bloc d'un tipus i el nombre que hi ha escrit en un text. */
+/** Per mirar un paper zona per zona: les files d'una zona, un bloc d'un tipus i el nombre que hi ha en un text. */
 function obre(doc) {
     const model = Model.crea(doc.nodes);
     const zones = zonesDe(doc.paper(model));
     const zona = id => zones.find(z => z.id === id);
+    const senseOpcions = fila => fila.filter(tros => typeof tros === 'string');
+    const blocDe = (id, tipus) => zona(id).cos.find(b => b.tipus === tipus);
     return {
         model,
         zona,
-        blocDe: (id, tipus) => zona(id).cos.find(b => b.tipus === tipus),
-        nombre: text => (cita(text).length ? model.valor(cita(text)[0]) : Format.llegeix(text)),
+        blocDe,
+        filesDe: (id, tipus) => blocDe(id, tipus).files.map(senseOpcions),
+        nombre: text => (Linia.cita(text).length ? model.valor(Linia.cita(text)[0]) : Format.llegeix(text)),
     };
 }
+const suma = llista =>
+    Format.arrodoneix(
+        llista.reduce((a, b) => a + b),
+        1
+    );
 
 suite('El soroll de la factura de la llum');
 {
-    const { model, zona, blocDe, nombre } = obre(Documents.llum);
+    const { model, zona, blocDe, filesDe, nombre } = obre(Documents.llum);
     cap(
         'lectura actual − lectura anterior = consum',
-        blocDe('lectures', 'taula')
-            .files.slice(1)
+        filesDe('lectures', 'taula')
+            .slice(1)
             .filter(([, abans, ara, consum]) => nombre(ara) - nombre(abans) !== nombre(consum))
     );
-    const parts = blocDe('desti', 'files').files.map(([, part]) => nombre(part));
-    eq(
-        'la destinació de l’import suma 100 %',
-        Format.arrodoneix(
-            parts.reduce((a, b) => a + b),
-            1
-        ),
-        100
-    );
+    const parts = filesDe('desti', 'files').map(([, part]) => nombre(part));
+    eq('la destinació de l’import suma 100 %', suma(parts), 100);
     eq('i la tira de colors té les mateixes parts', blocDe('desti', 'tires').parts.join(), parts.join());
     const [peatges, carrecs] = [1, 2].map(i => Format.arrodoneix((model.valor('total') * parts[i]) / 100, 2));
-    const peu = zona('detall').cos.at(-1).text;
+    const lletraPetita = zona('detallTotal').cos.at(-1).text;
     ok(
         `els peatges (${peatges}) i els càrrecs (${carrecs}) del detall són aquests tants per cent`,
-        [peatges, carrecs].every(x => peu.includes(Format.numero(x, { unitat: '€' })))
+        [peatges, carrecs].every(x => lletraPetita.includes(Format.numero(x, { unitat: '€' })))
+    );
+    const maxima = filesDe('maximes', 'taula')[1][1].split(' ')[0];
+    ok(
+        `la potència màxima (${maxima} kW) és la mateixa a les tres bandes on surt`,
+        filesDe('consum', 'files').some(([nom, x]) => nom === 'Potència màxima, punta' && x === `${maxima} kW`) &&
+            Documents.llum.prova.preguntes.some(({ perque }) => perque.includes(`${maxima} kW`))
     );
 }
 
 suite('El soroll de la factura de l’aigua');
 {
-    const { model, blocDe, nombre } = obre(Documents.aigua);
+    const { model, blocDe, filesDe, nombre } = obre(Documents.aigua);
     const dies = (Date.UTC(2026, 10, 30) - Date.UTC(2026, 8, 30)) / 864e5; // entre les dues lectures
-    const [, , , perDia, perPersona] = blocDe('comparacio', 'files').files.map(([, valor]) => nombre(valor));
+    const [, , , perDia, perPersona] = filesDe('comparacio', 'files').map(([, valor]) => nombre(valor));
     eq('litres de cada dia', perDia, Math.round((1000 * model.valor('consum')) / dies));
     eq('litres per persona i dia', perPersona, Math.round((1000 * model.valor('consum')) / dies / 3));
-    const parts = blocDe('desti', 'tires').parts;
-    eq(
-        'la tira de colors suma 100 %',
-        Format.arrodoneix(
-            parts.reduce((a, b) => a + b),
-            1
-        ),
-        100
-    );
+    eq('la tira de colors suma 100 %', suma(blocDe('desti', 'tires').parts), 100);
 }
 
 suite('El soroll de les ofertes de préstec');
 for (const clau of ['Boira', 'Parc']) {
-    const { model, blocDe, nombre } = obre(Documents.prestec);
+    const { model, filesDe, nombre } = obre(Documents.prestec);
     const [capital, quota] = [model.valor('capital'), model.valor(`quota${clau}`)];
     const i = model.valor(`tin${clau}`) / 1200;
     // El que queda per pagar al cap de n mesos, amb la fórmula: el quadre ho fa mes a mes i arrodonint
     const queda = n => capital * (1 + i) ** n - (quota * ((1 + i) ** n - 1)) / i;
-    const files = blocDe(`quadre${clau}`, 'taula').files.slice(1);
+    const files = filesDe(`quadre${clau}`, 'taula').slice(1);
     cap(
         `${clau}: a cada fila del quadre, interessos + capital = quota`,
         files.filter(([, a, b]) => Format.arrodoneix(nombre(a) + nombre(b), 2) !== quota).map(([mes]) => mes)

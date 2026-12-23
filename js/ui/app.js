@@ -2,113 +2,90 @@
  * ============================================================================
  * PROJECTE: factures (Step Quiz, vanilla JS)
  * FITXER: js/ui/app.js
- * ROL: Les adreces i la portada. L'adreça ho diu tot:
- *        (res)            la portada, amb la foto de la primera factura
- *        #aigua-portada   la mateixa portada, amb la foto d'un altre document
- *        #llum            un document, en mode «Investiga»
- *        #llum-practica   el mateix document en un altre mode
- *      Així el professorat pot enllaçar directament a unes preguntes.
+ * ROL: Les adreces: cada una és una pantalla.
+ *        (res)            el menú
+ *        #llum            «Investiga», amb la factura de la llum
+ *        #llum-practica   una altra activitat amb el mateix paper
+ *      Així el professorat pot enllaçar directament a unes preguntes. Si se'n surt a
+ *      mitges i s'hi torna, l'activitat continua on era.
  * DEPENDÈNCIES: tots els altres fitxers de js/ (l'ordre és a index.html).
  * ============================================================================
  */
 'use strict';
 
 (() => {
-    const { el, icona, omplePlantilla } = Dom;
     const pagina = document.getElementById('pagina');
-    const sessions = {}; // el que cada document ha de recordar en canviar de mode
+    const sessions = {}; // adreça → el que cada activitat ha de recordar
+    let oberta = null; // l'activitat que hi ha a la pantalla
 
-    const MODES = {
-        lectura: { nom: 'Investiga', mode: ModeLectura },
-        practica: { nom: 'Practica', mode: ModePractica },
-        prova: { nom: 'I si…?', mode: ModeProva },
+    // Per ordre: en acabar-ne una, es passa a la següent. Es llegeix i es practica amb el paper de
+    // debò; per canviar-ne els nombres cal la còpia neta
+    const ACTIVITATS = {
+        investiga: { nom: 'Investiga', Mode: ModeRonda, Suport: Paper },
+        practica: { nom: 'Practica', Mode: ModeRonda, Suport: Paper },
+        prova: { Mode: ModeRonda, Suport: Full },
+        explica: { nom: 'Què és cada cosa?', Mode: ModeExplica, Suport: Paper },
     };
-    const adreca = (id, mode) => (mode === 'lectura' ? `#${id}` : `#${id}-${mode}`);
+    const CLAUS = Object.keys(ACTIVITATS);
+    const adreca = (id, clau) => (clau === CLAUS[0] ? `#${id}` : `#${id}-${clau}`);
+    const nomDe = (id, clau) => ACTIVITATS[clau].nom ?? Documents[id][clau].nom;
 
-    /** Una pantalla: el paper a la taula i la pissarra al costat (al mòbil, a sota). */
-    function munta(titol, { torna, paper, nomPanell, panell }) {
-        document.title = titol;
+    function estatDe({ ronda, comencada, feta } = {}) {
+        if (ronda && !ronda.acabada && (comencada || ronda.index))
+            return `${ronda.index + 1} de ${ronda.llista.length}`;
+        return feta && '✓';
+    }
+
+    function obreMenu() {
+        oberta = null;
+        document.title = 'Comptes clars · Step Quiz';
         pagina.replaceChildren(
-            el(
-                'main',
-                { class: `taula ${paper.matches('.foto') ? 'amb-foto' : ''}` },
-                torna,
-                el('section', { 'class': 'panell', 'aria-label': nomPanell }, panell),
-                paper
+            Menu.crea(
+                Object.entries(Documents).map(([id, { nom }]) => ({
+                    id,
+                    nom,
+                    activitats: CLAUS.map(clau => ({
+                        nom: nomDe(id, clau),
+                        adreca: adreca(id, clau),
+                        estat: estatDe(sessions[adreca(id, clau)]),
+                    })),
+                }))
             )
         );
     }
 
-    // ── La portada: ha arribat una factura ─────────────────────────────────
-    function obrePortada(id) {
+    function obreActivitat(id, clau) {
         const doc = Documents[id];
-        const altres = Object.entries(Documents).filter(([altre]) => altre !== id);
-        const paper = Paper.crea(doc, Model.crea(doc.nodes));
-        const dades = { nombres: Math.floor(paper.quants() / 10) * 10, passos: doc.lectura.length };
-        const comenca = adreca(id, 'lectura');
-        const pendents = `${EN_PREPARACIO.slice(0, -1).join(', ')} i ${EN_PREPARACIO.at(-1)}`;
-
-        paper.node.addEventListener('click', () => (location.hash = comenca));
-        munta('Comptes clars · Step Quiz', {
-            torna: el('h1', { class: 'torna' }, 'Comptes clars'),
-            paper: paper.node,
-            nomPanell: 'Per començar',
-            panell: el(
-                'div',
-                { class: 'cos obertura' },
-                el('h2', {}, doc.portada.titol),
-                el(
-                    'p',
-                    {},
-                    omplePlantilla(doc.portada.text, clau => String(dades[clau]))
-                ),
-                el('a', { class: 'boto principal', href: comenca }, doc.portada.accio),
-                el('h3', {}, 'També hi ha'),
-                el(
-                    'div',
-                    { class: 'destins' },
-                    altres.map(([altre, { nom }]) => el('a', { class: 'boto', href: adreca(altre, 'portada') }, nom))
-                ),
-                el('p', { class: 'petit' }, `En preparació: ${pendents}.`)
-            ),
-        });
-    }
-
-    // ── Un document: el paper i el panell, amb una pestanya per mode ───────
-    function obreDocument(id, nomMode) {
-        const doc = Documents[id];
+        const { Mode, Suport } = ACTIVITATS[clau];
         const model = Model.crea(doc.nodes);
-        // Es llegeix i es practica amb la factura de debò; per canviar-ne els nombres cal la còpia neta
-        const Tipus = doc.paper && nomMode !== 'prova' ? Paper : Full;
-        const full = Tipus.crea(
-            doc,
+        const paper = Suport.crea(doc, model);
+        const titol = `${doc.nom}: ${nomDe(id, clau)}`;
+        const marc = Marc.crea(titol, paper.node);
+        const seguent = CLAUS[CLAUS.indexOf(clau) + 1];
+        document.title = `${titol} · Comptes clars`;
+        pagina.replaceChildren(marc.node);
+        oberta = Mode.crea({
             model,
-            tocat => mode.toca(tocat),
-            zona => mode.mira?.(zona)
-        );
-        const sessio = (sessions[id] ??= {});
-        const vesAMode = clau => (location.hash = adreca(id, clau));
-        const mode = MODES[nomMode].mode.crea({ doc, model, full, sessio, vesAMode });
-        const pestanya = ([clau, { nom }]) =>
-            el('a', { 'href': adreca(id, clau), 'aria-current': clau === nomMode && 'page' }, nom);
-
-        munta(`${doc.nom} · Comptes clars`, {
-            torna: el('a', { class: 'torna', href: adreca(id, 'portada') }, icona('enrere'), 'Comptes clars'),
-            paper: full.node,
-            nomPanell: 'Explicació',
-            panell: [el('nav', { 'aria-label': 'Què vols fer' }, Object.entries(MODES).map(pestanya)), mode.node],
+            paper,
+            marc,
+            dades: doc[clau],
+            sessio: (sessions[adreca(id, clau)] ??= {}),
+            seguent:
+                seguent in doc
+                    ? { nom: nomDe(id, seguent), adreca: adreca(id, seguent) }
+                    : { nom: 'Torna al menú', adreca: '#' },
         });
-        mode.comenca();
+        oberta.entra();
     }
 
     function navega() {
-        const [id, nomMode = 'lectura'] = location.hash.slice(1).split('-');
-        const existeix = Object.hasOwn(Documents, id);
+        const [id, clau = CLAUS[0]] = location.hash.slice(1).split('-');
         scrollTo(0, 0);
-        if (existeix && Object.hasOwn(MODES, nomMode)) obreDocument(id, nomMode);
-        else obrePortada(existeix ? id : Object.keys(Documents)[0]);
+        if (Object.hasOwn(Documents, id) && Object.hasOwn(ACTIVITATS, clau)) obreActivitat(id, clau);
+        else obreMenu();
     }
 
     addEventListener('hashchange', navega);
+    addEventListener('keydown', ({ key }) => key === 'Escape' && oberta?.allunya?.());
     navega();
 })();

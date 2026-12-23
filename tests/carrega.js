@@ -24,5 +24,5 @@ module.exports = {
     ARREL,
     llegeix,
     scripts,
-    ...vm.runInContext('({ Format, Operacions, Model, Preguntes, Documents, FONTS })', context),
+    ...vm.runInContext('({ Format, Operacions, Model, Linia, Preguntes, Documents })', context),
 };

@@ -3,14 +3,16 @@
  * PROJECTE: factures (Step Quiz, vanilla JS)
  * FITXER: js/motor/preguntes.js
  * ROL: Una ronda de preguntes sobre un document: quina toca, si la resposta és
- *      bona, els intents i el resultat de cada una. Sense pantalla.
- *   Tipus de pregunta (als documents, `practica`):
- *     { toca: ['total', …] }           tocar un d'aquests nombres al full
- *     { falta: 'iva' }                 el nombre s'amaga i s'ha de calcular
- *     { escriu: m => …, unitat: '€' }  escriure un nombre que no és al full
+ *      bona, els intents i el resultat de cada una. Sense pantalla. La fan servir
+ *      «Investiga» i «Practica».
+ *   Tipus de pregunta:
+ *     { toca: ['total', …] }           tocar la línia del paper on hi ha un d'aquests
+ *     { falta: 'iva' }                 el nombre s'esborra del paper i s'ha de calcular
+ *     { escriu: m => …, unitat: '€' }  escriure un nombre que no és al paper
  *     { tria: ['bona', 'dolenta', …] } triar; la primera opció és la bona
- *   Totes porten `pista` (surt mentre queda un intent; no diu la resposta) i
- *   `perque` (l'explicació del final). Amb `mira`, el paper s'obre per aquell lloc.
+ *     { vota: ['una', 'altra'] }       dir què es faria a primera vista: tot val
+ *     { mou: …, fet: (m, inicial) => … } moure un nombre fins que passi una cosa
+ *   Amb `tria` i `vota`, la llista també pot ser una funció del model.
  * DEPENDÈNCIES: js/motor/format.js
  * ============================================================================
  */
@@ -18,24 +20,35 @@
 
 const Preguntes = (() => {
     const INTENTS = 2;
-    const TIPUS = ['toca', 'falta', 'escriu', 'tria'];
+    const TIPUS = ['toca', 'falta', 'escriu', 'tria', 'vota', 'mou'];
     const tipus = pregunta => TIPUS.find(t => t in pregunta);
+
+    const opcions = (p, model) => {
+        const llista = p.tria ?? p.vota;
+        return typeof llista === 'function' ? llista(model) : llista;
+    };
 
     /** El nombre que s'ha d'escriure (`falta` o `escriu`), amb la unitat i els decimals. */
     const esperat = (p, model) =>
         p.falta ? { valor: model.valor(p.falta), node: model.nodes[p.falta] } : { valor: p.escriu(model), node: p };
 
-    /** Escriure un nombre: es dona per bo amb un cèntim (o l'últim decimal) de diferència, pels arrodoniments. */
+    /**
+     * Escriure un nombre: es dona per bo amb un cèntim (o l'últim decimal) de diferència, pels
+     * arrodoniments. Si no té decimals, ha de ser exacte.
+     */
     function nombreBo(p, x, model) {
         const { valor, node } = esperat(p, model);
-        return Math.abs(x - valor) < 1.5 * 10 ** -Format.decimals(node);
+        const decimals = Format.decimals(node);
+        return Math.abs(x - valor) < (decimals ? 1.5 * 10 ** -decimals : 0.5);
     }
 
     const ES_BONA = {
-        toca: (p, id) => p.toca.includes(id),
+        toca: (p, ids) => ids.some(id => p.toca.includes(id)), // tot el que hi ha a la línia tocada
         falta: nombreBo,
         escriu: nombreBo,
-        tria: (p, opcio) => opcio === p.tria[0],
+        tria: (p, opcio, model) => opcio === opcions(p, model)[0],
+        vota: () => true,
+        mou: (p, nou, model) => p.fet(nou, model),
     };
 
     function crea(llista, model) {
@@ -44,6 +57,7 @@ const Preguntes = (() => {
         let actual = 0;
 
         return {
+            llista,
             get index() {
                 return actual;
             },
@@ -55,17 +69,23 @@ const Preguntes = (() => {
             },
             /** Com ha anat cada pregunta: 'primera', 'segona', 'fallada' o, si no s'ha resolt, ''. */
             get resultats() {
-                return errors.map((n, i) => (resolta[i] ? ['primera', 'segona', 'fallada'][n] : ''));
+                return errors.map((n, i) => (resolta[i] ? ['primera', 'segona', 'fallada'][Math.min(n, INTENTS)] : ''));
             },
             get resolta() {
                 return resolta[actual];
             },
             /** → 'be', 'pista' (queda un intent) o 'solucio' (ja no en queda cap). */
             respon(resposta) {
-                const be = ES_BONA[tipus(llista[actual])](llista[actual], resposta, model);
+                const p = llista[actual];
+                const be = ES_BONA[tipus(p)](p, resposta, model);
                 if (!be) errors[actual]++;
-                resolta[actual] = be || errors[actual] === INTENTS;
+                resolta[actual] = be || errors[actual] >= INTENTS;
                 return be ? 'be' : resolta[actual] ? 'solucio' : 'pista';
+            },
+            /** «No ho sé»: es dona la solució. */
+            rendeix() {
+                errors[actual] = INTENTS;
+                resolta[actual] = true;
             },
             seguent() {
                 actual++;
@@ -73,5 +93,5 @@ const Preguntes = (() => {
         };
     }
 
-    return { crea, tipus, esperat };
+    return { crea, tipus, opcions, esperat };
 })();

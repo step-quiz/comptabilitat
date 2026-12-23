@@ -2,13 +2,12 @@
  * ============================================================================
  * PROJECTE: factures (Step Quiz, vanilla JS)
  * FITXER: js/ui/full.js
- * ROL: El full: la còpia neta de la factura o de les ofertes. Dibuixa els blocs
- *      del document. No sap res dels modes; només:
- *        pinta(model)                    posa al dia els nombres i els gràfics
- *        marca({ groc, blau, … }, mira)  hi passa el retolador i va fins a `mira`
- *        amaga(id)                       esborra un nombre (hi queda un «?»)
- *        activa(si)                      si els nombres es poden tocar
- *        ajuda                           què s'hi pot fer, en una frase
+ * ROL: La còpia neta de la factura o de les ofertes. Només es fa servir a «I si…?»,
+ *      perquè els nombres d'un paper imprès no poden canviar i els d'aquest, sí.
+ *      Té les mateixes funcions que el paper de la foto (paper.js):
+ *        pinta(model)          posa al dia els nombres i els gràfics
+ *        marca({ groc, … })    hi passa el retolador
+ *        mira(bloc)            va fins a un bloc que tingui `id`; amb 'tot', a dalt
  * DEPENDÈNCIES: js/ui/dom.js, js/ui/nombres.js, js/ui/grafics.js
  * ============================================================================
  */
@@ -18,8 +17,9 @@ const Full = (() => {
     const { el, icona } = Dom;
     const DIU_UNITAT = /[€%]|kWh|m³/;
 
-    function crea(doc, model, quanToca) {
-        const nombres = Nombres.crea(model, quanToca);
+    function crea(doc, model) {
+        const { capcalera, full } = doc.prova;
+        const nombres = Nombres.crea(model);
         const grafics = [];
         const blocs = {}; // les seccions que tenen `id`
 
@@ -29,7 +29,7 @@ const Full = (() => {
             const ambUnitat = !columnes?.some(columna => DIU_UNITAT.test(columna));
             const cella = id => nombres.escrit(id, m => (ambUnitat ? m.text(id) : m.numero(id)));
             const quantes = Math.max(...files.map(fila => fila.nombres.length));
-            const capcalera = () =>
+            const noms = () =>
                 el(
                     'thead',
                     {},
@@ -47,12 +47,7 @@ const Full = (() => {
                     el('th', { scope: 'row' }, nom),
                     ids.map(id => el('td', {}, id && cella(id)))
                 );
-            return el(
-                'table',
-                { class: `columnes-${quantes}` },
-                columnes && capcalera(),
-                el('tbody', {}, files.map(fila))
-            );
+            return el('table', { class: `columnes-${quantes}` }, columnes && noms(), el('tbody', {}, files.map(fila)));
         }
 
         /** Un gràfic, com es llegeix (si cal) i la taula amb els seus nombres. */
@@ -60,66 +55,61 @@ const Full = (() => {
             grafics.push(grafic);
             return [grafic.node, bloc.clau && el('p', { class: 'clau' }, bloc.clau), taula(bloc)];
         }
+        const barra = (id, escriu) => nombres.apunta(id, el('div', { class: 'barra' }), escriu);
 
         const BLOCS = {
             taula,
-            barres: bloc => ambGrafic(Grafics.barres(bloc, nombres.boto), bloc),
+            barres: bloc => ambGrafic(Grafics.barres(bloc, barra), bloc),
             esglaons: bloc => ambGrafic(Grafics.esglaons(bloc), bloc),
             parts: bloc => ambGrafic(Grafics.parts(bloc), bloc),
         };
 
-        const { logo, emissor, titol, detall, avis } = doc.capcalera;
-        const node = el(
+        const { logo, emissor, titol, detall } = capcalera;
+        const paper = el(
             'article',
-            { 'class': 'full', 'aria-label': doc.nom },
+            { 'class': 'full', 'aria-label': titol },
             el(
                 'header',
                 {},
                 icona(logo),
                 el('p', { class: 'emissor' }, emissor),
-                el('h1', {}, titol),
+                el('h2', { class: 'titol' }, titol),
                 el('p', {}, detall)
             ),
-            doc.full.map(bloc => {
+            full.map(bloc => {
                 const seccio = el(
                     'section',
                     { class: `bloc-${bloc.tipus}` },
-                    bloc.titol && el('h2', {}, bloc.titol),
+                    bloc.titol && el('h3', {}, bloc.titol),
                     BLOCS[bloc.tipus](bloc)
                 );
                 if (bloc.id) blocs[bloc.id] = seccio;
                 return seccio;
-            }),
-            el('p', { class: 'avis' }, avis)
+            })
         );
 
-        // ── El que en fan els modes ────────────────────────────────────────
         function pinta(nou = model) {
             grafics.forEach(grafic => grafic.pinta(nou)); // primer els gràfics: fixen l'escala de les barres
             nombres.pinta(nou);
         }
-
-        function marca(retoladors = {}, mira) {
+        function marca(retoladors = {}) {
             nombres.marca(retoladors);
-            node.classList.toggle('amb-marques', Object.keys(retoladors).length > 0);
-            if (mira) vesA(mira);
-        }
-
-        /** Porta el full fins a un bloc sencer, si `on` n'és l'id, o fins a un nombre. */
-        function vesA(on) {
-            const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
-            if (on in blocs) blocs[on].scrollIntoView({ block: 'start', behavior });
-            else nombres.botonsDe(on)[0]?.scrollIntoView({ block: 'center', behavior });
+            paper.classList.toggle(
+                'amb-marques',
+                Object.values(retoladors).some(ids => ids.length)
+            );
         }
 
         pinta();
         return {
-            node,
+            // El paper és més llarg que la pantalla: es desplaça a dins del seu lloc
+            node: el('div', { 'class': 'safata', 'tabindex': 0, 'role': 'region', 'aria-label': 'El paper' }, paper),
             pinta,
             marca,
-            amaga: nombres.amaga,
-            activa: nombres.activa,
-            ajuda: 'Toca qualsevol nombre del full i veuràs d’on surt.',
+            mira(bloc) {
+                const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+                (blocs[bloc] ?? paper).scrollIntoView({ block: 'start', behavior });
+            },
         };
     }
 

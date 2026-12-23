@@ -1,0 +1,156 @@
+/*
+============================================================================
+PROJECTE: factures (Step Quiz, vanilla JS)
+FITXER: css/menu.css
+ROL: El menú: cada paper amb la seva foto i les seves activitats, i els crèdits. En un
+     ordinador, els tres papers de costat; en un mòbil, l'un sota l'altre, prou petits
+     perquè hi càpiguen tots.
+DEPENDÈNCIES: css/tokens.css, css/pagina.css
+============================================================================
+*/
+body:has(.menu) {
+    display: grid;
+    grid-template-rows: 1fr auto;
+    min-height: 100dvh;
+}
+.menu {
+    width: min(100%, 74rem);
+    margin-inline: auto;
+    padding: 14px 16px 12px;
+}
+.menu h1 {
+    font-size: 26px;
+    letter-spacing: -0.02em;
+}
+.menu h1 + p {
+    font-size: 15px;
+    color: var(--guix-suau);
+}
+.papers {
+    display: grid;
+    gap: 18px;
+    margin-top: 14px;
+}
+.papers section {
+    display: grid;
+    grid-template-columns: 84px 1fr;
+    align-items: center;
+    gap: 6px 12px;
+}
+.papers img {
+    width: 100%;
+    height: auto;
+    border-radius: 3px;
+    filter: brightness(var(--llum-foto));
+}
+.papers h2 {
+    font-size: 20px;
+}
+.papers ul {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 8px;
+    list-style: none;
+}
+.papers a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 40px;
+    padding: 4px 10px;
+    border: 1px solid var(--pestanya);
+    border-radius: 6px;
+    color: inherit;
+    font-size: 15.5px;
+    font-weight: 500;
+    line-height: 1.2;
+    text-decoration: none;
+}
+.papers a span {
+    font-size: 14px;
+    font-weight: 400;
+    white-space: nowrap;
+    color: var(--guix-suau);
+}
+/* Per on es comença */
+.papers li:first-child a {
+    border-color: var(--groc);
+    background: var(--groc);
+    color: var(--sobre-retolador);
+    font-weight: 600;
+}
+.papers li:first-child span {
+    color: inherit;
+}
+@media (hover: hover) {
+    .papers a:hover {
+        border-color: var(--guix);
+        outline: 1px solid var(--guix);
+    }
+}
+@media (min-width: 640px) {
+    .menu {
+        padding: clamp(16px, 5vh, 56px) clamp(24px, 4vw, 48px) 16px;
+    }
+    .menu h1 {
+        font-size: clamp(30px, 4vw, 46px);
+    }
+    .menu h1 + p {
+        font-size: 18px;
+    }
+    .papers {
+        grid-template-columns: repeat(3, 1fr);
+        gap: clamp(20px, 3vw, 44px);
+        margin-top: clamp(16px, 4vh, 40px);
+    }
+    /* Foto, nom i activitats fan tres files comunes: encara que un nom ocupi dues línies, tot queda alineat */
+    .papers section {
+        grid-row: span 3;
+        grid-template-columns: 1fr;
+        grid-template-rows: subgrid;
+        align-items: start;
+        gap: 10px;
+    }
+    .papers h2 {
+        margin-top: 4px;
+        font-size: 21px;
+    }
+    .papers ul {
+        grid-template-columns: 1fr;
+    }
+}
+/* Un mòbil de costat: la foto, petita, al costat del nom */
+@media (min-width: 640px) and (max-height: 520px) {
+    .menu h1 + p {
+        display: none;
+    }
+    .papers section {
+        grid-row: span 2;
+        grid-template-columns: 84px 1fr;
+        align-items: center;
+        gap: 8px 12px;
+    }
+}
+
+/* ── Els crèdits, només al menú ────────────────────────────────────────── */
+.peu {
+    width: min(100%, 74rem);
+    margin-inline: auto;
+    padding: 0 16px 12px;
+    font-size: 13px;
+    line-height: 1.35;
+    color: var(--guix-suau);
+}
+.peu a {
+    color: inherit;
+}
+@media (min-width: 640px) {
+    .peu {
+        padding: 0 clamp(24px, 4vw, 48px) 16px;
+    }
+}
+body:has(.taula) .peu {
+    display: none;
+}

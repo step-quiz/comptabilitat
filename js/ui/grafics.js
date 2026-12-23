@@ -2,8 +2,8 @@
  * ============================================================================
  * PROJECTE: factures (Step Quiz, vanilla JS)
  * FITXER: js/ui/grafics.js
- * ROL: Els gràfics dels fulls, en SVG:
- *        barres    una barra per mes, que es pot tocar, i la línia de la mitjana
+ * ROL: Els gràfics dels papers, en SVG:
+ *        barres    una barra per mes i la línia de la mitjana
  *        esglaons  una tarifa per trams: l'àrea pintada és el que es paga
  *        parts     de què es compon un total (o dos totals, a la mateixa escala)
  *      Cada un dona { node, pinta(model) }. Les mides horitzontals van en % i
@@ -22,32 +22,28 @@ const Grafics = (() => {
     const AIRE = 1.08; // l'escala arriba una mica més amunt que la barra més alta
 
     /**
-     * `nombre(id, escriu, classe)` fa el botó d'un nombre (js/ui/nombres.js): aquí, una barra.
-     * Amb `eix`, hi ha una ratlla i un número cada tantes unitats.
+     * `barra(id, escriu)` dona el node de cada barra: `escriu(model)` la posa al dia. Amb `eix`, hi
+     * ha una ratlla i un número cada tantes unitats.
      */
-    function barres({ barres: llista, mitjana, eix }, nombre) {
+    function barres({ barres: llista, mitjana, eix }, barra) {
         let y = () => 0; // valor → píxels des de dalt; la fixa pinta(), abans que s'escriguin les barres
         const linia = svg('line', { x1: 0, x2: '100%' });
         const sobre = (classe, ...fills) => svg('svg', { class: classe, width: '100%', height: ALT_BARRES }, ...fills);
         const quadricula = sobre('quadricula');
 
-        const barra = ({ id, etiqueta }) => {
+        const dibuixa = ({ id, etiqueta }) => {
             const rect = svg('rect', { x: '14%', width: '72%', rx: 2 });
-            const boto = nombre(
-                id,
-                model => {
-                    rect.setAttribute('y', y(model.valor(id)));
-                    rect.setAttribute('height', ALT_BARRES - y(model.valor(id)));
-                },
-                'barra'
-            );
-            boto.append(svg('svg', { width: '100%', height: ALT_BARRES }, rect));
-            boto.dataset.etiqueta = etiqueta; // l'escriu el CSS: el nom del botó ja diu el mes sencer
-            return boto;
+            const node = barra(id, model => {
+                rect.setAttribute('y', y(model.valor(id)));
+                rect.setAttribute('height', ALT_BARRES - y(model.valor(id)));
+            });
+            node.append(svg('svg', { width: '100%', height: ALT_BARRES }, rect));
+            node.dataset.etiqueta = etiqueta; // l'escriu el CSS
+            return node;
         };
 
         return {
-            node: el('div', { class: 'barres' }, quadricula, llista.map(barra), sobre('mitjana', linia)),
+            node: el('div', { class: 'barres' }, quadricula, llista.map(dibuixa), sobre('mitjana', linia)),
             pinta(model) {
                 const sostre = AIRE * Math.max(1, ...llista.map(({ id }) => model.valor(id)));
                 y = valor => ALT_BARRES * (1 - valor / sostre);

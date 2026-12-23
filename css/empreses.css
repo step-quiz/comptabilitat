@@ -10,7 +10,7 @@ DEPENDÈNCIES: css/tokens.css, css/paper.css
 */
 
 /* Les zones que tenen el títol dins d'una caixa plena: el text no arriba a la vora */
-:is(.de-aigua, .de-boira, .de-parc) .zona:has(h2) > :not(h2, .lupa) {
+:is(.de-aigua, .de-boira, .de-parc) :is(.zona:has(h2), .zona-detall) > :not(h2, .lupa) {
     margin-inline: 8px;
 }
 :is(.de-aigua, .de-boira, .de-parc) .zona > table {

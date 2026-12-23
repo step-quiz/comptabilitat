@@ -2,14 +2,17 @@
 ============================================================================
 PROJECTE: factures (Step Quiz, vanilla JS)
 FITXER: css/full.css
-ROL: El full net: la capçalera, les taules i els gràfics. La lletra és més
-     estreta, com la dels documents. Els gràfics també surten a la factura.
+ROL: La còpia neta: la capçalera, les taules i els gràfics. La lletra és més
+     estreta, com la dels documents. Els gràfics també surten als papers de la foto.
 DEPENDÈNCIES: css/tokens.css, css/pagina.css, css/nombres.css
 ============================================================================
 */
 .full {
-    padding: 20px clamp(12px, 5%, 28px) 22px;
+    max-width: 34rem;
+    margin-inline: auto;
+    padding: 16px clamp(12px, 5%, 28px) 14px;
     background: var(--paper);
+    color: var(--tinta);
     box-shadow: var(--ombra);
     font-stretch: 84%;
     line-height: 1.3;
@@ -21,13 +24,13 @@ DEPENDÈNCIES: css/tokens.css, css/pagina.css, css/nombres.css
     column-gap: 8px;
     padding-bottom: 14px;
 }
-.full h1,
+.full .titol,
 .full header p:last-child {
     grid-column: 1 / -1;
 }
-.full h1 {
-    margin-top: 12px;
-    font-size: 27px;
+.full .titol {
+    margin-top: 10px;
+    font-size: 25px;
 }
 .emissor {
     font-weight: 700;
@@ -36,14 +39,8 @@ DEPENDÈNCIES: css/tokens.css, css/pagina.css, css/nombres.css
     padding: 8px 0 12px;
     border-top: 2px solid var(--tinta);
 }
-.full h2 {
+.full h3 {
     font-size: 17px;
-}
-.avis {
-    padding-top: 10px;
-    border-top: 1px solid var(--ratlla);
-    font-size: 14px;
-    color: var(--tinta-suau);
 }
 
 /* ── Taules ────────────────────────────────────────────────────────────── */
@@ -66,9 +63,6 @@ DEPENDÈNCIES: css/tokens.css, css/pagina.css, css/nombres.css
     text-align: right;
     vertical-align: bottom;
     color: var(--tinta-suau);
-}
-.full td {
-    padding: 0;
 }
 /* El primer que mana l'amplada és la columna dels noms */
 .columnes-1 :is(thead td, th[scope='row']) {
@@ -102,18 +96,13 @@ DEPENDÈNCIES: css/tokens.css, css/pagina.css, css/nombres.css
 }
 
 /* ── Els nombres ───────────────────────────────────────────────────────── */
-.full .nombre {
-    display: block;
-    width: 100%;
-    min-height: 40px;
+.full td {
+    height: 32px;
     text-align: right;
 }
-.full .nombre span {
-    padding-left: 8px;
-}
-.full .nombre[data-marca] span {
-    padding-right: 5px;
-    margin-right: -5px;
+.full .nombre {
+    margin-inline: -5px;
+    padding: 3px 5px;
 }
 /* Quan hi ha marques, la resta del paper baixa de to (i encara es llegeix bé) */
 .amb-marques {
@@ -132,9 +121,10 @@ DEPENDÈNCIES: css/tokens.css, css/pagina.css, css/nombres.css
 }
 .barra {
     position: relative; /* per davant de la quadrícula */
+    padding-bottom: 5px;
+    border-radius: 4px;
     font-size: 14px;
     text-align: center;
-    padding-bottom: 5px;
 }
 .barra::after {
     content: attr(data-etiqueta);

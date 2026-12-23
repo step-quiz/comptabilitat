@@ -15,6 +15,6 @@ gcc -O3 -march=native -ffast-math "$eines/fusta.c" -o fusta -lm
 python3 -c "import cv2; cv2.imwrite('fusta.png', cv2.imread('fusta.ppm')); cv2.imwrite('relleu.png', cv2.imread('relleu.pgm', 0))"
 python3 "$eines/escena.py" taula.png 2117 48
 python3 "$eines/escena.py" buida.png 1500 32 buida
-python3 "$eines/acaba.py" taula.png "$img/taula.webp" 84 2.5
+python3 "$eines/acaba.py" taula.png "$img/taula.webp" 76 2.5
 python3 "$eines/acaba.py" buida.png "$img/fusta.webp" 76 0
 echo "Fet: $img/taula.webp i $img/fusta.webp"

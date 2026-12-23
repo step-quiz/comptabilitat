@@ -4,22 +4,22 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
     <title>Comptes clars · Step Quiz</title>
-    <meta name="description" content="Aprèn a llegir una factura o una oferta del banc: toca un nombre i veuràs d’on surt.">
+    <meta name="description" content="Aprèn a llegir les factures i les ofertes que arriben a casa: la llum, l’aigua i els préstecs.">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="preload" href="img/taula.webp" as="image">
+    <link rel="prefetch" href="img/taula.webp">
     <link rel="stylesheet" href="css/tokens.css?v=a79325b1">
-    <link rel="stylesheet" href="css/pagina.css?v=6de05f74">
-    <link rel="stylesheet" href="css/nombres.css?v=90a7562a">
-    <link rel="stylesheet" href="css/full.css?v=974e1367">
-    <link rel="stylesheet" href="css/foto.css?v=46da7924">
-    <link rel="stylesheet" href="css/paper.css?v=bb2e0c1c">
-    <link rel="stylesheet" href="css/empreses.css?v=5e637e7a">
-    <link rel="stylesheet" href="css/panell.css?v=069e9351">
+    <link rel="stylesheet" href="css/pagina.css?v=13f80a89">
+    <link rel="stylesheet" href="css/menu.css?v=a4fc08bc">
+    <link rel="stylesheet" href="css/pissarra.css?v=07897124">
+    <link rel="stylesheet" href="css/nombres.css?v=f4143a1b">
+    <link rel="stylesheet" href="css/full.css?v=3ef59e34">
+    <link rel="stylesheet" href="css/foto.css?v=dea92381">
+    <link rel="stylesheet" href="css/paper.css?v=72e7fbb0">
+    <link rel="stylesheet" href="css/empreses.css?v=c7f4bccc">
 </head>
 <body>
     <svg hidden>
         <symbol id="i-enrere" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
-        <symbol id="i-allunya" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M7.5 10.5h6"/></symbol>
         <symbol id="i-llum" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path class="ple" d="M12 3a9 9 0 0 1 0 18z"/></symbol>
         <symbol id="i-aigua" viewBox="0 0 24 24"><path d="M12 3c3.6 4.6 6.5 7.9 6.5 11.5a6.5 6.5 0 0 1-13 0C5.5 10.9 8.4 7.6 12 3z"/><path class="ple" d="M5.5 14.5a6.5 6.5 0 0 0 13 0z"/></symbol>
         <symbol id="i-boira" viewBox="0 0 24 24"><path d="M4 6.5h9M16.5 6.5H20M3 12h4M10.5 12H21M5 17.5h8M16.5 17.5H19"/></symbol>
@@ -36,27 +36,30 @@
     </footer>
 
     <script src="js/motor/format.js?v=264725b4"></script>
-    <script src="js/motor/operacions.js?v=20bebbff"></script>
-    <script src="js/motor/model.js?v=d99601db"></script>
-    <script src="js/motor/preguntes.js?v=2bd2a9eb"></script>
-    <script src="js/documents/documents.js?v=b0d32ee9"></script>
-    <script src="js/documents/llum.js?v=6903ea5c"></script>
-    <script src="js/documents/llum-paper.js?v=c2bc7fd2"></script>
-    <script src="js/documents/aigua.js?v=9be421eb"></script>
-    <script src="js/documents/aigua-paper.js?v=aa16080e"></script>
-    <script src="js/documents/prestec.js?v=95bd31e7"></script>
-    <script src="js/documents/prestec-paper.js?v=7a59ff54"></script>
-    <script src="js/ui/dom.js?v=bf791973"></script>
-    <script src="js/ui/grafics.js?v=5f01258d"></script>
-    <script src="js/ui/nombres.js?v=84a50c2d"></script>
-    <script src="js/ui/full.js?v=29cb3270"></script>
+    <script src="js/motor/operacions.js?v=f5339d6b"></script>
+    <script src="js/motor/model.js?v=18c803f0"></script>
+    <script src="js/motor/linia.js?v=75de9773"></script>
+    <script src="js/motor/preguntes.js?v=75725c0f"></script>
+    <script src="js/documents/documents.js?v=ad00d601"></script>
+    <script src="js/documents/llum.js?v=95b54395"></script>
+    <script src="js/documents/llum-paper.js?v=a8698839"></script>
+    <script src="js/documents/aigua.js?v=7ffb28fa"></script>
+    <script src="js/documents/aigua-paper.js?v=acdf6b30"></script>
+    <script src="js/documents/prestec.js?v=97ef3ebd"></script>
+    <script src="js/documents/prestec-paper.js?v=81239dea"></script>
+    <script src="js/ui/dom.js?v=90555299"></script>
+    <script src="js/ui/grafics.js?v=a12475b6"></script>
+    <script src="js/ui/nombres.js?v=6febb923"></script>
+    <script src="js/ui/full.js?v=bf74ae19"></script>
     <script src="js/ui/soroll.js?v=11e2729b"></script>
-    <script src="js/ui/foto.js?v=e742ef95"></script>
-    <script src="js/ui/paper.js?v=c7b072f7"></script>
-    <script src="js/ui/formula.js?v=9c2092e9"></script>
-    <script src="js/ui/mode-lectura.js?v=c0f6c399"></script>
-    <script src="js/ui/mode-practica.js?v=d7c87d52"></script>
-    <script src="js/ui/mode-prova.js?v=42adb329"></script>
-    <script src="js/ui/app.js?v=6bf03d4d"></script>
+    <script src="js/ui/foto.js?v=ca989e87"></script>
+    <script src="js/ui/paper.js?v=4f959981"></script>
+    <script src="js/ui/comptes.js?v=99322cf2"></script>
+    <script src="js/ui/marc.js?v=fbfd666e"></script>
+    <script src="js/ui/respostes.js?v=29dd44cc"></script>
+    <script src="js/ui/ronda.js?v=6605c863"></script>
+    <script src="js/ui/explica.js?v=70f3a799"></script>
+    <script src="js/ui/menu.js?v=090a9267"></script>
+    <script src="js/ui/app.js?v=71128328"></script>
 </body>
 </html>

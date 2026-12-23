@@ -2,9 +2,10 @@
 ============================================================================
 PROJECTE: factures (Step Quiz, vanilla JS)
 FITXER: css/pagina.css
-ROL: La base (lletra, focus, retoladors), la disposició i el peu. Si la pantalla
-     és apaïsada, dues columnes: la taula, amb el full o la foto, i el panell, de
-     dalt a baix. Si no, el panell queda fix a baix.
+ROL: La base (lletra, focus, retoladors) i la disposició d'una activitat: el paper,
+     el camí de tornada i la pissarra. Omple la pantalla justa: la pàgina no es
+     desplaça mai. Si la pantalla és apaïsada, el paper és a l'esquerra; si no, a sobre
+     de la pissarra.
 DEPENDÈNCIES: css/tokens.css
 ============================================================================
 */
@@ -18,18 +19,20 @@ html {
 body {
     margin: 0;
     font: 17px/1.45 var(--lletra);
-    color: var(--tinta);
-    background: var(--fusta);
-    overflow-x: clip;
+    color: var(--guix);
+    background: var(--pissarra);
 }
 h1,
 h2,
 h3,
-p {
+p,
+ul {
     margin: 0;
+    padding: 0;
 }
 h1,
-h2 {
+h2,
+h3 {
     line-height: 1.15;
     text-wrap: balance;
 }
@@ -45,9 +48,17 @@ button {
 [hidden] {
     display: none !important;
 }
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important; /* la càmera ja ho mira: js/ui/foto.js */
+    }
+}
 :focus-visible {
     outline: 3px solid currentColor;
     outline-offset: 2px;
+}
+[tabindex='-1']:focus-visible {
+    outline: none; /* hi va el focus perquè el lector de pantalla ho llegeixi, no perquè s'hi pugui fer res */
 }
 .icona {
     width: 1.4em;
@@ -62,7 +73,6 @@ button {
 .ple {
     fill: currentColor;
 }
-
 .ocult {
     position: absolute;
     width: 1px;
@@ -89,127 +99,100 @@ button {
     --retolador: var(--rosa);
 }
 
-/* ── La taula i el panell ──────────────────────────────────────────────── */
+/* ── Una activitat ─────────────────────────────────────────────────────── */
 .taula {
     display: grid;
-    grid-template: auto 1fr / minmax(0, 1fr) clamp(22.5rem, 35vw, 33rem);
-}
-/* El full net és damunt de la mateixa taula que la foto */
-.taula:not(.amb-foto)::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    background: url('../img/fusta.webp') center / cover;
-    filter: brightness(var(--llum-fusta));
-}
-/* El nom del web, com una etiqueta a la cantonada */
-.torna {
-    grid-area: 1 / 1;
-    place-self: start;
-    z-index: 1;
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    min-height: 44px;
-    padding: 0 16px 0 10px;
-    border-radius: 0 0 10px;
-    background: var(--pissarra);
-    color: var(--guix);
-    font-size: 17px;
-    font-weight: 600;
-    text-decoration: none;
-}
-.full {
-    grid-area: 2 / 1;
-    justify-self: center;
-    width: min(100% - 2 * clamp(6px, 1.5vw, 20px), 34rem);
-    margin: 20px 0 32px;
-}
-.panell {
-    grid-area: 1 / 2 / span 2;
-    position: sticky;
-    top: 0;
+    grid-template-rows: auto minmax(0, 1fr) auto;
     height: 100dvh;
+    overflow: clip;
 }
-.foto {
-    grid-area: 1 / 1 / span 2;
-    position: sticky;
-    top: 0;
-    height: 100dvh;
+.pissarra {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    max-height: 62dvh;
 }
-h1.torna {
-    padding-left: 18px;
-    font-size: 21px;
-    letter-spacing: -0.01em;
+/* Si només es mira la foto de lluny, n'hi ha prou amb veure-la sencera: la resta, per a la pissarra */
+.taula:has(> .tot) {
+    grid-template-rows: auto minmax(0, min(70vw, 42dvh)) minmax(max-content, 1fr);
 }
-@media not all and (min-width: 640px) and (min-aspect-ratio: 6/5) {
-    :root {
-        --alt-panell: clamp(18rem, 43dvh, 23rem);
-        scroll-padding-bottom: var(--alt-panell);
+.taula:has(> .tot) .pissarra {
+    max-height: 75dvh;
+}
+@media (min-width: 640px) and (min-aspect-ratio: 6/5) {
+    .taula,
+    .taula:has(> .tot) {
+        grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) clamp(20rem, 34vw, 33rem);
     }
-    /* «I si…?»: els mandos necessiten més lloc que un text */
-    :root:has(.mando) {
-        --alt-panell: clamp(20rem, 57dvh, 29rem);
+    .taula > :is(.foto, .safata) {
+        grid-area: 1 / 1 / span 2;
     }
-    body:has(.panell) {
-        padding-bottom: var(--alt-panell);
-    }
-    .taula {
-        display: block;
-    }
-    .torna {
-        width: max-content;
-    }
-    .full {
-        width: auto;
-        max-width: 31rem;
-        margin: 14px auto;
-    }
-    .foto {
-        height: calc(100dvh - var(--alt-panell) + 10px); /* arriba sota les cantonades de les pestanyes */
-    }
-    .foto.amb-bessona {
-        padding-bottom: 54px;
-    }
-    .foto .passa-full {
-        bottom: 10px;
-    }
-    .amb-foto .torna {
-        position: absolute;
-    }
-    .panell {
-        position: fixed;
-        z-index: 1;
-        inset: auto 0 0;
-        height: var(--alt-panell);
+    .pissarra {
+        max-height: none;
     }
 }
 
-/* ── Ratolí: el que es pot clicar agafa una vora gruixuda, sense moure res ── */
+/* El camí de tornada i, a sota, quant en falta */
+.capcal {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-right: 18px;
+}
+.torna {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 46px;
+    padding: 0 14px 0 10px;
+    color: inherit;
+    font-weight: 600;
+    text-decoration: none;
+}
+.torna:focus-visible {
+    outline-offset: -4px;
+}
+.compta {
+    font-size: 15px;
+    color: var(--guix-suau);
+}
+progress {
+    position: absolute;
+    inset: auto 0 0;
+    width: 100%;
+    height: 4px;
+    border: 0;
+    appearance: none;
+    background: var(--pestanya);
+}
+progress::-webkit-progress-bar {
+    background: none;
+}
+progress::-webkit-progress-value {
+    background: var(--groc);
+}
+progress::-moz-progress-bar {
+    background: var(--groc);
+}
 @media (hover: hover) {
-    :is(.boto, .nombre, button.tros):not(:disabled):hover {
-        outline: 2px solid currentColor;
-        outline-offset: -2px;
-    }
     .torna:hover {
         text-decoration: underline;
     }
 }
 
-/* ── El peu ────────────────────────────────────────────────────────────── */
-.peu {
-    padding: 16px 18px;
-    border-top: 1px solid var(--pestanya);
-    background: var(--pissarra);
-    color: var(--guix-suau);
-    font-size: 14px;
+/* La còpia neta és damunt de la mateixa taula que la foto, i es desplaça a dins del seu lloc */
+.safata {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: clamp(8px, 2vw, 20px) clamp(8px, 1.5vw, 20px);
+    scroll-padding-top: 8px;
+    background: var(--fusta) url('../img/fusta.webp') center / cover;
 }
-.peu a {
-    color: inherit;
+.safata:focus-visible {
+    outline-offset: -4px;
 }
 
-/* ── En paper: només el full (o la factura: css/foto.css) ──────────────── */
+/* ── En paper: la còpia neta, o la factura (css/foto.css) ──────────────── */
 @media print {
     @page {
         size: A4;
@@ -218,22 +201,21 @@ h1.torna {
     :root {
         color-scheme: light;
     }
-    body:has(.panell) {
-        padding: 0; /* el lloc del panell: sense això sortiria una pàgina en blanc */
+    body:has(.taula) {
         background: none;
-    }
-    .panell,
-    .torna,
-    .peu,
-    .taula::before {
-        display: none !important;
     }
     .taula {
         display: block;
+        height: auto;
+        overflow: visible;
     }
-    .full {
-        width: auto;
-        margin: 10mm 20mm;
-        box-shadow: none;
+    .pissarra,
+    .capcal {
+        display: none;
+    }
+    .safata {
+        padding: 10mm 20mm;
+        overflow: visible;
+        background: none;
     }
 }

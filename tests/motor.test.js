@@ -3,13 +3,13 @@
  * PROJECTE: factures (Step Quiz, vanilla JS)
  * FITXER: tests/motor.test.js
  * ROL: El motor contra comptes fets d'una altra manera: el format, la quota i la
- *      TAE (simulant el préstec mes a mes), el graf i la ronda de preguntes.
+ *      TAE (simulant el préstec mes a mes), el graf, les línies i la ronda de preguntes.
  * ÚS: node tests/motor.test.js
  * ============================================================================
  */
 'use strict';
 const { suite, ok, eq, finish } = require('./harness');
-const { Format, Operacions, Model, Preguntes } = require('./carrega');
+const { Format, Operacions, Model, Linia, Preguntes } = require('./carrega');
 
 const EURO = { unitat: '€' };
 const prop = (a, b, marge = 1e-6) => Math.abs(a - b) < marge;
@@ -88,17 +88,57 @@ suite('El graf');
     const m = Model.crea(nodes);
     eq('els resultats s’arrodoneixen al cèntim i es fan servir arrodonits', m.valor('doble'), 17.6);
     eq('d’on surt', m.origen('cost').join(), 'kwh,preu');
-    eq('on va a parar', m.desti('cost').join(), 'doble');
     const canviat = m.amb({ kwh: 0 });
     eq('amb() recalcula…', canviat.valor('doble'), 0);
     eq('…i no toca l’original', m.valor('kwh'), 62);
 }
 
+suite('Les línies d’un paper');
+{
+    const nodes = {
+        kwh: { nom: 'kWh gastats', unitat: 'kWh' },
+        cost: { nom: 'Cost de l’energia', unitat: '€', que: 'El que costa.' },
+    };
+    const calcul = Linia.llegeix(['Punta {kwh} ×', '{cost}'], nodes, 'z-0');
+    eq(
+        'una multiplicació explica el resultat',
+        [calcul.nombre, calcul.nom, calcul.que].join(' / '),
+        'cost / Cost de l’energia / El que costa.'
+    );
+    eq('i es dona per bona amb qualsevol dels seus nombres', calcul.ids.join(), 'cost,kwh,cost');
+    const codi = Linia.llegeix(['CUPS', 'ES00', { id: 'cups', que: 'Un codi.', cal: 'no' }], nodes, 'z-1');
+    eq(
+        'un codi no té cap nombre, però sí nom, id i explicació',
+        [codi.nombre, codi.nom, codi.id, codi.que].join(),
+        ',CUPS,cups,Un codi.'
+    );
+    const zona = {
+        id: 'z',
+        cos: [
+            'Un text',
+            {
+                tipus: 'files',
+                files: [
+                    ['A', '{cost}'],
+                    ['B', 'res'],
+                ],
+            },
+        ],
+    };
+    eq(
+        'sense explicació no és cap línia',
+        Linia.deZona(zona, nodes)
+            .map(l => l.id)
+            .join(),
+        'cost'
+    );
+}
+
 suite('La ronda de preguntes');
 {
     const model = Model.crea({ a: { unitat: '€', valor: 10.79 }, b: { unitat: '€', valor: 2 } });
-    const ronda = Preguntes.crea([{ toca: ['a'] }, { falta: 'a' }, { tria: ['sí', 'no'] }], model);
-    eq('bé a la primera', ronda.respon('a'), 'be');
+    const ronda = Preguntes.crea([{ toca: ['a'] }, { falta: 'a' }, { tria: ['sí', 'no'] }, { toca: ['b'] }], model);
+    eq('bé a la primera, si la línia conté el nombre', ronda.respon(['x', 'a']), 'be');
     ronda.seguent();
     eq('un cèntim de marge', Preguntes.crea([{ falta: 'a' }], model).respon(10.78), 'be');
     eq('dos cèntims, no', ronda.respon(10.77), 'pista');
@@ -106,9 +146,13 @@ suite('La ronda de preguntes');
     ronda.seguent();
     ronda.respon('no');
     eq('dos errors: la solució', ronda.respon('no'), 'solucio');
-    eq('els resultats', ronda.resultats.join(), 'primera,segona,fallada');
+    ronda.seguent();
+    ronda.rendeix();
+    ok('«No ho sé»: també queda resolta', ronda.resolta);
+    eq('els resultats', ronda.resultats.join(), 'primera,segona,fallada,fallada');
     ronda.seguent();
     ok('acabada', ronda.acabada);
+    eq('una opinió sempre val', Preguntes.crea([{ vota: ['a', 'b'] }], model).respon('b'), 'be');
 }
 
 finish('MOTOR');

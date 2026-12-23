@@ -1,0 +1,286 @@
+/*
+============================================================================
+PROJECTE: factures (Step Quiz, vanilla JS)
+FITXER: css/pissarra.css
+ROL: El que hi ha escrit a la pissarra: la pregunta, l'explicació, els comptes i els
+     botons. Els botons són sempre a baix; si un text no hi cap, es desplaça a dins.
+DEPENDÈNCIES: css/tokens.css, css/pagina.css (--retolador)
+============================================================================
+*/
+.pissarra {
+    --marge: max(18px, 50% - 15rem); /* en una tauleta, el text no s'allarga de banda a banda */
+    font-size: 17px;
+}
+.cos {
+    padding: 14px var(--marge) 6px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+.cos > * + * {
+    margin-top: 10px;
+}
+.cos h2 {
+    font-size: 21px;
+}
+.cos .gran {
+    font-size: 26px;
+    letter-spacing: -0.02em;
+}
+.petit {
+    font-size: 0.9em;
+    color: var(--guix-suau);
+}
+.cos h2 + .petit {
+    margin-top: 6px;
+}
+.accions {
+    display: flex;
+    align-items: center;
+    min-height: 66px;
+    padding: 6px var(--marge) calc(14px + env(safe-area-inset-bottom, 0px));
+}
+.accions:empty {
+    min-height: 0;
+}
+@media (min-width: 640px) and (min-aspect-ratio: 6/5) {
+    .pissarra {
+        --marge: clamp(20px, 2.2vw, 40px);
+        font-size: clamp(17px, 1.4vw, 22px);
+    }
+    .cos {
+        padding-top: clamp(16px, 5vh, 48px);
+    }
+    .cos > * + * {
+        margin-top: 0.7em;
+    }
+    .cos h2 {
+        font-size: clamp(22px, 2.1vw, 34px);
+    }
+    .cos .gran {
+        font-size: clamp(28px, 3.2vw, 52px);
+    }
+}
+
+/* ── Botons ────────────────────────────────────────────────────────────── */
+.boto {
+    min-height: 44px;
+    padding: 6px 18px;
+    border: 1.5px solid currentColor;
+    border-radius: 8px;
+    background: none;
+    font-weight: 600;
+    text-decoration: none;
+}
+.boto:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+.principal {
+    display: inline-flex;
+    align-items: center;
+    border-color: var(--groc);
+    background: var(--groc);
+    color: var(--sobre-retolador);
+}
+.principal:focus-visible {
+    outline-color: var(--guix);
+}
+.accions .principal {
+    margin-left: auto; /* a l'altra banda del «No ho sé»: qui clica dues vegades no se salta l'explicació */
+}
+.cos .principal {
+    margin-top: 1em;
+    padding: 9px 24px;
+    font-size: 1.1em;
+    letter-spacing: 0;
+}
+/* Que hi sigui, però que no cridi */
+.discret {
+    margin-left: -14px;
+    padding-inline: 14px;
+    border-color: transparent;
+    font-weight: 400;
+    color: var(--guix-suau);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+.opcions {
+    display: grid;
+    gap: 8px;
+}
+.opcions .boto {
+    font-weight: 500;
+    line-height: 1.25;
+    text-align: left;
+}
+@media (hover: hover) {
+    .boto:not(:disabled):hover {
+        outline: 2px solid currentColor;
+        outline-offset: -2px;
+    }
+}
+
+/* ── Un tros marcat amb el retolador ───────────────────────────────────── */
+.tros {
+    display: inline-block;
+    padding: 1px 7px;
+    border-radius: 6px 2px 5px 3px / 3px 6px 2px 5px;
+    background: var(--retolador);
+    color: var(--sobre-retolador);
+    font-weight: 600;
+}
+
+/* ── Els comptes i els apunts ──────────────────────────────────────────── */
+.pissarra table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95em;
+    font-variant-numeric: tabular-nums;
+}
+.pissarra :is(th, td) {
+    padding: 3px 0;
+    font-weight: 400;
+    line-height: 1.25;
+    text-align: right;
+}
+.pissarra th[scope='row'] {
+    text-align: left;
+}
+.missatge > * + * {
+    margin-top: 10px;
+}
+.compte td:first-child {
+    width: 1.5em;
+    text-align: left;
+    color: var(--guix-suau);
+}
+.compte td:last-child {
+    padding-left: 12px;
+    white-space: nowrap;
+}
+.compte .resultat > * {
+    border-top: 1.5px solid currentColor;
+    font-weight: 600;
+}
+.apunts tr + tr {
+    border-top: 1px solid var(--pestanya);
+}
+.apunts th[scope='col'] {
+    font-size: 0.9em;
+    color: var(--guix-suau);
+}
+.apunts td {
+    font-weight: 600;
+}
+
+/* ── Escriure un nombre ────────────────────────────────────────────────── */
+.cos form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.cos input[type='text'] {
+    width: 6em;
+    min-height: 44px;
+    padding: 4px 12px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--paper);
+    color: var(--tinta);
+    font-size: 20px;
+    text-align: right;
+}
+
+/* ── Moure un nombre ───────────────────────────────────────────────────── */
+.mando {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    gap: 0 10px;
+}
+.mando output {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+.mando input {
+    --rail: 6px;
+    --pom: 26px;
+    grid-column: 1 / -1;
+    width: 100%;
+    height: 44px;
+    margin: 0;
+    appearance: none;
+    background: none;
+    cursor: grab;
+}
+.mando input::-webkit-slider-runnable-track {
+    height: var(--rail);
+    border-radius: var(--rail);
+    background: var(--guix-suau);
+}
+.mando input::-moz-range-track {
+    height: var(--rail);
+    border-radius: var(--rail);
+    background: var(--guix-suau);
+}
+.mando input::-webkit-slider-thumb {
+    appearance: none;
+    width: var(--pom);
+    height: var(--pom);
+    margin-top: calc((var(--rail) - var(--pom)) / 2);
+    border-radius: 50%;
+    background: var(--groc);
+}
+.mando input::-moz-range-thumb {
+    width: var(--pom);
+    height: var(--pom);
+    border: 0;
+    border-radius: 50%;
+    background: var(--groc);
+}
+.mando input:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+.totals p {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    gap: 10px;
+    line-height: 1.3;
+}
+.totals b {
+    font-size: 1.4em;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+/* ── Un mòbil de costat: hi ha molt poca alçada ────────────────────────── */
+@media (max-height: 460px) {
+    .pissarra {
+        font-size: 15px;
+    }
+    .cos {
+        padding-top: 8px;
+    }
+    .cos h2 {
+        font-size: 18px;
+    }
+    .cos .gran {
+        font-size: 22px;
+    }
+    .cos > * + * {
+        margin-top: 6px;
+    }
+    .boto {
+        min-height: 38px;
+        padding-block: 3px;
+    }
+    .opcions {
+        gap: 5px;
+    }
+    .accions {
+        min-height: 50px;
+        padding-block: 4px 8px;
+    }
+}

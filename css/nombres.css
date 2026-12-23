@@ -2,41 +2,25 @@
 ============================================================================
 PROJECTE: factures (Step Quiz, vanilla JS)
 FITXER: css/nombres.css
-ROL: Els nombres que es toquen i el retolador que hi passa per sobre, iguals als
-     dos papers: el full net (full.css) i la factura de la foto (paper.css).
+ROL: Els nombres i el retolador que hi passa per sobre, iguals als dos papers: la
+     còpia neta (full.css) i els de la foto (paper.css).
 DEPENDÈNCIES: css/tokens.css, css/pagina.css (--retolador)
 ============================================================================
 */
 .nombre {
-    padding: 0;
-    border: 0;
-    border-radius: 4px;
-    background: none;
     white-space: nowrap;
     font-variant-numeric: tabular-nums;
-}
-.nombre:disabled {
-    cursor: default;
-    color: inherit;
-}
-/* El traç: surt d'esquerra a dreta, com el d'un retolador de debò */
-.nombre span {
-    padding-block: 3px;
     border-radius: 6px 2px 5px 3px / 3px 6px 2px 5px;
+    /* El traç surt d'esquerra a dreta, com el d'un retolador de debò */
     background: linear-gradient(var(--retolador, transparent) 0 0) no-repeat 0 / 0 100%;
     transition: background-size 0.25s ease-out;
 }
-.nombre[data-marca] span {
+.nombre[data-marca] {
     background-size: 100% 100%;
     color: var(--sobre-retolador);
 }
-.amagat span {
+.amagat {
     display: inline-block;
     min-width: 3em;
     text-align: center;
-}
-@media (prefers-reduced-motion: reduce) {
-    .nombre span {
-        transition: none;
-    }
 }

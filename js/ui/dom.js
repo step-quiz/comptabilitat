@@ -23,7 +23,7 @@ const Dom = (() => {
             else if (valor === true) node.setAttribute(nom, '');
             else if (valor !== null && valor !== undefined && valor !== false) node.setAttribute(nom, valor);
         }
-        node.append(...fills.flat(Infinity).filter(fill => fill !== null && fill !== undefined));
+        node.append(...fills.flat(Infinity).filter(fill => fill !== null && fill !== undefined && fill !== false));
         return node;
     }
     const el = (etiqueta, atributs = {}, ...fills) => omple(document.createElement(etiqueta), atributs, fills);
@@ -34,24 +34,15 @@ const Dom = (() => {
     const boto = (text, onclick, classe) =>
         el('button', { type: 'button', class: classe ? 'boto ' + classe : 'boto', onclick }, text);
 
+    /** Un nombre i la seva unitat no se separen mai a final de línia: «2,30 kW», «1 kWh». */
+    const enganxa = text => text.replace(/(\d) (?=[€%hk]|m³|W\b)/g, '$1\u00a0');
+
     /** «Has de pagar {total}.» → ['Has de pagar ', fes('total'), '.'] */
     const omplePlantilla = (plantilla, fes) =>
-        plantilla.split(/\{([\w:]+)\}/).map((tros, i) => (i % 2 ? fes(tros) : tros));
+        plantilla.split(/\{([\w:]+)\}/).map((tros, i) => (i % 2 ? fes(tros) : enganxa(tros)));
 
     /** El mateix, amb el valor de cada nombre en negreta; valorDe('total') en dona el text. */
     const ambValors = (plantilla, valorDe) => omplePlantilla(plantilla, id => el('b', {}, valorDe(id)));
 
-    /** Una fila de punts: per on va l'alumne. `estats` és la classe de cada un. */
-    function progres(nom) {
-        const node = el('div', { class: 'progres', role: 'img' });
-        function pinta(estats, actual) {
-            node.setAttribute('aria-label', `${nom} ${actual + 1} de ${estats.length}`);
-            node.replaceChildren(
-                ...estats.map((estat, i) => el('i', { class: `${estat} ${i === actual ? 'ara' : ''}` }))
-            );
-        }
-        return { node, pinta };
-    }
-
-    return { el, svg, icona, boto, omplePlantilla, ambValors, progres };
+    return { el, svg, icona, boto, omplePlantilla, ambValors };
 })();

@@ -4,8 +4,8 @@ PROJECTE: factures (Step Quiz, vanilla JS)
 FITXER: css/paper.css
 ROL: La impremta dels papers de la foto: el que tenen en comú. Lletra petita i
      estreta, com als de debò, però amb totes les zones de mig full d'ample: així,
-     de prop, es llegeix bé en un mòbil. Les línies fan 24 píxels perquè el dit hi
-     encerti. El que és propi de cada empresa és a css/empreses.css.
+     de prop, es llegeix bé en un mòbil. Les línies on hi ha imports fan 24 píxels
+     perquè el dit hi encerti. El que és propi de cada empresa és a css/empreses.css.
 DEPENDÈNCIES: css/tokens.css, css/pagina.css, css/nombres.css, css/full.css (gràfics)
 ============================================================================
 */
@@ -34,10 +34,16 @@ DEPENDÈNCIES: css/tokens.css, css/pagina.css, css/nombres.css, css/full.css (gr
     gap: 16px;
 }
 
-/* ── Les zones: de lluny es toquen senceres; de prop, els nombres ──────── */
+/* ── Les zones i les línies: de lluny es toquen les unes; de prop, les altres ── */
 .zona {
     position: relative;
     transition: opacity 0.4s;
+}
+.zona:not(.clara) {
+    opacity: 0.3;
+}
+.zona:not(.clara) .nombre {
+    background: none; /* un mateix nombre pot sortir en unes quantes zones: es marca a la que es mira */
 }
 .lupa {
     position: absolute;
@@ -49,19 +55,38 @@ DEPENDÈNCIES: css/tokens.css, css/pagina.css, css/nombres.css, css/full.css (gr
     background: none;
     cursor: zoom-in;
 }
-.a-prop .lupa {
-    pointer-events: none;
+.toc,
+button.barra {
+    padding: 0;
+    border: 0;
+    background: none;
+    text-align: inherit;
+}
+.toc:disabled,
+.barra:disabled {
+    color: inherit;
+    cursor: inherit;
+}
+.toc:focus-visible {
+    outline: none; /* s'emmarca la línia sencera */
+}
+.linia:has(:focus-visible) {
+    outline: 2px solid var(--marca);
+    outline-offset: 1px;
+}
+.tocable {
+    cursor: pointer;
 }
 @media (hover: hover) {
     .lupa:hover {
         outline: 4px solid var(--marca);
     }
-}
-.de-prop .zona:not(.a-prop) {
-    opacity: 0.35;
-}
-.net .soroll {
-    opacity: 0.12;
+    .zona:not(.clara):has(.lupa:hover) {
+        opacity: 0.7;
+    }
+    .tocable:hover {
+        background: var(--marca-clara);
+    }
 }
 
 /* ── El que s'hi imprimeix ─────────────────────────────────────────────── */
@@ -115,17 +140,12 @@ DEPENDÈNCIES: css/tokens.css, css/pagina.css, css/nombres.css, css/full.css (gr
     line-height: 1.3;
     color: var(--impres-suau);
 }
+.zona-anunci .petita {
+    color: inherit; /* el fons és del color de l'empresa */
+}
 .cara .nombre {
-    margin: -5px -3px;
-    padding: 5px 3px;
-}
-.cara .nombre:disabled,
-.zona:not(.a-prop) .nombre {
-    pointer-events: none;
-}
-.cara .nombre span {
-    padding: 2px 3px;
     margin-inline: -3px;
+    padding: 2px 3px;
 }
 
 /* ── Cada zona, a la seva manera ───────────────────────────────────────── */
@@ -170,6 +190,10 @@ DEPENDÈNCIES: css/tokens.css, css/pagina.css, css/nombres.css, css/full.css (gr
 :is(.zona-dades, .zona-resum, .zona-detall) dl > div {
     min-height: 24px;
 }
+/* El detall són unes quantes zones, impreses com si fossin una de sola */
+.zona-detall + .zona-detall {
+    margin-top: -13px;
+}
 .zona-detall dl > div {
     border-top: 0;
 }
@@ -177,8 +201,9 @@ DEPENDÈNCIES: css/tokens.css, css/pagina.css, css/nombres.css, css/full.css (gr
     margin-top: 3px;
     border-top: 0.75px solid var(--impres-ratlla);
 }
-.zona-detall dt {
+.zona-detall :is(dt, .toc) {
     display: flex;
+    align-items: baseline;
     gap: 5px; /* entre els factors, perquè el retolador no els toqui */
 }
 .zona-detall :not(.cap, .total) > dt {
