@@ -107,7 +107,8 @@ The image has no text. `.escena` is the scene at natural size (560 × 540 mm at 
 placed exactly on the blank sheets (position and rotation in `css/foto.css` = `FULLS` in `tools/foto/geometria.py`; a test
 compares them). So numbers stay sharp at any zoom, are tappable and can change per pupil. The camera is one CSS transform
 animated on `.escena`; near, it straightens the sheet and never shows anything outside the image. The table is much taller than the
-sheets so that both fit on nearly square screens. All zones are half a sheet wide so that they are readable on a 360 px phone, and
+sheets so that both fit on nearly square screens; in the stacked layout the far view («`.tot`») keeps 3:2 and shrinks if the board needs
+room, so that no window shape crops the sheets. All zones are half a sheet wide so that they are readable on a 360 px phone, and
 detail lines are 24 px high (tap target).
 
 What is lit is a list of zones of one sheet: the detail of a bill is several zones printed as one (`estil: 'detall'`), so a question can

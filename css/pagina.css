@@ -111,9 +111,16 @@ button {
     grid-template-rows: minmax(0, 1fr) auto;
     max-height: 62dvh;
 }
-/* Si només es mira la foto de lluny, n'hi ha prou amb veure-la sencera: la resta, per a la pissarra */
+/* Si es mira la foto de lluny, s'hi han de veure els dos fulls sencers: o tan ampla com la pantalla
+   o, si la pissarra necessita lloc, més petita i al mig. La resta, per a la pissarra */
 .taula:has(> .tot) {
-    grid-template-rows: auto minmax(0, min(70vw, 42dvh)) minmax(max-content, 1fr);
+    grid-template-rows: auto minmax(0, 70vw) minmax(max-content, 1fr);
+}
+.taula > .tot {
+    justify-self: center;
+    height: 100%;
+    max-width: 100%;
+    aspect-ratio: 3 / 2;
 }
 .taula:has(> .tot) .pissarra {
     max-height: 75dvh;
@@ -125,6 +132,8 @@ button {
     }
     .taula > :is(.foto, .safata) {
         grid-area: 1 / 1 / span 2;
+        justify-self: stretch;
+        aspect-ratio: auto;
     }
     .pissarra {
         max-height: none;
