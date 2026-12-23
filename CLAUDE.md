@@ -208,10 +208,16 @@ printing (two A4 pages per paper).
 ### Roadmap
 
 1. ~~Water bill~~, ~~repo and Cloudflare Pages~~, ~~near-photograph of the three documents~~, ~~questions that ask to find something~~ done.
-2. ~~Menu first and one thing per screen~~ (published 2026-12-23). David will give more feedback after using it: **wait for it before
-   starting any of the next steps**.
-3. A new, shorter sentence-by-sentence review of the texts, once he likes the design (the artifact «Textos de Comptes clars» belongs to
-   the previous design: ignore it).
+2. ~~Menu first and one thing per screen~~ (published 2026-12-23; David: «la UI UX ha millorat espectacularment»).
+3. **Review of all the texts, in rounds** (in progress since 2026-12-23). There are about 600 sentences. Round 1 is a sample to learn how
+   he wants them: 33 sentences from 10 screens, and the writing rules, in his private artifact «Textos de Comptes clars» (slug
+   `b2f8356d-3f5e-4f4c-ae89-28c31525701a`). What he does there is saved in the artifact's database (`db_list`):
+   - `frases/r1-<code>`: `{ codi, on, original, nou, via }` if he changed it (`via`: 'escrita', or which of the two versions offered he
+     picked); `{ codi, on, original, refer: true, motius? }` if I have to rewrite it. **No document = approved as it is.** N1–N8 are the rules.
+   - `comentaris/r1-<letter>`: `{ on, text }`, one per screen. `respostes/r1-<code or letter>`: `{ text }`, my answer, shown beside it.
+
+   When he says «Revisa artifact»: apply the changes (in `original` the numbers are already written; in `js/documents` they are `{id}`), add
+   what they teach to «How to write», rewrite the other sentences accordingly and show them to him as round 2, before publishing.
 4. **Numbers that differ per pupil** (David, 2026-12-23), like `errades`: different for each pupil or the same for the whole
    class, depending on the link. Seeded generator (no `Math.random`) → `model.amb(dades)`. Before that, turn every literal
    that depends on the data into a function of the model: `toca` answers (`mesGen`, `preuVall`, `preuAigua3`…), «més de la meitat», «més del
