@@ -207,7 +207,8 @@ printing (two A4 pages per paper).
 ### Roadmap
 
 1. ~~Water bill~~, ~~repo and Cloudflare Pages~~, ~~near-photograph of the three documents~~, ~~questions that ask to find something~~ done.
-2. ~~Menu first and one thing per screen~~ (2026-12-23): in branch `una-cosa` until David's OK.
+2. ~~Menu first and one thing per screen~~ (published 2026-12-23). David will give more feedback after using it: **wait for it before
+   starting any of the next steps**.
 3. A new, shorter sentence-by-sentence review of the texts, once he likes the design (the artifact «Textos de Comptes clars» belongs to
    the previous design: ignore it).
 4. **Numbers that differ per pupil** (David, 2026-12-23), like `errades`: different for each pupil or the same for the whole
