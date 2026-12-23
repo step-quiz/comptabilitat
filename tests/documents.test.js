@@ -211,7 +211,7 @@ for (const [id, doc] of Object.entries(Documents)) {
         );
         ok(
             `${nom}: va a un bloc de la còpia neta i els resultats existeixen`,
-            blocs.includes(p.mira) && p.resultats.every(r => r.id in nodes)
+            blocs.includes(p.mira) && [...p.resultats.map(r => r.id), ...(p.groc ?? [])].every(n => n in nodes)
         );
     });
 }

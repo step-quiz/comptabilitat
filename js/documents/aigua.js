@@ -473,6 +473,7 @@ Documents.aigua = (() => {
                     inici: m => m.valor('consum'),
                     canvia: (m3, inicial) => ({ lecturaAra: inicial.valor('lecturaAbans') + m3 }),
                 },
+                groc: ['consum'],
                 fet: (m, inicial) => m.valor('consum') === 2 * inicial.valor('consum'),
                 fins: 44,
                 resultats: [{ id: 'aigua', nom: 'Només l’aigua' }],

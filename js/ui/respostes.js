@@ -90,14 +90,15 @@ const Respostes = (() => {
             const canvis = canvia(Number(camp.value), model);
             nou = model.amb(canvis);
             const canviat = id => nou.valor(id) !== model.valor(id);
+            const mogut = id => id in canvis || p.groc?.includes(id);
             const tots = Object.keys(model.nodes).filter(canviat);
             paper.pinta(nou);
-            paper.marca({ groc: tots.filter(id => id in canvis), blau: tots.filter(id => !(id in canvis)) });
+            paper.marca({ groc: tots.filter(mogut), blau: tots.filter(id => !mogut(id)) });
             posicio.textContent = Format.text(Number(camp.value), p.mou);
             camp.setAttribute('aria-valuetext', posicio.textContent);
             for (const { id, ara, abans } of totals) {
                 ara.textContent = nou.text(id);
-                abans.textContent = canviat(id) ? `abans, ${model.text(id)}` : '';
+                abans.textContent = canviat(id) ? `(abans, ${model.text(id)})` : '';
             }
         }
         /** Només quan es deixa anar: passar-hi per sobre no compta. */

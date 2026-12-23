@@ -443,6 +443,7 @@ Documents.llum = (() => {
                         return { kwhPunta, kwhVall, kwhPla: x - kwhPunta - kwhVall };
                     },
                 },
+                groc: ['kwhTotal'],
                 fet: m => m.valor('kwhTotal') === 0,
                 fins: 0,
                 resultats: [{ id: 'total', nom: 'Total' }],
