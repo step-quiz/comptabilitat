@@ -13,7 +13,17 @@ const Format = (() => {
     const ESPAI_DUR = '\u00a0';
 
     /** Decimals de cada unitat. Un node els pot canviar amb `decimals`; si la unitat no hi és, 0. */
-    const DECIMALS = { '€': 2, '%': 2, 'kW': 2, '€/kWh': 3, '€/kW·dia': 3, '€/dia': 4, '€/m³': 2, '€/mes': 2 };
+    const DECIMALS = {
+        '€': 2,
+        '%': 2,
+        'kW': 2,
+        '€/kWh': 3,
+        '€/kW·dia': 3,
+        '€/dia': 4,
+        '€/m³': 2,
+        '€/mes': 2,
+        'kWh/m³': 2,
+    };
     const SINGULAR = { dies: 'dia', mesos: 'mes', persones: 'persona' };
 
     const decimals = node => node.decimals ?? DECIMALS[node.unitat] ?? 0;

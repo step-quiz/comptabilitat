@@ -168,14 +168,14 @@ Documents.llum = (() => {
             unitat: '€',
             op: 'percentatge',
             de: ['tipusIva', 'baseIva'],
-            que: 'El mateix que pagues quan compres roba o un mòbil. Es calcula sobre tota la resta, fins i tot sobre l’altre impost.',
+            ...COMUNES.ivaGeneral,
         },
         impostos: {
             nom: 'Impostos',
             unitat: '€',
             op: 'suma',
             de: ['impost', 'iva'],
-            que: 'L’empresa els cobra i els passa a Hisenda: no se’ls queda.',
+            ...COMUNES.impostos,
         },
         total: {
             nom: 'Import total de la factura',

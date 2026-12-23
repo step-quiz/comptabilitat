@@ -25,6 +25,74 @@ const perCada = (llista, fes) => Object.assign({}, ...llista.map(fes));
 /** Una fila de la còpia neta amb l'operació sencera: els nombres d'on surt `id` i el resultat. */
 const filaDe = (nodes, nom, id) => ({ nom, nombres: [...nodes[id].de, id] });
 
+/** Un import que es paga per mes: el preu de cada mes i el que surt. */
+const quotaMensual = ({ id, preuId, nom, preu, que, mesos = 'mesos' }) => ({
+    [preuId]: { nom: 'Preu de cada mes', unitat: '€/mes', valor: preu },
+    [id]: { nom, unitat: '€', op: 'producte', de: [mesos, preuId], que },
+});
+
+/** El que marcava el comptador fa dos mesos i el que marca ara. */
+const lecturesDelComptador = (abans, ara) => ({
+    lecturaAbans: {
+        nom: 'Lectura anterior',
+        unitat: 'm³',
+        valor: abans,
+        que: 'El que marcava el comptador fa dos mesos.',
+    },
+    lecturaAra: {
+        nom: 'Lectura actual',
+        unitat: 'm³',
+        valor: ara,
+        que: 'El que marca ara el comptador. No és el que has gastat aquests dos mesos: és el que s’ha gastat des que el van instal·lar.',
+    },
+});
+
+/**
+ * L'últim any d'una factura que arriba cada dos mesos: les cinc d'abans (`valors`) i la d'ara, que
+ * és el node `ara`. Dona els nodes (de cada una, del total i de la mitjana) i les barres del gràfic.
+ * `que`: el que es gasta («Aigua»); `total`: { id, que } del node amb la suma.
+ */
+function ultimAny({ prefix, que, unitat, valors, ara, total }) {
+    const BIMESTRES = [
+        ['Des-Gen', 'de desembre i gener'],
+        ['Feb-Mar', 'de febrer i març'],
+        ['Abr-Mai', 'd’abril i maig'],
+        ['Jun-Jul', 'de juny i juliol'],
+        ['Ago-Set', 'd’agost i setembre'],
+    ];
+    const idDe = etiqueta => prefix + etiqueta.replace('-', '');
+    const barres = [
+        ...BIMESTRES.map(([etiqueta]) => ({ id: idDe(etiqueta), etiqueta })),
+        { id: ara, etiqueta: 'Oct-Nov' },
+    ];
+    const nodes = {
+        ...perCada(BIMESTRES, ([etiqueta, quan], i) => ({
+            [idDe(etiqueta)]: {
+                nom: `${que} gastada ${quan}`,
+                unitat,
+                valor: valors[i],
+                que: `Com més alta és la barra, més ${que.toLowerCase()} vas gastar en aquells dos mesos.`,
+            },
+        })),
+        [total.id]: {
+            nom: `${que} gastada en 12 mesos`,
+            unitat,
+            op: 'suma',
+            de: barres.map(({ id }) => id),
+            que: total.que,
+        },
+        facturesAny: { nom: 'Factures en un any', unitat: 'factures', valor: barres.length },
+        mitjana: {
+            nom: 'Mitjana de cada factura',
+            unitat,
+            op: 'quocient',
+            de: [total.id, 'facturesAny'],
+            que: 'El que hi hauria a cada factura si totes fossin iguals. Al gràfic és la ratlla.',
+        },
+    };
+    return { nodes, barres };
+}
+
 /**
  * «On van els teus diners»: les parts d'un total, en euros i en tant per cent.
  * Cada part: { id, pct, nom }, amb `id` el node de l'import i `pct` el del tant per cent.
@@ -86,6 +154,31 @@ const COMUNES = {
         cal: 'gestions',
     },
     web: { que: 'El web de l’empresa. Aquest és inventat.', cal: 'no' },
+    dosMesos: {
+        id: 'periode',
+        que: 'Del primer a l’últim dia que cobreix la factura: tot l’octubre i tot el novembre.',
+    },
+    lecturaReal: {
+        que: 'Vol dir que han llegit el comptador. Si hi digués «estimada», el consum seria aproximat, i el corregirien en una altra factura.',
+        cal: 'sempre',
+    },
+    finalContracte: {
+        que: 'El dia que s’acaba el contracte. Si no dius res, es renova un any més, potser amb uns altres preus.',
+    },
+    permanencia: {
+        id: 'permanencia',
+        que: 'Vol dir que pots canviar d’empresa quan vulguis. Si hi digués que sí, et podrien cobrar una penalització per marxar abans d’hora.',
+    },
+    reclamacions: {
+        id: 'telReclamacions',
+        que: 'Si creus que la factura està malament. Demana un número de reclamació: és la prova que has reclamat.',
+    },
+    // Els que són l'explicació d'un nombre
+    totalDosMesos: { que: 'El que has de pagar pels dos mesos, amb tot inclòs. És la suma de quatre imports.' },
+    ivaGeneral: {
+        que: 'El mateix que pagues quan compres roba o un mòbil. Es calcula sobre tota la resta, fins i tot sobre l’altre impost.',
+    },
+    impostos: { que: 'L’empresa els cobra i els passa a Hisenda: no se’ls queda.' },
 };
 
 /** Les peces que es repeteixen als papers (els blocs són a js/ui/paper.js). */
@@ -116,6 +209,31 @@ const Impres = (() => {
             que: 'L’empresa i el número de factura es repeteixen a cada full, per si es barregen amb els d’una altra.',
             cal: 'no',
             cos: [marca, text('petita', `Factura ${numFactura} · Full 2 de 2`)],
+        }),
+        /** El codi que porta al comparador oficial. `convida`: el que hi ha imprès al costat. */
+        comparador: convida => ({
+            id: 'comparador',
+            titol: 'Informació per al consumidor',
+            que: 'A les factures de debò, aquest codi porta al comparador oficial de la CNMC, que et diu si una altra tarifa et sortiria més barata. El d’aquí és de mostra i no porta enlloc.',
+            cos: [{ tipus: 'qr' }, convida, 'comparador.cnmc.gob.es'],
+        }),
+        /** `preus`: què diu l'empresa dels preus que té el contracte. */
+        avisos: preus => ({
+            id: 'avisos',
+            titol: 'Informació del teu producte',
+            que: 'Fins quan et mantenen els preus. Si t’avisen que els canvien, és un bon moment per comparar ofertes.',
+            cal: 'gestions',
+            cos: [text('petita', preus)],
+        }),
+        drets: (...altres) => ({
+            id: 'drets',
+            titol: 'Drets i reclamacions',
+            que: 'Què pots fer si creus que la factura està malament: primer, reclamar a l’empresa; si no et respon bé, anar a l’oficina de consum.',
+            cal: 'gestions',
+            cos: [
+                'Si no estàs d’acord amb la factura, reclama primer a la comercialitzadora. Si no et respon a temps, o la resposta no et convenç, pots anar a l’oficina de consum del teu municipi o a l’Agència Catalana del Consum.',
+                ...altres,
+            ].map(paragraf => text('petita', paragraf)),
         }),
         peu: (id, ...altres) => ({
             id,

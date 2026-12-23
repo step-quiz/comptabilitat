@@ -83,14 +83,7 @@ Documents.aigua.paper = model => {
                         files(
                             ['Núm. de factura', NUM_FACTURA, COMUNES.numFactura],
                             ['Data d’emissió', '4 de desembre de 2026', COMUNES.emissio],
-                            [
-                                'Període',
-                                'de l’1/10/2026 al 30/11/2026',
-                                {
-                                    id: 'periode',
-                                    que: 'Del primer a l’últim dia que cobreix la factura: tot l’octubre i tot el novembre.',
-                                },
-                            ],
+                            ['Període', 'de l’1/10/2026 al 30/11/2026', COMUNES.dosMesos],
                             ['Mesos facturats', '{mesos}'],
                             ['Data de càrrec', '14 de desembre de 2026', COMUNES.carrec]
                         ),
@@ -111,14 +104,7 @@ Documents.aigua.paper = model => {
                             ['Consum', '{consum}', { classe: 'total', cal: 'sempre' }]
                         ),
                         files(
-                            [
-                                'Tipus de lectura',
-                                'Real',
-                                {
-                                    que: 'Vol dir que han llegit el comptador. Si hi digués «estimada», el consum seria aproximat, i el corregirien en una altra factura.',
-                                    cal: 'sempre',
-                                },
-                            ],
+                            ['Tipus de lectura', 'Real', COMUNES.lecturaReal],
                             ['Núm. de comptador', '00AA000000', COMUNES.numComptador],
                             [
                                 'Diàmetre',

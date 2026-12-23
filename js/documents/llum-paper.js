@@ -13,7 +13,7 @@
 'use strict';
 
 Documents.llum.paper = () => {
-    const { files, text, linia, adreca, capcalera, peu } = Impres;
+    const { files, text, linia, adreca, avisos, capcalera, comparador, drets, peu } = Impres;
     const { barres, mitjana } = Documents.llum.prova.full.find(({ tipus }) => tipus === 'barres');
     const marca = { tipus: 'marca', logo: 'llum', nom: 'Llums i Ombres' };
     const NUM_FACTURA = 'LO26-1130-004718';
@@ -205,14 +205,7 @@ Documents.llum.paper = () => {
                                     que: 'Per preguntar pel preu, canviar de tarifa o donar-te de baixa.',
                                 },
                             ],
-                            [
-                                'Reclamacions',
-                                '000 000 001',
-                                {
-                                    id: 'telReclamacions',
-                                    que: 'Si creus que la factura està malament. Demana un número de reclamació: és la prova que has reclamat.',
-                                },
-                            ],
+                            ['Reclamacions', '000 000 001', COMUNES.reclamacions],
                             [
                                 'Avaries i urgències',
                                 '000 000 002',
@@ -226,18 +219,7 @@ Documents.llum.paper = () => {
                     ],
                 },
             ],
-            [
-                {
-                    id: 'comparador',
-                    titol: 'Informació per al consumidor',
-                    que: 'A les factures de debò, aquest codi porta al comparador oficial de la CNMC, que et diu si una altra tarifa et sortiria més barata. El d’aquí és de mostra i no porta enlloc.',
-                    cos: [
-                        { tipus: 'qr' },
-                        'Compara la teva tarifa amb les altres ofertes del mercat al comparador de la CNMC:',
-                        'comparador.cnmc.gob.es',
-                    ],
-                },
-            ],
+            [comparador('Compara la teva tarifa amb les altres ofertes del mercat al comparador de la CNMC:')],
         ],
         [[peu('peu1', 'Full 1 de 2')]],
     ];
@@ -276,21 +258,8 @@ Documents.llum.paper = () => {
                                     que: 'El número del teu contracte amb l’empresa que et ven la llum. Si en canvies, en tindràs un altre.',
                                 },
                             ],
-                            [
-                                'Final (renovació anual)',
-                                '14/03/2027',
-                                {
-                                    que: 'El dia que s’acaba el contracte. Si no dius res, es renova un any més, potser amb uns altres preus.',
-                                },
-                            ],
-                            [
-                                'Permanència',
-                                'No',
-                                {
-                                    id: 'permanencia',
-                                    que: 'Vol dir que pots canviar d’empresa quan vulguis. Si hi digués que sí, et podrien cobrar una penalització per marxar abans d’hora.',
-                                },
-                            ]
+                            ['Final (renovació anual)', '14/03/2027', COMUNES.finalContracte],
+                            ['Permanència', 'No', COMUNES.permanencia]
                         ),
                     ],
                 },
@@ -482,18 +451,9 @@ Documents.llum.paper = () => {
                         ),
                     ],
                 },
-                {
-                    id: 'avisos',
-                    titol: 'Informació del teu producte',
-                    que: 'Fins quan et mantenen els preus. Si t’avisen que els canvien, és un bon moment per comparar ofertes.',
-                    cal: 'gestions',
-                    cos: [
-                        text(
-                            'petita',
-                            'Els preus de la potència i de l’energia es mantenen fins al 14/03/2027. Si canvien, t’ho direm un mes abans. Els peatges, els càrrecs i els impostos poden canviar en qualsevol moment, quan ho decideix l’administració.'
-                        ),
-                    ],
-                },
+                avisos(
+                    'Els preus de la potència i de l’energia es mantenen fins al 14/03/2027. Si canvien, t’ho direm un mes abans. Els peatges, els càrrecs i els impostos poden canviar en qualsevol moment, quan ho decideix l’administració.'
+                ),
             ],
         ],
         [
@@ -557,26 +517,10 @@ Documents.llum.paper = () => {
                 },
             ],
             [
-                {
-                    id: 'drets',
-                    titol: 'Drets i reclamacions',
-                    que: 'Què pots fer si creus que la factura està malament: primer, reclamar a l’empresa; si no et respon bé, anar a l’oficina de consum.',
-                    cal: 'gestions',
-                    cos: [
-                        text(
-                            'petita',
-                            'Si no estàs d’acord amb la factura, reclama primer a la comercialitzadora. Si no et respon a temps, o la resposta no et convenç, pots anar a l’oficina de consum del teu municipi o a l’Agència Catalana del Consum.'
-                        ),
-                        text(
-                            'petita',
-                            'El bo social és un descompte per a consumidors vulnerables. Es demana a una comercialitzadora de referència i cal tenir la tarifa regulada (PVPC).'
-                        ),
-                        text(
-                            'petita',
-                            'Impost elèctric: Llei 38/1992, d’impostos especials. IVA: Llei 37/1992. Els preus de la potència i de l’energia són els del contracte.'
-                        ),
-                    ],
-                },
+                drets(
+                    'El bo social és un descompte per a consumidors vulnerables. Es demana a una comercialitzadora de referència i cal tenir la tarifa regulada (PVPC).',
+                    'Impost elèctric: Llei 38/1992, d’impostos especials. IVA: Llei 37/1992. Els preus de la potència i de l’energia són els del contracte.'
+                ),
             ],
         ],
         [[peu('peu2')]],

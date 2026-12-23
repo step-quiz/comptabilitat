@@ -29,7 +29,7 @@ with sync_playwright() as p:
         pagina.wait_for_selector('.foto.tot')
         # La foto sola, a la mida que ha de tenir: la càmera s'hi torna a encaixar
         pagina.add_style_tag(content=f'''.foto {{ position: fixed !important; inset: 0 auto auto 0; z-index: 9;
-            width: {AMPLE * DOBLE:.0f}px; height: {ALT * DOBLE:.0f}px }}''')
+            width: {AMPLE * DOBLE:.0f}px !important; height: {ALT * DOBLE:.0f}px !important; max-width: none !important }}''')
         pagina.wait_for_timeout(600)
         foto = Image.open(io.BytesIO(pagina.locator('.foto').screenshot()))
         desti = ARREL / 'img' / f'{doc}.webp'

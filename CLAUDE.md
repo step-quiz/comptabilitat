@@ -32,7 +32,7 @@ repositori, si n'hi ha més avall, manen sobre aquestes quan diuen una altra cos
 
 **Comptes clars** — static web that teaches ESO/Batxillerat pupils (and adults) to read utility bills and bank
 offers. Repo `step-quiz/factures`, host `factures.step-quiz.net` (Cloudflare Pages, connected by David). Visible title:
-«Comptes clars». Documents so far: `llum`, `aigua`, `prestec`. David works step by step, human in the loop: one step per
+«Comptes clars». Documents so far: `llum`, `aigua`, `gas`, `prestec`. David works step by step, human in the loop: one step per
 delivery, shown first in his artifact, merged to `main` only after his OK; questions through the multiple-choice dialog.
 
 **Core idea 1: a bill is a small graph of numbers.** Each number is declared **once** (`nodes`); value, explanation, column
@@ -79,7 +79,7 @@ generic sentence where it does not apply; ≤ 40 words. Buttons and instructions
 | `js/motor/model.js` | `Model.crea(nodes, dades)` → immutable `{valor, text, numero, origen, amb}`; memoised DFS; **every op result is rounded to its unit's decimals** (as real bills do) and used rounded downstream |
 | `js/motor/linia.js` | `Linia`: what a printed line says, without drawing it: numbers in it, the one it explains, name, explanation. Shared by the screen and the tests |
 | `js/motor/preguntes.js` | `Preguntes.crea(llista, model)`: round state machine, 2 attempts, `rendeix()` («No ho sé»), ±1 last-decimal tolerance (integers: exact) |
-| `js/documents/documents.js` | `Documents` registry, `COMUNES` (lines found on every bill, explained once), helpers `perCada`, `filaDe`, `PartsDelTotal`, `Impres` |
+| `js/documents/documents.js` | `Documents` registry and what the bills share, written once: `COMUNES` (explanations of common lines), `Impres` (common zones), `quotaMensual`, `lecturesDelComptador`, `ultimAny` (two-monthly chart), `PartsDelTotal`, `perCada`, `filaDe` |
 | `js/documents/<id>.js` | one document, data only: numbers, questions, clean copy |
 | `js/documents/<id>-paper.js` | its realistic paper and the explanation of each line: `Documents.<id>.paper = model => data`, so that even the noise follows the numbers |
 | `js/ui/dom.js` | `el`, `svg`, `boto`, `omplePlantilla` (`{id}` → whatever; joins numbers and units), `ambValors` (`{id}` → `<b>`) |
@@ -189,6 +189,13 @@ kind of calculation = one entry in `Operacions`. A new way of answering = one en
   (Decret llei 3/2026: bases 0.5232 and 0.6026, the latter × 2, × 6, × 8). From the 4th person, on request, each limit
   grows per person and month: supply +2/+3/+5/+6, cànon +3/+5/+6 m³. VAT 10 % on supply + cànon, not on the waste tax.
   Simplified: flat waste tax (really depends on dwelling and consumption), no sewer tax.
+- **Gas** (Oct–Nov 2026): the meter counts m³ and one pays kWh (× conversion factor, ≈ 11–12, slightly different on every bill). VAT 21 % and
+  hydrocarbon tax 0.65 €/GJ = 0.00234 €/kWh in both months (RDL 25/2026; its reductions were not triggered). Regulated tariff TUR 2, 1 Oct – 31 Dec
+  2026: 8.17 €/month + 0.050428 €/kWh (BOE-A-2026-20389), for < 50,000 kWh/year; free-market prices are much higher (0.085–0.11). Meter ≈ 0.58
+  €/month; optional boiler maintenance service 8–14 €/month (a boiler has to be serviced every 2 years, no monthly contract needed). RL.2 = 5,000–15,000
+  kWh/year. Compulsory inspection every 5 years by the distributor, announced in writing, charged on the bill, never cash (common scam). 1 °C less
+  ≈ 7 % less heating (IDAE); in the model, hot water and cooking (28 m³ in two months, as in summer) do not depend on the temperature. **Re-check the
+  taxes and the TUR when the date of the bill changes.** Blocks as in the bill explained by Endesa and the outline of the CNMC.
 - **Consumer credit**: mean APR of new loans 7.54 % (Oct 2026, Banco de España). Official terms: «import total del
   crèdit», «import total degut», TIN, TAE. Banks and offers are invented.
 

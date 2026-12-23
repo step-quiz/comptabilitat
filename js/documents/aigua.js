@@ -38,19 +38,14 @@ Documents.aigua = (() => {
     const claus = (prefix, tarifa) => TRAMS[tarifa].map((_, i) => `${prefix}${tarifa}${i + 1}`);
     const euros = x => Format.text(x, { unitat: '€' });
 
-    // Les factures d'abans; l'última barra del gràfic és el consum d'ara
-    const BIMESTRES = [
-        ['Des-Gen', 'de desembre i gener', 19],
-        ['Feb-Mar', 'de febrer i març', 18],
-        ['Abr-Mai', 'd’abril i maig', 20],
-        ['Jun-Jul', 'de juny i juliol', 25],
-        ['Ago-Set', 'd’agost i setembre', 16],
-    ];
-    const idBarra = etiqueta => `m3${etiqueta.replace('-', '')}`;
-    const barres = [
-        ...BIMESTRES.map(([etiqueta]) => ({ id: idBarra(etiqueta), etiqueta })),
-        { id: 'consum', etiqueta: 'Oct-Nov' },
-    ];
+    const any = ultimAny({
+        prefix: 'm3',
+        que: 'Aigua',
+        unitat: 'm³',
+        valors: [19, 18, 20, 25, 16],
+        ara: 'consum',
+        total: { id: 'm3Any', que: 'La suma de les sis barres del gràfic.' },
+    });
 
     /** Els nodes d'una tarifa: de cada tram, on acaba, quants m³ hi cauen, el preu i l'import. */
     const nodesDeTarifa = (tarifa, del) =>
@@ -89,12 +84,6 @@ Documents.aigua = (() => {
             };
         });
 
-    /** Un import que es paga per mes, amb el seu preu: la quota, la part fixa del cànon i la taxa. */
-    const nodesFixos = ({ id, preuId, nom, preu, que }) => ({
-        [preuId]: { nom: 'Preu de cada mes', unitat: '€/mes', valor: preu },
-        [id]: { nom, unitat: '€', op: 'producte', de: ['mesos', preuId], que },
-    });
-
     const nodes = {
         mesos: {
             nom: 'Mesos facturats',
@@ -110,18 +99,7 @@ Documents.aigua = (() => {
         },
 
         // El comptador
-        lecturaAbans: {
-            nom: 'Lectura anterior',
-            unitat: 'm³',
-            valor: 1284,
-            que: 'El que marcava el comptador fa dos mesos.',
-        },
-        lecturaAra: {
-            nom: 'Lectura actual',
-            unitat: 'm³',
-            valor: 1306,
-            que: 'El que marca ara el comptador. No és el que has gastat aquests dos mesos: és el que s’ha gastat des que el van instal·lar.',
-        },
+        ...lecturesDelComptador(1284, 1306),
         consum: {
             nom: 'Aigua gastada',
             unitat: 'm³',
@@ -155,7 +133,7 @@ Documents.aigua = (() => {
                     que: 'No és aigua: paga la recollida de les escombraries. Alguns municipis la cobren amb aquesta factura.',
                 },
             ],
-            nodesFixos
+            quotaMensual
         ),
         fix: { nom: 'Part fixa', unitat: '€', op: 'suma', de: ['quota', 'canonFix', 'residus'] },
 
@@ -186,7 +164,7 @@ Documents.aigua = (() => {
             unitat: '€',
             op: 'suma',
             de: ['companyia', 'canonTotal', 'residus', 'iva'],
-            que: 'El que has de pagar pels dos mesos, amb tot inclòs. És la suma de quatre imports.',
+            ...COMUNES.totalDosMesos,
         },
         perMes: { nom: 'Cost de cada mes', unitat: '€', op: 'quocient', de: ['total', 'mesos'] },
         preuMitja: {
@@ -197,30 +175,7 @@ Documents.aigua = (() => {
             que: 'El que t’ha costat cada m³ si hi comptes tota la factura. Són 1.000 litres.',
         },
 
-        // El consum de l'últim any
-        ...perCada(BIMESTRES, ([etiqueta, quan, valor]) => ({
-            [idBarra(etiqueta)]: {
-                nom: `Aigua gastada ${quan}`,
-                unitat: 'm³',
-                valor,
-                que: 'Com més alta és la barra, més aigua vas gastar en aquells dos mesos.',
-            },
-        })),
-        m3Any: {
-            nom: 'Aigua gastada en 12 mesos',
-            unitat: 'm³',
-            op: 'suma',
-            de: barres.map(({ id }) => id),
-            que: 'La suma de les sis barres del gràfic.',
-        },
-        facturesAny: { nom: 'Factures en un any', unitat: 'factures', valor: barres.length },
-        mitjana: {
-            nom: 'Mitjana de cada factura',
-            unitat: 'm³',
-            op: 'quocient',
-            de: ['m3Any', 'facturesAny'],
-            que: 'El que hi hauria a cada factura si totes fossin iguals. Al gràfic és la ratlla.',
-        },
+        ...any.nodes,
 
         // Les parts de la factura i on van els diners
         companyia: {
@@ -451,7 +406,7 @@ Documents.aigua = (() => {
             {
                 tipus: 'barres',
                 titol: 'Consum de l’últim any, en m³',
-                barres,
+                barres: any.barres,
                 mitjana: 'mitjana',
                 files: [
                     { nom: 'Total de l’any', nombres: ['m3Any'] },

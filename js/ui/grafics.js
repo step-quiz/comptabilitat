@@ -18,6 +18,7 @@ const Grafics = (() => {
     const ALT_BARRES = 120;
     const ALT_ESGLAONS = 110;
     const ALT_LLETRA = 18;
+    const ALT_MARCA = 11; // el número de cada ratlla de l'eix
     const ALT_PARTS = 26;
     const AIRE = 1.08; // l'escala arriba una mica més amunt que la barra més alta
 
@@ -48,11 +49,13 @@ const Grafics = (() => {
                 const sostre = AIRE * Math.max(1, ...llista.map(({ id }) => model.valor(id)));
                 y = valor => ALT_BARRES * (1 - valor / sostre);
                 for (const extrem of ['y1', 'y2']) linia.setAttribute(extrem, y(model.valor(mitjana)));
-                const marques = eix ? Array.from({ length: Math.ceil(sostre / eix) }, (_, i) => i * eix) : [];
+                const marques = Array.from({ length: eix ? Math.ceil(sostre / eix) : 0 }, (_, i) => i * eix).filter(
+                    valor => y(valor) > ALT_MARCA // si no, el número quedaria tallat
+                );
                 quadricula.replaceChildren(
                     ...marques.flatMap(valor => [
                         svg('line', { x1: 0, x2: '100%', y1: y(valor), y2: y(valor) }),
-                        svg('text', { y: y(valor) - 2 }, String(valor)),
+                        svg('text', { y: y(valor) - 2 }, Format.numero(valor, {})),
                     ])
                 );
             },

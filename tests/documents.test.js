@@ -18,6 +18,7 @@ const { Format, Operacions, Model, Linia, Preguntes, Documents } = require('./ca
 const ESPERAT = {
     llum: { potencia: 14.9, energia: 32.46, impost: 2.46, iva: 10.79, total: 62.15, mitjana: 225 },
     aigua: { consum: 22, fix: 34.16, aigua: 29.98, canon: 14.2, iva: 6.73, total: 85.07, perMes: 42.54 },
+    gas: { m3: 84, kwh: 987, consum: 87.84, fixos: 37.96, impost: 2.31, iva: 26.9, total: 155.01, mitjana: 1133 },
     prestec: {
         quotaBoira: 117.4,
         quotaParc: 185.95,
@@ -272,6 +273,31 @@ suite('El soroll de la factura de l’aigua');
     eq('litres de cada dia', perDia, Math.round((1000 * model.valor('consum')) / dies));
     eq('litres per persona i dia', perPersona, Math.round((1000 * model.valor('consum')) / dies / 3));
     eq('la tira de colors suma 100 %', suma(blocDe('desti', 'tires').parts), 100);
+}
+
+suite('El soroll de la factura del gas');
+{
+    const { model, blocDe, filesDe, nombre } = obre(Documents.gas);
+    const perDia = nombre(filesDe('comparacio', 'files').at(-1)[1]);
+    eq('cost de cada dia, amb els dies que té la factura', perDia, Format.arrodoneix(model.valor('total') / 61, 2));
+    eq('la tira de colors suma 100 %', suma(blocDe('desti', 'tires').parts), 100);
+    // El que sumen els blocs del detall és el total, i les parts de «On van els teus diners», també
+    for (const parts of [
+        ['gas', 'serveis', 'impostos'],
+        ['consum', 'fixos', 'impostos'],
+    ])
+        eq(
+            `${parts.join(' + ')} = total`,
+            Format.arrodoneix(
+                parts.reduce((s, id) => s + model.valor(id), 0),
+                2
+            ),
+            model.valor('total')
+        );
+    ok(
+        'el consum d’un any és el del grup RL.2: de 5.000 a 15.000 kWh',
+        model.valor('kwhAny') > 5000 && model.valor('kwhAny') <= 15000
+    );
 }
 
 suite('El soroll de les ofertes de préstec');
