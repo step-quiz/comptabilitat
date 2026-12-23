@@ -1,0 +1,125 @@
+/**
+ * ============================================================================
+ * PROJECTE: factures (Step Quiz, vanilla JS)
+ * FITXER: js/ui/grafics.js
+ * ROL: Els gràfics dels fulls, en SVG:
+ *        barres    una barra per mes, que es pot tocar, i la línia de la mitjana
+ *        esglaons  una tarifa per trams: l'àrea pintada és el que es paga
+ *        parts     de què es compon un total (o dos totals, a la mateixa escala)
+ *      Cada un dona { node, pinta(model) }. Les mides horitzontals van en % i
+ *      les verticals en píxels: s'adapten a l'amplada sense tornar a dibuixar.
+ * DEPENDÈNCIES: js/ui/dom.js
+ * ============================================================================
+ */
+'use strict';
+
+const Grafics = (() => {
+    const { el, svg } = Dom;
+    const ALT_BARRES = 120;
+    const ALT_ESGLAONS = 110;
+    const ALT_LLETRA = 18;
+    const ALT_PARTS = 26;
+    const AIRE = 1.08; // l'escala arriba una mica més amunt que la barra més alta
+
+    /** `nombre(id, escriu, classe)` fa el botó d'un nombre (js/ui/full.js): aquí, una barra. */
+    function barres({ barres: llista, mitjana }, nombre) {
+        let y = () => 0; // valor → píxels des de dalt; la fixa pinta(), abans que s'escriguin les barres
+        const linia = svg('line', { x1: 0, x2: '100%' });
+
+        const barra = ({ id, etiqueta }) => {
+            const rect = svg('rect', { x: '14%', width: '72%', rx: 2 });
+            const boto = nombre(
+                id,
+                model => {
+                    rect.setAttribute('y', y(model.valor(id)));
+                    rect.setAttribute('height', ALT_BARRES - y(model.valor(id)));
+                },
+                'barra'
+            );
+            boto.append(svg('svg', { width: '100%', height: ALT_BARRES }, rect));
+            boto.dataset.etiqueta = etiqueta; // l'escriu el CSS: el nom del botó ja diu el mes sencer
+            return boto;
+        };
+
+        return {
+            node: el(
+                'div',
+                { class: 'barres' },
+                llista.map(barra),
+                svg('svg', { class: 'mitjana', width: '100%', height: ALT_BARRES }, linia)
+            ),
+            pinta(model) {
+                const sostre = AIRE * Math.max(1, ...llista.map(({ id }) => model.valor(id)));
+                y = valor => ALT_BARRES * (1 - valor / sostre);
+                for (const extrem of ['y1', 'y2']) linia.setAttribute(extrem, y(model.valor(mitjana)));
+            },
+        };
+    }
+
+    /**
+     * El preu de cada unitat com a funció esglaonada: cada tram és un rectangle que té per base les
+     * unitats i per altura el preu. Pintat fins a `gastat`, l'àrea és l'import. L'eix arriba a `fins`.
+     */
+    function esglaons({ trams, gastat, fins }) {
+        const terra = ALT_LLETRA + ALT_ESGLAONS;
+        const dibuix = svg('svg', { width: '100%', height: terra + ALT_LLETRA });
+        const x = quantitat => (100 * Math.min(quantitat, fins)) / fins;
+        const rectangle = (classe, de, a, alt) =>
+            svg('rect', { class: classe, x: `${x(de)}%`, width: `${x(a) - x(de)}%`, y: terra - alt, height: alt });
+        const lletra = (text, on, y) => svg('text', { x: `${on}%`, y }, text);
+
+        return {
+            // Per al lector de pantalla, tots els nombres són a la taula de sota
+            node: el('div', { 'class': 'esglaons', 'aria-hidden': 'true' }, dibuix),
+            pinta(model) {
+                const talls = [0, ...trams.flatMap(({ limit }) => (limit ? model.valor(limit) : [])), fins];
+                const sostre = Math.max(...trams.map(({ preu }) => model.valor(preu)));
+                const esglao = ({ preu, limit }, i) => {
+                    const [de, a] = [talls[i], talls[i + 1]];
+                    const alt = (ALT_ESGLAONS * model.valor(preu)) / sostre;
+                    const pagat = Math.min(a, model.valor(gastat));
+                    const hiCap = x(a) - x(de) > 7; // un esglaó molt estret no porta lletres
+                    return [
+                        rectangle('esglao', de, a, alt),
+                        pagat > de ? rectangle('esglao pagat', de, pagat, alt) : [],
+                        hiCap ? lletra(model.numero(preu), (x(de) + x(a)) / 2, terra - alt - 5) : [],
+                        hiCap && limit && a < fins ? lletra(model.numero(limit), x(a), terra + 14) : [],
+                    ];
+                };
+                dibuix.replaceChildren(...trams.flatMap(esglao).flat());
+            },
+        };
+    }
+
+    function parts({ barres: llista }) {
+        const files = llista.map(({ nom, parts: ids }) => ({
+            nom,
+            ids,
+            dibuix: svg('svg', { width: '100%', height: ALT_PARTS }),
+        }));
+        return {
+            // Per al lector de pantalla, els nombres ja són a la taula de sota, que fa de llegenda
+            node: el(
+                'div',
+                { 'class': 'parts', 'aria-hidden': 'true' },
+                files.map(({ nom, dibuix }) => [nom && el('p', {}, nom), dibuix])
+            ),
+            pinta(model) {
+                const suma = ids => ids.reduce((total, id) => total + model.valor(id), 0);
+                const sencer = Math.max(...files.map(({ ids }) => suma(ids)));
+                for (const { ids, dibuix } of files) {
+                    const tros = (id, i) =>
+                        svg('rect', {
+                            class: `part-${i + 1}`,
+                            x: `${(100 * suma(ids.slice(0, i))) / sencer}%`,
+                            width: `${(100 * model.valor(id)) / sencer}%`,
+                            height: ALT_PARTS,
+                        });
+                    dibuix.replaceChildren(...ids.map(tros));
+                }
+            },
+        };
+    }
+
+    return { barres, esglaons, parts };
+})();

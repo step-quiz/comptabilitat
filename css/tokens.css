@@ -1,0 +1,58 @@
+/*
+============================================================================
+PROJECTE: factures (Step Quiz, vanilla JS)
+FITXER: css/tokens.css
+ROL: La lletra i els colors. Cap altre fitxer no escriu cap color a mà.
+ARQUITECTURA: Cada color es declara una vegada, amb el valor clar i el fosc
+     (light-dark). Hi ha tres materials i quatre retoladors:
+     · la taula (el verd d'un pupitre), el paper (el document) i la pissarra
+       (el panell, on parla el professor);
+     · groc: el nombre que mires; blau: d'on surt; verd: encert; rosa: error.
+DEPENDÈNCIES: vendor/fonts/archivo.woff2. Es carrega abans que cap altre CSS.
+============================================================================
+*/
+@font-face {
+    font-family: 'Archivo';
+    font-weight: 400 700;
+    font-stretch: 75% 100%;
+    font-display: swap;
+    src: url('../vendor/fonts/archivo.woff2') format('woff2');
+}
+
+:root {
+    color-scheme: light dark;
+    --lletra: 'Archivo', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+
+    --taula: light-dark(#cfe0d3, #0e1c18);
+    --paper: light-dark(#ffffff, #1c2b26);
+    --tinta: light-dark(#14302a, #eaf2ed);
+    --tinta-suau: light-dark(#4b6259, #a9bdb4);
+    --ratlla: light-dark(#cddad3, #3b4f47);
+    --ombra:
+        0 1px 2px light-dark(rgb(20 48 42 / 0.18), rgb(0 0 0 / 0.5)),
+        0 10px 24px -14px light-dark(rgb(20 48 42 / 0.45), rgb(0 0 0 / 0.8));
+
+    --pissarra: light-dark(#1d4a3e, #18392f);
+    --pestanya: light-dark(#47705f, #2a4c41);
+    --guix: #ffffff;
+    --guix-suau: #cfe0d8;
+
+    --groc: #ffe14a;
+    --blau: #b4e1ff;
+    --verd: #bdf2a5;
+    --rosa: #ffc4dc;
+    --sobre-retolador: #14302a;
+
+    /* Gràfics: triats i comprovats per distingir-se també amb daltonisme */
+    --part-1: light-dark(#007f5f, #2f9e80);
+    --part-2: light-dark(#d9730d, #cf8205);
+    --part-3: light-dark(#4a78d8, #6f8fe8);
+    --barra: light-dark(#7fb3a2, #4f7d6e);
+}
+/* El visor pot fixar el mode clar o el fosc */
+:root[data-theme='light'] {
+    color-scheme: light;
+}
+:root[data-theme='dark'] {
+    color-scheme: dark;
+}

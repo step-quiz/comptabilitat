@@ -1,0 +1,241 @@
+/*
+============================================================================
+PROJECTE: factures (Step Quiz, vanilla JS)
+FITXER: css/panell.css
+ROL: La pissarra: les tres pestanyes, l'explicació i els botons. L'alçada no
+     canvia mai: els botons són sempre al mateix lloc i, si un text no hi cap,
+     es desplaça a dins.
+DEPENDÈNCIES: css/tokens.css, css/pagina.css (--retolador)
+============================================================================
+*/
+.panell {
+    --marge: max(18px, 50% - 14rem); /* en una tauleta, el text no s'allarga de banda a banda */
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    color: var(--guix);
+}
+.panell nav {
+    display: flex;
+    gap: 4px;
+    background: var(--taula);
+}
+.panell nav a {
+    flex: 1;
+    padding: 9px 6px 10px;
+    border-radius: 9px 9px 0 0;
+    background: var(--pestanya);
+    color: inherit;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+}
+.panell nav a[aria-current] {
+    background: var(--pissarra);
+}
+.cos {
+    padding: 16px var(--marge) 4px;
+    background: var(--pissarra);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+.cos:focus-visible {
+    outline: none; /* hi va el focus quan canvia la pregunta, perquè el lector de pantalla la llegeixi */
+}
+.cos > * + * {
+    margin-top: 10px;
+}
+.cos h2 {
+    font-size: 22px;
+}
+@media (min-width: 800px) {
+    .cos {
+        font-size: 18px;
+    }
+    .cos h2 {
+        font-size: 25px;
+    }
+}
+.cos h3 {
+    margin-top: 14px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--guix-suau);
+}
+.cos h3 + * {
+    margin-top: 4px;
+}
+.petit {
+    font-size: 15px;
+    color: var(--guix-suau);
+}
+.accions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 68px;
+    padding: 8px var(--marge) calc(14px + env(safe-area-inset-bottom, 0px));
+    background: var(--pissarra);
+}
+
+/* ── Botons ────────────────────────────────────────────────────────────── */
+.boto {
+    min-height: 44px;
+    padding: 6px 18px;
+    border: 1.5px solid currentColor;
+    border-radius: 8px;
+    background: none;
+    font-weight: 600;
+}
+.boto:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+.principal {
+    border-color: var(--groc);
+    background: var(--groc);
+    color: var(--sobre-retolador);
+}
+.principal {
+    margin-left: auto;
+}
+.principal:focus-visible {
+    outline-color: var(--guix);
+}
+
+/* ── Trossos marcats amb el retolador, també a la pissarra ─────────────── */
+.tros {
+    display: inline-block;
+    padding: 1px 7px;
+    border: 0;
+    border-radius: 6px 2px 5px 3px / 3px 6px 2px 5px;
+    background: var(--retolador, none);
+    color: var(--sobre-retolador);
+    font-weight: 600;
+}
+button.tros {
+    min-height: 36px;
+    margin: 2px 0;
+}
+button.tros:focus-visible {
+    outline-color: var(--guix);
+}
+.formula {
+    line-height: 1.7;
+}
+.formula .petit {
+    margin-top: 6px;
+    line-height: 1.45;
+}
+.destins {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+.destins .boto {
+    min-height: 38px;
+    padding: 4px 12px;
+    border-color: var(--guix-suau);
+    font-weight: 400;
+    text-align: left;
+}
+
+/* ── Progrés: un punt per pas o per pregunta ───────────────────────────── */
+.progres {
+    display: flex;
+    gap: clamp(3px, 1.4vw, 6px);
+}
+.progres i {
+    flex: none;
+    width: 9px;
+    height: 9px;
+    border: 1.5px solid var(--guix-suau);
+    border-radius: 50%;
+}
+.progres .fet {
+    background: var(--guix-suau);
+}
+.progres :is(.primera, .segona) {
+    border-color: var(--verd);
+}
+.progres .primera {
+    background: var(--verd);
+}
+.progres .fallada {
+    border-color: var(--rosa);
+    background: var(--rosa);
+}
+.progres .ara {
+    outline: 2px solid var(--groc);
+    outline-offset: 2px;
+}
+
+/* ── Practica ──────────────────────────────────────────────────────────── */
+.cos form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.cos input[type='text'] {
+    width: 7em;
+    min-height: 44px;
+    padding: 4px 12px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--paper);
+    color: var(--tinta);
+    font-size: 20px;
+    text-align: right;
+}
+.resposta {
+    display: grid;
+    gap: 8px;
+}
+.resposta > .boto {
+    font-weight: 400;
+    text-align: left;
+}
+.missatge > div {
+    margin-top: 4px;
+}
+
+/* ── I si…? ────────────────────────────────────────────────────────────── */
+.cos .repte {
+    min-height: 2.3em; /* el repte i el «Fet!» ocupen el mateix lloc: els mandos no es mouen */
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+.totals {
+    padding: 6px 0;
+    border-block: 1px solid var(--guix-suau);
+}
+.totals p {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+}
+.totals b {
+    margin-left: auto;
+    font-size: 22px;
+}
+.mando {
+    display: grid;
+    grid-template-columns: 1fr auto;
+}
+.cos .mando + .mando {
+    margin-top: 4px;
+}
+.mando output {
+    font-weight: 600;
+}
+.totals b,
+.mando output {
+    font-variant-numeric: tabular-nums;
+}
+.mando input {
+    grid-column: 1 / -1;
+    width: 100%;
+    height: 30px;
+    margin: 0;
+    accent-color: var(--groc);
+}

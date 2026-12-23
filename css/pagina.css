@@ -1,0 +1,226 @@
+/*
+============================================================================
+PROJECTE: factures (Step Quiz, vanilla JS)
+FITXER: css/pagina.css
+ROL: La base (lletra, focus, retoladors), la portada, la disposició del full i
+     el panell, i el peu. A partir de 800 px, dues columnes; per sota, el panell
+     queda fix a baix i el full es desplaça al darrere.
+DEPENDÈNCIES: css/tokens.css
+============================================================================
+*/
+* {
+    box-sizing: border-box;
+    min-width: 0;
+}
+html {
+    -webkit-text-size-adjust: 100%;
+}
+body {
+    margin: 0;
+    font: 17px/1.45 var(--lletra);
+    color: var(--tinta);
+    background: var(--taula);
+    overflow-x: clip;
+}
+h1,
+h2,
+h3,
+p {
+    margin: 0;
+}
+h1,
+h2 {
+    line-height: 1.15;
+    text-wrap: balance;
+}
+button,
+input {
+    font: inherit;
+    color: inherit;
+}
+button {
+    cursor: pointer;
+    touch-action: manipulation;
+}
+[hidden] {
+    display: none !important;
+}
+:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 2px;
+}
+.icona {
+    width: 1.4em;
+    height: 1.4em;
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.ple {
+    fill: currentColor;
+}
+
+/* ── Els retoladors ────────────────────────────────────────────────────── */
+.groc,
+[data-marca='groc'] {
+    --retolador: var(--groc);
+}
+.blau,
+[data-marca='blau'] {
+    --retolador: var(--blau);
+}
+.verd,
+[data-marca='verd'] {
+    --retolador: var(--verd);
+}
+.rosa,
+[data-marca='rosa'] {
+    --retolador: var(--rosa);
+}
+
+/* ── La portada ────────────────────────────────────────────────────────── */
+.portada {
+    max-width: 58rem;
+    margin: 0 auto;
+    padding: clamp(28px, 7vw, 64px) 16px 24px;
+}
+.portada h1 {
+    font-size: clamp(44px, 11vw, 76px);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+}
+.lema {
+    max-width: 26em;
+    margin: 14px 0 28px;
+    font-size: clamp(18px, 2.4vw, 21px);
+}
+.papers {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: 20px clamp(20px, 3vw, 32px);
+    margin-bottom: 28px;
+}
+.paper {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 20px 20px 0;
+    background: var(--paper);
+    box-shadow: var(--ombra);
+}
+.paper a {
+    color: inherit;
+    text-decoration: none;
+}
+/* Tot el paper és l'enllaç */
+.paper a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+}
+.paper a:focus-visible {
+    outline: none;
+}
+.paper:has(a:focus-visible) {
+    outline: 3px solid currentColor;
+    outline-offset: 2px;
+}
+.paper h2 {
+    font-size: 24px;
+}
+.paper p {
+    margin: 4px 0 14px;
+}
+.miniatura {
+    flex: 1 1 210px;
+    max-height: 250px;
+    overflow: hidden;
+}
+.miniatura > .full {
+    width: 180%;
+    padding: 0 10px 0 0;
+    transform: scale(0.5556);
+    transform-origin: 0 0;
+    box-shadow: none;
+}
+.miniatura > .full > header {
+    display: none;
+}
+
+/* ── El full i el panell ───────────────────────────────────────────────── */
+.taula {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 0 clamp(20px, 3vw, 36px);
+    max-width: 58rem;
+    margin: 0 auto;
+    padding: 0 16px 24px;
+}
+.torna {
+    grid-column: 1 / -1;
+    justify-self: start;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 48px;
+    padding-right: 10px;
+    font-weight: 600;
+    text-decoration: none;
+    color: inherit;
+}
+.panell {
+    position: sticky;
+    top: 16px;
+    height: min(31rem, 100dvh - 32px);
+}
+@media (max-width: 799px) {
+    :root {
+        --alt-panell: clamp(18rem, 43dvh, 23rem);
+        scroll-padding-bottom: var(--alt-panell);
+    }
+    /* «I si…?»: els mandos necessiten més lloc que un text */
+    :root:has(.mando) {
+        --alt-panell: clamp(20rem, 57dvh, 29rem);
+    }
+    body:has(.panell) {
+        padding-bottom: var(--alt-panell);
+    }
+    .taula {
+        display: block;
+        max-width: 31rem;
+        padding: 0 10px 8px;
+    }
+    .panell {
+        position: fixed;
+        z-index: 1;
+        inset: auto 0 0;
+        height: var(--alt-panell);
+    }
+}
+
+/* ── Ratolí: el que es pot clicar agafa una vora gruixuda, sense moure res ── */
+@media (hover: hover) {
+    :is(.paper, .boto, .nombre, button.tros):not(:disabled):hover {
+        outline: 2px solid currentColor;
+        outline-offset: -2px;
+    }
+    .torna:hover {
+        text-decoration: underline;
+    }
+}
+
+/* ── El peu ────────────────────────────────────────────────────────────── */
+.peu {
+    max-width: 58rem;
+    margin: 0 auto;
+    padding: 0 16px 20px;
+    font-size: 14px;
+    color: var(--tinta-suau);
+}
+.peu a {
+    color: inherit;
+}

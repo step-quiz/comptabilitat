@@ -1,2 +1,15 @@
 # factures
+
 Interpretar correctament la informació d'una factura
+
+**Comptes clars** (`factures.step-quiz.net`): static web (HTML, CSS, vanilla JS; no build, no server, no network) that
+teaches pupils and adults to read utility bills and bank offers.
+
+- **Cold start**: read [`CLAUDE.md`](CLAUDE.md): architecture, document schema, UI rules, facts behind the content, roadmap.
+- **Run**: open `index.html` (works from `file://`) or serve the root with any static server.
+- **Test**: `node tests/run-all.js` (Node and Python 3, nothing to install). GitHub runs it on every push (`tests.yml`).
+- **After editing any CSS or JS**: `python3 tools/versio.py` refreshes the `?v=` hashes of `index.html`; the tests fail if
+  one is stale.
+- **Upload**: a ZIP whose root is the repository root goes into `_uploads/`; `unzip-upload.yml` unpacks and commits it.
+- **Deploy**: Cloudflare Pages on every commit to `main`: no build command, output directory `/`.
+- **License**: code MIT, content CC BY-NC-SA 4.0 ([`LLICENCIA.md`](LLICENCIA.md)).
