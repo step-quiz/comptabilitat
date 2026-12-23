@@ -74,7 +74,7 @@ const ModePractica = (() => {
             const p = ronda.pregunta;
             full.amaga(p.falta ?? null);
             full.activa(Boolean(p.toca)); // els nombres només es toquen quan la resposta és un nombre del full
-            full.marca(p.falta ? { groc: [p.falta] } : {}, p.falta ?? 'tot'); // si s'ha de buscar, de lluny
+            full.marca(p.falta ? { groc: [p.falta] } : {}, p.mira ?? p.falta ?? 'tot'); // si s'ha de buscar, de lluny
             resposta.replaceChildren(...CONTROLS[Preguntes.tipus(p)](p));
             missatge.replaceChildren();
             cos.replaceChildren(
@@ -107,7 +107,8 @@ const ModePractica = (() => {
             const be = estat === 'be';
             const bones = p.toca ?? (p.falta ? [p.falta] : []);
             full.amaga(null);
-            if (bones.length) full.marca({ verd: bones, blau: p.falta ? model.origen(p.falta) : [] }, !be && bones[0]);
+            const blau = p.falta ? model.origen(p.falta) : [];
+            if (bones.length) full.marca({ verd: bones, blau }, !be && (p.mira ?? bones[0]));
             if (p.tria) resposta.replaceChildren(el('p', {}, el('b', { class: 'tros verd' }, p.tria[0])));
             resposta.querySelectorAll('input, button').forEach(control => (control.disabled = true));
             if (be) diu('verd', 'Molt bé!', explicacio(p));

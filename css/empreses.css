@@ -1,0 +1,233 @@
+/*
+============================================================================
+PROJECTE: factures (Step Quiz, vanilla JS)
+FITXER: css/empreses.css
+ROL: Com imprimeix cada empresa els seus papers: el que no és comú (paper.css). El
+     color de cada una és a tokens.css (.de-llum, .de-aigua…). El formulari dels
+     dos bancs és el mateix, perquè és obligatori: només canvia el que és seu.
+DEPENDÈNCIES: css/tokens.css, css/paper.css
+============================================================================
+*/
+
+/* Les zones que tenen el títol dins d'una caixa plena: el text no arriba a la vora */
+:is(.de-aigua, .de-boira, .de-parc) .zona:has(h2) > :not(h2, .lupa) {
+    margin-inline: 8px;
+}
+:is(.de-aigua, .de-boira, .de-parc) .zona > table {
+    width: calc(100% - 16px);
+}
+
+/* ── Llums i Ombres ────────────────────────────────────────────────────── */
+.de-llum .zona-anunci {
+    padding: 22px 210px 20px 22px;
+    background: var(--marca)
+        radial-gradient(
+            circle at calc(100% - 105px) 50%,
+            var(--groc) 0 34px,
+            var(--marca-mitja) 35px 48px,
+            transparent 49px
+        );
+    color: var(--paper);
+}
+.zona-comparador .qr {
+    float: left;
+    width: 74px;
+    height: 74px;
+    margin: 3px 12px 0 0;
+}
+.zona-comparador p {
+    margin-top: 5px;
+}
+
+/* ── Aigües Tranquil·les: els títols en caixes plenes i les ones ───────── */
+.de-aigua .marca {
+    font-size: 25px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+.de-aigua .zona h2 {
+    margin-bottom: 2px;
+    padding: 3px 8px;
+    border: 0;
+    border-radius: 4px;
+    background: var(--marca);
+    font-size: 12px;
+    color: var(--paper);
+}
+.de-aigua .zona .gros {
+    margin: 4px -8px;
+    border-radius: 4px;
+}
+.de-aigua .zona-avis {
+    padding-bottom: 8px;
+    border-radius: 4px;
+    background: var(--marca-clara);
+}
+.de-aigua .zona-avis p {
+    padding-top: 5px;
+}
+.ones {
+    display: block;
+    fill: none;
+    stroke: var(--marca-mitja);
+    stroke-width: 1.3;
+}
+.de-aigua .zona-empresa .ones {
+    width: 100%;
+    height: 22px;
+    margin-bottom: 8px;
+}
+.de-aigua .zona-anunci {
+    padding: 16px 22px 14px;
+    border-radius: 4px;
+    background: var(--marca);
+    color: var(--paper);
+}
+.de-aigua .zona-anunci .ones {
+    position: absolute;
+    right: 18px;
+    top: 22px;
+    width: 210px;
+    height: 52px;
+}
+.de-aigua .crit {
+    max-width: 430px;
+    font-size: 21px;
+}
+
+/* ── Els dos bancs: el formulari, amb totes les caselles dibuixades ────── */
+.zona-membret {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.zona-titol {
+    padding: 5px 0;
+    border-block: 1.5px solid var(--impres);
+    font-size: 15px;
+    font-weight: 700;
+    text-align: center;
+}
+:is(.de-boira, .de-parc) .zona:has(h2) {
+    border: 1px solid var(--impres);
+}
+:is(.de-boira, .de-parc) .zona h2 {
+    margin: 0;
+    padding: 3px 8px;
+    border-bottom: 1px solid var(--impres);
+    background: var(--impres-ratlla);
+    color: var(--impres);
+}
+:is(.de-boira, .de-parc) .zona dl > div {
+    min-height: 23px;
+}
+:is(.de-boira, .de-parc) .cap {
+    margin-inline: -8px;
+    padding-inline: 8px;
+    border-block: 1px solid var(--impres);
+    background: var(--marca-clara);
+}
+:is(.zona-producte, .zona-quadre) .petita {
+    margin-bottom: 5px;
+}
+.zona-asterisc {
+    padding-top: 4px;
+    border-top: 0.75px solid var(--impres);
+    font-size: 9px;
+    line-height: 1.9; /* els nombres hi han de cabre sense tapar-se */
+}
+.zona-carta p + p {
+    margin-top: 7px;
+}
+.regal {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--marca);
+}
+.zona-signatura {
+    height: 74px;
+    padding: 6px 8px;
+    border: 1px dashed var(--impres-suau);
+}
+
+/* ── Banc de Boira ─────────────────────────────────────────────────────── */
+.de-boira .marca {
+    font-weight: 500;
+    font-size: 26px;
+}
+.de-boira .zona-anunci {
+    height: 214px;
+    padding: 20px 26px;
+    background: linear-gradient(105deg, var(--marca) 38%, var(--marca-mitja) 70%, var(--marca-clara));
+    color: var(--paper);
+}
+.de-boira .xifra {
+    font-size: 78px;
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+}
+.de-boira .xifra + p {
+    font-size: 21px;
+    font-weight: 600;
+}
+.dibuix {
+    position: absolute;
+    right: 34px;
+    bottom: 22px;
+}
+.dibuix .icona {
+    display: block;
+    width: 220px;
+    height: 152px;
+    stroke-width: 1.6;
+}
+.zona-extraBoira {
+    padding: 6px 8px;
+    background: var(--marca-clara);
+}
+.zona-extraBoira .casella {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* ── Banc del Parc ─────────────────────────────────────────────────────── */
+.de-parc .marca {
+    font-size: 21px;
+}
+.de-parc .zona-anunci {
+    height: 206px;
+    padding: 22px 26px;
+    border-bottom: 5px solid var(--marca);
+    background: var(--marca-clara);
+    color: var(--marca);
+}
+.de-parc .crit {
+    font-size: 46px;
+    letter-spacing: -0.02em;
+}
+.de-parc .xifra {
+    margin-top: 14px;
+    font-size: 23px;
+}
+.de-parc .xifra .nombre {
+    font-size: 46px;
+    font-weight: 700;
+}
+.de-parc .dibuix {
+    right: 26px;
+    bottom: 0;
+}
+.de-parc .dibuix .icona {
+    width: 250px;
+    height: 170px;
+}
+.zona-extraParc .qr {
+    float: left;
+    width: 62px;
+    height: 62px;
+    margin-right: 10px;
+}
+.zona-extraParc {
+    min-height: 62px;
+}

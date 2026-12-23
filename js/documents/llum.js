@@ -286,6 +286,41 @@ Documents.llum = (() => {
             que: 'Els dos impostos junts.',
         },
         ...PartsDelTotal.nodes(PARTS),
+
+        // El que no entra a cap càlcul, però s'ha de saber trobar
+        numFactura: { ...DADES.numFactura, dada: 'LO26-1130-004718' },
+        iban: { ...DADES.iban, dada: 'ES00 0000 0000 00** **** 0000' },
+        numComptador: { ...DADES.numComptador, dada: '00 000 000 000' },
+        cups: {
+            nom: 'CUPS',
+            dada: 'ES00 0000 0000 0000 0000 AA 0F',
+            que: 'El codi del punt on arriba la llum a casa teva. No canvia encara que canviïs d’empresa.',
+        },
+        refContracte: {
+            nom: 'Referència del contracte',
+            dada: '0000 0000 0000',
+            que: 'El número del teu contracte amb l’empresa que et ven la llum. Si canvies d’empresa, en tindràs un altre.',
+        },
+        permanencia: {
+            nom: 'Permanència',
+            dada: 'No',
+            que: 'Si n’hi hagués i canviessis d’empresa abans d’hora, et podrien cobrar una penalització.',
+        },
+        telConsultes: {
+            nom: 'Telèfon de consultes i contractes',
+            dada: '000 000 000',
+            que: 'Per a dubtes sobre el preu o el contracte. És de la comercialitzadora, l’empresa que et ven la llum.',
+        },
+        telReclamacions: {
+            nom: 'Telèfon de reclamacions',
+            dada: '000 000 001',
+            que: 'Si creus que la factura té un error, truca aquí i demana un número de reclamació.',
+        },
+        telAvaries: {
+            nom: 'Telèfon d’avaries',
+            dada: '000 000 002',
+            que: 'Si et quedes sense llum, truca aquí. És de la distribuïdora, que és qui la porta fins a casa.',
+        },
     };
 
     const fila = (nom, id) => filaDe(nodes, nom, id);
@@ -295,6 +330,7 @@ Documents.llum = (() => {
         portada: {
             titol: 'Ha arribat la factura de la llum',
             text: 'Entre imports, dates i codis hi ha més de {nombres} nombres. No cal entendre-ho tot: en {passos} passos sabràs on has de mirar i d’on surt cada euro.',
+            accio: 'Investiguem-la',
         },
         capcalera: {
             logo: 'llum',
@@ -459,6 +495,18 @@ Documents.llum = (() => {
                 tria: ['5 kWh més alt', '5 kWh més baix', 'Igual que la mitjana'],
                 pista: 'Els dos nombres són a sota del gràfic, al primer full.',
                 perque: 'Aquest mes s’han gastat {kwhTotal} i la mitjana és de {mitjana}.',
+            },
+            {
+                text: 'Vols canviar de companyia i et demanen el CUPS. Toca’l.',
+                toca: ['cups'],
+                pista: 'Comença per ES, però no és el compte del banc. Busca les dades del subministrament.',
+                perque: 'És el codi del punt on arriba la llum a casa teva. Te’l demanaran per canviar de companyia, de titular o de potència.',
+            },
+            {
+                text: 'Se n’ha anat la llum a tot el carrer. A quin telèfon truques? Toca’l.',
+                toca: ['telAvaries'],
+                pista: 'No és cap dubte ni cap queixa: és una urgència.',
+                perque: 'Les avaries són de la distribuïdora, que és qui porta la llum fins a casa. Per això té un altre telèfon.',
             },
             {
                 text: 'Si passes 20 kWh del període punta al període vall, quants euros baixa l’energia?',

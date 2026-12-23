@@ -3,8 +3,9 @@
  * PROJECTE: factures (Step Quiz, vanilla JS)
  * FITXER: js/ui/foto.js
  * ROL: La fotografia: una taula amb fulls al damunt, i una càmera que s'hi acosta.
- *        sencera(cara)           un full sencer (o tots, si hi caben) i una mica de taula
- *        aProp(cara, lloc, fila) un tros del full, dret i prou gran per llegir-lo
+ *        sencera(cara)   un full sencer (o tots, si hi caben) i una mica de taula
+ *        aProp(trossos)  un tros d'un full, dret i prou gran per llegir-lo; si n'hi ha
+ *                        més (de fulls diferents), tots de cop si es poden llegir
  *      També es pot arrossegar amb el dit o amb el ratolí.
  * ARQUITECTURA: La càmera és { x, y, gir, k }: el punt de l'escena que queda al
  *      mig, quant s'ha girat i l'escala. Es mou amb Element.animate(), que no
@@ -19,6 +20,7 @@ const Foto = (() => {
     const { el } = Dom;
     const MES_A_PROP = 1.9; // més a prop, la lletra ja no guanya res
     const LLEGIBLE = 1; // per encabir un bloc alt no s'allunya més que això: la lletra seria massa petita
+    const LLEGIBLE_JUNTS = 0.75; // per veure dos trossos de costat val la pena allunyar-se una mica més
     const MARGE_FULL = 46;
     const MARGE_TROS = 12;
     const UN_PAS_ENRERE = 0.75; // el que val la pena allunyar-se per veure tots els fulls de cop
@@ -57,6 +59,8 @@ const Foto = (() => {
                 dy: (dalt - baix) / 2,
             };
         }
+
+        const girDe = cara => (parseFloat(getComputedStyle(cara).rotate) * Math.PI) / 180;
 
         /** Un punt de la cara, en coordenades de l'escena. Cada full va una mica girat, com a la foto. */
         function aEscena(cara, x, y, gir) {
@@ -137,6 +141,12 @@ const Foto = (() => {
             if (node.clientWidth && enquadra && mida() !== finestra) mou(enquadra());
         }).observe(node);
 
+        /** Tots els fulls de cop, si val la pena; si no, el que toca. La classe ho diu al CSS. */
+        function tria(tots, un, hiCaben) {
+            node.classList.toggle('hi-caben-tots', hiCaben);
+            return hiCaben ? tots : un;
+        }
+
         function sencera(cara) {
             const [primera, ultima] = [cares[0], cares.at(-1)];
             demana(() => {
@@ -150,25 +160,45 @@ const Foto = (() => {
                 const [esquerra, dreta] = [primera.offsetLeft, ultima.offsetLeft + ultima.offsetWidth];
                 const kTots = Math.min(k, lliure.w / (dreta - esquerra + 2 * MARGE_FULL));
                 const tots = dins({ x: (esquerra + dreta) / 2, y: mig.y, gir: 0, k: kTots });
-                const hiCabenTots = tots.k === kTots && kTots > un.k * UN_PAS_ENRERE;
-                node.classList.toggle('hi-caben-tots', hiCabenTots);
-                return hiCabenTots ? tots : un;
+                return tria(tots, un, tots.k === kTots && kTots > un.k * UN_PAS_ENRERE);
             });
         }
 
-        /** `lloc`: { x, y, w, h } dins de la cara. Si no hi cap d'alt, queda al mig `fila`: { y, h }. */
-        function aProp(cara, lloc, fila = lloc) {
+        /** Un tros sol, ben dret. Si no hi cap d'alt, queda al mig `fila`: { y, h }. */
+        function dret({ cara, lloc, fila = lloc }) {
+            const { lliure } = vista();
+            const gir = girDe(cara);
+            const k = Math.min(
+                MES_A_PROP,
+                lliure.w / (lloc.w + 2 * MARGE_TROS),
+                Math.max(LLEGIBLE, lliure.h / (lloc.h + 2 * MARGE_TROS))
+            );
+            const mig = lliure.h / k / 2 - MARGE_TROS;
+            const y = entre(fila.y + fila.h / 2, lloc.y + mig, lloc.y + lloc.h - mig);
+            return dins({ ...aEscena(cara, lloc.x + lloc.w / 2, y, gir), gir, k });
+        }
+
+        /** Uns quants trossos de cop, sense girar res: cada full té el seu gir. */
+        function junts(trossos) {
+            const { lliure } = vista();
+            const cantons = trossos.flatMap(({ cara, lloc: { x, y, w, h } }) =>
+                [x, x + w].flatMap(cx => [y, y + h].map(cy => aEscena(cara, cx, cy, girDe(cara))))
+            );
+            const [xs, ys] = [cantons.map(p => p.x), cantons.map(p => p.y)];
+            const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+            const k = Math.min(
+                MES_A_PROP,
+                lliure.w / (x1 - x0 + 2 * MARGE_TROS),
+                lliure.h / (y1 - y0 + 2 * MARGE_TROS)
+            );
+            return { x: (x0 + x1) / 2, y: (y0 + y1) / 2, gir: 0, k };
+        }
+
+        /** `trossos`: [{ cara, lloc: { x, y, w, h }, fila? }], amb les mides en píxels de la cara. */
+        function aProp(trossos) {
             demana(() => {
-                const { lliure } = vista();
-                const gir = (parseFloat(getComputedStyle(cara).rotate) * Math.PI) / 180;
-                const k = Math.min(
-                    MES_A_PROP,
-                    lliure.w / (lloc.w + 2 * MARGE_TROS),
-                    Math.max(LLEGIBLE, lliure.h / (lloc.h + 2 * MARGE_TROS))
-                );
-                const mig = lliure.h / k / 2 - MARGE_TROS;
-                const y = entre(fila.y + fila.h / 2, lloc.y + mig, lloc.y + lloc.h - mig);
-                return dins({ ...aEscena(cara, lloc.x + lloc.w / 2, y, gir), gir, k });
+                const tots = junts(trossos);
+                return tria(dins(tots), dret(trossos[0]), trossos.length > 1 && tots.k >= LLEGIBLE_JUNTS);
             });
         }
 

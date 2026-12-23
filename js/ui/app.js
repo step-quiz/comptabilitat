@@ -3,7 +3,8 @@
  * PROJECTE: factures (Step Quiz, vanilla JS)
  * FITXER: js/ui/app.js
  * ROL: Les adreces i la portada. L'adreça ho diu tot:
- *        (res)            la portada: la foto de la primera factura
+ *        (res)            la portada, amb la foto de la primera factura
+ *        #aigua-portada   la mateixa portada, amb la foto d'un altre document
  *        #llum            un document, en mode «Investiga»
  *        #llum-practica   el mateix document en un altre mode
  *      Així el professorat pot enllaçar directament a unes preguntes.
@@ -39,8 +40,9 @@
     }
 
     // ── La portada: ha arribat una factura ─────────────────────────────────
-    function obrePortada() {
-        const [[id, doc], ...altres] = Object.entries(Documents);
+    function obrePortada(id) {
+        const doc = Documents[id];
+        const altres = Object.entries(Documents).filter(([altre]) => altre !== id);
         const paper = Paper.crea(doc, Model.crea(doc.nodes));
         const dades = { nombres: Math.floor(paper.quants() / 10) * 10, passos: doc.lectura.length };
         const comenca = adreca(id, 'lectura');
@@ -60,12 +62,12 @@
                     {},
                     omplePlantilla(doc.portada.text, clau => String(dades[clau]))
                 ),
-                el('a', { class: 'boto principal', href: comenca }, 'Investiguem-la'),
+                el('a', { class: 'boto principal', href: comenca }, doc.portada.accio),
                 el('h3', {}, 'També hi ha'),
                 el(
                     'div',
                     { class: 'destins' },
-                    altres.map(([altre, { nom }]) => el('a', { class: 'boto', href: adreca(altre, 'lectura') }, nom))
+                    altres.map(([altre, { nom }]) => el('a', { class: 'boto', href: adreca(altre, 'portada') }, nom))
                 ),
                 el('p', { class: 'petit' }, `En preparació: ${pendents}.`)
             ),
@@ -91,7 +93,7 @@
             el('a', { 'href': adreca(id, clau), 'aria-current': clau === nomMode && 'page' }, nom);
 
         munta(`${doc.nom} · Comptes clars`, {
-            torna: el('a', { class: 'torna', href: '#' }, icona('enrere'), 'Comptes clars'),
+            torna: el('a', { class: 'torna', href: adreca(id, 'portada') }, icona('enrere'), 'Comptes clars'),
             paper: full.node,
             nomPanell: 'Explicació',
             panell: [el('nav', { 'aria-label': 'Què vols fer' }, Object.entries(MODES).map(pestanya)), mode.node],
@@ -101,9 +103,10 @@
 
     function navega() {
         const [id, nomMode = 'lectura'] = location.hash.slice(1).split('-');
+        const existeix = Object.hasOwn(Documents, id);
         scrollTo(0, 0);
-        if (Object.hasOwn(Documents, id) && Object.hasOwn(MODES, nomMode)) obreDocument(id, nomMode);
-        else obrePortada();
+        if (existeix && Object.hasOwn(MODES, nomMode)) obreDocument(id, nomMode);
+        else obrePortada(existeix ? id : Object.keys(Documents)[0]);
     }
 
     addEventListener('hashchange', navega);

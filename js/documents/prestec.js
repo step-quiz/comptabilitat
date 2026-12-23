@@ -13,10 +13,31 @@
 
 Documents.prestec = (() => {
     const BANCS = [
-        { clau: 'Boira', banc: 'Banc de Boira', mesos: 60, tin: 6.5, comissio: 2.5 },
-        { clau: 'Parc', banc: 'Banc del Parc', mesos: 36, tin: 7.25, comissio: 0 },
+        {
+            clau: 'Boira',
+            banc: 'Banc de Boira',
+            mesos: 60,
+            tin: 6.5,
+            comissio: 2.5,
+            anticipat: 'Sí, amb un 1 % de comissió',
+            demora: 'TIN + 2 punts, i 35 € per avís',
+        },
+        {
+            clau: 'Parc',
+            banc: 'Banc del Parc',
+            mesos: 36,
+            tin: 7.25,
+            comissio: 0,
+            anticipat: 'Sí, sense cap comissió',
+            demora: 'TIN + 2 punts',
+        },
     ];
     const COLUMNES = BANCS.map(({ banc }) => banc);
+    const deCadaBanc = (...ids) => ids.flatMap(id => BANCS.map(({ clau }) => id + clau));
+
+    // El que es va apuntant a la pissarra, mentre es busca als dos papers
+    const APUNTS = { quota: 'Cada mes', mesos: 'Durant', total: 'En total', tin: 'TIN', tae: 'TAE', cost: 'Et costa' };
+    const apunts = (...ids) => ({ columnes: COLUMNES, files: ids.map(id => [APUNTS[id], ...deCadaBanc(id)]) });
 
     const nodes = {
         capital: {
@@ -27,9 +48,9 @@ Documents.prestec = (() => {
             font: 'tu',
             que: 'Els diners que et deixen. Els hauràs de tornar tots.',
         },
-        ...perCada(BANCS, ({ clau, banc, mesos, tin, comissio }) => ({
+        ...perCada(BANCS, ({ clau, banc, mesos, tin, comissio, anticipat, demora }) => ({
             [`mesos${clau}`]: {
-                nom: `Termini del ${banc}`,
+                nom: `Durada del préstec del ${banc}`,
                 unitat: 'mesos',
                 valor: mesos,
                 font: 'banc',
@@ -98,6 +119,28 @@ Documents.prestec = (() => {
                 de: ['capital', `comissio${clau}`, `quota${clau}`, `mesos${clau}`],
                 que: 'Taxa anual equivalent: el preu del préstec en un any, amb els interessos i les comissions. És la que serveix per comparar.',
             },
+
+            // El que no entra a cap càlcul, però s'ha de saber trobar
+            [`desistiment${clau}`]: {
+                nom: 'Dret de desistiment',
+                dada: '14 dies',
+                que: 'Els dies que tens per fer-te enrere després de signar, sense donar cap explicació. Hauràs de tornar els diners i els interessos d’aquells dies.',
+            },
+            [`anticipat${clau}`]: {
+                nom: 'Devolució anticipada',
+                dada: anticipat,
+                que: 'Pots tornar els diners abans d’hora i estalviar-te els interessos que falten. Mira si et cobren per fer-ho.',
+            },
+            [`demora${clau}`]: {
+                nom: 'Si et retardes',
+                dada: demora,
+                que: 'El que et cobren si no pagues quan toca: mentre dura el retard, l’interès puja dos punts.',
+            },
+            [`validesa${clau}`]: {
+                nom: 'Validesa de l’oferta',
+                dada: '30 dies',
+                que: 'Fins llavors, el banc no pot canviar les condicions. Tens temps de comparar.',
+            },
         })),
     };
 
@@ -107,12 +150,16 @@ Documents.prestec = (() => {
 
     return {
         nom: 'Dues ofertes de préstec',
-        portada: { pregunta: 'Quina em surt més barata?' },
+        portada: {
+            titol: 'Vols una moto i no tens els diners',
+            text: 'Dos bancs t’ofereixen un préstec. Entre els dos papers hi ha més de {nombres} nombres. En {passos} passos sabràs quin et surt més barat i on has de mirar.',
+            accio: 'Investiguem-los',
+        },
         capcalera: {
             logo: 'banc',
             emissor: 'Dos bancs, dues ofertes',
-            titol: 'Préstec per a una moto',
-            detall: 'Has demanat els mateixos diners a tots dos',
+            titol: 'Les ofertes, passades a net',
+            detall: 'Préstec per a una moto',
             avis: 'Exemple per aprendre: els bancs i les ofertes són inventats.',
         },
         nodes,
@@ -130,7 +177,7 @@ Documents.prestec = (() => {
                 columnes: COLUMNES,
                 files: [
                     filaCapital,
-                    fila('Termini', 'mesos'),
+                    fila('Durada', 'mesos'),
                     fila('Comissió d’obertura', 'pctComissio'),
                     fila('TAE', 'tae'),
                 ],
@@ -164,36 +211,61 @@ Documents.prestec = (() => {
 
         lectura: [
             {
-                titol: 'Quant et deixen?',
-                text: 'Els dos bancs et deixen {capital}. Com que demanes el mateix, pots comparar les ofertes.',
-                groc: ['capital'],
+                titol: 'Quina oferta triaries?',
+                text: 'Has demanat {capital} a dos bancs, i t’han contestat amb aquests dos papers. Mira’ls una estona i tria’n un. Al final veuràs si l’has encertat.',
+                groc: [],
+                mira: 'tot',
             },
             {
-                titol: 'Quant pagues cada mes?',
-                text: '{quotaBoira} al Banc de Boira i {quotaParc} al Banc del Parc. La primera quota sembla millor, però encara no saps quants mesos dura.',
-                groc: ['quotaBoira', 'quotaParc'],
+                titol: 'Què es llegeix de lluny?',
+                text: 'La quota: {quotaBoira} o {quotaParc} cada mes. El Banc de Boira sembla molt més barat. Però un anunci ensenya només el que vol.',
+                groc: deCadaBanc('quota'),
+                mira: 'tot',
             },
             {
-                titol: 'Durant quant de temps?',
-                text: 'Al Banc de Boira, {mesosBoira}; al Banc del Parc, {mesosParc}. Són dos anys més pagant quotes.',
-                groc: ['mesosBoira', 'mesosParc'],
+                titol: 'On és la resta?',
+                text: 'Al formulari, que és obligatori. Tots els bancs hi han de posar les mateixes caselles, i per això serveix per comparar: mira sempre la mateixa casella als dos papers.',
+                groc: [],
+                mira: 'net',
             },
             {
-                titol: 'Quant hauràs pagat al final?',
-                text: 'Quota per mesos, més la comissió: {totalBoira} al Banc de Boira i {totalParc} al Banc del Parc.',
-                groc: ['totalBoira', 'totalParc'],
-                blau: ['quotesBoira', 'quotesParc', 'comissioBoira', 'comissioParc'],
+                titol: 'Quants mesos pagaràs?',
+                text: 'La quota del Banc de Boira és més petita perquè la pagues molts més mesos.',
+                groc: deCadaBanc('mesos'),
+                blau: deCadaBanc('quota'),
+                mira: 'producteBoira',
+                apunts: apunts('quota', 'mesos'),
+            },
+            {
+                titol: 'I quant hauràs pagat?',
+                text: 'Totes les quotes i, a més, la comissió. La quota petita surt més cara.',
+                groc: deCadaBanc('total'),
+                blau: deCadaBanc('quotes', 'comissio'),
+                mira: 'producteBoira',
+                apunts: apunts('quota', 'total'),
             },
             {
                 titol: 'Per què hi ha dos percentatges?',
-                text: 'El TIN no compta la comissió; la TAE, sí. El Banc de Boira té el TIN més baix, però la TAE més alta. Per comparar, mira la TAE.',
-                groc: ['taeBoira', 'taeParc'],
-                blau: ['tinBoira', 'tinParc'],
+                text: 'El TIN no compta la comissió; la TAE, sí. Per això el TIN més baix pot amagar la TAE més alta. Per comparar, mira la TAE.',
+                groc: deCadaBanc('tae'),
+                blau: deCadaBanc('tin', 'comissio'),
+                mira: 'despesesBoira',
+                apunts: apunts('tin', 'tae'),
             },
             {
-                titol: 'Quina oferta et convé?',
-                text: 'No miris només la quota: mira què et costa el préstec, {costBoira} o {costParc}. A canvi, l’oferta barata et demana {quotaParc} cada mes.',
-                groc: ['costBoira', 'costParc'],
+                titol: 'Què et costen, els diners?',
+                text: 'Els {capital} els has de tornar a qualsevol dels dos. El que et costa de debò són els interessos i la comissió.',
+                groc: deCadaBanc('cost'),
+                blau: deCadaBanc('interessos', 'comissio'),
+                mira: 'despesesBoira',
+                apunts: apunts('cost'),
+            },
+            {
+                titol: 'L’havies encertat?',
+                text: 'La més barata és la del Banc del Parc, si cada mes pots pagar {quotaParc}.',
+                groc: deCadaBanc('total'),
+                mira: 'net',
+                apunts: apunts('quota', 'mesos', 'total'),
             },
         ],
 
@@ -201,27 +273,27 @@ Documents.prestec = (() => {
             {
                 text: 'Amb quin banc pagues menys cada mes? Toca la quota.',
                 toca: ['quotaBoira'],
-                pista: 'Compara els dos nombres de la fila «Quota mensual».',
+                pista: 'Surt en gros als dos anuncis: compara els dos nombres.',
                 perque: 'Al Banc de Boira pagues {quotaBoira} cada mes. Però la quota no ho diu tot.',
             },
             {
-                text: 'Amb quin banc acabes de pagar abans? Toca el termini.',
+                text: 'Amb quin banc acabes de pagar abans? Toca els mesos.',
                 toca: ['mesosParc'],
-                pista: 'Busca la fila «Termini» i compara els mesos.',
+                pista: 'Mira la durada del contracte, al formulari de cada banc.',
                 perque: 'Al Banc del Parc acabes en {mesosParc}, que són 3 anys.',
             },
             {
-                falta: 'quotesParc',
+                falta: 'quotesBoira',
                 pista: 'Totes les quotes són iguals: multiplica la quota pels mesos.',
             },
             {
                 falta: 'comissioBoira',
-                pista: 'A «La lletra petita» hi ha el tant per cent de la comissió. Calcula’l sobre els diners que et deixen.',
+                pista: 'Al costat hi ha el tant per cent de la comissió. Calcula’l sobre els diners que et deixen.',
             },
             {
                 text: 'Amb quin banc hauràs pagat menys al final? Toca l’import.',
                 toca: ['totalParc', 'costParc'],
-                pista: 'No miris la quota: busca la fila «Import total degut».',
+                pista: 'No miris la quota: busca l’import total degut, a cada formulari.',
                 perque: 'Al Banc del Parc pagues {totalParc} en total; al Banc de Boira, {totalBoira}.',
             },
             {
@@ -232,7 +304,7 @@ Documents.prestec = (() => {
                 perque: '{totalBoira} − {totalParc} = {resposta}.',
             },
             {
-                text: 'El Banc de Boira té el TIN més baix, però la TAE més alta. Per què?',
+                text: 'El Banc de Boira té el TIN més baix i la TAE més alta. Per què?',
                 tria: [
                     'Perquè la TAE també compta la comissió',
                     'Perquè la seva quota és més petita',
@@ -242,7 +314,13 @@ Documents.prestec = (() => {
                 perque: 'La comissió fa més car el préstec, i això es veu a la TAE però no al TIN.',
             },
             {
-                text: 'Veus un anunci: «Mòbil nou, només 29 € al mes». Què has de preguntar primer?',
+                text: 'Has signat i l’endemà te’n penedeixes. Quants dies tens per fer-te enrere? Toca-ho.',
+                toca: deCadaBanc('desistiment'),
+                pista: 'De fer-se enrere, als papers en diuen «desistir». Busca-ho entre els teus drets.',
+                perque: 'Tens {desistimentBoira}, i no has de donar cap explicació. És un dret de qui demana un préstec al consum, no un favor del banc.',
+            },
+            {
+                text: '«Mòbil nou, només 29 € al mes!» Què has de preguntar primer?',
                 tria: [
                     'Quants mesos són i quina és la TAE',
                     'Si la quota pot ser encara més petita',
@@ -258,17 +336,17 @@ Documents.prestec = (() => {
             resultats: BANCS.map(({ clau, banc }) => ({ id: 'total' + clau, nom: banc })),
             mandos: [
                 { id: 'capital', nom: 'Diners que demanes', min: 1000, max: 15000, pas: 500 },
-                { id: 'mesosBoira', nom: 'Termini al Banc de Boira', min: 12, max: 84, pas: 6 },
-                { id: 'mesosParc', nom: 'Termini al Banc del Parc', min: 12, max: 84, pas: 6 },
+                { id: 'mesosBoira', nom: 'Mesos al Banc de Boira', min: 12, max: 84, pas: 6 },
+                { id: 'mesosParc', nom: 'Mesos al Banc del Parc', min: 12, max: 84, pas: 6 },
             ],
             reptes: [
                 {
-                    text: 'Posa el mateix termini als dos bancs, perquè la comparació sigui justa.',
+                    text: 'Posa els mateixos mesos als dos bancs, perquè la comparació sigui justa.',
                     fet: m => m.valor('mesosBoira') === m.valor('mesosParc'),
                     perque: 'Ara només canvien el TIN i la comissió: {totalBoira} contra {totalParc}.',
                 },
                 {
-                    text: 'Canvia només el termini del Banc de Boira fins que surti més barat que l’altre.',
+                    text: 'Canvia només els mesos del Banc de Boira fins que surti més barat que l’altre.',
                     fet: (m, inicial) =>
                         ['capital', 'mesosParc'].every(id => m.valor(id) === inicial.valor(id)) &&
                         m.valor('totalBoira') < m.valor('totalParc'),

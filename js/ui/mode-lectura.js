@@ -2,7 +2,8 @@
  * ============================================================================
  * PROJECTE: factures (Step Quiz, vanilla JS)
  * FITXER: js/ui/mode-lectura.js
- * ROL: «Investiga»: el document pas a pas (`lectura`). En qualsevol moment, tocar un
+ * ROL: «Investiga»: el document pas a pas (`lectura`). Un pas pot portar `apunts`:
+ *      el que ja s'ha trobat, posat a la pissarra per comparar-ho. En qualsevol moment, tocar un
  *      nombre del full n'obre la fitxa: què és, d'on surt i per a què serveix.
  *      Tots els modes tenen la mateixa forma: crea(context) → { node, comenca, toca }.
  *        node       el que va dins del panell
@@ -37,13 +38,14 @@ const ModeLectura = (() => {
 
         function vesA(nou) {
             pas = nou;
-            const { titol, text, mira, ...retoladors } = passos[pas];
+            const { titol, text, mira, apunts, ...retoladors } = passos[pas];
+            const deLluny = mira === 'tot' || mira === 'net';
             full.marca(retoladors, mira ?? retoladors.groc[0]);
             mostra(
                 false,
                 el('h2', {}, titol),
                 el('p', {}, ambValors(text, model.text)),
-                el('p', { class: 'petit' }, full.ajuda)
+                apunts ? taulaApunts(apunts) : el('p', { class: 'petit' }, deLluny ? full.busca : full.ajuda)
             );
             punts.pinta(
                 passos.map((_, i) => (i < pas ? 'fet' : '')),
@@ -53,9 +55,31 @@ const ModeLectura = (() => {
             seguent.textContent = pas < ultim ? 'Següent' : 'Practica';
         }
 
+        /** `apunts`: { columnes: [noms], files: [[nom, id, id…]] } */
+        function taulaApunts({ columnes, files }) {
+            return el(
+                'table',
+                { class: 'apunts' },
+                el(
+                    'tr',
+                    {},
+                    el('td'),
+                    columnes.map(nom => el('th', { scope: 'col' }, nom))
+                ),
+                files.map(([nom, ...ids]) =>
+                    el(
+                        'tr',
+                        {},
+                        el('th', { scope: 'row' }, nom),
+                        ids.map(id => el('td', {}, model.text(id)))
+                    )
+                )
+            );
+        }
+
         /** La fitxa d'un nombre. `mira`: porta el full fins al nombre (quan s'hi arriba des del panell). */
         function fitxa(id, mira) {
-            const { nom, que } = model.nodes[id];
+            const { nom, que, dada } = model.nodes[id];
             const desti = model.desti(id);
             const estira = altre => fitxa(altre, true);
             const seccio = (titol, contingut) => [el('h3', {}, titol), contingut];
@@ -64,7 +88,7 @@ const ModeLectura = (() => {
                 true,
                 el('h2', {}, `${nom}: `, el('span', { class: 'tros groc' }, model.text(id))),
                 el('p', {}, que),
-                ...seccio('D’on surt', Formula.crea(model, id, { quanToca: estira })),
+                ...(dada ? [] : seccio('D’on surt', Formula.crea(model, id, { quanToca: estira }))),
                 ...(desti.length
                     ? seccio(
                           'Serveix per calcular',

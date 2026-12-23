@@ -2,16 +2,17 @@
  * ============================================================================
  * PROJECTE: factures (Step Quiz, vanilla JS)
  * FITXER: js/ui/soroll.js
- * ROL: Els dibuixos que omplen una factura de debò i que aquí no diuen res: el codi
- *      de barres i el QR (inventats: no porten enlloc), la tira de colors de «on
- *      van els diners» i les etiquetes de la A a la G. Són blocs de js/ui/paper.js.
+ * ROL: Els dibuixos que omplen un paper de debò i que aquí no diuen res: el codi de
+ *      barres i el QR (inventats: no porten enlloc), la tira de colors de «on van els
+ *      diners», les etiquetes de la A a la G, les ones de la companyia de l'aigua i
+ *      els dibuixos dels anuncis. Són blocs de js/ui/paper.js.
  * DEPENDÈNCIES: js/ui/dom.js
  * ============================================================================
  */
 'use strict';
 
 const Soroll = (() => {
-    const { el, svg } = Dom;
+    const { el, svg, icona } = Dom;
     const LLETRES = [...'ABCDEFG'];
     const COSTAT_QR = 25;
 
@@ -67,5 +68,15 @@ const Soroll = (() => {
         return el('div', { class: 'escales' }, llista.map(escala));
     }
 
-    return { codi, qr, tires, escales };
+    /** Tres ones, una a sota de l'altra. */
+    function ones() {
+        const mitjaOna = 'q5 -5 10 0 t10 0';
+        const ona = y => svg('path', { d: `M-10 ${y}` + ` ${mitjaOna}`.repeat(12) });
+        return svg('svg', { class: 'ones', viewBox: '0 0 200 24', preserveAspectRatio: 'none' }, [6, 12, 18].map(ona));
+    }
+
+    /** `nom`: un dels símbols d'index.html. */
+    const dibuix = ({ nom }) => el('div', { class: 'dibuix' }, icona(nom));
+
+    return { codi, qr, tires, escales, ones, dibuix };
 })();

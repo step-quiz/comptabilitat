@@ -37,6 +37,20 @@ Documents.aigua = (() => {
     ];
     const claus = (prefix, tarifa) => TRAMS[tarifa].map((_, i) => `${prefix}${tarifa}${i + 1}`);
 
+    // Les factures d'abans; l'última barra del gràfic és el consum d'ara
+    const BIMESTRES = [
+        ['Des-Gen', 'de desembre i gener', 19],
+        ['Feb-Mar', 'de febrer i març', 18],
+        ['Abr-Mai', 'd’abril i maig', 20],
+        ['Jun-Jul', 'de juny i juliol', 25],
+        ['Ago-Set', 'd’agost i setembre', 16],
+    ];
+    const idBarra = etiqueta => `m3${etiqueta.replace('-', '')}`;
+    const barres = [
+        ...BIMESTRES.map(([etiqueta]) => ({ id: idBarra(etiqueta), etiqueta })),
+        { id: 'consum', etiqueta: 'Oct-Nov' },
+    ];
+
     /** Els nodes d'una tarifa: de cada tram, on acaba, quants m³ hi cauen, el preu i l'import. */
     const nodesDeTarifa = (tarifa, del, font) =>
         perCada(TRAMS[tarifa], ({ limit, extra, preu }, i) => {
@@ -204,7 +218,7 @@ Documents.aigua = (() => {
             nom: 'Base de l’IVA',
             unitat: '€',
             op: 'suma',
-            de: ['quota', 'canonFix', 'aigua', 'canon'],
+            de: ['companyia', 'canonTotal'],
             que: 'Tot menys la taxa de residus: les taxes públiques no porten IVA.',
         },
         tipusIva: {
@@ -226,8 +240,8 @@ Documents.aigua = (() => {
             nom: 'Total que has de pagar',
             unitat: '€',
             op: 'suma',
-            de: ['quota', 'canonFix', 'residus', 'aigua', 'canon', 'iva'],
-            que: 'La suma de tots els imports de la factura.',
+            de: ['companyia', 'canonTotal', 'residus', 'iva'],
+            que: 'La suma de les quatre parts de la factura.',
         },
         perMes: {
             nom: 'Cost de cada mes',
@@ -236,23 +250,94 @@ Documents.aigua = (() => {
             de: ['total', 'mesos'],
             que: 'El que et costa l’aigua cada mes, de mitjana.',
         },
+        preuMitja: {
+            nom: 'Preu mitjà de cada m³',
+            unitat: '€/m³',
+            op: 'quocient',
+            de: ['total', 'consum'],
+            que: 'El que t’ha costat cada m³, comptant-ho tot. Són 1.000 litres.',
+        },
 
-        // On van els diners
+        // El consum de l'últim any
+        ...perCada(BIMESTRES, ([etiqueta, quan, valor]) => ({
+            [idBarra(etiqueta)]: {
+                nom: `Aigua consumida ${quan}`,
+                unitat: 'm³',
+                valor,
+                font: 'comptador',
+                que: 'Cada barra del gràfic és una factura, de dos mesos.',
+            },
+        })),
+        m3Any: {
+            nom: 'Aigua consumida en 12 mesos',
+            unitat: 'm³',
+            op: 'suma',
+            de: barres.map(({ id }) => id),
+            que: 'La suma de les sis barres del gràfic.',
+        },
+        facturesAny: {
+            nom: 'Factures en un any',
+            unitat: 'factures',
+            valor: barres.length,
+            font: 'calendari',
+            que: 'N’hi ha una cada dos mesos.',
+        },
+        mitjana: {
+            nom: 'Mitjana de cada factura',
+            unitat: 'm³',
+            op: 'quocient',
+            de: ['m3Any', 'facturesAny'],
+            que: 'El que hi hauria a cada factura si totes fossin iguals.',
+        },
+
+        // Les parts de la factura i on van els diners
         companyia: {
-            nom: 'Part de la companyia',
+            nom: 'Subministrament d’aigua',
             unitat: '€',
             op: 'suma',
             de: ['quota', 'aigua'],
-            que: 'El que cobra l’empresa que porta l’aigua fins a casa.',
+            que: 'El que cobra l’empresa que porta l’aigua fins a casa: la quota i els m³.',
+        },
+        canonTotal: {
+            nom: 'Cànon de l’aigua',
+            unitat: '€',
+            op: 'suma',
+            de: ['canonFix', 'canon'],
+            que: 'Un impost de la Generalitat que paga depuradores i embassaments: la part fixa i els m³.',
         },
         tributs: {
             nom: 'Cànon i residus',
             unitat: '€',
             op: 'suma',
-            de: ['canonFix', 'canon', 'residus'],
+            de: ['canonTotal', 'residus'],
             que: 'El que va a parar a la Generalitat i al municipi.',
         },
         ...PartsDelTotal.nodes(PARTS),
+
+        // El que no entra a cap càlcul, però s'ha de saber trobar
+        numFactura: { ...DADES.numFactura, dada: 'AT26-06-012207' },
+        iban: { ...DADES.iban, dada: 'ES00 0000 0000 00** **** 0000' },
+        numComptador: { ...DADES.numComptador, dada: '00AA000000' },
+        numContracte: {
+            nom: 'Número de contracte',
+            dada: '0000000-0',
+            que: 'Te’l demanaran per a qualsevol gestió: un canvi de titular, de compte o de persones a casa.',
+        },
+        telGestions: {
+            nom: 'Telèfon de gestions i consultes',
+            dada: '000 000 100',
+            que: 'Per canviar qualsevol cosa del contracte, com ara les persones que hi viviu.',
+        },
+        telLectures: {
+            nom: 'Telèfon de lectures',
+            dada: '000 000 101',
+            que: 'Si el comptador és dins de casa i no hi eres quan van passar, hi pots dir què marca.',
+        },
+        telAvaries: {
+            nom: 'Telèfon d’avaries',
+            dada: '000 000 102',
+            que: 'Si no surt aigua o hi ha una fuita al carrer. Contesten a qualsevol hora.',
+        },
     };
 
     const fila = (nom, id) => filaDe(nodes, nom, id);
@@ -270,11 +355,15 @@ Documents.aigua = (() => {
 
     return {
         nom: 'Factura de l’aigua',
-        portada: { pregunta: 'Per què 1 m³ no costa sempre igual?' },
+        portada: {
+            titol: 'Ha arribat la factura de l’aigua',
+            text: 'Hi ha més de {nombres} nombres, i un preu que canvia a mitja factura. En {passos} passos sabràs per què 1 m³ no costa sempre igual.',
+            accio: 'Investiguem-la',
+        },
         capcalera: {
             logo: 'aigua',
             emissor: 'Aigües Tranquil·les',
-            titol: 'Factura de l’aigua',
+            titol: 'La factura, passada a net',
             detall: 'De l’1 d’octubre al 30 de novembre de 2026',
             avis: 'Exemple per aprendre: l’empresa és inventada i els preus són aproximats.',
         },
@@ -333,6 +422,16 @@ Documents.aigua = (() => {
                 files: [fila('IVA', 'iva')],
             },
             { tipus: 'taula', files: [{ nom: 'Total', nombres: ['total'], destaca: true }] },
+            {
+                tipus: 'barres',
+                titol: 'Consum de l’últim any, en m³',
+                barres,
+                mitjana: 'mitjana',
+                files: [
+                    { nom: 'Total de l’any', nombres: ['m3Any'] },
+                    { nom: 'Mitjana de cada factura', nombres: ['mitjana'] },
+                ],
+            },
             PartsDelTotal.bloc(PARTS),
         ],
 
@@ -341,56 +440,74 @@ Documents.aigua = (() => {
                 titol: 'Quant has de pagar?',
                 text: 'Has de pagar {total}, però compte: la factura és de {mesos}. Cada mes et surt per {perMes}.',
                 groc: ['total', 'mesos'],
+                mira: 'dades',
+            },
+            {
+                titol: 'Què et pots saltar?',
+                text: 'Els codis, el compte del banc, els telèfons, la publicitat i l’anàlisi de l’aigua. Per entendre el preu, només et cal el que encara es veu bé.',
+                groc: [],
+                mira: 'net',
             },
             {
                 titol: 'Quanta aigua has gastat?',
                 text: 'Abans el comptador marcava {lecturaAbans} i ara marca {lecturaAra}. La diferència és el que has gastat: {consum}.',
                 groc: ['consum'],
                 blau: ['lecturaAra', 'lecturaAbans'],
+                mira: 'lectures',
+            },
+            {
+                titol: 'Quines parts té el preu?',
+                text: 'Quatre: l’aigua que et porten, el cànon, la taxa de residus i l’IVA. Si les sumes, surten els {total}.',
+                groc: ['total'],
+                blau: nodes.total.de,
+                mira: 'resum',
             },
             {
                 titol: 'Què pagues encara que no obris l’aixeta?',
-                text: 'La quota de servei, la part fixa del cànon i la taxa de residus. Es paguen per mes i sumen {fix}.',
-                groc: ['quota', 'canonFix', 'residus', 'fix'],
+                text: 'Al segon full hi ha el detall. La quota de servei, la part fixa del cànon i la taxa de residus es paguen per mes: sumen {fix}.',
+                groc: ['quota', 'canonFix', 'residus'],
+                blau: ['mesos'],
+                mira: 'detall',
             },
             {
                 titol: 'Què són els trams?',
                 text: 'Els primers {m3Aigua1} són barats. Els que venen després cauen en trams més cars. Només paguen més els m³ que passen, no tots.',
                 groc: ['m3Aigua1', 'm3Aigua2', 'm3Aigua3'],
                 blau: ['preuAigua1', 'preuAigua2', 'preuAigua3'],
-                mira: 'm3Aigua2',
+                mira: 'detall',
             },
             {
                 titol: 'Com es veu al dibuix?',
                 text: 'Cada esglaó és un tram: l’amplada són els m³ i l’altura, el preu. L’àrea pintada és el que pagues per l’aigua, {aigua}.',
                 groc: ['aigua'],
-                blau: nodes.aigua.de,
-                mira: 'dibuixTrams',
+                mira: 'dibuix',
             },
             {
-                titol: 'Què és el cànon de l’aigua?',
-                text: 'Un impost de la Generalitat per a les depuradores i els embassaments. També va per trams: aquí puja {canon}.',
-                groc: ['canon'],
-                blau: nodes.canon.de,
+                titol: 'I els impostos?',
+                text: 'El cànon també va per trams, i paga depuradores i embassaments. L’IVA és el {tipusIva} de tot, menys de la taxa de residus.',
+                groc: ['canonTotal', 'iva'],
+                blau: ['canonFix', 'importCanon1', 'importCanon2', 'baseIva'],
+                mira: 'detall',
             },
             {
-                titol: 'I el total, d’on surt?',
-                text: 'De sumar tots els imports, amb un IVA del {tipusIva}. La taxa de residus no en porta.',
-                groc: ['total'],
+                titol: 'Ja la saps llegir',
+                text: 'Quan te n’arribi una de debò, mira primer quants mesos cobreix i fins a quin tram has arribat. La resta són sumes.',
+                groc: ['total', 'mesos'],
                 blau: nodes.total.de,
-                mira: 'iva',
+                mira: 'net',
             },
         ],
 
         practica: [
             {
                 falta: 'consum',
-                pista: 'Resta les dues lectures del comptador.',
+                mira: 'lectures',
+                pista: 'Resta les dues lectures del comptador, al primer full.',
             },
             {
                 text: 'Quin és el preu més alt que has arribat a pagar per 1 m³ d’aigua? Toca’l.',
                 toca: ['preuAigua3'],
-                pista: 'No és el més car de la llista: mira fins a quin tram ha arribat el teu consum.',
+                pista: 'No és el més car de la llista de preus: mira al detall fins a quin tram has arribat.',
                 perque: 'Has arribat al tram 3: {preuAigua3}. Als trams 4 i 5 no hi ha caigut cap m³.',
             },
             {
@@ -404,7 +521,7 @@ Documents.aigua = (() => {
                     'Tots els m³, al preu del tram 3',
                     'Tots els m³, al preu del tram 1',
                 ],
-                pista: 'Mira quants m³ hi ha a cada fila de la taula.',
+                pista: 'Al detall, al segon full, mira quants m³ hi ha a cada tram.',
                 perque: 'Els primers {m3Aigua1} van a {preuAigua1}, i només els últims {m3Aigua3} van a {preuAigua3}.',
             },
             {
@@ -417,8 +534,14 @@ Documents.aigua = (() => {
             {
                 text: 'En aquesta factura no tot és aigua. Toca l’import que paga les escombraries.',
                 toca: ['residus'],
-                pista: 'És un dels imports de la part fixa.',
+                pista: 'És una taxa. Mira el resum de la factura.',
                 perque: 'És la taxa de residus, {residus}. Alguns municipis la cobren amb l’aigua.',
+            },
+            {
+                text: 'Ara sou cinc a casa i voleu que us allarguin els trams. A quin telèfon truqueu? Toca’l.',
+                toca: ['telGestions'],
+                pista: 'No s’ha espatllat res ni s’ha de llegir cap comptador: s’ha de canviar una dada del contracte.',
+                perque: 'És una gestió del contracte: han de saber quantes persones hi viviu. Ningú no ho fa per vosaltres.',
             },
             {
                 falta: 'iva',

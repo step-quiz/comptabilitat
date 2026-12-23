@@ -8,7 +8,8 @@ ARQUITECTURA: Cada color es declara una vegada, amb el valor clar i el fosc
      · la taula (de fusta: img/), el paper (el document) i la pissarra (el
        panell, on parla el professor);
      · groc: el nombre que mires; blau: d'on surt; verd: encert; rosa: error.
-     La factura de la foto té els colors de la seva impremta, que no canvien mai.
+     Els papers de la foto tenen els colors de la seva impremta, que no canvien
+     mai: cada empresa en té un, i els altres en són tons.
 DEPENDÈNCIES: vendor/fonts/archivo.woff2. Es carrega abans que cap altre CSS.
 ============================================================================
 */
@@ -52,18 +53,10 @@ DEPENDÈNCIES: vendor/fonts/archivo.woff2. Es carrega abans que cap altre CSS.
     --part-3: light-dark(#4a78d8, #6f8fe8);
     --barra: light-dark(#7fb3a2, #4f7d6e);
 
-    /* La impremta de la factura: la tinta, el granat de l'empresa i les notes de la A a la G */
+    /* La impremta dels papers: la tinta i les notes de la A a la G */
     --impres: #202024;
     --impres-suau: #55555c;
     --impres-ratlla: #c9c4c4;
-    --marca: #7d2436;
-    --marca-mitja: #b77a86;
-    --marca-clara: rgb(125 36 54 / 0.12); /* deixa veure el paper */
-    --tira-1: #7d2436;
-    --tira-2: #b05a69;
-    --tira-3: #d49aa4;
-    --tira-4: #6b6b73;
-    --tira-5: #b9b9c0;
     --nota-A: #0b8a45;
     --nota-B: #4ea62f;
     --nota-C: #b9c400;
@@ -71,6 +64,28 @@ DEPENDÈNCIES: vendor/fonts/archivo.woff2. Es carrega abans que cap altre CSS.
     --nota-E: #f0aa00;
     --nota-F: #e46a12;
     --nota-G: #d3221f;
+}
+/* El color de cada empresa i, a sota, els tons que en surten */
+.de-llum {
+    --marca: #7d2436;
+}
+.de-aigua {
+    --marca: #17628f;
+}
+.de-boira {
+    --marca: #4b5478;
+}
+.de-parc {
+    --marca: #2c6a3c;
+}
+.cara {
+    --marca-mitja: color-mix(in srgb, var(--marca) 58%, white);
+    --marca-clara: color-mix(in srgb, var(--marca) 12%, transparent); /* deixa veure el paper */
+    --tira-1: var(--marca);
+    --tira-2: color-mix(in srgb, var(--marca) 72%, white);
+    --tira-3: color-mix(in srgb, var(--marca) 42%, white);
+    --tira-4: #6b6b73;
+    --tira-5: #b9b9c0;
 }
 @media (prefers-color-scheme: dark) {
     :root:not([data-theme='light']) {

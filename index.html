@@ -7,13 +7,14 @@
     <meta name="description" content="Aprèn a llegir una factura o una oferta del banc: toca un nombre i veuràs d’on surt.">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="preload" href="img/taula.webp" as="image">
-    <link rel="stylesheet" href="css/tokens.css?v=c6d754f6">
-    <link rel="stylesheet" href="css/pagina.css?v=1771f22e">
+    <link rel="stylesheet" href="css/tokens.css?v=a79325b1">
+    <link rel="stylesheet" href="css/pagina.css?v=6de05f74">
     <link rel="stylesheet" href="css/nombres.css?v=90a7562a">
     <link rel="stylesheet" href="css/full.css?v=974e1367">
-    <link rel="stylesheet" href="css/foto.css?v=595b24ab">
-    <link rel="stylesheet" href="css/paper.css?v=3cf4fab7">
-    <link rel="stylesheet" href="css/panell.css?v=76c78048">
+    <link rel="stylesheet" href="css/foto.css?v=46da7924">
+    <link rel="stylesheet" href="css/paper.css?v=bb2e0c1c">
+    <link rel="stylesheet" href="css/empreses.css?v=5e637e7a">
+    <link rel="stylesheet" href="css/panell.css?v=ce03113f">
 </head>
 <body>
     <svg hidden>
@@ -21,6 +22,10 @@
         <symbol id="i-allunya" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M7.5 10.5h6"/></symbol>
         <symbol id="i-llum" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path class="ple" d="M12 3a9 9 0 0 1 0 18z"/></symbol>
         <symbol id="i-aigua" viewBox="0 0 24 24"><path d="M12 3c3.6 4.6 6.5 7.9 6.5 11.5a6.5 6.5 0 0 1-13 0C5.5 10.9 8.4 7.6 12 3z"/><path class="ple" d="M5.5 14.5a6.5 6.5 0 0 0 13 0z"/></symbol>
+        <symbol id="i-boira" viewBox="0 0 24 24"><path d="M4 6.5h9M16.5 6.5H20M3 12h4M10.5 12H21M5 17.5h8M16.5 17.5H19"/></symbol>
+        <symbol id="i-parc" viewBox="0 0 24 24"><circle cx="12" cy="9.5" r="6.5"/><path class="ple" d="M12 3a6.5 6.5 0 0 1 0 13z"/><path d="M12 16v5M7 21h10"/></symbol>
+        <symbol id="i-arbres" viewBox="0 0 88 60"><circle cx="17" cy="33" r="11"/><path class="ple" d="M17 22a11 11 0 0 1 0 22z"/><circle cx="45" cy="20" r="16"/><path class="ple" d="M45 4a16 16 0 0 1 0 32z"/><circle cx="73" cy="36" r="9"/><path class="ple" d="M73 27a9 9 0 0 1 0 18z"/><path d="M17 44v14M45 36v22M73 45v13M2 58.5h84"/></symbol>
+        <symbol id="i-moto" viewBox="0 0 64 44"><circle cx="13" cy="34" r="7"/><circle cx="52" cy="34" r="7"/><path d="M20 34h13c4 0 5-3 6-7l5-17M44 10l8 24M36 8h10"/><path class="ple" d="M5 28c0-6 4-10 10-10h14c3 0 4 3 4 6v4H20c-2-2-9-3-15 0z"/><path d="M12 14h18"/></symbol>
         <symbol id="i-banc" viewBox="0 0 24 24"><path class="ple" d="M3 9l9-6 9 6z"/><path d="M5.5 12v5M10 12v5M14 12v5M18.5 12v5M3 20.5h18"/></symbol>
     </svg>
 
@@ -32,24 +37,26 @@
 
     <script src="js/motor/format.js?v=264725b4"></script>
     <script src="js/motor/operacions.js?v=20bebbff"></script>
-    <script src="js/motor/model.js?v=7182bd63"></script>
-    <script src="js/motor/preguntes.js?v=ba5cc6bc"></script>
-    <script src="js/documents/documents.js?v=879f44ad"></script>
-    <script src="js/documents/llum.js?v=06ad55c9"></script>
-    <script src="js/documents/llum-paper.js?v=a44f4a06"></script>
-    <script src="js/documents/aigua.js?v=72704a17"></script>
-    <script src="js/documents/prestec.js?v=3406fa14"></script>
+    <script src="js/motor/model.js?v=d99601db"></script>
+    <script src="js/motor/preguntes.js?v=2bd2a9eb"></script>
+    <script src="js/documents/documents.js?v=b0d32ee9"></script>
+    <script src="js/documents/llum.js?v=6903ea5c"></script>
+    <script src="js/documents/llum-paper.js?v=c2bc7fd2"></script>
+    <script src="js/documents/aigua.js?v=9be421eb"></script>
+    <script src="js/documents/aigua-paper.js?v=aa16080e"></script>
+    <script src="js/documents/prestec.js?v=be23f790"></script>
+    <script src="js/documents/prestec-paper.js?v=7a59ff54"></script>
     <script src="js/ui/dom.js?v=bf791973"></script>
     <script src="js/ui/grafics.js?v=5f01258d"></script>
     <script src="js/ui/nombres.js?v=84a50c2d"></script>
     <script src="js/ui/full.js?v=29cb3270"></script>
-    <script src="js/ui/soroll.js?v=b08fa0b8"></script>
-    <script src="js/ui/foto.js?v=dabc8580"></script>
-    <script src="js/ui/paper.js?v=12fe6ec8"></script>
+    <script src="js/ui/soroll.js?v=11e2729b"></script>
+    <script src="js/ui/foto.js?v=e742ef95"></script>
+    <script src="js/ui/paper.js?v=c7b072f7"></script>
     <script src="js/ui/formula.js?v=9c2092e9"></script>
-    <script src="js/ui/mode-lectura.js?v=1912c9f2"></script>
-    <script src="js/ui/mode-practica.js?v=7eb3c68e"></script>
+    <script src="js/ui/mode-lectura.js?v=184c0ab2"></script>
+    <script src="js/ui/mode-practica.js?v=d7c87d52"></script>
     <script src="js/ui/mode-prova.js?v=42adb329"></script>
-    <script src="js/ui/app.js?v=81e2ee75"></script>
+    <script src="js/ui/app.js?v=6bf03d4d"></script>
 </body>
 </html>

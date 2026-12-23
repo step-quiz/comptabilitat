@@ -6,31 +6,18 @@
  *      debò. Els blocs i l'ordre segueixen el model oficial del Ministeri i les
  *      factures de mostra d'Endesa, Repsol i Naturgy; el disseny, l'empresa, els
  *      codis i els textos són fets per a aquest web.
- *        cares → franges → columnes → zones: { id, titol, nom?, que, soroll?, cos }
- *        `que`: què diu la fitxa de la zona quan es toca
- *        `soroll`: no cal per entendre el preu
- *        `cos`: textos i blocs (js/ui/paper.js). {id} és un nombre del document;
- *               {id:6}, el mateix amb sis decimals.
+ *      L'estructura d'aquestes dades és a js/ui/paper.js.
  * DEPENDÈNCIES: js/documents/llum.js
  * ============================================================================
  */
 'use strict';
 
-Documents.llum.paper = (() => {
-    const FACTURA = 'LO26-1130-004718';
+Documents.llum.paper = () => {
+    const { files, text, linia, adreca, peu } = Impres;
     const { barres, mitjana } = Documents.llum.full.find(({ tipus }) => tipus === 'barres');
-    const files = (...llista) => ({ tipus: 'files', files: llista });
-    const text = (classe, contingut) => ({ tipus: 'text', classe, text: contingut });
     const marca = { tipus: 'marca', logo: 'llum', nom: 'Llums i Ombres' };
-    const mostra = text(
-        'mostra',
-        'Factura de mostra, feta per aprendre. L’empresa, els preus, els codis i les persones són inventats.'
-    );
-
-    // Les línies del detall: tot el que es multiplica i, al final, l'import
-    const potencia = (nom, clau) => [`${nom} {kw${clau}} × {dies} × {preuKw${clau}:6}`, `{potencia${clau}}`];
-    const energia = clau => [`${clau} {kwh${clau}} × {preu${clau}:6}`, `{energia${clau}}`];
-    const perDia = (nom, preu, id) => [`${nom} {dies} × {${preu}:6}`, `{${id}}`];
+    const potencia = clau => linia(clau, [`kw${clau}`, 'dies', `preuKw${clau}:6`], `potencia${clau}`);
+    const energia = clau => linia(clau, [`kwh${clau}`, `preu${clau}:6`], `energia${clau}`);
 
     const cara1 = [
         [
@@ -52,19 +39,7 @@ Documents.llum.paper = (() => {
                         ),
                     ],
                 },
-                {
-                    id: 'adreca',
-                    nom: 'A qui va la factura',
-                    que: 'El nom i l’adreça de qui va signar el contracte. Els números i les ratlles de dalt són per a la impremta i per a Correus.',
-                    soroll: true,
-                    cos: [
-                        text('petita', '004718 / 0213 / C5 / 02'),
-                        { tipus: 'codi', xifres: '0047180213050260' },
-                        text('postal', 'NOM COGNOM COGNOM'),
-                        text('postal', 'C. DE LA MOSTRA, 12, 3R 2A'),
-                        text('postal', '00000 VILAEXEMPLE'),
-                    ],
-                },
+                adreca('004718 / 0213 / C5 / 02', '0047180213050260'),
             ],
             [
                 {
@@ -74,7 +49,7 @@ Documents.llum.paper = (() => {
                     cos: [
                         files(['Import de la factura', '{total}', 'gros']),
                         files(
-                            ['Núm. de factura', FACTURA],
+                            ['Núm. de factura', '{numFactura}'],
                             ['Data d’emissió', '3 de desembre de 2026'],
                             ['Període de facturació', 'de l’1/11/2026 al 30/11/2026'],
                             ['Dies facturats', '{dies}'],
@@ -112,7 +87,7 @@ Documents.llum.paper = (() => {
                         files(
                             ['Forma de pagament', 'Domiciliació bancària'],
                             ['Entitat', 'Banc de Boira'],
-                            ['IBAN', 'ES00 0000 0000 00** **** 0000'],
+                            ['IBAN', '{iban}'],
                             ['Mandat SEPA', 'LO-000000000000-0'],
                             ['Data de càrrec', '11/12/2026']
                         ),
@@ -185,9 +160,9 @@ Documents.llum.paper = (() => {
                     soroll: true,
                     cos: [
                         files(
-                            ['Consultes i contractes (24 h)', '000 000 000'],
-                            ['Reclamacions', '000 000 001'],
-                            ['Avaries i urgències', '000 000 002'],
+                            ['Consultes i contractes (24 h)', '{telConsultes}'],
+                            ['Reclamacions', '{telReclamacions}'],
+                            ['Avaries i urgències', '{telAvaries}'],
                             ['Web', 'llumsiombres.example']
                         ),
                     ],
@@ -207,17 +182,7 @@ Documents.llum.paper = (() => {
                 },
             ],
         ],
-        [
-            [
-                {
-                    id: 'peu1',
-                    nom: 'Lletra petita',
-                    que: 'Aquí hi ha l’avís que la factura és de mostra.',
-                    soroll: true,
-                    cos: [mostra, text('petita', `Factura ${FACTURA} · Full 1 de 2`)],
-                },
-            ],
-        ],
+        [[peu('peu1', 'Full 1 de 2')]],
     ];
 
     const cara2 = [
@@ -228,7 +193,7 @@ Documents.llum.paper = (() => {
                     nom: 'La capçalera del segon full',
                     que: 'Cada full repeteix l’empresa i el número de factura, per si es barregen amb els d’una altra.',
                     soroll: true,
-                    cos: [marca, text('petita', `Factura ${FACTURA} · Contracte 0000 0000 0000 · Full 2 de 2`)],
+                    cos: [marca, text('petita', 'Factura {numFactura} · Full 2 de 2')],
                 },
             ],
         ],
@@ -245,9 +210,9 @@ Documents.llum.paper = (() => {
                             ['NIF', '***0000**'],
                             ['Tarifa', 'Clarobscur, 3 períodes'],
                             ['Tipus de contracte', 'Mercat lliure'],
-                            ['Referència del contracte', '0000 0000 0000'],
+                            ['Referència del contracte', '{refContracte}'],
                             ['Final (renovació anual)', '14/03/2027'],
-                            ['Permanència', 'No']
+                            ['Permanència', '{permanencia}']
                         ),
                     ],
                 },
@@ -261,12 +226,12 @@ Documents.llum.paper = (() => {
                     cos: [
                         files(
                             ['Adreça', 'C. de la Mostra, 12, 3r 2a'],
-                            ['CUPS', 'ES00 0000 0000 0000 0000 AA 0F'],
+                            ['CUPS', '{cups}'],
                             ['Potència punta · vall', '{kwPunta} · {kwVall}'],
                             ['Peatge · segment de càrrecs', '2.0TD · 1'],
                             ['Distribuïdora', 'Xarxes de l’Exemple, SA'],
                             ['Contracte d’accés', '000000000000'],
-                            ['Núm. de comptador', '00 000 000 000']
+                            ['Núm. de comptador', '{numComptador}']
                         ),
                     ],
                 },
@@ -281,15 +246,15 @@ Documents.llum.paper = (() => {
                     cos: [
                         files(
                             ['Potència contractada', '{potencia}', 'cap'],
-                            potencia('Punta', 'Punta'),
-                            potencia('Vall', 'Vall'),
+                            potencia('Punta'),
+                            potencia('Vall'),
                             ['Energia consumida {kwhTotal}', '{energia}', 'cap'],
                             energia('Punta'),
                             energia('Pla'),
                             energia('Vall'),
                             ['Altres conceptes', '{altres}', 'cap'],
-                            perDia('Finançament del bo social', 'preuBoSocial', 'boSocial'),
-                            perDia('Lloguer del comptador', 'preuComptador', 'comptador'),
+                            linia('Finançament del bo social', ['dies', 'preuBoSocial:6'], 'boSocial'),
+                            linia('Lloguer del comptador', ['dies', 'preuComptador:6'], 'comptador'),
                             ['Impostos', '{impostos}', 'cap'],
                             ['Impost elèctric {tipusImpost:6} de {baseImpost}', '{impost}'],
                             ['IVA {tipusIva} de {baseIva}', '{iva}'],
@@ -433,22 +398,15 @@ Documents.llum.paper = (() => {
                 },
             ],
         ],
-        [
-            [
-                {
-                    id: 'peu2',
-                    nom: 'Lletra petita',
-                    que: 'Aquí hi ha l’avís que la factura és de mostra.',
-                    soroll: true,
-                    cos: [mostra],
-                },
-            ],
-        ],
+        [[peu('peu2')]],
     ];
 
     return {
         descripcio:
             'Fotografia d’una factura de la llum damunt d’una taula: dos fulls plens de nombres, taules, codis i lletra petita.',
-        cares: [cara1, cara2],
+        cares: [
+            { nom: 'Full 1', marca: 'llum', franges: cara1 },
+            { nom: 'Full 2', marca: 'llum', franges: cara2 },
+        ],
     };
-})();
+};

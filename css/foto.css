@@ -23,6 +23,9 @@ DEPENDÈNCIES: css/tokens.css, img/taula.webp
 .foto[role='img'] {
     cursor: pointer;
 }
+.foto.amb-bessona {
+    padding-bottom: 44px; /* el botó per anar a l'altre full */
+}
 .foto.de-prop {
     cursor: grab;
     touch-action: pinch-zoom;
@@ -56,10 +59,9 @@ DEPENDÈNCIES: css/tokens.css, img/taula.webp
     top: 130.4px;
     rotate: 1.5deg;
 }
-/* Els botons de la foto, a la cantonada: de prop, un; de lluny, l'altre */
+/* Els botons de la foto: a dalt, allunyar-se; a baix, anar a l'altre full, si no es veu */
 .boto-foto {
     position: absolute;
-    top: 0;
     right: 0;
     display: none;
     align-items: center;
@@ -67,13 +69,35 @@ DEPENDÈNCIES: css/tokens.css, img/taula.webp
     min-height: 44px;
     padding: 0 14px 0 12px;
     border: 0;
+    font-weight: 600;
+}
+.allunya {
+    top: 0;
     border-radius: 0 0 0 10px;
     background: var(--pissarra);
     color: var(--guix);
-    font-weight: 600;
+}
+.passa-full {
+    bottom: 0;
+    padding-left: 18px;
+    border-radius: 10px 0 0;
+    background: var(--paper);
+    box-shadow: var(--ombra);
+    color: var(--impres);
+}
+.passa-full:not(.cap-enrere)::after,
+.passa-full.cap-enrere::before {
+    content: '›';
+    font-size: 24px;
+    line-height: 1;
+    translate: 0 -2px;
+}
+.passa-full.cap-enrere::before {
+    content: '‹';
 }
 .de-prop .allunya,
-.foto:not(.de-prop, .hi-caben-tots) .passa-full {
+.foto:not(.de-prop, .hi-caben-tots) .passa-full,
+.foto.amb-bessona:not(.hi-caben-tots) .passa-full {
     display: flex;
 }
 .boto-foto:focus-visible {
@@ -82,7 +106,7 @@ DEPENDÈNCIES: css/tokens.css, img/taula.webp
 
 /* ── En paper: la factura sola, per repartir-la a classe ───────────────── */
 @media print {
-    .foto,
+    .taula .foto,
     .escena {
         position: static;
         width: auto;
@@ -96,7 +120,7 @@ DEPENDÈNCIES: css/tokens.css, img/taula.webp
     }
     .foto > :not(.escena),
     .escena > img {
-        display: none;
+        display: none !important;
     }
     .escena .cara {
         position: relative;

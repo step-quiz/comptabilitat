@@ -2,9 +2,10 @@
 ============================================================================
 PROJECTE: factures (Step Quiz, vanilla JS)
 FITXER: css/paper.css
-ROL: La impremta de la factura de la foto. Lletra petita i estreta, com a les de
-     debò, però amb totes les zones de mig full d'ample: així, de prop, es llegeix
-     bé en un mòbil. Les línies fan 24 píxels perquè el dit hi encerti.
+ROL: La impremta dels papers de la foto: el que tenen en comú. Lletra petita i
+     estreta, com als de debò, però amb totes les zones de mig full d'ample: així,
+     de prop, es llegeix bé en un mòbil. Les línies fan 24 píxels perquè el dit hi
+     encerti. El que és propi de cada empresa és a css/empreses.css.
 DEPENDÈNCIES: css/tokens.css, css/pagina.css, css/nombres.css, css/full.css (gràfics)
 ============================================================================
 */
@@ -199,40 +200,17 @@ DEPENDÈNCIES: css/tokens.css, css/pagina.css, css/nombres.css, css/full.css (gr
 .zona-cap2 .marca {
     font-size: 16px;
 }
-.zona-anunci {
-    padding: 22px 210px 20px 22px;
-    background: var(--marca)
-        radial-gradient(
-            circle at calc(100% - 105px) 50%,
-            var(--groc) 0 34px,
-            var(--marca-mitja) 35px 48px,
-            transparent 49px
-        );
-    color: var(--paper);
-}
-.zona-anunci .petita {
-    color: inherit;
-}
 .crit {
     font-size: 25px;
     font-weight: 700;
     font-stretch: 90%;
     line-height: 1.15;
 }
-.zona-comparador .qr {
-    float: left;
-    width: 74px;
-    height: 74px;
-    margin: 3px 12px 0 0;
-}
-.zona-comparador p {
-    margin-top: 5px;
-}
 .mostra {
     font-weight: 700;
     text-align: center;
 }
-.zona:is(.zona-peu1, .zona-peu2) .petita {
+.mostra + .petita {
     text-align: center;
 }
 .zona table {
@@ -272,6 +250,28 @@ DEPENDÈNCIES: css/tokens.css, css/pagina.css, css/nombres.css, css/full.css (gr
 }
 .cara .barres svg {
     display: block;
+}
+.cara .esglaons {
+    margin: 8px 0 2px;
+}
+.cara .esglaons svg {
+    display: block;
+}
+.cara .esglao {
+    fill: var(--marca-clara);
+    stroke: var(--marca-mitja);
+    stroke-width: 0.75;
+}
+.cara .esglao.pagat {
+    fill: var(--marca);
+}
+.cara .esglaons text {
+    font-size: 10px;
+}
+.cara .clau {
+    margin: 0;
+    font-size: 9.5px;
+    color: var(--impres-suau);
 }
 .quadricula line {
     stroke: var(--impres-ratlla);

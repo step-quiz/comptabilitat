@@ -169,6 +169,12 @@ h1.torna {
     .foto {
         height: calc(100dvh - var(--alt-panell) + 10px); /* arriba sota les cantonades de les pestanyes */
     }
+    .foto.amb-bessona {
+        padding-bottom: 54px;
+    }
+    .foto .passa-full {
+        bottom: 10px;
+    }
     .amb-foto .torna {
         position: absolute;
     }
@@ -212,7 +218,8 @@ h1.torna {
     :root {
         color-scheme: light;
     }
-    body {
+    body:has(.panell) {
+        padding: 0; /* el lloc del panell: sense això sortiria una pàgina en blanc */
         background: none;
     }
     .panell,

@@ -10,7 +10,7 @@
  *     { escriu: m => …, unitat: '€' }  escriure un nombre que no és al full
  *     { tria: ['bona', 'dolenta', …] } triar; la primera opció és la bona
  *   Totes porten `pista` (surt mentre queda un intent; no diu la resposta) i
- *   `perque` (l'explicació del final).
+ *   `perque` (l'explicació del final). Amb `mira`, el paper s'obre per aquell lloc.
  * DEPENDÈNCIES: js/motor/format.js
  * ============================================================================
  */
