@@ -34,9 +34,12 @@ const Dom = (() => {
     const boto = (text, onclick, classe) =>
         el('button', { type: 'button', class: classe ? 'boto ' + classe : 'boto', onclick }, text);
 
-    /** «Has de pagar {total}» → ['Has de pagar ', <b>62,15 €</b>]; valorDe('total') dona el text del nombre. */
-    const ambValors = (plantilla, valorDe) =>
-        plantilla.split(/\{(\w+)\}/).map((tros, i) => (i % 2 ? el('b', {}, valorDe(tros)) : tros));
+    /** «Has de pagar {total}.» → ['Has de pagar ', fes('total'), '.'] */
+    const omplePlantilla = (plantilla, fes) =>
+        plantilla.split(/\{([\w:]+)\}/).map((tros, i) => (i % 2 ? fes(tros) : tros));
+
+    /** El mateix, amb el valor de cada nombre en negreta; valorDe('total') en dona el text. */
+    const ambValors = (plantilla, valorDe) => omplePlantilla(plantilla, id => el('b', {}, valorDe(id)));
 
     /** Una fila de punts: per on va l'alumne. `estats` és la classe de cada un. */
     function progres(nom) {
@@ -50,5 +53,5 @@ const Dom = (() => {
         return { node, pinta };
     }
 
-    return { el, svg, icona, boto, ambValors, progres };
+    return { el, svg, icona, boto, omplePlantilla, ambValors, progres };
 })();

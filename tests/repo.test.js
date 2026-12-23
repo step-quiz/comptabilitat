@@ -17,6 +17,7 @@ const { ARREL, llegeix, scripts } = require('./carrega');
 const llista = carpeta =>
     fs
         .readdirSync(path.join(ARREL, carpeta), { withFileTypes: true })
+        .filter(f => f.name !== '__pycache__')
         .flatMap(f => (f.isDirectory() ? llista(`${carpeta}/${f.name}`) : `${carpeta}/${f.name}`));
 const senseComentaris = s => s.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:'"])\/\/[^\n]*/g, '$1');
 const cap = (nom, dolents) => ok(nom, !dolents.length, dolents.join(', '));
@@ -34,6 +35,13 @@ cap(
 cap(
     'hi són tots els JS i CSS',
     [...js, ...css].filter(f => !citats.includes(f))
+);
+cap(
+    'totes les imatges que demanen el CSS i el JS existeixen',
+    [
+        ...css.flatMap(f => [...llegeix(f).matchAll(/url\('\.\.\/([^']+)'\)/g)].map(m => m[1])),
+        ...js.flatMap(f => [...senseComentaris(llegeix(f)).matchAll(/'(img\/[^']+)'/g)].map(m => m[1])),
+    ].filter(f => !fs.existsSync(path.join(ARREL, f)))
 );
 ok('cap script ni estil a dins, ni cap atribut style', !/<style|<script(?![^>]*\bsrc=)|\sstyle="/.test(html));
 ok('scripts clàssics: els mòduls no s’obren amb doble clic', !/type="module"/.test(html));
@@ -65,6 +73,26 @@ cap(
     'els colors només són a css/tokens.css',
     css.filter(f => f !== 'css/tokens.css' && /#[0-9a-f]{3,8}\b|rgb\(/i.test(senseComentaris(llegeix(f))))
 );
+
+suite('La foto');
+{
+    // La tinta (css/foto.css, en píxels) ha de caure damunt dels fulls de la imatge (geometria.py, en mm)
+    const PX = 96 / 25.4;
+    const fulls = [...llegeix('tools/foto/geometria.py').matchAll(/dict\(x=(\d+), y=(\d+), gir=([-\d.]+)/g)];
+    const cares = [
+        ...llegeix('css/foto.css').matchAll(/left: ([\d.]+)px;\s+top: ([\d.]+)px;[^}]*?rotate: ([-\d.]+)deg/g),
+    ];
+    fulls.forEach(([, x, y, gir], i) => {
+        const [esquerra, dalt] = [x * PX - (210 * PX) / 2, y * PX - (297 * PX) / 2];
+        const [, l, t, r] = cares[i].map(Number);
+        ok(
+            `full ${i + 1}: la tinta és al lloc del paper`,
+            Math.abs(l - esquerra) < 0.5 && Math.abs(t - dalt) < 0.5 && r === Number(gir)
+        );
+    });
+}
+
+suite('Les capçaleres');
 ok("_headers: la CSP diu connect-src 'none'", /connect-src 'none'/.test(llegeix('_headers')));
 
 finish('REPOSITORI');

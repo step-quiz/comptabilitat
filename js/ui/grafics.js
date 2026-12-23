@@ -21,10 +21,15 @@ const Grafics = (() => {
     const ALT_PARTS = 26;
     const AIRE = 1.08; // l'escala arriba una mica més amunt que la barra més alta
 
-    /** `nombre(id, escriu, classe)` fa el botó d'un nombre (js/ui/full.js): aquí, una barra. */
-    function barres({ barres: llista, mitjana }, nombre) {
+    /**
+     * `nombre(id, escriu, classe)` fa el botó d'un nombre (js/ui/nombres.js): aquí, una barra.
+     * Amb `eix`, hi ha una ratlla i un número cada tantes unitats.
+     */
+    function barres({ barres: llista, mitjana, eix }, nombre) {
         let y = () => 0; // valor → píxels des de dalt; la fixa pinta(), abans que s'escriguin les barres
         const linia = svg('line', { x1: 0, x2: '100%' });
+        const sobre = (classe, ...fills) => svg('svg', { class: classe, width: '100%', height: ALT_BARRES }, ...fills);
+        const quadricula = sobre('quadricula');
 
         const barra = ({ id, etiqueta }) => {
             const rect = svg('rect', { x: '14%', width: '72%', rx: 2 });
@@ -42,16 +47,18 @@ const Grafics = (() => {
         };
 
         return {
-            node: el(
-                'div',
-                { class: 'barres' },
-                llista.map(barra),
-                svg('svg', { class: 'mitjana', width: '100%', height: ALT_BARRES }, linia)
-            ),
+            node: el('div', { class: 'barres' }, quadricula, llista.map(barra), sobre('mitjana', linia)),
             pinta(model) {
                 const sostre = AIRE * Math.max(1, ...llista.map(({ id }) => model.valor(id)));
                 y = valor => ALT_BARRES * (1 - valor / sostre);
                 for (const extrem of ['y1', 'y2']) linia.setAttribute(extrem, y(model.valor(mitjana)));
+                const marques = eix ? Array.from({ length: Math.ceil(sostre / eix) }, (_, i) => i * eix) : [];
+                quadricula.replaceChildren(
+                    ...marques.flatMap(valor => [
+                        svg('line', { x1: 0, x2: '100%', y1: y(valor), y2: y(valor) }),
+                        svg('text', { y: y(valor) - 2 }, String(valor)),
+                    ])
+                );
             },
         };
     }

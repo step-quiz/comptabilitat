@@ -270,7 +270,7 @@ Documents.aigua = (() => {
 
     return {
         nom: 'Factura de l’aigua',
-        portada: { pregunta: 'Per què 1 m³ no costa sempre igual?', groc: ['total'] },
+        portada: { pregunta: 'Per què 1 m³ no costa sempre igual?' },
         capcalera: {
             logo: 'aigua',
             emissor: 'Aigües Tranquil·les',

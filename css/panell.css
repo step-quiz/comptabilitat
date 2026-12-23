@@ -10,14 +10,19 @@ DEPENDÈNCIES: css/tokens.css, css/pagina.css (--retolador)
 */
 .panell {
     --marge: max(18px, 50% - 14rem); /* en una tauleta, el text no s'allarga de banda a banda */
+    container-type: inline-size;
     display: grid;
-    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-rows: minmax(0, 1fr) auto;
     color: var(--guix);
+}
+.panell:has(nav) {
+    grid-template-rows: auto minmax(0, 1fr) auto;
 }
 .panell nav {
     display: flex;
     gap: 4px;
-    background: var(--taula);
+    /* Per les cantonades de les pestanyes es veu la taula; més avall, ja és pissarra */
+    background: linear-gradient(transparent 10px, var(--pissarra) 10px);
 }
 .panell nav a {
     flex: 1;
@@ -47,12 +52,16 @@ DEPENDÈNCIES: css/tokens.css, css/pagina.css (--retolador)
 .cos h2 {
     font-size: 22px;
 }
-@media (min-width: 800px) {
+@media (min-width: 640px) and (min-aspect-ratio: 6/5) {
+    .panell {
+        --marge: clamp(20px, 2vw, 40px);
+    }
     .cos {
-        font-size: 18px;
+        padding-top: 24px;
+        font-size: clamp(18px, 1.45vw, 23px);
     }
     .cos h2 {
-        font-size: 25px;
+        font-size: clamp(25px, 2.2vw, 36px);
     }
 }
 .cos h3 {
@@ -71,7 +80,7 @@ DEPENDÈNCIES: css/tokens.css, css/pagina.css (--retolador)
 .accions {
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 10px;
     min-height: 68px;
     padding: 8px var(--marge) calc(14px + env(safe-area-inset-bottom, 0px));
     background: var(--pissarra);
@@ -84,7 +93,9 @@ DEPENDÈNCIES: css/tokens.css, css/pagina.css (--retolador)
     border: 1.5px solid currentColor;
     border-radius: 8px;
     background: none;
+    color: inherit;
     font-weight: 600;
+    text-decoration: none;
 }
 .boto:disabled {
     opacity: 0.45;
@@ -139,10 +150,47 @@ button.tros:focus-visible {
     text-align: left;
 }
 
+/* ── La portada ────────────────────────────────────────────────────────── */
+.obertura {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding-bottom: 16px;
+}
+.obertura h2 {
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+}
+.obertura .destins .boto {
+    font-size: 15px;
+    line-height: 1.8;
+}
+.obertura .principal {
+    margin: 16px 0 4px;
+    padding: 10px 24px;
+    font-size: 1.1em;
+}
+@media (min-width: 640px) and (min-aspect-ratio: 6/5) {
+    .obertura {
+        padding-block: clamp(28px, 9vh, 96px) 24px;
+    }
+    .obertura h2 {
+        font-size: clamp(32px, 3.5vw, 56px);
+    }
+    .obertura .principal {
+        margin-top: 28px;
+    }
+    /* Els altres papers, al peu */
+    .obertura h3 {
+        margin-top: auto;
+        padding-top: 24px;
+    }
+}
+
 /* ── Progrés: un punt per pas o per pregunta ───────────────────────────── */
 .progres {
     display: flex;
-    gap: clamp(3px, 1.4vw, 6px);
+    gap: clamp(3px, 4.5cqi - 14px, 6px); /* nou punts hi han de cabre en un mòbil de 360 px */
 }
 .progres i {
     flex: none;

@@ -2,9 +2,9 @@
 ============================================================================
 PROJECTE: factures (Step Quiz, vanilla JS)
 FITXER: css/full.css
-ROL: El paper: la capçalera, les taules, els gràfics i el retolador que passa
-     per sobre dels nombres. La lletra és més estreta, com la dels documents.
-DEPENDÈNCIES: css/tokens.css, css/pagina.css (--retolador)
+ROL: El full net: la capçalera, les taules i els gràfics. La lletra és més
+     estreta, com la dels documents. Els gràfics també surten a la factura.
+DEPENDÈNCIES: css/tokens.css, css/pagina.css, css/nombres.css
 ============================================================================
 */
 .full {
@@ -102,50 +102,23 @@ DEPENDÈNCIES: css/tokens.css, css/pagina.css (--retolador)
 }
 
 /* ── Els nombres ───────────────────────────────────────────────────────── */
-.nombre {
+.full .nombre {
     display: block;
     width: 100%;
     min-height: 40px;
-    padding: 0;
-    border: 0;
-    border-radius: 4px;
-    background: none;
     text-align: right;
-    white-space: nowrap;
-    font-variant-numeric: tabular-nums;
 }
-.nombre:disabled {
-    cursor: default;
-    color: inherit;
+.full .nombre span {
+    padding-left: 8px;
 }
-/* El traç: surt d'esquerra a dreta, com el d'un retolador de debò */
-.nombre span {
-    padding: 3px 0 3px 8px;
-    border-radius: 6px 2px 5px 3px / 3px 6px 2px 5px;
-    background: linear-gradient(var(--retolador, transparent) 0 0) no-repeat 0 / 0 100%;
-    transition: background-size 0.25s ease-out;
-}
-.nombre[data-marca] span {
+.full .nombre[data-marca] span {
     padding-right: 5px;
     margin-right: -5px;
-    background-size: 100% 100%;
-    color: var(--sobre-retolador);
-}
-.amagat span {
-    display: inline-block;
-    min-width: 3em;
-    text-align: center;
 }
 /* Quan hi ha marques, la resta del paper baixa de to (i encara es llegeix bé) */
 .amb-marques {
     color: var(--tinta-suau);
 }
-@media (prefers-reduced-motion: reduce) {
-    .nombre span {
-        transition: none;
-    }
-}
-
 /* ── Gràfics ───────────────────────────────────────────────────────────── */
 .full svg {
     display: block;
@@ -158,6 +131,7 @@ DEPENDÈNCIES: css/tokens.css, css/pagina.css (--retolador)
     margin: 10px 0 6px;
 }
 .barra {
+    position: relative; /* per davant de la quadrícula */
     font-size: 14px;
     text-align: center;
     padding-bottom: 5px;
@@ -175,6 +149,7 @@ DEPENDÈNCIES: css/tokens.css, css/pagina.css (--retolador)
     background: var(--retolador);
     color: var(--sobre-retolador);
 }
+.quadricula,
 .mitjana {
     position: absolute;
     inset: 0 0 auto;

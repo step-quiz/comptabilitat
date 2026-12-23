@@ -2,13 +2,14 @@
  * ============================================================================
  * PROJECTE: factures (Step Quiz, vanilla JS)
  * FITXER: js/ui/full.js
- * ROL: El full: el paper de la factura o de les ofertes. Dibuixa els blocs del
- *      document i cada nombre és un botó. No sap res dels modes; només:
+ * ROL: El full: la còpia neta de la factura o de les ofertes. Dibuixa els blocs
+ *      del document. No sap res dels modes; només:
  *        pinta(model)                    posa al dia els nombres i els gràfics
  *        marca({ groc, blau, … }, mira)  hi passa el retolador i va fins a `mira`
  *        amaga(id)                       esborra un nombre (hi queda un «?»)
  *        activa(si)                      si els nombres es poden tocar
- * DEPENDÈNCIES: js/ui/dom.js, js/ui/grafics.js
+ *        ajuda                           què s'hi pot fer, en una frase
+ * DEPENDÈNCIES: js/ui/dom.js, js/ui/nombres.js, js/ui/grafics.js
  * ============================================================================
  */
 'use strict';
@@ -17,35 +18,17 @@ const Full = (() => {
     const { el, icona } = Dom;
     const DIU_UNITAT = /[€%]|kWh|m³/;
 
-    function crea(doc, modelInicial, quanToca = () => {}) {
-        let model = modelInicial;
-        let amagat = null;
-        const botons = []; // { id, boto, escriu }: un mateix nombre pot sortir més d'un cop al full
+    function crea(doc, model, quanToca) {
+        const nombres = Nombres.crea(model, quanToca);
         const grafics = [];
         const blocs = {}; // les seccions que tenen `id`
 
-        /** El botó d'un nombre. `escriu(model)` el posa al dia. */
-        function nombre(id, escriu, classe = '') {
-            const boto = el('button', { type: 'button', class: `nombre ${classe}`, onclick: () => quanToca(id) });
-            botons.push({ id, boto, escriu });
-            return boto;
-        }
-
-        /** Un nombre escrit. Si la columna ja diu la unitat (kWh, €), hi va el nombre sol. */
-        function cella(id, ambUnitat) {
-            const text = el('span');
-            const boto = nombre(
-                id,
-                m => (text.textContent = id === amagat ? '?' : ambUnitat ? m.text(id) : m.numero(id))
-            );
-            boto.append(text);
-            return boto;
-        }
-
         // ── Blocs ──────────────────────────────────────────────────────────
         function taula({ columnes, files }) {
+            // Si la columna ja diu la unitat (kWh, €), hi va el nombre sol
             const ambUnitat = !columnes?.some(columna => DIU_UNITAT.test(columna));
-            const quantes = Math.max(...files.map(({ nombres }) => nombres.length));
+            const cella = id => nombres.escrit(id, m => (ambUnitat ? m.text(id) : m.numero(id)));
+            const quantes = Math.max(...files.map(fila => fila.nombres.length));
             const capcalera = () =>
                 el(
                     'thead',
@@ -57,12 +40,12 @@ const Full = (() => {
                         columnes.map(nom => el('th', { scope: 'col' }, nom))
                     )
                 );
-            const fila = ({ nom, nombres, destaca, suma }) =>
+            const fila = ({ nom, nombres: ids, destaca, suma }) =>
                 el(
                     'tr',
                     { class: destaca ? 'destaca' : suma && 'suma' },
                     el('th', { scope: 'row' }, nom),
-                    nombres.map(id => el('td', {}, id && cella(id, ambUnitat)))
+                    ids.map(id => el('td', {}, id && cella(id)))
                 );
             return el(
                 'table',
@@ -80,7 +63,7 @@ const Full = (() => {
 
         const BLOCS = {
             taula,
-            barres: bloc => ambGrafic(Grafics.barres(bloc, nombre), bloc),
+            barres: bloc => ambGrafic(Grafics.barres(bloc, nombres.boto), bloc),
             esglaons: bloc => ambGrafic(Grafics.esglaons(bloc), bloc),
             parts: bloc => ambGrafic(Grafics.parts(bloc), bloc),
         };
@@ -112,25 +95,12 @@ const Full = (() => {
 
         // ── El que en fan els modes ────────────────────────────────────────
         function pinta(nou = model) {
-            model = nou;
-            grafics.forEach(grafic => grafic.pinta(model)); // primer els gràfics: fixen l'escala de les barres
-            for (const { id, boto, escriu } of botons) {
-                escriu(model);
-                boto.classList.toggle('amagat', id === amagat);
-                boto.setAttribute(
-                    'aria-label',
-                    `${model.nodes[id].nom}: ${id === amagat ? 'esborrat' : model.text(id)}`
-                );
-            }
+            grafics.forEach(grafic => grafic.pinta(nou)); // primer els gràfics: fixen l'escala de les barres
+            nombres.pinta(nou);
         }
 
         function marca(retoladors = {}, mira) {
-            const colorDe = id => Object.keys(retoladors).find(color => retoladors[color].includes(id));
-            for (const { id, boto } of botons) {
-                const color = colorDe(id);
-                if (color) boto.dataset.marca = color;
-                else delete boto.dataset.marca;
-            }
+            nombres.marca(retoladors);
             node.classList.toggle('amb-marques', Object.keys(retoladors).length > 0);
             if (mira) vesA(mira);
         }
@@ -139,18 +109,18 @@ const Full = (() => {
         function vesA(on) {
             const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
             if (on in blocs) blocs[on].scrollIntoView({ block: 'start', behavior });
-            else botons.find(({ id }) => id === on)?.boto.scrollIntoView({ block: 'center', behavior });
+            else nombres.botonsDe(on)[0]?.scrollIntoView({ block: 'center', behavior });
         }
-
-        function amaga(id) {
-            amagat = id;
-            pinta();
-        }
-
-        const activa = si => botons.forEach(({ boto }) => (boto.disabled = !si));
 
         pinta();
-        return { node, pinta, marca, amaga, activa };
+        return {
+            node,
+            pinta,
+            marca,
+            amaga: nombres.amaga,
+            activa: nombres.activa,
+            ajuda: 'Toca qualsevol nombre del full i veuràs d’on surt.',
+        };
     }
 
     return { crea };

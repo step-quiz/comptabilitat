@@ -7,7 +7,7 @@
  *        nom, portada, capcalera   com es presenta
  *        nodes     els nombres: { nom, que, unitat, valor + font | op + de }
  *        full      els blocs del paper: taules, barres, esglaons i parts
- *        lectura   els passos de «Llegeix»
+ *        lectura   els passos de «Investiga»
  *        practica  les preguntes (tipus: js/motor/preguntes.js)
  *        prova     els mandos i els reptes de «I si…?»
  *      Als textos, {id} és el valor d'un node i {resposta}, el de la pregunta. `mira` diu

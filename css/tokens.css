@@ -5,9 +5,10 @@ FITXER: css/tokens.css
 ROL: La lletra i els colors. Cap altre fitxer no escriu cap color a mà.
 ARQUITECTURA: Cada color es declara una vegada, amb el valor clar i el fosc
      (light-dark). Hi ha tres materials i quatre retoladors:
-     · la taula (el verd d'un pupitre), el paper (el document) i la pissarra
-       (el panell, on parla el professor);
+     · la taula (de fusta: img/), el paper (el document) i la pissarra (el
+       panell, on parla el professor);
      · groc: el nombre que mires; blau: d'on surt; verd: encert; rosa: error.
+     La factura de la foto té els colors de la seva impremta, que no canvien mai.
 DEPENDÈNCIES: vendor/fonts/archivo.woff2. Es carrega abans que cap altre CSS.
 ============================================================================
 */
@@ -23,7 +24,9 @@ DEPENDÈNCIES: vendor/fonts/archivo.woff2. Es carrega abans que cap altre CSS.
     color-scheme: light dark;
     --lletra: 'Archivo', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
 
-    --taula: light-dark(#cfe0d3, #0e1c18);
+    --fusta: light-dark(#a08468, #4a3d30); /* mentre no arriba la imatge */
+    --llum-foto: 1;
+    --llum-fusta: 1;
     --paper: light-dark(#ffffff, #1c2b26);
     --tinta: light-dark(#14302a, #eaf2ed);
     --tinta-suau: light-dark(#4b6259, #a9bdb4);
@@ -48,6 +51,36 @@ DEPENDÈNCIES: vendor/fonts/archivo.woff2. Es carrega abans que cap altre CSS.
     --part-2: light-dark(#d9730d, #cf8205);
     --part-3: light-dark(#4a78d8, #6f8fe8);
     --barra: light-dark(#7fb3a2, #4f7d6e);
+
+    /* La impremta de la factura: la tinta, el granat de l'empresa i les notes de la A a la G */
+    --impres: #202024;
+    --impres-suau: #55555c;
+    --impres-ratlla: #c9c4c4;
+    --marca: #7d2436;
+    --marca-mitja: #b77a86;
+    --marca-clara: rgb(125 36 54 / 0.12); /* deixa veure el paper */
+    --tira-1: #7d2436;
+    --tira-2: #b05a69;
+    --tira-3: #d49aa4;
+    --tira-4: #6b6b73;
+    --tira-5: #b9b9c0;
+    --nota-A: #0b8a45;
+    --nota-B: #4ea62f;
+    --nota-C: #b9c400;
+    --nota-D: #f4d800;
+    --nota-E: #f0aa00;
+    --nota-F: #e46a12;
+    --nota-G: #d3221f;
+}
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme='light']) {
+        --llum-foto: 0.8;
+        --llum-fusta: 0.5;
+    }
+}
+:root[data-theme='dark'] {
+    --llum-foto: 0.8;
+    --llum-fusta: 0.5;
 }
 /* El visor pot fixar el mode clar o el fosc */
 :root[data-theme='light'] {

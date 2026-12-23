@@ -1,0 +1,20 @@
+#!/bin/sh
+# PROJECTE: factures (Step Quiz, vanilla JS)
+# FITXER: tools/foto/fes.sh
+# ROL: Torna a fer img/taula.webp (la foto, sense la tinta) i img/fusta.webp (la
+#      taula buida). Triga uns deu minuts amb dos nuclis i només cal si es canvia
+#      l'escena. Cal gcc i, un sol cop: pip install bpy opencv-python
+# ÚS (des de l'arrel del repositori): sh tools/foto/fes.sh
+set -e
+eines="$(cd "$(dirname "$0")" && pwd)"
+img="$(cd "$eines/../../img" && pwd)"
+feina="$(mktemp -d)"
+cd "$feina"
+gcc -O3 -march=native -ffast-math "$eines/fusta.c" -o fusta -lm
+./fusta 2600 1900 0.36 fusta.ppm relleu.pgm
+python3 -c "import cv2; cv2.imwrite('fusta.png', cv2.imread('fusta.ppm')); cv2.imwrite('relleu.png', cv2.imread('relleu.pgm', 0))"
+python3 "$eines/escena.py" taula.png 2117 48
+python3 "$eines/escena.py" buida.png 1500 32 buida
+python3 "$eines/acaba.py" taula.png "$img/taula.webp" 84 2.5
+python3 "$eines/acaba.py" buida.png "$img/fusta.webp" 76 0
+echo "Fet: $img/taula.webp i $img/fusta.webp"

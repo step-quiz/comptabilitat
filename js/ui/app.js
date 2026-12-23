@@ -3,8 +3,8 @@
  * PROJECTE: factures (Step Quiz, vanilla JS)
  * FITXER: js/ui/app.js
  * ROL: Les adreces i la portada. L'adreça ho diu tot:
- *        (res)            la portada
- *        #llum            un document, en mode «Llegeix»
+ *        (res)            la portada: la foto de la primera factura
+ *        #llum            un document, en mode «Investiga»
  *        #llum-practica   el mateix document en un altre mode
  *      Així el professorat pot enllaçar directament a unes preguntes.
  * DEPENDÈNCIES: tots els altres fitxers de js/ (l'ordre és a index.html).
@@ -13,72 +13,89 @@
 'use strict';
 
 (() => {
-    const { el, icona, ambValors } = Dom;
+    const { el, icona, omplePlantilla } = Dom;
     const pagina = document.getElementById('pagina');
     const sessions = {}; // el que cada document ha de recordar en canviar de mode
 
     const MODES = {
-        lectura: { nom: 'Llegeix', mode: ModeLectura },
+        lectura: { nom: 'Investiga', mode: ModeLectura },
         practica: { nom: 'Practica', mode: ModePractica },
         prova: { nom: 'I si…?', mode: ModeProva },
     };
     const adreca = (id, mode) => (mode === 'lectura' ? `#${id}` : `#${id}-${mode}`);
 
-    // ── La portada: els papers sobre la taula ──────────────────────────────
-    function obrePortada() {
-        const paper = ([id, doc]) => {
-            const { pregunta, groc } = doc.portada;
-            const model = Model.crea(doc.nodes);
-            const full = Full.crea(doc, model);
-            full.marca({ groc });
-            return el(
-                'article',
-                { class: 'paper' },
-                el('h2', {}, el('a', { href: adreca(id, 'lectura') }, doc.nom)),
-                el('p', {}, ambValors(pregunta, model.text)),
-                el('div', { class: 'miniatura', inert: true }, full.node)
-            );
-        };
-        const pendents = `${EN_PREPARACIO.slice(0, -1).join(', ')} i ${EN_PREPARACIO.at(-1)}`;
-        document.title = 'Comptes clars · Step Quiz';
+    /** Una pantalla: el paper a la taula i la pissarra al costat (al mòbil, a sota). */
+    function munta(titol, { torna, paper, nomPanell, panell }) {
+        document.title = titol;
         pagina.replaceChildren(
             el(
                 'main',
-                { class: 'portada' },
-                el('h1', {}, 'Comptes clars'),
-                el('p', { class: 'lema' }, 'Tria un paper i toca els nombres: veuràs d’on surt cada un.'),
-                el('div', { class: 'papers' }, Object.entries(Documents).map(paper)),
-                el('p', {}, `En preparació: ${pendents}.`)
+                { class: `taula ${paper.matches('.foto') ? 'amb-foto' : ''}` },
+                torna,
+                el('section', { 'class': 'panell', 'aria-label': nomPanell }, panell),
+                paper
             )
         );
     }
 
-    // ── Un document: el full i el panell, amb una pestanya per mode ────────
+    // ── La portada: ha arribat una factura ─────────────────────────────────
+    function obrePortada() {
+        const [[id, doc], ...altres] = Object.entries(Documents);
+        const paper = Paper.crea(doc, Model.crea(doc.nodes));
+        const dades = { nombres: Math.floor(paper.quants() / 10) * 10, passos: doc.lectura.length };
+        const comenca = adreca(id, 'lectura');
+        const pendents = `${EN_PREPARACIO.slice(0, -1).join(', ')} i ${EN_PREPARACIO.at(-1)}`;
+
+        paper.node.addEventListener('click', () => (location.hash = comenca));
+        munta('Comptes clars · Step Quiz', {
+            torna: el('h1', { class: 'torna' }, 'Comptes clars'),
+            paper: paper.node,
+            nomPanell: 'Per començar',
+            panell: el(
+                'div',
+                { class: 'cos obertura' },
+                el('h2', {}, doc.portada.titol),
+                el(
+                    'p',
+                    {},
+                    omplePlantilla(doc.portada.text, clau => String(dades[clau]))
+                ),
+                el('a', { class: 'boto principal', href: comenca }, 'Investiguem-la'),
+                el('h3', {}, 'També hi ha'),
+                el(
+                    'div',
+                    { class: 'destins' },
+                    altres.map(([altre, { nom }]) => el('a', { class: 'boto', href: adreca(altre, 'lectura') }, nom))
+                ),
+                el('p', { class: 'petit' }, `En preparació: ${pendents}.`)
+            ),
+        });
+    }
+
+    // ── Un document: el paper i el panell, amb una pestanya per mode ───────
     function obreDocument(id, nomMode) {
         const doc = Documents[id];
         const model = Model.crea(doc.nodes);
-        const full = Full.crea(doc, model, tocat => mode.toca(tocat));
+        // Es llegeix i es practica amb la factura de debò; per canviar-ne els nombres cal la còpia neta
+        const Tipus = doc.paper && nomMode !== 'prova' ? Paper : Full;
+        const full = Tipus.crea(
+            doc,
+            model,
+            tocat => mode.toca(tocat),
+            zona => mode.mira?.(zona)
+        );
         const sessio = (sessions[id] ??= {});
         const vesAMode = clau => (location.hash = adreca(id, clau));
         const mode = MODES[nomMode].mode.crea({ doc, model, full, sessio, vesAMode });
         const pestanya = ([clau, { nom }]) =>
             el('a', { 'href': adreca(id, clau), 'aria-current': clau === nomMode && 'page' }, nom);
 
-        document.title = `${doc.nom} · Comptes clars`;
-        pagina.replaceChildren(
-            el(
-                'main',
-                { class: 'taula' },
-                el('a', { class: 'torna', href: '#' }, icona('enrere'), 'Comptes clars'),
-                full.node,
-                el(
-                    'section',
-                    { 'class': 'panell', 'aria-label': 'Explicació' },
-                    el('nav', { 'aria-label': 'Què vols fer' }, Object.entries(MODES).map(pestanya)),
-                    mode.node
-                )
-            )
-        );
+        munta(`${doc.nom} · Comptes clars`, {
+            torna: el('a', { class: 'torna', href: '#' }, icona('enrere'), 'Comptes clars'),
+            paper: full.node,
+            nomPanell: 'Explicació',
+            panell: [el('nav', { 'aria-label': 'Què vols fer' }, Object.entries(MODES).map(pestanya)), mode.node],
+        });
         mode.comenca();
     }
 

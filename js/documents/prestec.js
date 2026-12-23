@@ -107,7 +107,7 @@ Documents.prestec = (() => {
 
     return {
         nom: 'Dues ofertes de préstec',
-        portada: { pregunta: 'Quina em surt més barata?', groc: ['quotaBoira', 'quotaParc'] },
+        portada: { pregunta: 'Quina em surt més barata?' },
         capcalera: {
             logo: 'banc',
             emissor: 'Dos bancs, dues ofertes',

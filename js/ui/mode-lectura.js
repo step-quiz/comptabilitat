@@ -2,12 +2,13 @@
  * ============================================================================
  * PROJECTE: factures (Step Quiz, vanilla JS)
  * FITXER: js/ui/mode-lectura.js
- * ROL: «Llegeix»: el document pas a pas (`lectura`). En qualsevol moment, tocar un
+ * ROL: «Investiga»: el document pas a pas (`lectura`). En qualsevol moment, tocar un
  *      nombre del full n'obre la fitxa: què és, d'on surt i per a què serveix.
  *      Tots els modes tenen la mateixa forma: crea(context) → { node, comenca, toca }.
  *        node       el que va dins del panell
  *        comenca()  quan el full i el panell ja són a la pàgina
  *        toca(id)   quan es toca un nombre del full
+ *        mira(zona) quan es toca una zona de la foto (només aquí): se'n veu la fitxa
  * DEPENDÈNCIES: js/ui/dom.js, js/ui/formula.js
  * ============================================================================
  */
@@ -25,7 +26,7 @@ const ModeLectura = (() => {
         const punts = progres('Pas');
         const enrere = boto('Enrere', () => vesA(pas - 1));
         const seguent = boto('Següent', () => (pas < ultim ? vesA(pas + 1) : vesAMode('practica')), 'principal');
-        const torna = boto('Torna a la lectura', () => vesA(pas), 'principal');
+        const torna = boto('Torna als passos', () => vesA(pas), 'principal');
 
         function mostra(esFitxa, ...fills) {
             cos.replaceChildren(...fills);
@@ -42,7 +43,7 @@ const ModeLectura = (() => {
                 false,
                 el('h2', {}, titol),
                 el('p', {}, ambValors(text, model.text)),
-                el('p', { class: 'petit' }, 'Toca qualsevol nombre del full i veuràs d’on surt.')
+                el('p', { class: 'petit' }, full.ajuda)
             );
             punts.pinta(
                 passos.map((_, i) => (i < pas ? 'fet' : '')),
@@ -81,6 +82,8 @@ const ModeLectura = (() => {
             node: [cos, el('div', { class: 'accions' }, enrere, punts.node, seguent, torna)],
             comenca: () => vesA(0),
             toca: id => fitxa(id),
+            mira: ({ nom, que }) =>
+                mostra(true, el('h2', {}, nom), el('p', {}, que), el('p', { class: 'petit' }, full.ajuda)),
         };
     }
 

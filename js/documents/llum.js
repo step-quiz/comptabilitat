@@ -2,7 +2,9 @@
  * ============================================================================
  * PROJECTE: factures (Step Quiz, vanilla JS)
  * FITXER: js/documents/llum.js
- * ROL: La factura de la llum. L'empresa, el consum i els preus són inventats;
+ * ROL: La factura de la llum: els nombres, la lectura, les preguntes i la còpia
+ *      neta. La factura tal com arriba a casa és a llum-paper.js, i la lectura i les
+ *      preguntes es fan allà. L'empresa, el consum i els preus són inventats;
  *      l'estructura, els horaris i els impostos són els reals: tarifa 2.0TD,
  *      impost elèctric del 5,11269632 % sobre potència, energia i bo social, i
  *      IVA del 21 % sobre tot (novembre i desembre de 2026).
@@ -169,6 +171,14 @@ Documents.llum = (() => {
             que: 'El comptador sol ser de l’empresa que porta la llum fins a casa, i te’l lloga.',
         },
 
+        altres: {
+            nom: 'Altres conceptes',
+            unitat: '€',
+            op: 'suma',
+            de: ['boSocial', 'comptador'],
+            que: 'El bo social i el comptador, junts.',
+        },
+
         // Impostos
         baseImpost: {
             nom: 'Base de l’impost elèctric',
@@ -217,8 +227,15 @@ Documents.llum = (() => {
             nom: 'Total que has de pagar',
             unitat: '€',
             op: 'suma',
-            de: ['potencia', 'energia', 'boSocial', 'comptador', 'impost', 'iva'],
-            que: 'La suma de tots els imports de la factura.',
+            de: ['potencia', 'energia', 'altres', 'impostos'],
+            que: 'La suma de les quatre parts de la factura.',
+        },
+        costDia: {
+            nom: 'Cost mitjà de cada dia',
+            unitat: '€',
+            op: 'quocient',
+            de: ['total', 'dies'],
+            que: 'El que t’ha costat la llum cada dia, si tots els dies haguessin estat iguals.',
         },
 
         // El consum de l'últim any
@@ -275,11 +292,14 @@ Documents.llum = (() => {
 
     return {
         nom: 'Factura de la llum',
-        portada: { pregunta: 'Per què pago {total}?', groc: ['total'] },
+        portada: {
+            titol: 'Ha arribat la factura de la llum',
+            text: 'Entre imports, dates i codis hi ha més de {nombres} nombres. No cal entendre-ho tot: en {passos} passos sabràs on has de mirar i d’on surt cada euro.',
+        },
         capcalera: {
             logo: 'llum',
             emissor: 'Llums i Ombres',
-            titol: 'Factura de la llum',
+            titol: 'La factura, passada a net',
             detall: 'De l’1 al 30 de novembre de 2026',
             avis: 'Exemple per aprendre: l’empresa i els preus són inventats.',
         },
@@ -343,43 +363,61 @@ Documents.llum = (() => {
                 titol: 'Quant has de pagar?',
                 text: 'Has de pagar {total} per {dies} de llum. Són els dos nombres que cal mirar primer.',
                 groc: ['total', 'dies'],
+                mira: 'dades',
+            },
+            {
+                titol: 'Què et pots saltar?',
+                text: 'Gairebé tot! Els codis, el compte del banc i els telèfons són per fer gestions, i també hi ha publicitat. Per entendre el preu, només et cal el que encara es veu bé.',
+                groc: [],
+                mira: 'net',
+            },
+            {
+                titol: 'Quines parts té el preu?',
+                text: 'Quatre: la potència, l’energia, altres conceptes i els impostos. Si les sumes, surten els {total}.',
+                groc: ['total'],
+                blau: ['potencia', 'energia', 'altres', 'impostos'],
+                mira: 'resum',
             },
             {
                 titol: 'Quanta llum has gastat?',
-                text: 'Has gastat {kwhTotal}. El comptador els separa en tres períodes: punta, pla i vall.',
+                text: 'Ara mirem el detall, al segon full. Has gastat {kwhTotal}, i el comptador els separa en tres períodes: punta, pla i vall.',
                 groc: ['kwhTotal'],
                 blau: ['kwhPunta', 'kwhPla', 'kwhVall'],
+                mira: 'detall',
             },
             {
                 titol: 'Quant val el que has gastat?',
-                text: 'Cada període té el seu preu. A la punta: {kwhPunta} × {preuPunta} = {energiaPunta}. Cada fila de la factura és una multiplicació com aquesta.',
+                text: 'Cada període té el seu preu. A la punta: {kwhPunta} × {preuPunta} = {energiaPunta}. Al paper hi diu 0,205000: els zeros del final no canvien res.',
                 groc: ['energiaPunta'],
                 blau: ['kwhPunta', 'preuPunta'],
+                mira: 'detall',
             },
             {
                 titol: 'Què pagues encara que no gastis gens?',
                 text: 'La potència, el bo social i el comptador es paguen per dia. Aquest mes sumen {fix}, amb la llum encesa o apagada.',
                 groc: ['potencia', 'boSocial', 'comptador'],
                 blau: ['dies'],
+                mira: 'detall',
             },
             {
                 titol: 'Quins impostos hi ha?',
                 text: 'N’hi ha dos: {impost} i {iva}. L’IVA es calcula sobre tot el que has vist fins ara, fins i tot sobre l’altre impost.',
                 groc: ['impost', 'iva'],
                 blau: ['baseImpost', 'baseIva'],
+                mira: 'detall',
             },
             {
                 titol: 'Has gastat més que altres mesos?',
                 text: 'La línia del gràfic és la mitjana: {mitjana} cada mes. Al novembre n’has gastat {kwhTotal}, una mica més.',
                 groc: ['mitjana', 'kwhTotal'],
-                mira: 'dibuixAny',
+                mira: 'grafic',
             },
             {
-                titol: 'I el total, d’on surt?',
-                text: 'De sumar els imports. Una factura són multiplicacions i, al final, una suma.',
+                titol: 'Ja la saps llegir',
+                text: 'Una factura són multiplicacions i, al final, una suma. Toca qualsevol altra part del paper i veuràs per a què serveix.',
                 groc: ['total'],
-                blau: nodes.total.de,
-                mira: 'iva',
+                blau: ['potencia', 'energia', 'altres', 'impostos'],
+                mira: 'net',
             },
         ],
 
@@ -387,18 +425,18 @@ Documents.llum = (() => {
             {
                 text: 'Quant costa la factura sencera? Toca el nombre.',
                 toca: ['total'],
-                pista: 'Busca la paraula «Total» al principi del full.',
-                perque: 'El total és {total}. Surt al principi de la factura i també després dels impostos.',
+                pista: 'És a les dades de la factura, a dalt del primer full.',
+                perque: 'El total és {total}. Surt a les dades de la factura, al resum i al final del detall.',
             },
             {
                 text: 'Quin és el preu més barat del kWh? Toca’l.',
                 toca: ['preuVall'],
-                pista: 'Mira la columna «€/kWh» i compara els tres preus.',
+                pista: 'Busca el detall, al segon full, i compara els tres preus de l’energia.',
                 perque: 'El kWh més barat és el del període vall: {preuVall}.',
             },
             {
                 text: 'Toca un import que pagaries igual encara que no gastessis gens de llum.',
-                toca: ['potenciaPunta', 'potenciaVall', 'potencia', 'boSocial', 'comptador', 'fix'],
+                toca: ['potenciaPunta', 'potenciaVall', 'potencia', 'boSocial', 'comptador', 'altres'],
                 pista: 'Ha de ser un import que no surti de multiplicar kWh.',
                 perque: 'La potència, el bo social i el comptador es paguen per dia: no depenen dels kWh.',
             },
@@ -413,13 +451,13 @@ Documents.llum = (() => {
             {
                 text: 'Quin mes es va gastar més energia? Toca la barra.',
                 toca: ['mesGen'],
-                pista: 'Busca la barra més alta del gràfic.',
+                pista: 'Busca la barra més alta del gràfic, al primer full.',
                 perque: 'Al gener es van gastar {mesGen}. A l’hivern fa més fred i hi ha menys hores de sol.',
             },
             {
                 text: 'Compara el consum d’aquest mes amb la mitjana de l’any. Com és?',
                 tria: ['5 kWh més alt', '5 kWh més baix', 'Igual que la mitjana'],
-                pista: 'Busca «Mitjana de cada mes» sota el gràfic i el total de kWh a la taula de l’energia.',
+                pista: 'Els dos nombres són a sota del gràfic, al primer full.',
                 perque: 'Aquest mes s’han gastat {kwhTotal} i la mitjana és de {mitjana}.',
             },
             {

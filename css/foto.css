@@ -1,0 +1,119 @@
+/*
+============================================================================
+PROJECTE: factures (Step Quiz, vanilla JS)
+FITXER: css/foto.css
+ROL: La fotografia: l'escena, a mida real (96 píxels per polzada), i el lloc de
+     cada full. Les mides surten de tools/foto/geometria.py, que és amb què s'ha
+     fet la imatge: si en canvia una, s'ha de canviar l'altra.
+     La càmera (js/ui/foto.js) mou l'escena; el `padding` és el que li tapen.
+     En imprimir no hi ha foto: surt la factura, en dos fulls A4.
+DEPENDÈNCIES: css/tokens.css, img/taula.webp
+============================================================================
+*/
+.foto {
+    position: relative;
+    overflow: clip;
+    padding-top: 44px;
+    background: var(--fusta);
+    color-scheme: light;
+    -webkit-user-select: none;
+    user-select: none;
+    touch-action: pan-y pinch-zoom;
+}
+.foto[role='img'] {
+    cursor: pointer;
+}
+.foto.de-prop {
+    cursor: grab;
+    touch-action: pinch-zoom;
+}
+.foto.de-prop:active {
+    cursor: grabbing;
+}
+.escena {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 2116.5px;
+    height: 1398.4px;
+    transform-origin: 0 0;
+}
+.escena > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    filter: brightness(var(--llum-foto));
+}
+.cara {
+    position: absolute;
+    left: 170px;
+    top: 141.7px;
+    width: 793.7px;
+    height: 1122.5px;
+    rotate: -2.2deg;
+}
+.cara + .cara {
+    left: 1031.8px;
+    top: 130.4px;
+    rotate: 1.5deg;
+}
+/* Els botons de la foto, a la cantonada: de prop, un; de lluny, l'altre */
+.boto-foto {
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: none;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 0 14px 0 12px;
+    border: 0;
+    border-radius: 0 0 0 10px;
+    background: var(--pissarra);
+    color: var(--guix);
+    font-weight: 600;
+}
+.de-prop .allunya,
+.foto:not(.de-prop, .hi-caben-tots) .passa-full {
+    display: flex;
+}
+.boto-foto:focus-visible {
+    outline-offset: -4px;
+}
+
+/* ── En paper: la factura sola, per repartir-la a classe ───────────────── */
+@media print {
+    .foto,
+    .escena {
+        position: static;
+        width: auto;
+        height: auto;
+        padding: 0;
+        overflow: visible;
+        background: none;
+    }
+    .escena {
+        transform: none !important; /* per davant de l'animació de la càmera */
+    }
+    .foto > :not(.escena),
+    .escena > img {
+        display: none;
+    }
+    .escena .cara {
+        position: relative;
+        inset: auto;
+        width: 210mm;
+        height: 296.9mm;
+        rotate: none;
+        opacity: 1;
+        break-inside: avoid;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+    .zona {
+        opacity: 1 !important;
+    }
+    .cara .nombre span {
+        background: none;
+        color: inherit;
+    }
+}

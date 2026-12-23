@@ -14,7 +14,7 @@ const ModePractica = (() => {
     const AMB_RATOLI = matchMedia('(hover: hover)').matches;
 
     function crea({ doc, model, full, sessio, vesAMode }) {
-        // La ronda es desa a la sessió: es pot anar a «Llegeix» i tornar sense perdre-la
+        // La ronda es desa a la sessió: es pot anar a «Investiga» i tornar sense perdre-la
         const novaRonda = () => (sessio.ronda = Preguntes.crea(doc.practica, model));
         if (!sessio.ronda) novaRonda();
         if (sessio.ronda.resolta) sessio.ronda.seguent();
@@ -74,11 +74,12 @@ const ModePractica = (() => {
             const p = ronda.pregunta;
             full.amaga(p.falta ?? null);
             full.activa(Boolean(p.toca)); // els nombres només es toquen quan la resposta és un nombre del full
-            full.marca(p.falta ? { groc: [p.falta] } : {}, p.falta);
+            full.marca(p.falta ? { groc: [p.falta] } : {}, p.falta ?? 'tot'); // si s'ha de buscar, de lluny
             resposta.replaceChildren(...CONTROLS[Preguntes.tipus(p)](p));
             missatge.replaceChildren();
             cos.replaceChildren(
                 el('h2', {}, p.text ?? `S’ha esborrat un nombre: «${model.nodes[p.falta].nom}». Quin és?`),
+                ...(p.toca && full.busca ? [el('p', { class: 'petit' }, full.busca)] : []),
                 resposta,
                 missatge
             );
@@ -144,7 +145,7 @@ const ModePractica = (() => {
                     'p',
                     {},
                     quantes('fallada')
-                        ? 'Fes un cop d’ull a «Llegeix» i torna-hi. Les preguntes són les mateixes.'
+                        ? 'Fes un cop d’ull a «Investiga» i torna-hi. Les preguntes són les mateixes.'
                         : 'Ja saps llegir aquest document. Ara prova de canviar-ne els nombres.'
                 )
             );
