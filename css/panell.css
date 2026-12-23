@@ -101,13 +101,19 @@ DEPENDÈNCIES: css/tokens.css, css/pagina.css (--retolador)
     opacity: 0.45;
     cursor: default;
 }
-.principal {
+.principal,
+.boto[aria-pressed='true'] {
     border-color: var(--groc);
     background: var(--groc);
     color: var(--sobre-retolador);
 }
 .principal {
     margin-left: auto;
+}
+.opcions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
 }
 .principal:focus-visible {
     outline-color: var(--guix);

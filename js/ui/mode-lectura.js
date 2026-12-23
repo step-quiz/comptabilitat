@@ -2,9 +2,12 @@
  * ============================================================================
  * PROJECTE: factures (Step Quiz, vanilla JS)
  * FITXER: js/ui/mode-lectura.js
- * ROL: «Investiga»: el document pas a pas (`lectura`). Un pas pot portar `apunts`:
- *      el que ja s'ha trobat, posat a la pissarra per comparar-ho. En qualsevol moment, tocar un
+ * ROL: «Investiga»: el document pas a pas (`lectura`). En qualsevol moment, tocar un
  *      nombre del full n'obre la fitxa: què és, d'on surt i per a què serveix.
+ *      Un pas pot portar:
+ *        apunts  el que ja s'ha trobat, posat a la pissarra per comparar-ho
+ *        tria    opcions per triar-ne una a primera vista; més endavant, un altre pas
+ *                ho recull amb un `text` per a cada opció: { opció: text, cap: text }
  *      Tots els modes tenen la mateixa forma: crea(context) → { node, comenca, toca }.
  *        node       el que va dins del panell
  *        comenca()  quan el full i el panell ja són a la pàgina
@@ -18,7 +21,7 @@
 const ModeLectura = (() => {
     const { el, boto, ambValors, progres } = Dom;
 
-    function crea({ doc, model, full, vesAMode }) {
+    function crea({ doc, model, full, sessio, vesAMode }) {
         const passos = doc.lectura;
         const ultim = passos.length - 1;
         let pas = 0;
@@ -38,13 +41,15 @@ const ModeLectura = (() => {
 
         function vesA(nou) {
             pas = nou;
-            const { titol, text, mira, apunts, ...retoladors } = passos[pas];
+            const { titol, text, mira, apunts, tria, ...retoladors } = passos[pas];
             const deLluny = mira === 'tot' || mira === 'net';
+            const escrit = typeof text === 'string' ? text : text[sessio.triada ?? 'cap'];
             full.marca(retoladors, mira ?? retoladors.groc[0]);
             mostra(
                 false,
                 el('h2', {}, titol),
-                el('p', {}, ambValors(text, model.text)),
+                el('p', {}, ambValors(escrit, model.text)),
+                ...(tria ? [opcions(tria)] : []),
                 apunts ? taulaApunts(apunts) : el('p', { class: 'petit' }, deLluny ? full.busca : full.ajuda)
             );
             punts.pinta(
@@ -53,6 +58,19 @@ const ModeLectura = (() => {
             );
             enrere.disabled = pas === 0;
             seguent.textContent = pas < ultim ? 'Següent' : 'Practica';
+        }
+
+        function opcions(tria) {
+            const botons = tria.map(opcio =>
+                boto(opcio, () => {
+                    sessio.triada = opcio;
+                    pinta();
+                })
+            );
+            const pinta = () =>
+                botons.forEach((node, i) => node.setAttribute('aria-pressed', tria[i] === sessio.triada));
+            pinta();
+            return el('div', { class: 'opcions' }, botons);
         }
 
         /** `apunts`: { columnes: [noms], files: [[nom, id, id…]] } */

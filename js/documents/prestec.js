@@ -212,9 +212,10 @@ Documents.prestec = (() => {
         lectura: [
             {
                 titol: 'Quina oferta triaries?',
-                text: 'Has demanat {capital} a dos bancs, i t’han contestat amb aquests dos papers. Mira’ls una estona i tria’n un. Al final veuràs si l’has encertat.',
+                text: 'Has demanat {capital} a dos bancs, i t’han contestat amb aquests dos papers. Fes-hi una ullada i tria’n un.',
                 groc: [],
                 mira: 'tot',
+                tria: COLUMNES,
             },
             {
                 titol: 'Què es llegeix de lluny?',
@@ -262,10 +263,15 @@ Documents.prestec = (() => {
             },
             {
                 titol: 'L’havies encertat?',
-                text: 'La més barata és la del Banc del Parc, si cada mes pots pagar {quotaParc}.',
+                text: {
+                    'Banc de Boira':
+                        'Havies triat el Banc de Boira: l’anunci t’ha convençut. La més barata és l’altra, si cada mes pots pagar {quotaParc}.',
+                    'Banc del Parc': 'Sí! La del Banc del Parc és la més barata, si cada mes pots pagar {quotaParc}.',
+                    'cap': 'La més barata és la del Banc del Parc, si cada mes pots pagar {quotaParc}.',
+                },
                 groc: deCadaBanc('total'),
                 mira: 'net',
-                apunts: apunts('quota', 'mesos', 'total'),
+                apunts: apunts('total', 'quota'),
             },
         ],
 

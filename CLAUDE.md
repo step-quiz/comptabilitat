@@ -34,7 +34,9 @@ repositori, si n'hi ha més avall, manen sobre aquestes quan diuen una altra cos
 offers. Repo `step-quiz/factures`, host `factures.step-quiz.net` (Cloudflare Pages, connected by David). Visible title:
 «Comptes clars». Documents so far: `llum`, `aigua`, `prestec`. David works step by step, human in the loop: one step per
 delivery, shown first in his artifact, merged to `main` only after his OK; questions through the multiple-choice dialog.
-Texts have not had his sentence-by-sentence review yet.
+His sentence-by-sentence review of the texts is under way in the artifact
+«Textos de Comptes clars» (claude.ai; collections `canvis`, `comentaris`, `revisats`; answer in `replica`): `cru` is the source text with
+`{id}` placeholders; an untouched sentence is approved.
 
 Core idea 1: a bill is a small graph of numbers. Every number on the paper is a button; tapping it shows what it is,
 which numbers it comes from and what it is used for. Each number is declared **once**; value, explanation, highlighting,
@@ -116,7 +118,9 @@ paper:   model => { descripcio, cares: [ { nom, marca, franges: [ band: [ column
          tipus: files|taula|text|marca|barres|esglaons|tires|codi|qr|escales|ones|dibuix; zone ids must not be node ids
          texts: {id} = number button, {id:6} = same with six decimals; `soroll` = not needed to understand the price
 lectura: [ { titol, text, groc: [ids], blau?: [ids], mira?: node id | block/zone id | 'tot' | 'net' (whole sheet, noise faded),
-             apunts?: { columnes: [names], files: [[name, id, id]] } } ]   what has been found so far, as a table on the board
+             apunts?: { columnes: [names], files: [[name, id, id]] },   what has been found so far, as a table on the board
+             tria?: [options] } ]   a first-sight choice, no right or wrong yet; a later step answers it with
+                                    text: { [option]: text, cap: text for whoever did not choose }
 practica:[ { text, toca: [ids] } | { falta: id } | { text, escriu: m => x, unitat } | { text, tria: [good, bad, bad] } ] + pista, perque, mira?
 prova:   { mira?, resultats: [{id, nom}], reptes: [{text, fet: (m, inicial) => bool, perque}],
            mandos: [{id, nom, min, max, pas, canvia?: (x, inicial) => ({node: value, …})}] }   default canvia: {[id]: x}

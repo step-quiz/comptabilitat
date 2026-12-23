@@ -148,6 +148,14 @@ for (const [id, doc] of Object.entries(Documents)) {
         );
     }
 
+    const opcions = lectura.flatMap(p => p.tria ?? []);
+    cap(
+        'si es tria a primera vista, un pas posterior en parla, també per a qui no ha triat',
+        opcions.length
+            ? [...opcions, 'cap'].filter(o => !lectura.some(p => typeof p.text === 'object' && o in p.text))
+            : lectura.filter(p => typeof p.text !== 'string').map(p => p.titol)
+    );
+
     // Les preguntes
     practica.forEach((p, i) => {
         const tipus = Preguntes.tipus(p);
