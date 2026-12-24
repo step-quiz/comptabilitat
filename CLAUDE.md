@@ -309,9 +309,10 @@ printing (two A4 pages per paper).
    When he says «Revisa artifact»: apply the changes (in `original` the numbers are already written; in `js/documents` they are `{id}`), add
    what they teach to «How to write», rewrite the other sentences accordingly and show them to him as round 2, before publishing.
 4. ~~Gas, mortgage, joining debts~~ (published 2026-12-24, at his request, with the sentences as they are: not reviewed yet).
-5. ~~Payslip~~, ~~`rapid` and `targeta`~~ (his choices; published 2026-12-24, sentences not reviewed yet). Also his choice: `tiquet`, with the menu in
-   three columns (done 2026-12-24 in his artifact; to `main` when he says so; sentences not reviewed yet). He did not choose, but it stays as an idea: an
-   activity «Troba les errades», with an invented pupils' work like the PDF below.
+5. ~~Payslip~~, ~~`rapid` and `targeta`~~, ~~`tiquet`, with the menu in three columns~~ (his choices; published 2026-12-24, sentences not reviewed
+   yet). **Now it is his turn** (2026-12-24: «primer reviso jo»): no new step until he answers in the artifacts of points 3 and 6 or asks for something.
+   Ideas that he has not chosen: an activity «Troba les errades», with an invented pupils' work like the PDF above; a paper about savings (a deposit and an
+   account that pays interest: compound interest and inflation).
 6. **Three levels** (David, 2026-12-23): ESO (what there is now), batxillerat and university, for every activity; same code, but each level
    shows and asks different things. The proposal, with 29 points to decide, is in his private artifact «Tres nivells per a Comptes clars»
    (slug `32a7f586-a43f-4d14-bd81-471239eda8d6`), database `decisions/n1-<id>`: `{ id, titol, decisio: 'si'|'no'|'despres'|'parlem'|'', comentari }`; my answers go to
