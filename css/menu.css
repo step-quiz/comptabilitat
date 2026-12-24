@@ -2,229 +2,247 @@
 ============================================================================
 PROJECTE: comptabilitat (Step Quiz, vanilla JS)
 FITXER: css/menu.css
-ROL: El menú: tres grups de papers, cada un amb la foto i les quatre activitats, i els
-     crèdits. Un paper és sempre igual, però s'adapta a l'amplada:
-     · mòbil: la foto al costat del nom i, a sota, les activitats, dues i dues;
-     · tauleta dreta: una línia per paper, amb les activitats de costat;
-     · ordinador o tauleta de costat: cada grup és una columna, i tot el menú es veu de cop.
-DEPENDÈNCIES: css/tokens.css, css/pagina.css
+ROL: Les pantalles on es tria: el menú, la portada d'un paper i l'enllaç per a la classe.
+     Totes són llistes tranquil·les: noms, sense caixes ni colors, i un sol botó gros com
+     a molt.
+     El menú té la mateixa disposició que les activitats: la foto a l'esquerra i la
+     pissarra a la dreta. En una tauleta dreta, la foto és a dalt; en un mòbil, no n'hi ha.
+DEPENDÈNCIES: css/tokens.css, css/pagina.css, css/pissarra.css
 ============================================================================
 */
-body:has(.menu) {
-    display: grid;
-    grid-template-rows: 1fr auto;
-    min-height: 100dvh;
-}
-.menu {
-    width: min(100%, 100rem);
-    margin-inline: auto;
-    padding: 14px 16px 12px;
-}
-.menu h1 {
-    font-size: 26px;
-    letter-spacing: -0.02em;
-}
-.menu h1 + p {
-    font-size: 15px;
-    color: var(--guix-suau);
-}
-.menu h2 {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-top: 16px;
-    font-size: 15px;
-    font-weight: 600;
-    color: var(--guix-suau);
-}
-.menu h2::after {
-    content: '';
-    flex: 1;
-    border-top: 1px solid var(--pestanya);
-}
-.papers {
-    display: grid;
-    gap: 16px;
-}
-.papers h2 {
-    margin-bottom: -8px;
-}
-.papers section {
-    display: grid;
-    grid-template-columns: 72px 1fr;
-    align-items: center;
-    gap: 6px 12px;
-}
-.papers img {
-    width: 100%;
-    height: auto;
-    border-radius: 3px;
-    filter: brightness(var(--llum-foto));
-}
-.papers h3 {
-    font-size: 20px;
-    line-height: 1.15;
-}
-.papers ul {
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 6px 8px;
+
+/* ── Les llistes ───────────────────────────────────────────────────────── */
+.llista {
     list-style: none;
 }
-.papers a {
+.llista a {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
-    height: 100%;
-    min-height: 40px;
-    padding: 4px 10px;
-    border: 1px solid var(--pestanya);
+    gap: 12px;
+    min-height: var(--fila, 40px);
+    margin-inline: -10px;
+    padding: 2px 10px;
     border-radius: 6px;
     color: inherit;
-    font-size: 15.5px;
-    font-weight: 500;
-    line-height: 1.15;
+    font-weight: 600;
+    line-height: 1.2;
     text-decoration: none;
 }
-.papers a span {
-    font-size: 14px;
+.llista .ara {
+    background: var(--pestanya);
+}
+.llista span {
+    font-size: 0.85em;
     font-weight: 400;
     white-space: nowrap;
     color: var(--guix-suau);
 }
-/* Per on es comença */
-.papers li:first-child a {
-    border-color: var(--groc);
-    background: var(--groc);
-    color: var(--sobre-retolador);
-    font-weight: 600;
+/* La fletxa diu que s'hi pot tocar: és la de tornar, girada */
+.llista .icona {
+    width: 1.1em;
+    height: 1.1em;
+    margin-right: -4px;
+    rotate: 180deg;
+    color: var(--guix-suau);
 }
-.papers li:first-child span {
-    color: inherit;
+.llista span {
+    margin-left: auto;
 }
 @media (hover: hover) {
-    .papers a:hover {
-        border-color: var(--guix);
-        outline: 1px solid var(--guix);
+    .llista a:hover {
+        background: var(--pestanya);
     }
-}
-@media (min-width: 640px) {
-    .menu {
-        padding: clamp(12px, 3.2vh, 40px) clamp(24px, 3vw, 48px) 12px;
-    }
-    .menu h1 {
-        font-size: clamp(28px, 3vw, 42px);
-    }
-    .menu h1 + p {
-        font-size: 18px;
-    }
-    .menu h2 {
-        margin-top: clamp(10px, 2.4vh, 32px);
-        font-size: 16px;
-    }
-}
-@media (min-width: 640px) and (max-width: 999px) {
-    .papers {
-        gap: clamp(8px, 1vh, 16px);
-    }
-    .papers h2 {
-        margin-bottom: 0;
-    }
-    .papers section {
-        grid-template-columns: 84px 1fr;
-        gap: 3px 14px;
-    }
-    .papers img {
-        grid-row: span 2;
-    }
-    .papers ul {
-        grid-column: 2;
-        grid-template-columns: repeat(4, 1fr);
-    }
-    .papers a {
-        min-height: 38px;
-        padding-inline: 8px;
-        font-size: 14.5px;
-    }
-}
-/* El nom i les activitats de cada paper fan dues files comunes a les tres columnes: encara que un nom
-   ocupi dues línies, tot queda alineat. Hi ha files de sobres: les que no es fan servir no ocupen res */
-@media (min-width: 1000px) {
-    .grups {
-        --mida: clamp(14.5px, 1.05vw, 17px);
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        column-gap: clamp(20px, 2.4vw, 40px);
-    }
-    .papers {
-        grid-row: 1 / span 13;
-        grid-template-rows: subgrid;
-        row-gap: 0;
-    }
-    .menu h2 {
-        margin: clamp(8px, 2.4vh, 36px) 0 clamp(8px, 1.6vh, 18px);
-    }
-    .papers section {
-        grid-row: span 2;
-        grid-template: subgrid / 54px 1fr;
-        gap: 0 12px;
-        padding-bottom: clamp(9px, 2.1vh, 40px);
-    }
-    .papers h3 {
-        font-size: clamp(18px, 1.5vw, 25px);
-    }
-    .papers ul {
-        align-self: start;
-        margin-top: clamp(6px, 1.1vh, 10px);
-    }
-    .papers a {
-        min-height: clamp(32px, 5vh, 52px);
-        padding-inline: 7px;
-        font-size: var(--mida);
-    }
-}
-/* En una pantalla baixa, el subtítol va a la mateixa línia que el títol */
-@media (min-width: 1000px) and (max-height: 719px) {
-    .menu :is(h1, h1 + p) {
-        display: inline-block;
-        margin-right: 14px;
-    }
-}
-/* Si hi ha prou lloc, la foto fa de costat a tot. S'encongeix, si cal, perquè cap activitat no faci dues línies */
-@media (min-width: 1240px) {
-    .papers section {
-        grid-template-columns: minmax(56px, 124px) minmax(calc(17.4 * var(--mida) + 40px), 1fr);
-        column-gap: 14px;
-    }
-    .papers img {
-        grid-row: span 2;
-        align-self: start;
-        margin-top: 3px;
-    }
-    .papers ul {
-        grid-column: 2;
+    .index .icona {
+        display: none; /* amb el ratolí ja es veu, i deu fletxes en fila despisten */
     }
 }
 
-/* ── Els crèdits, només al menú ────────────────────────────────────────── */
+/* ── El menú ───────────────────────────────────────────────────────────── */
+body:has(.menu) {
+    display: grid;
+    grid-template: 1fr auto / minmax(0, 1fr);
+    min-height: 100dvh;
+}
+#pagina:has(.menu),
+.menu {
+    display: contents;
+}
+.vista {
+    display: none;
+    overflow: clip;
+}
+.vista > * {
+    grid-area: 1 / 1; /* mentre en canvia una, n'hi ha dues, l'una damunt de l'altra */
+    pointer-events: none;
+}
+.index {
+    padding: 16px 20px 8px;
+}
+.index h1 {
+    font-size: 30px;
+    letter-spacing: -0.02em;
+}
+.index h1 + p {
+    font-size: 18px;
+    color: var(--guix-suau);
+}
+.index h2 {
+    margin-top: 16px;
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--guix-suau);
+}
+.index .llista {
+    font-size: 20px;
+}
 .peu {
-    width: min(100%, 100rem);
-    margin-inline: auto;
-    padding: 0 16px 12px;
-    font-size: 13px;
+    padding: 8px 20px 14px;
+    font-size: 12.5px;
     line-height: 1.35;
     color: var(--guix-suau);
 }
 .peu a {
     color: inherit;
 }
-@media (min-width: 640px) {
-    .peu {
-        padding: 0 clamp(24px, 3vw, 48px) 16px;
-    }
-}
 body:has(.taula) .peu {
     display: none;
+}
+@media (min-width: 640px) {
+    .index,
+    .peu {
+        padding-inline: clamp(24px, 3vw, 56px);
+    }
+    .grups {
+        display: grid;
+        grid-template-columns: repeat(3, auto);
+        justify-content: space-between;
+        column-gap: 24px;
+    }
+    .index .llista {
+        font-size: 18px;
+    }
+}
+/* Una tauleta dreta: la foto, a dalt */
+@media (min-width: 640px) and (min-height: 760px) and (max-aspect-ratio: 6/5) {
+    body:has(.menu) {
+        grid-template-rows: minmax(0, 1fr) auto auto;
+        height: 100dvh;
+    }
+    .vista {
+        display: grid;
+    }
+}
+/* Un ordinador o una tauleta de costat: la foto, a l'esquerra */
+@media (min-width: 800px) and (min-height: 540px) and (min-aspect-ratio: 6/5) {
+    body:has(.menu) {
+        grid-template: minmax(0, 1fr) auto / minmax(0, 1fr) var(--ample);
+        height: 100dvh;
+    }
+    .vista {
+        display: grid;
+        grid-area: 1 / 1 / span 2;
+    }
+    .index {
+        --fila: clamp(30px, 5.1vh, 48px);
+        align-self: center;
+        padding-block: 12px 4px;
+    }
+    .index h1 {
+        font-size: clamp(30px, 3.4vw, 56px);
+    }
+    .index h1 + p {
+        font-size: clamp(18px, 1.5vw, 24px);
+    }
+    .index h2 {
+        margin-top: clamp(8px, 2.2vh, 28px);
+        font-size: clamp(14.5px, 1.1vw, 18px);
+    }
+    .grups {
+        display: block;
+    }
+    .index .llista {
+        font-size: clamp(18px, 1.5vw, 25px);
+    }
+}
+
+/* ── La portada d'un paper ─────────────────────────────────────────────── */
+.cos .llista {
+    margin-top: 14px;
+}
+.accions:has(.nivells) {
+    flex-wrap: wrap;
+}
+.nivells {
+    display: flex;
+    margin: 0;
+    padding: 3px;
+    border: 1.5px solid var(--pestanya);
+    border-radius: 9px;
+}
+.nivells label {
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-size: 0.9em;
+    cursor: pointer;
+}
+.nivells label:has(:checked) {
+    background: var(--guix);
+    color: var(--sobre-retolador);
+    font-weight: 600;
+}
+.nivells label:has(:focus-visible) {
+    outline: 3px solid var(--guix);
+    outline-offset: 2px;
+}
+.nivells input {
+    position: absolute;
+    width: 1px;
+    opacity: 0;
+}
+
+@media (max-width: 639px) and (max-height: 680px) {
+    .llista {
+        --fila: 38px;
+    }
+}
+@media (max-height: 460px) {
+    .cos .llista {
+        --fila: 32px;
+        margin-top: 4px;
+    }
+}
+
+/* ── L'enllaç per a la classe ──────────────────────────────────────────── */
+.formulari {
+    display: grid;
+    gap: 8px;
+}
+.formulari label {
+    display: grid;
+    grid-template-columns: 6.2em 1fr;
+    align-items: center;
+    gap: 10px;
+}
+.formulari select {
+    width: 100%;
+    min-height: 42px;
+    padding: 4px 8px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--paper);
+    color: var(--tinta);
+    font: inherit;
+    text-overflow: ellipsis;
+}
+.enllac {
+    display: block;
+    padding: 9px 12px;
+    border: 1.5px solid var(--pestanya);
+    border-radius: 8px;
+    font-size: 0.9em;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+    -webkit-user-select: all;
+    user-select: all;
 }

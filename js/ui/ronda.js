@@ -29,46 +29,33 @@ const ModeRonda = (() => {
     const { el, boto, ambValors } = Dom;
 
     /**
-     * `dades`: { obre?, preguntes, final }; `sessio`: el que s'ha de recordar si se'n surt i s'hi
-     * torna; `seguent`: { nom, adreca } de l'activitat que ve després.
+     * `dades`: { preguntes, final }, amb les preguntes del nivell; `des`: per quina es comença;
+     * `sessio`: el que s'ha de recordar si se'n surt i s'hi torna; `seguent`: { nom, adreca } de
+     * l'activitat que ve després.
      */
-    function crea({ model, paper, marc, dades, sessio, seguent }) {
-        const { obre, preguntes, final } = dades;
-        if (sessio.ronda?.acabada) Object.assign(sessio, { ronda: null, comencada: false });
-        const ronda = (sessio.ronda ??= Preguntes.crea(preguntes, model));
+    function crea({ model, paper, marc, dades, des, sessio, seguent }) {
+        const { obre, preguntes, final } = dades; // `obre`: només en té «Investiga»
+        if (sessio.ronda?.acabada) sessio.ronda = null;
+        const ronda = (sessio.ronda ??= Preguntes.crea(preguntes, model, des));
 
         /** Un text amb els valors posats: els del model `m` i els que no hi són, `altres`. */
         const diu = (text, m = model, altres = {}) =>
             ambValors(typeof text === 'function' ? text(m) : text, id => altres[id] ?? m.text(id));
         const etiqueta = (color, text) => el('span', { class: `tros ${color}` }, text);
 
-        // ── La primera pantalla i l'última ─────────────────────────────────
-        function obertura() {
-            const quants = { nombres: Math.floor(paper.quants() / 10) * 10, passos: preguntes.length };
-            marc.posa([
-                el('h2', { class: 'gran' }, obre.titol),
-                el('p', {}, diu(obre.text, model, quants)),
-                boto(obre.accio, comenca, 'principal'),
-            ]);
-            paper.mira('tot');
-            paper.node.addEventListener('click', comenca); // tocar la foto també és començar
-        }
-        function comenca() {
-            paper.node.removeEventListener('click', comenca);
-            sessio.comencada = true;
-            pregunta();
-        }
-
+        // ── L'última pantalla ──────────────────────────────────────────────
         function acaba() {
             sessio.feta = true;
-            const encerts = ronda.resultats.filter(resultat => resultat === 'primera').length;
-            const comptes = { encerts: String(encerts), total: String(preguntes.length) };
+            const fetes = ronda.resultats.filter(Boolean); // si s'ha començat a mitges, n'hi ha que no
+            const encerts = fetes.filter(resultat => resultat === 'primera').length;
+            const comptes = { encerts: String(encerts), total: String(fetes.length) };
             const { titol, text, apunts } = final;
+            const diuAlFinal = typeof text === 'object' ? text[sessio.vot] : text;
             marc.progres();
             marc.posa([
                 el('h2', { class: 'gran' }, diu(titol, model, comptes)),
                 apunts && Comptes.apunts(model, apunts),
-                el('p', {}, diu(typeof text === 'object' ? text[sessio.vot] : text)),
+                diuAlFinal && el('p', {}, diu(diuAlFinal)),
                 el('a', { class: 'boto principal', href: seguent.adreca }, seguent.nom),
             ]);
             // El paper sencer; si s'ha investigat, només es veu bé el que ha fet falta
@@ -112,7 +99,8 @@ const ModeRonda = (() => {
             }
 
             ajuda.textContent = p.ajuda ?? resposta.demana ?? '';
-            marc.progres(ronda.index + 1, preguntes.length);
+            const nivell = Preguntes.nivellDe(p);
+            marc.progres(ronda.index + 1, preguntes.length, nivell > 1 && Preguntes.NIVELLS[nivell - 1]);
             marc.posa(
                 [titol, ajuda.textContent && ajuda, resposta.controls, missatge],
                 [!p.vota && boto('No ho sé', noHoSe, 'discret')]
@@ -178,8 +166,7 @@ const ModeRonda = (() => {
 
         return {
             entra() {
-                if (obre && !sessio.comencada) obertura();
-                else if (ronda.resolta) segueix();
+                if (ronda.resolta) segueix();
                 else pregunta();
             },
         };

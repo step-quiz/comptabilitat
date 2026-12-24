@@ -52,12 +52,12 @@ cap(
     [
         ...css.flatMap(f => [...llegeix(f).matchAll(/url\('\.\.\/([^']+)'\)/g)].map(m => m[1])),
         ...js.flatMap(f => [...senseComentaris(llegeix(f)).matchAll(/'(img\/[^']+)'/g)].map(m => m[1])),
-        ...Object.keys(Documents).map(id => `img/${id}.webp`), // les del menú
         ...FOTOS.map(foto => `img/${foto}.webp`),
     ].filter(f => !fs.existsSync(path.join(ARREL, f)))
 );
 ok('cap script ni estil a dins, ni cap atribut style', !/<style|<script(?![^>]*\bsrc=)|\sstyle="/.test(html));
 ok('scripts clàssics: els mòduls no s’obren amb doble clic', !/type="module"/.test(html));
+ok('hi ha l’adreça del web, per fer els enllaços', /<link rel="canonical" href="https:\/\/[^"]+\/">/.test(html));
 ok(
     'el motor, abans dels documents, i els documents, abans de la pantalla',
     scripts.join() === [...scripts].sort((a, b) => ordre(a) - ordre(b)).join()

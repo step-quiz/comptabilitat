@@ -13,15 +13,22 @@
  *     { vota: ['una', 'altra'] }       dir què es faria a primera vista: tot val
  *     { mou: …, fet: (m, inicial) => … } moure un nombre fins que passi una cosa
  *   Amb `tria` i `vota`, la llista també pot ser una funció del model.
+ *   NIVELLS. Una pregunta és de l'ESO si no diu res; `nivell: 2` és de Batxillerat i
+ *   `nivell: 3`, d'universitat. S'acumulen: a cada nivell hi ha les seves i les d'abans.
  * DEPENDÈNCIES: js/motor/format.js
  * ============================================================================
  */
 'use strict';
 
 const Preguntes = (() => {
+    const NIVELLS = ['ESO', 'Batxillerat', 'Universitat'];
     const INTENTS = 2;
     const TIPUS = ['toca', 'falta', 'escriu', 'tria', 'vota', 'mou'];
     const tipus = pregunta => TIPUS.find(t => t in pregunta);
+
+    /** De quin nivell és una pregunta o un bloc de la còpia neta. */
+    const nivellDe = ({ nivell = 1 }) => nivell;
+    const delNivell = (llista, nivell) => llista.filter(p => nivellDe(p) <= nivell);
 
     const opcions = (p, model) => {
         const llista = p.tria ?? p.vota;
@@ -31,6 +38,10 @@ const Preguntes = (() => {
     /** El nombre que s'ha d'escriure (`falta` o `escriu`), amb la unitat i els decimals. */
     const esperat = (p, model) =>
         p.falta ? { valor: model.valor(p.falta), node: model.nodes[p.falta] } : { valor: p.escriu(model), node: p };
+
+    /** Com es demana, en una línia i sense cap valor per omplir. */
+    const titolDe = (p, model) =>
+        p.text?.replace(/\{(\w+)\}/g, (_, id) => model.text(id)) ?? `Quin nombre falta? ${model.nodes[p.falta].nom}`;
 
     /**
      * Escriure un nombre: es dona per bo amb un cèntim (o l'últim decimal) de diferència, pels
@@ -51,10 +62,11 @@ const Preguntes = (() => {
         mou: (p, nou, model) => p.fet(nou, model),
     };
 
-    function crea(llista, model) {
+    /** `des`: per quina es comença, si no és la primera. */
+    function crea(llista, model, des = 0) {
         const errors = llista.map(() => 0);
         const resolta = llista.map(() => false);
-        let actual = 0;
+        let actual = Math.min(des, llista.length - 1);
 
         return {
             llista,
@@ -93,5 +105,5 @@ const Preguntes = (() => {
         };
     }
 
-    return { crea, tipus, opcions, esperat };
+    return { NIVELLS, nivellDe, delNivell, crea, tipus, opcions, esperat, titolDe };
 })();

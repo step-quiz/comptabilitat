@@ -14,6 +14,7 @@ DEPENDÈNCIES: css/tokens.css
     min-width: 0;
 }
 html {
+    --ample: clamp(20rem, 34vw, 33rem); /* el de la pissarra, quan és al costat de la foto */
     -webkit-text-size-adjust: 100%;
 }
 body {
@@ -132,7 +133,7 @@ button {
 @media (min-width: 640px) and (min-aspect-ratio: 6/5) {
     .taula,
     .taula:has(> .tot) {
-        grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) clamp(20rem, 34vw, 33rem);
+        grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) var(--ample);
     }
     .taula > :is(.foto, .safata) {
         grid-area: 1 / 1 / span 2;

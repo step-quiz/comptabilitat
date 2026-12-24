@@ -50,8 +50,11 @@ used where numbers move («I si…?»): printed paper does not change.
 **Core idea 3** (David, 2026-12-23, after using the first public version for two minutes): **one thing to do per screen**. He got lost
 among tabs, dots, a draggable photo, «Tot el full», clickable boxes next to dead ones and links inside explanations. So:
 
-1. The first screen is a **menu** with all the activities of all the papers, small, in three groups: shopping and home, work and bank, debts and cards. It is the only place where one chooses.
-2. Inside an activity there is one way out (`‹ Menú`) and one thing to do: answer, or go on (`Següent`). «No ho sé» is discreet.
+1. One choice at a time. The **menu** only asks which paper: ten names in three groups (shopping and home, work and bank, debts and cards) and one big photo,
+   that of the name one points at. Then the **cover** of the paper: the whole photo, one yellow button («Investiguem-la») and, small, the other activities.
+   Until 2026-12-24 the menu had the four activities of every paper, 40 equal buttons in green, yellow and red: «sembla un estampat nadalenc d'un jersei»,
+   «blocking», «overwhelming» (David). So: **no grids of repeated buttons, at most one yellow button per screen, no red next to the green board**.
+2. Inside an activity there is one way out (back to the cover) and one thing to do: answer, or go on (`Següent`). «No ho sé» is discreet.
    Leaving halfway is safe: the activity resumes where it was. No links inside explanations, ever.
 3. A title that looks like a question **is** a question. Nothing looks clickable unless it is: near, **every** printed line of the lit
    zone can be tapped and the rest is dimmed and dead.
@@ -85,7 +88,8 @@ generic sentence where it does not apply; never a rule that is approved but not 
 | `js/motor/irpf.js` | `Irpf.retencio(brut, cotitzat, fills)`: the income tax rate a company withholds from a wage. The only file with the figures of the tax (2026); loaded before `operacions.js` |
 | `js/motor/model.js` | `Model.crea(nodes, dades)` → immutable `{valor, text, numero, origen, amb}`; memoised DFS; **every op result is rounded to its unit's decimals** (as real bills do) and used rounded downstream |
 | `js/motor/linia.js` | `Linia`: what a printed line says, without drawing it: numbers in it, the one it explains (the only one, or the one its option `nombre` says), name, explanation. Shared by the screen and the tests |
-| `js/motor/preguntes.js` | `Preguntes.crea(llista, model)`: round state machine, 2 attempts, `rendeix()` («No ho sé»), ±1 last-decimal tolerance (integers: exact) |
+| `js/motor/preguntes.js` | `Preguntes.crea(llista, model, des)`: round state machine, 2 attempts, `rendeix()` («No ho sé»), ±1 last-decimal tolerance (integers: exact). `NIVELLS`, `delNivell(llista, n)`: the levels, which accumulate |
+| `js/motor/adreca.js` | `Adreca.llegeix(search, hash)` and `escriu({ id, pantalla, nivell, pregunta })`: `#prestec` (cover), `#prestec-investiga?nivell=2&pregunta=5`, `#prestec-enllac`. The parameters are also read from the search part, as in the repo `operacions` |
 | `js/documents/documents.js` | `Documents` registry and what the bills share, written once: `COMUNES` (explanations of common lines), `Impres` (common zones), `quotaMensual`, `lecturesDelComptador`, `ultimAny` (two-monthly chart), `PartsDelTotal`, `perCada`, `filaDe` |
 | `js/documents/credits.js` | `Credits`: what the papers of lenders share, written once: `nodes` of a loan with equal instalments, the official forms (`consum`, or its boxes one by one: `EUROPEU`, `prestador`, `drets`, `quadre`, `signatura`) and the sheet of an offer (`full`) |
 | `js/documents/<id>.js` | one document, data only: numbers, questions, clean copy |
@@ -96,16 +100,17 @@ generic sentence where it does not apply; never a rule that is approved but not 
 | `js/ui/soroll.js` | decorative drawings of a real bill: barcode, QR (encodes nothing), colour strip, A–G labels, waves, advert drawings (symbols of `index.html`) |
 | `js/ui/foto.js` | the photograph: scene + camera `{x, y, gir, k}`; `sencers(fulls)`, `aProp({cara, lloc, fila})`; reports wheel and pinch |
 | `js/ui/paper.js` | the realistic papers: `mira(on, clares?)`, `marca`, `amaga`, `escolta(fes, allunya?)`. Knows what is lit and what can be tapped |
-| `js/ui/marc.js` | the frame of every activity: way back, progress, paper, board, buttons |
+| `js/ui/marc.js` | the frame of every screen of a paper: way back, progress, paper, board, buttons |
 | `js/ui/comptes.js` | tables on the board: a number's calculation in a column; notes of two papers side by side |
 | `js/ui/respostes.js` | one way of answering per question type: tap, write, choose, move a slider |
-| `js/ui/ronda.js` | flow of `investiga`, `practica` and `prova`: opening → question → explanation → … → end |
+| `js/ui/ronda.js` | flow of `investiga`, `practica` and `prova`: question → explanation → … → end |
 | `js/ui/explica.js` | «Què és cada cosa?»: far, tap a zone; near, tap a line |
-| `js/ui/menu.js`, `app.js` | the menu; hash routes: `` (menu), `#llum`, `#llum-practica`, `#llum-prova`, `#llum-explica` |
-| `css/` | `tokens` (colours), `pagina` (base, layout), `menu`, `pissarra` (board), `nombres`, `full` (clean copy), `foto`, `paper` (what all printed papers share), `empreses` (how each company prints; one brand colour per company in `tokens.css`, `.de-<marca>`, shades with `color-mix`) |
+| `js/ui/portada.js` | the cover of a paper: `investiga.obre`, the activities and, if the paper has them, the levels |
+| `js/ui/enllac.js` | «Enllaç per a la classe»: activity, level and first question → link to copy. Address of the site: `<link rel="canonical">` |
+| `js/ui/menu.js`, `app.js` | the menu; which screen belongs to each address |
+| `css/` | `tokens` (colours), `pagina` (base, layout), `menu` (menu, cover, class link), `pissarra` (board), `nombres`, `full` (clean copy), `foto`, `paper` (what all printed papers share), `empreses` (how each company prints; one brand colour per company in `tokens.css`, `.de-<marca>`, shades with `color-mix`) |
 | `img/taula.webp`, `img/compra.webp`, `img/fusta.webp` | rendered table with two **blank** folded sheets; the same table with a blank till receipt and a leaflet on a paper bag; empty table (background of the clean copy) |
 | `vendor/fonts/tiquet.woff2` | the letter of the till: Inconsolata (OFL), narrower, without the slash of the zero, 144 glyphs, 7 KB. Only downloaded by `tiquet`. Made with `tools/lletra/tiquet.py`: add any missing character there |
-| `img/<id>.webp` | menu thumbnails: `python3 tools/foto/miniatures.py`, after changing a paper |
 | `tools/foto/` | generator of the photographs (own C wood texture + Blender/Cycles through `bpy`): `sh tools/foto/fes.sh` |
 | `tools/versio.py` | refreshes the `?v=` hashes of `index.html`; run it after editing any CSS or JS (the tests check it) |
 | `.github/workflows/` | `tests`, `unzip-upload`, `comuns`: copies of compas |
@@ -159,7 +164,7 @@ question:  { text, mira, pista, perque, ajuda?, groc?, blau?, apunts? } + one of
 ```
 
 **Adding a document** = two files in `js/documents/`, two `<script>` and one logo `<symbol id="i-…">` in `index.html`, its colour in
-`tokens.css`, its style in `css/empreses.css`, its key numbers in `ESPERAT` (`tests/documents.test.js`) and its thumbnail. A new
+`tokens.css`, its style in `css/empreses.css` and its key numbers in `ESPERAT` (`tests/documents.test.js`). A new
 kind of calculation = one entry in `Operacions`. A new way of answering = one entry in `Preguntes` and one in `Respostes`.
 
 ### UI rules
@@ -170,10 +175,9 @@ kind of calculation = one entry in `Operacions`. A new way of answering = one en
 - The main button is always at the bottom right; «No ho sé» at the bottom left, so that a double tap never skips an explanation.
 - Attempt 1 wrong → «Encara no. Has tocat «…».» + hint; attempt 2 wrong → the answer.
 - Landscape (≥ 640 px): photo on the left, board on the right; otherwise the board is below.
-- Menu: three groups, every paper the same compact cell. Phone: photo beside the name, activities 2 × 2 below. From 640 px: one line per
-  paper, its four activities side by side. From 1000 px: **one column per group**, names and activities aligned across the columns (subgrid), and the
-  whole menu is on screen without scrolling (from 1240 px the photo stands beside the name and the activities, and shrinks before any activity needs
-  two lines). There is room for four papers per group; a fifth in the same group needs a rethink.
+- Menu: same layout as the activities, photo on the left and list on the board, so that going into a paper moves nothing. Upright tablet: photo above, the
+  three groups side by side. Phone: only the list (no photo). A low phone on its side: three columns, no photo. It never scrolls from 360×640 up. The photo is the
+  live paper seen from afar (`Paper`), not an image; it changes 90 ms after pointing, with a cross-fade. Arrows only where there is no mouse.
 - Screen readers: dimmed zones are `aria-hidden`; far views without anything to tap are one image with a description; focus goes to the
   question, then to «Següent».
 - The bill is clearly a sample: invented company, zeros in every code (CUPS, IBAN, NIF, phones), `.example` domain, a QR that
@@ -299,7 +303,8 @@ printing (two A4 pages per paper).
 ### Roadmap
 
 1. ~~Water bill~~, ~~repo and Cloudflare Pages~~, ~~near-photograph of the three documents~~, ~~questions that ask to find something~~ done.
-2. ~~Menu first and one thing per screen~~ (published 2026-12-23; David: «la UI UX ha millorat espectacularment»).
+2. ~~Menu first and one thing per screen~~ (published 2026-12-23; David: «la UI UX ha millorat espectacularment»). ~~The menu again~~: photo and list, chosen by him among
+   three pictures (2026-12-24).
 3. **Review of all the texts, in rounds** (in progress since 2026-12-23). There are about 1,900 sentences (600 in the
    first three papers; those of the other seven have not been reviewed yet). Round 1 is a sample to learn how he wants them: 33 sentences from 10 screens, and the writing rules, in his private artifact «Textos de Comptes clars» (slug
    `b2f8356d-3f5e-4f4c-ae89-28c31525701a`). What he does there is saved in the artifact's database (`db_list`):

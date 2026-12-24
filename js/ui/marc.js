@@ -2,7 +2,7 @@
  * ============================================================================
  * PROJECTE: comptabilitat (Step Quiz, vanilla JS)
  * FITXER: js/ui/marc.js
- * ROL: El marc de totes les activitats: el camí de tornada al menú i quant en falta, el
+ * ROL: El marc de totes les pantalles d'un paper: el camí de tornada i quant en falta, el
  *      paper, i la pissarra amb el que s'ha de fer i, a sota, un botó. No hi ha res més
  *      a la pantalla.
  * DEPENDÈNCIES: js/ui/dom.js
@@ -13,7 +13,8 @@
 const Marc = (() => {
     const { el, icona } = Dom;
 
-    function crea(titol, paper) {
+    /** `torna`: { nom, adreca } de la pantalla d'on es ve. */
+    function crea(titol, paper, torna) {
         const compta = el('span', { class: 'compta' });
         const barra = el('progress', { 'aria-hidden': 'true', 'hidden': true });
         const cos = el('div', { class: 'cos' });
@@ -24,7 +25,7 @@ const Marc = (() => {
             el(
                 'header',
                 { class: 'capcal' },
-                el('a', { class: 'torna', href: '#' }, icona('enrere'), 'Menú'),
+                el('a', { class: 'torna', href: torna.adreca }, icona('enrere'), torna.nom),
                 el('h1', { class: 'ocult' }, titol),
                 compta,
                 barra
@@ -35,9 +36,9 @@ const Marc = (() => {
 
         return {
             node,
-            /** La pregunta `n` de `total`; sense res, ni el text ni la barra. */
-            progres(n, total) {
-                compta.textContent = n ? `${n} de ${total}` : '';
+            /** La pregunta `n` de `total` i, si cal, de quin nivell és; sense res, ni el text ni la barra. */
+            progres(n, total, nivell) {
+                compta.textContent = n ? `${nivell ? `${nivell}, ` : ''}${n} de ${total}` : '';
                 barra.hidden = !n;
                 if (n) [barra.max, barra.value] = [total, n];
             },

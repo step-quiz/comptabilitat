@@ -4,13 +4,13 @@
  * FITXER: tests/motor.test.js
  * ROL: El motor contra comptes fets d'una altra manera: el format, la quota i la TAE
  *      (simulant el préstec mes a mes), l'IRPF (amb els valors publicats), el graf, les
- *      línies i la ronda de preguntes.
+ *      línies, les adreces i la ronda de preguntes.
  * ÚS: node tests/motor.test.js
  * ============================================================================
  */
 'use strict';
 const { suite, ok, eq, finish } = require('./harness');
-const { Format, Operacions, Model, Linia, Preguntes } = require('./carrega');
+const { Format, Operacions, Model, Linia, Preguntes, Adreca } = require('./carrega');
 
 const EURO = { unitat: '€' };
 const prop = (a, b, marge = 1e-6) => Math.abs(a - b) < marge;
@@ -285,6 +285,40 @@ suite('La ronda de preguntes');
     ronda.seguent();
     ok('acabada', ronda.acabada);
     eq('una opinió sempre val', Preguntes.crea([{ vota: ['a', 'b'] }], model).respon('b'), 'be');
+}
+
+suite('Les adreces');
+for (const [cerca, coixinet, esperada] of [
+    ['', '', { id: '', pantalla: '' }],
+    ['', '#prestec', { id: 'prestec', pantalla: '' }],
+    ['', '#prestec-practica', { id: 'prestec', pantalla: 'practica' }],
+    ['', '#prestec-investiga?nivell=2&pregunta=5', { id: 'prestec', pantalla: 'investiga', nivell: 2, pregunta: 5 }],
+    ['?nivell=3', '#llum', { id: 'llum', pantalla: '', nivell: 3 }],
+    ['?v=8&nivell=hola', '#llum?pregunta=-1', { id: 'llum', pantalla: '' }],
+])
+    eq(`${cerca}${coixinet}`, JSON.stringify(Adreca.llegeix(cerca, coixinet)), JSON.stringify(esperada));
+for (const adreca of [
+    '#prestec',
+    '#prestec-prova',
+    '#prestec-investiga?nivell=1',
+    '#prestec-practica?nivell=3&pregunta=9',
+])
+    eq(`${adreca}, anada i tornada`, Adreca.escriu(Adreca.llegeix('', adreca)), adreca);
+eq(
+    'la primera pregunta no s’escriu',
+    Adreca.escriu({ id: 'llum', pantalla: 'practica', pregunta: 1 }),
+    '#llum-practica'
+);
+
+suite('Els nivells');
+{
+    const llista = [{ vota: [] }, { nivell: 3, vota: [] }, { nivell: 2, vota: [] }, { vota: [] }];
+    eq('s’acumulen', [1, 2, 3].map(n => Preguntes.delNivell(llista, n).length).join(), '2,3,4');
+    const ronda = Preguntes.crea(llista, null, 2);
+    ronda.respon();
+    ronda.seguent();
+    ronda.respon();
+    eq('si es comença a mitges, no compten les d’abans', ronda.resultats.join(), ',,primera,primera');
 }
 
 finish('MOTOR');

@@ -70,15 +70,22 @@ DEPENDÈNCIES: css/tokens.css, css/pagina.css (--retolador)
     border-radius: 8px;
     background: none;
     font-weight: 600;
+    color: inherit;
     text-decoration: none;
+}
+a.boto {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6em;
+}
+.boto span {
+    font-weight: 400;
 }
 .boto:disabled {
     opacity: 0.45;
     cursor: default;
 }
 .principal {
-    display: inline-flex;
-    align-items: center;
     border-color: var(--groc);
     background: var(--groc);
     color: var(--sobre-retolador);

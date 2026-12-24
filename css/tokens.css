@@ -74,7 +74,7 @@ DEPENDÈNCIES: vendor/fonts/. Es carrega abans que cap altre CSS.
 }
 /* El color de cada empresa i, a sota, els tons que en surten */
 .de-nevera {
-    --marca: #b8142b;
+    --marca: #1b55a6;
 }
 .de-llum {
     --marca: #7d2436;

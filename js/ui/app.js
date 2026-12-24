@@ -2,11 +2,8 @@
  * ============================================================================
  * PROJECTE: comptabilitat (Step Quiz, vanilla JS)
  * FITXER: js/ui/app.js
- * ROL: Les adreces: cada una és una pantalla.
- *        (res)            el menú
- *        #llum            «Investiga», amb la factura de la llum
- *        #llum-practica   una altra activitat amb el mateix paper
- *      Així el professorat pot enllaçar directament a unes preguntes. Si se'n surt a
+ * ROL: Quina pantalla toca a cada adreça (js/motor/adreca.js): el menú; la portada d'un
+ *      paper; una de les seves activitats, o l'enllaç per a la classe. Si se'n surt a
  *      mitges i s'hi torna, l'activitat continua on era.
  * DEPENDÈNCIES: tots els altres fitxers de js/ (l'ordre és a index.html).
  * ============================================================================
@@ -15,8 +12,10 @@
 
 (() => {
     const pagina = document.getElementById('pagina');
-    const sessions = {}; // adreça → el que cada activitat ha de recordar
-    let oberta = null; // l'activitat que hi ha a la pantalla
+    const sessions = {}; // activitat i nivell → el que ha de recordar
+    let oberta = null; // la pantalla que hi ha
+    let darrer = null; // l'últim paper que s'ha mirat
+    let nivellTriat = 1; // el de la portada; si l'adreça en porta un, mana el de l'adreça
 
     // Per ordre: en acabar-ne una, es passa a la següent. Es llegeix i es practica amb el paper de
     // debò; per canviar-ne els nombres cal la còpia neta
@@ -27,66 +26,108 @@
         explica: { nom: 'Què és cada cosa?', Mode: ModeExplica, Suport: Paper },
     };
     const CLAUS = Object.keys(ACTIVITATS);
-    const adreca = (id, clau) => (clau === CLAUS[0] ? `#${id}` : `#${id}-${clau}`);
-    const nomDe = (id, clau) => ACTIVITATS[clau].nom ?? Documents[id][clau].nom;
+    const ENLLAC = { pantalla: 'enllac', nom: 'Enllaç per a la classe' };
+    const MENU = { nom: 'Menú', adreca: '#' };
 
-    function estatDe({ ronda, comencada, feta } = {}) {
-        if (ronda && !ronda.acabada && (comencada || ronda.index))
-            return `${ronda.index + 1} de ${ronda.llista.length}`;
-        return feta && '✓';
+    function estatDe({ ronda, feta } = {}) {
+        if (ronda && !ronda.acabada && (ronda.index || ronda.resolta))
+            return { comencada: true, estat: `${ronda.index + 1} de ${ronda.llista.length}` };
+        return { estat: feta && '✓' };
     }
 
-    function obreMenu() {
-        oberta = null;
+    function menu() {
         document.title = 'Comptes clars · Step Quiz';
-        pagina.replaceChildren(
-            Menu.crea(
-                Object.entries(Documents).map(([id, { nom, grup }]) => ({
-                    id,
-                    nom,
-                    grup,
-                    activitats: CLAUS.map(clau => ({
-                        nom: nomDe(id, clau),
-                        adreca: adreca(id, clau),
-                        estat: estatDe(sessions[adreca(id, clau)]),
-                    })),
-                }))
-            )
-        );
+        const papers = Object.entries(Documents).map(([id, { nom, grup }]) => ({
+            id,
+            nom,
+            grup,
+            adreca: Adreca.escriu({ id }),
+        }));
+        const pantalla = Menu.crea(papers, darrer, id => {
+            const paper = Paper.crea(Documents[id], Model.crea(Documents[id].nodes));
+            paper.mira('tot');
+            return paper.node;
+        });
+        pagina.replaceChildren(pantalla.node);
+        return pantalla;
     }
 
-    function obreActivitat(id, clau) {
+    /** Qualsevol pantalla d'un paper. `fixat`: el nivell que porta l'adreça, si en porta. */
+    function obrePaper({ id, pantalla, nivell: fixat, pregunta = 1 }) {
         const doc = Documents[id];
-        const { Mode, Suport } = ACTIVITATS[clau];
+        const quants = Math.max(...CLAUS.flatMap(clau => doc[clau]?.preguntes ?? []).map(Preguntes.nivellDe));
+        const nivell = Math.min(fixat ?? nivellTriat, quants);
+        const adreca = clau => Adreca.escriu({ id, pantalla: clau, nivell: fixat });
+        const nomDe = clau => ACTIVITATS[clau].nom ?? doc[clau].nom;
+        const preguntesDe = (clau, n) => doc[clau] && Preguntes.delNivell(doc[clau].preguntes, n);
+        const sessioDe = (clau, n) => (sessions[`${id}-${clau}-${n}`] ??= {});
+
+        const { nom = ENLLAC.nom, Mode, Suport = Paper } = ACTIVITATS[pantalla] ?? {};
+        const portada = !pantalla;
+        const titol = portada ? doc.nom : `${doc.nom}: ${Mode ? nomDe(pantalla) : nom}`;
         const model = Model.crea(doc.nodes);
-        const paper = Suport.crea(doc, model);
-        const titol = `${doc.nom}: ${nomDe(id, clau)}`;
-        const marc = Marc.crea(titol, paper.node);
-        const seguent = CLAUS[CLAUS.indexOf(clau) + 1];
+        const paper = Suport.crea(doc, model, nivell);
+        const marc = Marc.crea(titol, paper.node, portada ? MENU : { nom: doc.nom, adreca: adreca() });
         document.title = `${titol} · Comptes clars`;
         pagina.replaceChildren(marc.node);
-        oberta = Mode.crea({
+        darrer = id;
+
+        if (Mode) {
+            const seguent = CLAUS[CLAUS.indexOf(pantalla) + 1];
+            return Mode.crea({
+                model,
+                paper,
+                marc,
+                dades: { ...doc[pantalla], preguntes: preguntesDe(pantalla, nivell) },
+                des: pregunta - 1,
+                sessio: sessioDe(pantalla, nivell),
+                seguent:
+                    seguent in doc
+                        ? { nom: nomDe(seguent), adreca: adreca(seguent) }
+                        : { ...MENU, nom: 'Torna al menú' },
+            });
+        }
+        if (!portada)
+            return ModeEnllac.crea({
+                id,
+                paper,
+                marc,
+                quants,
+                activitats: CLAUS.map(clau => ({
+                    pantalla: clau,
+                    nom: nomDe(clau),
+                    preguntes: doc[clau] && (n => preguntesDe(clau, n).map(p => Preguntes.titolDe(p, model))),
+                })),
+            });
+        return Portada.crea({
+            doc,
             model,
             paper,
             marc,
-            dades: doc[clau],
-            sessio: (sessions[adreca(id, clau)] ??= {}),
-            seguent:
-                seguent in doc
-                    ? { nom: nomDe(id, seguent), adreca: adreca(id, seguent) }
-                    : { nom: 'Torna al menú', adreca: '#' },
+            activitats: (n = nivell) =>
+                CLAUS.map(clau => ({
+                    nom: nomDe(clau),
+                    adreca: adreca(clau),
+                    passos: preguntesDe(clau, n)?.length,
+                    ...estatDe(sessioDe(clau, n)),
+                })),
+            nivells: !fixat && quants > 1 && { quants, ara: nivell, tria: n => (nivellTriat = n) },
+            enllac: !fixat && { nom: ENLLAC.nom, adreca: adreca(ENLLAC.pantalla) },
         });
-        oberta.entra();
     }
 
     function navega() {
-        const [id, clau = CLAUS[0]] = location.hash.slice(1).split('-');
+        const on = Adreca.llegeix(location.search, location.hash);
+        const { id, pantalla } = on;
+        const existeix =
+            Object.hasOwn(Documents, id) &&
+            (!pantalla || pantalla === ENLLAC.pantalla || Object.hasOwn(ACTIVITATS, pantalla));
         scrollTo(0, 0);
-        if (Object.hasOwn(Documents, id) && Object.hasOwn(ACTIVITATS, clau)) obreActivitat(id, clau);
-        else obreMenu();
+        oberta = existeix ? obrePaper(on) : menu();
+        oberta.entra();
     }
 
     addEventListener('hashchange', navega);
-    addEventListener('keydown', ({ key }) => key === 'Escape' && oberta?.allunya?.());
+    addEventListener('keydown', ({ key }) => key === 'Escape' && oberta.allunya?.());
     navega();
 })();
