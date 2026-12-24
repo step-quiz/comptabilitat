@@ -279,6 +279,8 @@ kind of calculation = one entry in `Operacions`. A new way of answering = one en
   Cofidis, 1,500 € at 21.58 % (TAE 23.85 %), 47 × 47.25 € + 24.27 €: these are test cases of `motor`. Mistakes in it, typical and useful for teaching: totals that are not the sum of the
   instalments (3 × 1,011.69 € is 3,035.07, not 3,046; 6 × 170.09 € is 1,020.54, not 1,024.16), TAE
   as «total interest», «0 % interest» as «free», one is listed as a defaulter only after 3 months (no such wait).
+- **Usury** (Llei de 23 de juliol de 1908, still in force): for revolving cards, the Supreme Court (STS 258/2023, 15 February) takes a rate as
+  «notably higher» if it is more than 6 percentage points above the market average of its kind (Banco de España). Not used yet; proposed for `targeta`.
 - **Paying in 3** («compra ara i paga després»): 0 % nominal, but often a fee: 1.79 € for 120 € (APR 19.46 %), 2.95 % of the price, 9 € for 300 €. Each
   purchase is small; the risk is having several at once. If the goods are faulty, one also claims against the lender (linked credit).
 - **Cards with a fixed instalment** («revolving», «crèdit revolvent»): APR 20–26 %, mean nominal rate 18.27 % (Sept 2026, Banco de España). Orden EHA/2899/2011, art. 33
@@ -296,7 +298,7 @@ kind of calculation = one entry in `Operacions`. A new way of answering = one en
   card. The receipt is legally a «factura simplificada»; it must say name, NIF, address, products, date and total with the VAT broken down (Codi de
   consum, art. 212). VAT: 4 % bread, milk, yoghurt (since 22 Dec 2024), cheese, eggs, fruit, vegetables, olive oil (since 1 Jan 2025); 10 % other food and
   water; 21 % alcohol, drinks with sugar or sweeteners, everything else. Prices per kilo or litre are compulsory on the shelf and in offers, for the whole lot (Real Decreto
-  3423/2000 and a report of the ministry of consumer affairs, 2018). The previous price must be the lowest of the last 30 days. What a leaflet says is
+  3423/2000 and a report of the ministry of consumer affairs, 2018). The previous price must be the lowest of the last 30 days (Llei 7/1996, article 20). What a leaflet says is
   binding (consumer act, art. 61). No law obliges a shop to accept returns of sound goods. Plastic bags cannot be free since July 2018, with few
   exceptions. OCU bought offers in 91 supermarkets: 1 in 5 had some item charged without its offer (**2011**: always give the year); in 2024, 1 in 5
   prices per kilo on the shelves was wrong; and «format estalvi» packs are often dearer per kilo. Shrinkflation: only a bill so far (last seen in 2026). The QR of invoices
