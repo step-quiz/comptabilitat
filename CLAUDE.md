@@ -59,7 +59,8 @@ among tabs, dots, a draggable photo, «Tot el full», clickable boxes next to de
 
 **How to write** (same feedback): no obvious or paternalistic advice («comprova que hi hagi prou diners»); explain every unfamiliar term
 and say whether to worry («Mandat SEPA»); realistic examples (nobody is away on holiday for a whole month: an empty flat); no
-generic sentence where it does not apply; ≤ 40 words. Buttons and instructions in 2nd person singular.
+generic sentence where it does not apply; never a rule that is approved but not in force yet as if it already were (David, 2026-12-24: «encara no hem arribat al febrer del
+2027»): give the date, in words that will still be true afterwards; ≤ 40 words. Buttons and instructions in 2nd person singular.
 
 ### Hard constraints (same as compas/peces)
 
@@ -221,7 +222,8 @@ kind of calculation = one entry in `Operacions`. A new way of answering = one en
   credit; for purchases ≤ 1,500 € paid in under 12 months, the higher of that and 7 % of the amount; «high-cost» loans (the quick ones) only from lenders authorised by the
   Banco de España, ≤ 6 % a month, fee ≤ 15 € (10 € if repeated), 3 to 12 monthly instalments; cards with a fixed instalment signed before:
   nominal rate ≤ 22 %. It covers interest-free credit and loans under 200 € for the first time. **Re-check every figure when the regulation is published**, and the papers dated
-  December 2026 (`rapid` would not be legal later: the texts say «des del febrer de 2027, la llei hi posa un límit»).
+  December 2026 (`rapid` is legal on its date and would not be later). **Until 25 February 2027 no limit is in force**: the texts give the date and
+  say «quan es va fer aquest paper, encara no hi havia cap límit legal», which is true before and after.
 - **Quick loans** (Dec 2026): 50–300 € for new clients (first one usually free), 5–30 days, about 1.1 % a day: 99–105 € for 300 € in 30 days, APR
   3,100–3,500 % (Asufin; the figure of `rapid`, 3,112.64 %, is one that a real lender publishes). Extension: interest of 30 more days; late: 25–30 € + 1–1.5 % a day.
   One signs with a code sent by SMS. APR = (repaid / lent)^(365 / days) − 1.
@@ -231,7 +233,7 @@ kind of calculation = one entry in `Operacions`. A new way of answering = one en
   `targeta`; the last screen of «I si trigues més?» compares the four (and waiting) for the same phone. Figures of real companies checked there: Vivus, 300 € the first time and up to
   1,400 € later, 0.8 % a day if late; Moneyman, 400 € → 558.40 € in 30 days (TIN 475.20 %, TAE 5,378.04 % with 12 periods), 1.3 % a day + 30 € if late;
   Cofidis, 1,500 € at 21.58 % (TAE 23.85 %), 47 × 47.25 € + 24.27 €: these are test cases of `motor`. Mistakes in it, typical and useful for teaching: totals that are not the sum of the
-  instalments (3 × 1,011.69 € is 3,035.07, not 3,046; 6 × 170.09 € is 1,020.54, not 1,024.16), «no law sets a maximum» (it does from February 2027), TAE
+  instalments (3 × 1,011.69 € is 3,035.07, not 3,046; 6 × 170.09 € is 1,020.54, not 1,024.16), TAE
   as «total interest», «0 % interest» as «free», one is listed as a defaulter only after 3 months (no such wait).
 - **Paying in 3** («compra ara i paga després»): 0 % nominal, but often a fee: 1.79 € for 120 € (APR 19.46 %), 2.95 % of the price, 9 € for 300 €. Each
   purchase is small; the risk is having several at once. If the goods are faulty, one also claims against the lender (linked credit).

@@ -72,7 +72,7 @@ Documents.rapid = (() => {
             unitat: '%',
             op: 'taeDeCop',
             de: ['capital', 'tornar', 'dies'],
-            que: 'El que pagaries si el deute anés creixent així durant tot un any. No és cap errada: aquests préstecs són els més cars de tots. Des del febrer de 2027, la llei hi posa un límit.',
+            que: 'El que pagaries si el deute anés creixent així durant tot un any. No és cap errada: quan es va fer aquest paper, encara no hi havia cap límit legal. Comença el 25 de febrer de 2027.',
         },
         interessosAny: {
             nom: 'Interessos de tot un any, a aquesta TAE',
@@ -395,7 +395,7 @@ Documents.rapid = (() => {
                 perque: 'Només un. Cada dia et costa {preuDia}, i pagar a terminis, {gestio} en total.',
             },
             {
-                text: 'Des del febrer de 2027, la llei no els deixa cobrar més d’un 6 % al mes: un 0,2 % cada dia. Baixa-hi l’interès.',
+                text: 'El límit legal, a partir del 25 de febrer de 2027: un 6 % al mes, és a dir, un 0,2 % cada dia. Baixa-hi l’interès.',
                 mou: {
                     nom: 'Interès de cada dia',
                     unitat: '%',
@@ -410,7 +410,7 @@ Documents.rapid = (() => {
                 fins: 0.2,
                 resultats: delsInteressos,
                 mira: 'dibuixParts',
-                perque: 'Baixen de {abans} a {interessos}. També hi poden afegir una comissió, però de 15 € com a molt.',
+                perque: 'Baixarien de {abans} a {interessos}. A part, podrien cobrar una comissió de 15 € com a molt.',
             },
         ],
         final: {

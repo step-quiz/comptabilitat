@@ -94,7 +94,7 @@ Documents.rapid.paper = model => {
             que: 'El nom de l’empresa, el número de l’oferta i la data. No és un banc: només es dedica a deixar diners per uns quants dies.',
         },
         registre:
-            'No és un banc. La llei nova, la del 2027, obliga aquestes empreses a tenir un permís del Banc d’Espanya.',
+            'No és un banc. Quan es va fer aquest paper, encara no calia cap permís del Banc d’Espanya per deixar diners així. A partir del 2027, sí.',
         anunci: {
             que: 'El que l’empresa vol que vegis primer: que és ràpid i fàcil. El que costa és més avall, en lletra normal.',
             cos: [
