@@ -83,7 +83,7 @@ Documents.hipoteca.paper = model => {
                         [
                             'Amb l’euríbor més alt, {euriborMax}',
                             `{${quotes[2]}}`,
-                            { que: trams.maxim, id: `maxim${clau}`, classe: 'cap' },
+                            { nom: 'Amb l’euríbor més alt', que: trams.maxim, id: `maxim${clau}`, classe: 'cap' },
                         ]
                     ),
                     text('petita', 'El més alt dels últims 20 anys: juliol de 2008.'),
@@ -98,7 +98,7 @@ Documents.hipoteca.paper = model => {
                     { tin: model.valor(tins[1]), quota: model.valor(quotes[1]) },
                 ],
                 mesos: [1, 13, 60, 120, 180, 240],
-                que: 'Què hi ha dins de cada quota. Al principi, gairebé tot són interessos, perquè deus molts diners. Al final, gairebé tot són diners que tornes.',
+                que: 'Què hi ha dins de cada quota. Al principi, una bona part són interessos, perquè deus molts diners. Cada any n’hi ha menys, i tornes més diners.',
                 petita: 'Entremig, les altres 294 quotes.',
             }),
         ];
@@ -273,7 +273,7 @@ Documents.hipoteca.paper = model => {
                     'No en depèn',
                     {
                         id: 'despresForta',
-                        que: 'L’euríbor és un interès que puja i baixa. Com que aquesta hipoteca és fixa, no li fa res.',
+                        que: 'L’euríbor és un interès que puja i baixa. Aquesta hipoteca és fixa, i no l’afecta.',
                         cal: '',
                     },
                 ],
@@ -385,7 +385,7 @@ Documents.hipoteca.paper = model => {
                 ],
                 asterisc: {
                     que: 'L’asterisc de l’anunci porta aquí. Hi ha el que l’anunci no diu en gros: que el primer interès només dura un any.',
-                    text: '* TIN {tinPrimer} els {mesosPrimer} primers mesos i, després, euríbor + {diferencial}, amb revisió anual. TAE variable {taeGronxador}, calculada amb l’euríbor de novembre de 2026 ({euribor}), per a {capital} a tornar en {mesos}. Cal portar-hi la nòmina.',
+                    text: '* TIN {tinPrimer} els primers {mesosPrimer} i, després, euríbor + {diferencial}, amb revisió anual. TAE variable {taeGronxador}, calculada amb l’euríbor de novembre de 2026 ({euribor}), per a {capital} a tornar en {mesos}. Cal portar-hi la nòmina.',
                 },
             }),
         ],

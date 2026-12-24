@@ -109,10 +109,10 @@ for (const [id, doc] of Object.entries(Documents)) {
             .map(z => z.id)
     );
     cap(
-        'cada línia té nom i diu bé si cal mirar-la',
+        'cada línia té nom, sense restes de cap nombre, i diu bé si cal mirar-la',
         Object.values(linies)
             .flat()
-            .filter(l => !(l.nom && CAL.includes(l.cal)))
+            .filter(l => !(/^[^{]*[^\s,;:×+{]$/.test(l.nom) && CAL.includes(l.cal)))
             .map(l => l.id)
     );
     {

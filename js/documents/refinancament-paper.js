@@ -157,7 +157,7 @@ Documents.refinancament.paper = model => {
         {
             id: 'passos',
             titol: 'Tan fàcil com fer una bombolla',
-            que: 'Com funciona. És veritat que és fàcil, però que una cosa sigui fàcil de signar no vol dir que et convingui.',
+            que: 'Com funciona. Que sigui fàcil de signar no vol dir que et convingui.',
             cal: 'no',
             cos: [
                 '1. Ens dius quins deutes tens.',
@@ -168,7 +168,7 @@ Documents.refinancament.paper = model => {
         {
             id: 'documents',
             titol: 'Què has de portar',
-            que: 'Els papers que necessiten per saber si podràs pagar. Si no t’has decidit, no cal que els enviïs: hi ha dades teves.',
+            que: 'Els papers que necessiten per saber si podràs pagar. No els enviïs fins que t’hagis decidit: hi ha moltes dades teves.',
             cal: 'gestions',
             cos: ['El DNI, les tres últimes nòmines, els contractes dels tres deutes i l’últim rebut de cada un.'],
         },

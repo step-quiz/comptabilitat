@@ -231,8 +231,8 @@ printing (two A4 pages per paper).
 
 1. ~~Water bill~~, ~~repo and Cloudflare Pages~~, ~~near-photograph of the three documents~~, ~~questions that ask to find something~~ done.
 2. ~~Menu first and one thing per screen~~ (published 2026-12-23; David: «la UI UX ha millorat espectacularment»).
-3. **Review of all the texts, in rounds** (in progress since 2026-12-23). There are about 600 sentences. Round 1 is a sample to learn how
-   he wants them: 33 sentences from 10 screens, and the writing rules, in his private artifact «Textos de Comptes clars» (slug
+3. **Review of all the texts, in rounds** (in progress since 2026-12-23). There are about 1,100 sentences (600 before gas, mortgage and
+   joining debts, which he has not reviewed yet). Round 1 is a sample to learn how he wants them: 33 sentences from 10 screens, and the writing rules, in his private artifact «Textos de Comptes clars» (slug
    `b2f8356d-3f5e-4f4c-ae89-28c31525701a`). What he does there is saved in the artifact's database (`db_list`):
    - `frases/r1-<code>`: `{ codi, on, original, nou, via }` if he changed it (`via`: 'escrita', or which of the two versions offered he
      picked); `{ codi, on, original, refer: true, motius? }` if I have to rewrite it. **No document = approved as it is.** N1–N8 are the rules.

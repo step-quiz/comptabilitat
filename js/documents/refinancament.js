@@ -202,11 +202,11 @@ Documents.refinancament = (() => {
                 pista: m => `És el ${m.text('pctComissioNou')} dels diners que et deixen.`,
             },
             {
-                text: 'L’anunci porta un asterisc. On diu quants mesos hauries de pagar?',
-                toca: ['mesosNou'],
+                text: 'Has reclamat i l’empresa no et respon. On pots portar la reclamació?',
+                toca: ['supervisor'],
                 mira: 'full2',
-                pista: 'Busca al formulari quant dura el contracte.',
-                perque: 'Al formulari: {mesosNou}. A l’anunci, els mesos només surten a la lletra més petita del full.',
+                pista: 'Busca qui vigila l’empresa. Al formulari se’n diu «autoritat supervisora».',
+                perque: 'Al Banc d’Espanya, i és gratis. Però primer has d’haver reclamat a l’empresa.',
             },
             {
                 text: 'Una altra empresa et demana 300 € només per estudiar els teus deutes. Què fas?',
