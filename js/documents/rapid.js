@@ -322,14 +322,12 @@ Documents.rapid = (() => {
     };
 
     // ── «I si…?»: es mou un nombre i es torna a comparar ───────────────────
-    const enTotal = [{ id: 'tornar', nom: 'Pagues, en total' }];
-    const delsInteressos = [{ id: 'interessos', nom: 'Interessos' }];
-    const mouDies = (nom, opcions) => ({
-        nom,
+    const mouDies = limits => ({
+        nom: 'Dies que tens els diners',
         unitat: 'dies',
+        ...limits,
         inici: m => m.valor('dies'),
         canvia: dies => ({ dies }),
-        ...opcions,
     });
     const prova = {
         nom: 'I si trigues més?',
@@ -378,16 +376,16 @@ Documents.rapid = (() => {
         preguntes: [
             {
                 text: 'Cada 30 dies pagues una pròrroga. Fes que tot plegat et costi més del doble que el mòbil.',
-                mou: mouDies('Dies que tens els diners', { min: 30, max: 360, pas: 30 }),
+                mou: mouDies({ min: 30, max: 360, pas: 30 }),
                 fet: m => m.valor('tornar') > 2 * m.valor('preu'),
                 fins: 120,
-                resultats: enTotal,
+                resultats: [{ id: 'tornar', nom: 'Pagues, en total' }],
                 mira: 'dibuixParts',
                 perque: 'En {dies} pagues {tornar}. Les pròrrogues no serveixen per tornar res: l’últim dia encara has de tenir els {capital}.',
             },
             {
                 text: 'I al revés: quants dies podries tenir els diners perquè et sortís més barat que pagar a terminis?',
-                mou: mouDies('Dies que tens els diners', { min: 1, max: 30, pas: 1 }),
+                mou: mouDies({ min: 1, max: 30, pas: 1 }),
                 fet: m => m.valor('tornar') < m.valor('totalTerminis'),
                 fins: 1,
                 resultats: [{ id: 'interessos', nom: 'Pagues de més' }],
@@ -408,7 +406,7 @@ Documents.rapid = (() => {
                 },
                 fet: m => m.valor('interesDia') <= 0.2,
                 fins: 0.2,
-                resultats: delsInteressos,
+                resultats: [{ id: 'interessos', nom: 'Interessos' }],
                 mira: 'dibuixParts',
                 perque: 'Baixarien de {abans} a {interessos}. A part, podrien cobrar una comissió de 15 € com a molt.',
             },

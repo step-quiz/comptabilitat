@@ -15,7 +15,6 @@
 
 Documents.targeta.paper = model => {
     const { files, taula, text, adreca, peu } = Impres;
-    const EXTRACTE = 'Extracte 2026/11';
     const PUNTS = Math.floor(model.valor('compres')); // un per cada euro
     const valen = punts => Format.text((2 * punts) / 1000, { unitat: '€' });
     const marca = { tipus: 'marca', logo: 'baldufa', nom: 'Baldufa' };
@@ -23,7 +22,7 @@ Documents.targeta.paper = model => {
         id: `cap${full}`,
         estil: 'membret',
         cal: 'no',
-        cos: [marca, text('petita', `${EXTRACTE} · Del 1/11 al 30/11/2026 · Full ${full} de 2`)],
+        cos: [marca, text('petita', `Extracte 2026/11 · Del 1/11 al 30/11/2026 · Full ${full} de 2`)],
         ...opcions,
     });
 
