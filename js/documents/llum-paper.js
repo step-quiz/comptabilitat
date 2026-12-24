@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * PROJECTE: factures (Step Quiz, vanilla JS)
+ * PROJECTE: comptabilitat (Step Quiz, vanilla JS)
  * FITXER: js/documents/llum-paper.js
  * ROL: La factura de la llum tal com arriba a casa, amb tot el que hi ha en una de
  *      debò, i què vol dir cada línia. Els blocs i l'ordre segueixen el model oficial

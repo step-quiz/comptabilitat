@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * PROJECTE: factures (Step Quiz, vanilla JS)
+ * PROJECTE: comptabilitat (Step Quiz, vanilla JS)
  * FITXER: js/ui/paper.js
  * ROL: Els papers tal com arriben a casa, a la foto: tots els blocs, amb la lletra
  *      petita i tot. Les activitats els fan servir així:

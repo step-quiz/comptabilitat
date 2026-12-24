@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * PROJECTE: factures (Step Quiz, vanilla JS)
+ * PROJECTE: comptabilitat (Step Quiz, vanilla JS)
  * FITXER: js/documents/aigua.js
  * ROL: La factura de l'aigua, amb preus per trams. L'empresa i el consum són
  *      inventats; la tarifa és la de l'àrea de Barcelona del 2026, arrodonida al

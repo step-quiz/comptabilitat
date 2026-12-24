@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * PROJECTE: factures (Step Quiz, vanilla JS)
+ * PROJECTE: comptabilitat (Step Quiz, vanilla JS)
  * FITXER: js/documents/rapid-paper.js
  * ROL: Els dos papers del mòbil, tal com arriben per correu electrònic, i què vol dir cada
  *      línia: el del préstec ràpid i el de pagar a terminis. Les dues empreses fan el

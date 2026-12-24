@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * PROJECTE: factures (Step Quiz, vanilla JS)
+ * PROJECTE: comptabilitat (Step Quiz, vanilla JS)
  * FITXER: js/motor/irpf.js
  * ROL: El tant per cent d'IRPF que l'empresa treu de cada nòmina. Depèn del que es guanya
  *      en tot l'any i dels fills, i es calcula com diu el Reglament de l'IRPF (articles 80

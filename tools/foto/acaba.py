@@ -1,5 +1,5 @@
 """
-PROJECTE: factures (Step Quiz, vanilla JS)
+PROJECTE: comptabilitat (Step Quiz, vanilla JS)
 FITXER: tools/foto/acaba.py
 ROL: De la imatge calculada a la foto: una mica de vinyeta i de gra, com el d'un
      mòbil, i a WebP.

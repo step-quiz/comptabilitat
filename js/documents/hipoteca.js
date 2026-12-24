@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * PROJECTE: factures (Step Quiz, vanilla JS)
+ * PROJECTE: comptabilitat (Step Quiz, vanilla JS)
  * FITXER: js/documents/hipoteca.js
  * ROL: Dues ofertes d'hipoteca per comprar el mateix pis, amb els mateixos diners i
  *      els mateixos anys: una de tipus fix i una de variable, que comença molt barata.

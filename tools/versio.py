@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-PROJECTE: factures (Step Quiz, vanilla JS)
+PROJECTE: comptabilitat (Step Quiz, vanilla JS)
 FITXER: tools/versio.py
 ROL: Posa al dia els ?v=… dels CSS i JS que carreguen els HTML de l'arrel, amb
      els 8 primers caràcters del SHA-1 del contingut de cada fitxer. Així el

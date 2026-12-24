@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * PROJECTE: factures (Step Quiz, vanilla JS)
+ * PROJECTE: comptabilitat (Step Quiz, vanilla JS)
  * FITXER: js/ui/foto.js
  * ROL: La fotografia: una taula amb fulls al damunt, i una càmera que s'hi acosta.
  *        sencers(fulls)   un full sencer, o uns quants, i una mica de taula

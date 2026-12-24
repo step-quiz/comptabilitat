@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * PROJECTE: factures (Step Quiz, vanilla JS)
+ * PROJECTE: comptabilitat (Step Quiz, vanilla JS)
  * FITXER: js/motor/linia.js
  * ROL: Què diu una línia d'un paper, sense dibuixar-la: quins nombres hi ha, quin és el
  *      que explica i què vol dir. Als documents, una línia és

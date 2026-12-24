@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * PROJECTE: factures (Step Quiz, vanilla JS)
+ * PROJECTE: comptabilitat (Step Quiz, vanilla JS)
  * FITXER: tests/motor.test.js
  * ROL: El motor contra comptes fets d'una altra manera: el format, la quota i la TAE
  *      (simulant el préstec mes a mes), l'IRPF (amb els valors publicats), el graf, les

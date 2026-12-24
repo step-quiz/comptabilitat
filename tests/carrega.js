@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * PROJECTE: factures (Step Quiz, vanilla JS)
+ * PROJECTE: comptabilitat (Step Quiz, vanilla JS)
  * FITXER: tests/carrega.js
  * ROL: Executa en Node els scripts sense pantalla (js/motor i js/documents), en
  *      l'ordre d'index.html, i en dona els mòduls. Són scripts clàssics: cada un

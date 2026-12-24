@@ -1,8 +1,8 @@
-# factures
+# comptabilitat
 
 Interpretar correctament la informació d'una factura
 
-**Comptes clars** (`factures.step-quiz.net`): static web (HTML, CSS, vanilla JS; no build, no server, no network) that
+**Comptes clars** (`comptabilitat.step-quiz.net`): static web (HTML, CSS, vanilla JS; no build, no server, no network) that
 teaches pupils and adults to read utility bills, payslips, bank offers (loans, mortgages) and debts (quick loans, paying in 3, credit cards,
 joining debts).
 

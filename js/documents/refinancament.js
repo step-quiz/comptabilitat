@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * PROJECTE: factures (Step Quiz, vanilla JS)
+ * PROJECTE: comptabilitat (Step Quiz, vanilla JS)
  * FITXER: js/documents/refinancament.js
  * ROL: Tres deutes (el cotxe, els mobles i la targeta) i una financera que els vol
  *      ajuntar en un de sol: la quota baixa a menys de la meitat, però es paga durant

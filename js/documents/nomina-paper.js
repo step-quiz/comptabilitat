@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * PROJECTE: factures (Step Quiz, vanilla JS)
+ * PROJECTE: comptabilitat (Step Quiz, vanilla JS)
  * FITXER: js/documents/nomina-paper.js
  * ROL: La nòmina tal com arriba cada mes i el primer full del contracte, i què vol dir cada
  *      línia. La nòmina té les caselles del model oficial (Ordre ESS/2098/2014): empresa i

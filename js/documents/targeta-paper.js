@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * PROJECTE: factures (Step Quiz, vanilla JS)
+ * PROJECTE: comptabilitat (Step Quiz, vanilla JS)
  * FITXER: js/documents/targeta-paper.js
  * ROL: L'extracte de la targeta tal com arriba cada mes, i què vol dir cada línia. Al primer
  *      full, la quota ben grossa, el resum del mes i les compres; al segon, el que l'Ordre

@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * PROJECTE: factures (Step Quiz, vanilla JS)
+ * PROJECTE: comptabilitat (Step Quiz, vanilla JS)
  * FITXER: js/ui/dom.js
  * ROL: Crear elements sense repetir createElement, setAttribute i append:
  *        el('p', { class: 'nota' }, 'Un text ', el('b', {}, 'i més'))

@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * PROJECTE: factures (Step Quiz, vanilla JS)
+ * PROJECTE: comptabilitat (Step Quiz, vanilla JS)
  * FITXER: tests/documents.test.js
  * ROL: Cada document, un per un i sense saber quin és: el graf és correcte, totes les
  *      línies del paper tenen explicació, les preguntes es poden respondre amb el que es

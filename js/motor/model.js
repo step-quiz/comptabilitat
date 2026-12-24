@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * PROJECTE: factures (Step Quiz, vanilla JS)
+ * PROJECTE: comptabilitat (Step Quiz, vanilla JS)
  * FITXER: js/motor/model.js
  * ROL: Un document és un graf de nombres. Cada node és una dada (`valor`) o el
  *      resultat d'una operació (`op`) sobre altres nodes (`de`). Es declara una

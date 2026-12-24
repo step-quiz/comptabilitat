@@ -1,4 +1,4 @@
-# CLAUDE.md — factures
+# CLAUDE.md — comptabilitat
 
 <!-- regles-comunes:inici -->
 ## Regles comunes de Step Quiz
@@ -31,7 +31,8 @@ repositori, si n'hi ha més avall, manen sobre aquestes quan diuen una altra cos
 ## This repository (English from here on: written for an AI starting cold)
 
 **Comptes clars** — static web that teaches ESO/Batxillerat pupils (and adults) to read utility bills, payslips and bank
-offers. Repo `step-quiz/factures`, host `factures.step-quiz.net` (Cloudflare Pages, connected by David). Visible title:
+offers. Repo `step-quiz/comptabilitat`, host `comptabilitat.step-quiz.net` (Cloudflare Pages, connected by David). Until
+2026-12-24 both were called `factures`: old links and the Pages project may still say so. Visible title:
 «Comptes clars». Documents so far: bills (`llum`, `aigua`, `gas`), work and bank (`nomina`: a payslip and the first page of the
 contract; `prestec`, `hipoteca`: two offers each) and debts (`rapid`: a 30-day quick loan and «pay in 3», for the same phone; `targeta`:
 the statement of a revolving credit card; `refinancament`: joining three debts). David works step by step, human in the loop: one step per

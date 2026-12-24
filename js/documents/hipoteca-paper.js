@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * PROJECTE: factures (Step Quiz, vanilla JS)
+ * PROJECTE: comptabilitat (Step Quiz, vanilla JS)
  * FITXER: js/documents/hipoteca-paper.js
  * ROL: Les dues ofertes d'hipoteca tal com arriben del banc, i què vol dir cada línia: un
  *      full per banc, amb l'anunci i el formulari obligatori, la «Fitxa europea

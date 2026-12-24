@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-PROJECTE: factures (Step Quiz, vanilla JS)
+PROJECTE: comptabilitat (Step Quiz, vanilla JS)
 FITXER: tools/foto/miniatures.py
 ROL: Les fotos petites del menú (img/<document>.webp): obre cada document al web i en
      retrata la foto sencera, amb la tinta al damunt. Cal tornar-les a fer si es canvia

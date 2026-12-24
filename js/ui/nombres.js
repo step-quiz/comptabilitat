@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * PROJECTE: factures (Step Quiz, vanilla JS)
+ * PROJECTE: comptabilitat (Step Quiz, vanilla JS)
  * FITXER: js/ui/nombres.js
  * ROL: Els nombres d'un paper. En porta la llista i sap escriure'ls, passar-hi el
  *      retolador i esborrar-ne un. El fan servir els dos papers: la còpia neta

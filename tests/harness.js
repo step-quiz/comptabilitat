@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * PROJECTE: factures (Step Quiz, vanilla JS)
+ * PROJECTE: comptabilitat (Step Quiz, vanilla JS)
  * FITXER: tests/harness.js
  * ROL: Eines mínimes per als tests (només Node, sense dependències):
  *      suite() / ok() / eq() i el resum final amb codi de sortida 0 o 1.

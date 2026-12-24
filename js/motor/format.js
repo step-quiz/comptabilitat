@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * PROJECTE: factures (Step Quiz, vanilla JS)
+ * PROJECTE: comptabilitat (Step Quiz, vanilla JS)
  * FITXER: js/motor/format.js
  * ROL: Els nombres tal com s'escriuen en català (1.234,50 €) i a l'inrevés:
  *      llegir el que escriu l'alumne. També l'arrodoniment decimal.

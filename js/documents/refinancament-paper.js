@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * PROJECTE: factures (Step Quiz, vanilla JS)
+ * PROJECTE: comptabilitat (Step Quiz, vanilla JS)
  * FITXER: js/documents/refinancament-paper.js
  * ROL: L'oferta de la financera que vol ajuntar els tres deutes, i què vol dir cada línia.
  *      Al primer full, l'anunci i l'«estudi», que només compara el que es paga cada mes; al

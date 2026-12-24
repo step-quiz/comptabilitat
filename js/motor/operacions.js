@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * PROJECTE: factures (Step Quiz, vanilla JS)
+ * PROJECTE: comptabilitat (Step Quiz, vanilla JS)
  * FITXER: js/motor/operacions.js
  * ROL: Les operacions que fan els nombres d'un document. Cada operació diu com
  *      es calcula i com s'explica:

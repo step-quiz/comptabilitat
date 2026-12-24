@@ -1,5 +1,5 @@
 """
-PROJECTE: factures (Step Quiz, vanilla JS)
+PROJECTE: comptabilitat (Step Quiz, vanilla JS)
 FITXER: tools/foto/escena.py
 ROL: La quasi-fotografia, sense la tinta: dos fulls en blanc, plegats en tres com
      surten del sobre, damunt d'una taula. Tot és fet aquí; cap imatge de fora.

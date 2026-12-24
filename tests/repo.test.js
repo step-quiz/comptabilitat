@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * PROJECTE: factures (Step Quiz, vanilla JS)
+ * PROJECTE: comptabilitat (Step Quiz, vanilla JS)
  * FITXER: tests/repo.test.js
  * ROL: Les regles de la casa, sense navegador: tot el que cita index.html existeix,
  *      cap petició a internet, res que la CSP no deixi passar, cap atzar i cada

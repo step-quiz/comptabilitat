@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * PROJECTE: factures (Step Quiz, vanilla JS)
+ * PROJECTE: comptabilitat (Step Quiz, vanilla JS)
  * FITXER: js/ui/respostes.js
  * ROL: Les maneres de respondre una pregunta, una per tipus (js/motor/preguntes.js):
  *      tocar una línia del paper, escriure un nombre, triar o moure un mando. Cada una rep

@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * PROJECTE: factures (Step Quiz, vanilla JS)
+ * PROJECTE: comptabilitat (Step Quiz, vanilla JS)
  * FITXER: js/documents/aigua-paper.js
  * ROL: La factura de l'aigua tal com arriba a casa, i què vol dir cada línia. Els
  *      blocs són els que la Diputació de Barcelona descriu per a les de debò: dades de

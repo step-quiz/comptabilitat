@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * PROJECTE: factures (Step Quiz, vanilla JS)
+ * PROJECTE: comptabilitat (Step Quiz, vanilla JS)
  * FITXER: js/documents/gas.js
  * ROL: La factura del gas d'un pis amb calefacció: el comptador va en m³, es paga per
  *      kWh i hi ha un servei de manteniment que no és obligatori. L'empresa, el consum i

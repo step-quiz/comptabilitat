@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * PROJECTE: factures (Step Quiz, vanilla JS)
+ * PROJECTE: comptabilitat (Step Quiz, vanilla JS)
  * FITXER: js/documents/targeta.js
  * ROL: L'extracte d'una targeta que es paga amb una quota fixa («revolving»): cada mes es paga
  *      el mateix, compris el que compris, i la resta queda a deure amb interessos. Gairebé

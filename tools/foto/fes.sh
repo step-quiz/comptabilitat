@@ -1,5 +1,5 @@
 #!/bin/sh
-# PROJECTE: factures (Step Quiz, vanilla JS)
+# PROJECTE: comptabilitat (Step Quiz, vanilla JS)
 # FITXER: tools/foto/fes.sh
 # ROL: Torna a fer img/taula.webp (la foto, sense la tinta) i img/fusta.webp (la
 #      taula buida). Triga uns deu minuts amb dos nuclis i només cal si es canvia

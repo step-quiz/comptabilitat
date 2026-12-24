@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * PROJECTE: factures (Step Quiz, vanilla JS)
+ * PROJECTE: comptabilitat (Step Quiz, vanilla JS)
  * FITXER: js/documents/rapid.js
  * ROL: Un mòbil de 300 € i dues maneres de tenir-lo avui sense tenir els diners: un préstec
  *      ràpid, que es torna de cop al cap de 30 dies, i pagar-lo en tres terminis «sense

@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * PROJECTE: factures (Step Quiz, vanilla JS)
+ * PROJECTE: comptabilitat (Step Quiz, vanilla JS)
  * FITXER: js/documents/gas-paper.js
  * ROL: La factura del gas tal com arriba a casa, i què vol dir cada línia. Els blocs són
  *      els que Endesa i la CNMC descriuen per a les de debò: empresa, dades de la factura,

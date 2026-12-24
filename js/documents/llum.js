@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * PROJECTE: factures (Step Quiz, vanilla JS)
+ * PROJECTE: comptabilitat (Step Quiz, vanilla JS)
  * FITXER: js/documents/llum.js
  * ROL: La factura de la llum: els nombres, les preguntes i la còpia neta. La
  *      factura tal com arriba a casa és a llum-paper.js. L'empresa, el consum i els

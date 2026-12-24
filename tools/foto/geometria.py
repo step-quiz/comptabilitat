@@ -1,5 +1,5 @@
 """
-PROJECTE: factures (Step Quiz, vanilla JS)
+PROJECTE: comptabilitat (Step Quiz, vanilla JS)
 FITXER: tools/foto/geometria.py
 ROL: Les mides de l'escena, en mil·límetres, amb l'origen a dalt a l'esquerra.
      css/foto.css hi ha de coincidir: la tinta ha de caure damunt dels fulls.

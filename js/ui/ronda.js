@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * PROJECTE: factures (Step Quiz, vanilla JS)
+ * PROJECTE: comptabilitat (Step Quiz, vanilla JS)
  * FITXER: js/ui/ronda.js
  * ROL: Les activitats que són una pregunta darrere l'altra: «Investiga», «Practica» i
  *      «I si…?». A cada pantalla hi ha una sola cosa a fer: contestar o, quan ja s'ha

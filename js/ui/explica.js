@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * PROJECTE: factures (Step Quiz, vanilla JS)
+ * PROJECTE: comptabilitat (Step Quiz, vanilla JS)
  * FITXER: js/ui/explica.js
  * ROL: «Què és cada cosa?»: de lluny es toca una part del paper i, de prop, una línia.
  *      De cada una es diu si s'hi ha de parar atenció o no, què és i, si és un càlcul,

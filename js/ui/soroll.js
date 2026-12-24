@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * PROJECTE: factures (Step Quiz, vanilla JS)
+ * PROJECTE: comptabilitat (Step Quiz, vanilla JS)
  * FITXER: js/ui/soroll.js
  * ROL: Els dibuixos que omplen un paper de debò i que aquí no diuen res: el codi de
  *      barres i el QR (inventats: no porten enlloc), la tira de colors de «on van els

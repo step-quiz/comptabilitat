@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * PROJECTE: factures (Step Quiz, vanilla JS)
+ * PROJECTE: comptabilitat (Step Quiz, vanilla JS)
  * FITXER: js/ui/grafics.js
  * ROL: Els gràfics dels papers, en SVG:
  *        barres    una barra per mes i, si cal, la línia de la mitjana. Les que són

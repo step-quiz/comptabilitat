@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * PROJECTE: factures (Step Quiz, vanilla JS)
+ * PROJECTE: comptabilitat (Step Quiz, vanilla JS)
  * FITXER: js/ui/full.js
  * ROL: La còpia neta de la factura o de les ofertes. Només es fa servir a «I si…?»,
  *      perquè els nombres d'un paper imprès no poden canviar i els d'aquest, sí.

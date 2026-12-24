@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * PROJECTE: factures (Step Quiz, vanilla JS)
+ * PROJECTE: comptabilitat (Step Quiz, vanilla JS)
  * FITXER: tests/run-all.js
  * ROL: Executa totes les proves i acaba amb error si en falla alguna. És el que
  *      fa GitHub a cada pujada (.github/workflows/tests.yml). Cal Node i Python 3.

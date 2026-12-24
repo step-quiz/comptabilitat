@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * PROJECTE: factures (Step Quiz, vanilla JS)
+ * PROJECTE: comptabilitat (Step Quiz, vanilla JS)
  * FITXER: js/ui/menu.js
  * ROL: El menú: cada paper, en petit, amb totes les seves activitats. És la primera
  *      pantalla i l'únic lloc on es tria què es vol fer.

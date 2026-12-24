@@ -1,5 +1,5 @@
 /*
-PROJECTE: factures (Step Quiz, vanilla JS)
+PROJECTE: comptabilitat (Step Quiz, vanilla JS)
 FITXER: tools/foto/fusta.c
 ROL: La textura de la taula: posts de fusta clara, tallats al llarg d'un tronc.
      Cada anell és una distància a l'eix del tronc, deformada amb soroll.

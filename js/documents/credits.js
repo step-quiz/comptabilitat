@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * PROJECTE: factures (Step Quiz, vanilla JS)
+ * PROJECTE: comptabilitat (Step Quiz, vanilla JS)
  * FITXER: js/documents/credits.js
  * ROL: El que comparteixen els papers de qui et deixa diners (préstec, hipoteca,
  *      refinançament):

@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * PROJECTE: factures (Step Quiz, vanilla JS)
+ * PROJECTE: comptabilitat (Step Quiz, vanilla JS)
  * FITXER: js/documents/prestec.js
  * ROL: Dues ofertes de préstec per comprar una moto. Una té el TIN i la quota
  *      més baixos; l'altra, la TAE i el total més baixos. Els bancs i les

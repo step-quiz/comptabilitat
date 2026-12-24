@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * PROJECTE: factures (Step Quiz, vanilla JS)
+ * PROJECTE: comptabilitat (Step Quiz, vanilla JS)
  * FITXER: js/motor/preguntes.js
  * ROL: Una ronda de preguntes sobre un document: quina toca, si la resposta és
  *      bona, els intents i el resultat de cada una. Sense pantalla. La fan servir

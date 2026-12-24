@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * PROJECTE: factures (Step Quiz, vanilla JS)
+ * PROJECTE: comptabilitat (Step Quiz, vanilla JS)
  * FITXER: js/ui/marc.js
  * ROL: El marc de totes les activitats: el camí de tornada al menú i quant en falta, el
  *      paper, i la pissarra amb el que s'ha de fer i, a sota, un botó. No hi ha res més

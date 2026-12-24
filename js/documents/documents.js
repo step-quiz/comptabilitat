@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * PROJECTE: factures (Step Quiz, vanilla JS)
+ * PROJECTE: comptabilitat (Step Quiz, vanilla JS)
  * FITXER: js/documents/documents.js
  * ROL: La llista de documents i el que cal per escriure'ls. Cada fitxer d'aquesta
  *      carpeta hi afegeix un document, que només són dades:

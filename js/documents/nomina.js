@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * PROJECTE: factures (Step Quiz, vanilla JS)
+ * PROJECTE: comptabilitat (Step Quiz, vanilla JS)
  * FITXER: js/documents/nomina.js
  * ROL: La nòmina d'algú que treballa en un forn i cobra 21.000 € bruts l'any en 14 pagues:
  *      el que ha guanyat aquest mes, el que se n'ha tret, el que li ha arribat al banc i el

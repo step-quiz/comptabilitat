@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * PROJECTE: factures (Step Quiz, vanilla JS)
+ * PROJECTE: comptabilitat (Step Quiz, vanilla JS)
  * FITXER: js/ui/comptes.js
  * ROL: Les taules que s'escriuen a la pissarra, amb un nom al costat de cada nombre: així
  *      se sap què és cada un sense haver-lo de buscar enlloc.

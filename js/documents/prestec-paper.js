@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * PROJECTE: factures (Step Quiz, vanilla JS)
+ * PROJECTE: comptabilitat (Step Quiz, vanilla JS)
  * FITXER: js/documents/prestec-paper.js
  * ROL: Les dues ofertes de préstec tal com arriben del banc, i què vol dir cada línia:
  *      un full per banc, amb l'anunci, la carta i el formulari obligatori
