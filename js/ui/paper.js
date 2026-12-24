@@ -16,7 +16,9 @@
  *      lliure: allunyar-se és el que digui `allunya`, i de prop també es pot tocar una
  *      altra zona.
  *   Dades (als documents, `paper: model => …`):
- *     { descripcio, cares: [ un per full: { nom, marca, estil?, franges } ] }
+ *     { descripcio, foto?, cares: [ un per full: { nom, marca, estil?, franges } ] }
+ *       foto      quina de les fotos: img/<foto>.webp (js/ui/foto.js)
+ *       nom       com se'n diu, amb l'article: «el full 2», «el contracte»
  *       marca     de quina empresa és: la classe que en dona els colors
  *       estil     com s'imprimeix, si s'assembla als d'altres empreses ('oferta')
  *       franges   [ columnes: [ zones: [ { id, titol, nom?, estil?, que, cal?, cos } ] ] ]
@@ -25,7 +27,8 @@
  *     que     què és; el que en diu «Què és cada cosa?»
  *     cal     si s'hi ha de parar atenció (js/documents/documents.js)
  *     cos     textos i blocs (BLOCS); les línies són a js/motor/linia.js. {id} és un
- *             nombre del document; {id:6}, el mateix nombre amb sis decimals
+ *             nombre del document; {id:6}, el mateix nombre amb sis decimals, i {id:sol},
+ *             sense la unitat
  * DEPENDÈNCIES: js/motor/format.js, js/motor/linia.js, js/ui/dom.js,
  *      js/ui/nombres.js, js/ui/grafics.js, js/ui/soroll.js, js/ui/foto.js
  * ============================================================================
@@ -54,7 +57,7 @@ const Paper = (() => {
     }
 
     function crea(doc, model) {
-        const { descripcio, cares: fulls } = doc.paper(model);
+        const { descripcio, foto: quina, cares: fulls } = doc.paper(model);
         const nombres = Nombres.crea(model);
         const grafics = [];
         const zones = {}; // id → { id, node, cara, lupa, nom, que, cal, linies }
@@ -63,15 +66,13 @@ const Paper = (() => {
         // ── Imprimir ───────────────────────────────────────────────────────
         const imprimeix = plantilla =>
             omplePlantilla(plantilla, marca => {
-                const [id, decimals] = marca.split(':');
-                const ambDecimals = m => Format.text(m.valor(id), { ...doc.nodes[id], decimals: Number(decimals) });
-                return nombres.escrit(id, decimals ? ambDecimals : undefined);
+                const [id, com] = marca.split(':');
+                const ambDecimals = m => Format.text(m.valor(id), { ...doc.nodes[id], decimals: Number(com) });
+                return nombres.escrit(id, com === 'sol' ? m => m.numero(id) : com && ambDecimals);
             });
-        /** Un valor que no és cap nombre del document també es pot marcar, amb l'id de la seva línia. */
-        const imprimeixValor = (text, id) =>
-            Linia.cita(text).length
-                ? imprimeix(text)
-                : nombres.apunta(id, el('span', { class: 'nombre' }, text), () => {});
+        /** Si en una línia no hi ha cap nombre del document, es marca el que hi digui, amb l'id de la línia. */
+        const imprimeixValor = (text, { id, marques }) =>
+            marques.length > 1 ? imprimeix(text) : nombres.apunta(id, el('span', { class: 'nombre' }, text), () => {});
 
         /** Una línia que es pot tocar: `node` és el que ocupa i `boto`, on va el focus del teclat. */
         function apunta(linia, node, boto) {
@@ -82,14 +83,14 @@ const Paper = (() => {
         /** Una fila d'una llista (div, dt i dd) o d'una taula (tr, th i td); si s'explica, és una línia. */
         function fila(dades, [etiquetaFila, etiquetaNom, etiquetaValor]) {
             const linia = Linia.llegeix(dades, doc.nodes, `${imprimint.id}-${imprimint.linies.length}`);
-            const { id, etiqueta, valors, que, classe } = linia;
+            const { etiqueta, valors, que, classe } = linia;
             const nom = imprimeix(etiqueta);
             const boto = que ? el('button', { type: 'button', class: 'toc' }, nom) : nom;
             const node = el(
                 etiquetaFila,
                 { class: classe },
                 el(etiquetaNom, etiquetaNom === 'th' ? { scope: 'row' } : {}, boto),
-                valors.map(text => el(etiquetaValor, {}, imprimeixValor(text, id)))
+                valors.map(text => el(etiquetaValor, {}, imprimeixValor(text, linia)))
             );
             return que ? apunta(linia, node, boto) : node;
         }
@@ -160,7 +161,7 @@ const Paper = (() => {
         const totes = Object.values(zones);
 
         // ── Mirar ──────────────────────────────────────────────────────────
-        const foto = Foto.crea(cares, gest);
+        const foto = Foto.crea(cares, gest, quina);
         let vista; // el que es mira: { deProp, clares, enquadra }
         let quanToquen = null;
         let quanAllunyin = null;
@@ -260,6 +261,7 @@ const Paper = (() => {
             },
             hiCabenTots: foto.hiCabenTots,
             esFull,
+            nomDe: full => fulls[full - 1].nom,
             /** La zona d'aquest lloc ('full2', per exemple) on hi ha una línia amb un d'aquests ids. */
             onEs: ids => vista.clares.find(({ linies }) => linies.some(l => l.ids.some(id => ids.includes(id)))),
             /** Quants nombres hi ha escrits, comptant-hi els codis (un per codi) i la lletra petita. */

@@ -600,3 +600,194 @@ DEPENDÈNCIES: css/tokens.css, css/paper.css
 .extracte .zona-adreca {
     margin-top: 6px;
 }
+
+/* ── La Nevera Plena: el tiquet, amb la lletra de la impressora de la caixa i ratlles de guions ── */
+.tiquet {
+    padding: 20px 12px 12px;
+    font-family: var(--lletra-tiquet);
+    font-size: 12.6px;
+    font-stretch: 100%;
+    font-synthesis: none;
+    line-height: 1.2;
+    text-transform: uppercase;
+}
+.tiquet .toc {
+    text-transform: inherit;
+}
+.tiquet .zona-compra {
+    text-transform: none; /* ja és en majúscules, menys les unitats: 2 kg, i no 2 KG */
+}
+.tiquet .franja > div {
+    gap: 0;
+}
+.tiquet .zona {
+    padding-block: 5px;
+}
+.tiquet .zona + .zona:not(.zona-compra) {
+    border-top: 1px dashed var(--impres);
+}
+.tiquet .zona + .zona-compra {
+    padding-top: 0;
+}
+.tiquet .lupa {
+    inset: 0 -7px;
+}
+.tiquet .marca {
+    justify-content: center;
+    margin-bottom: 3px;
+    font-family: var(--lletra);
+    font-size: 22px;
+    text-transform: none;
+    color: var(--impres);
+}
+.centre {
+    font-size: 10.5px;
+    text-align: center;
+}
+.tiquet .zona h2 {
+    margin: 0;
+    padding: 2px 0;
+    border: 0;
+    font-size: 12.6px;
+    text-align: center;
+    color: var(--impres);
+}
+.tiquet .zona :is(dl > div, tr + tr) {
+    border: 0;
+}
+.tiquet .zona dl > div {
+    align-items: baseline;
+}
+.tiquet .zona :is(th, td) {
+    vertical-align: baseline;
+}
+.tiquet .nombre {
+    margin-left: -1px; /* que el retolador no tapi el signe menys */
+    padding-left: 1px;
+}
+.tiquet table {
+    table-layout: fixed;
+}
+.tiquet .zona th {
+    white-space: nowrap;
+}
+.zona-compra :is(th, td):nth-child(2) {
+    width: 57px;
+}
+.zona-compra :is(th, td):nth-child(3) {
+    width: 43px;
+}
+.zona-compra :is(th, td):nth-child(4) {
+    width: 25px;
+}
+/* El nom de les columnes només s'imprimeix a dalt de tot */
+.zona-compra + .zona-compra tr:first-child > :is(th, td) {
+    height: 0;
+    font-size: 0;
+}
+/* El títol fa línia amb el nom de les columnes */
+.tiquet .zona-iva h2 {
+    position: absolute;
+}
+.zona-iva :is(th, td):nth-child(n + 2) {
+    width: 57px;
+}
+.tiquet .gros {
+    margin: 0;
+    padding: 0;
+    background: none;
+    font-size: 20px;
+}
+.tiquet .gros dd {
+    font-size: 25px;
+}
+.tiquet .zona-val {
+    padding-bottom: 8px;
+    font-size: 10.5px;
+    text-align: center;
+}
+.tiquet .codi {
+    width: 100%;
+    height: 24px;
+    margin: 4px 0 2px;
+}
+
+/* El fullet: vuit ofertes, cada una amb el seu crit */
+.fullet {
+    padding-top: 28px;
+    font-size: 13px;
+}
+.fullet .zona-portada {
+    padding: 18px 26px 20px;
+    border-radius: 4px;
+    background: var(--marca);
+    font-size: 19px;
+    font-weight: 600;
+    color: var(--paper);
+}
+.fullet .zona-portada .marca {
+    color: inherit;
+}
+.fullet .zona-portada .crit {
+    margin: 8px 0 2px;
+    font-size: 54px;
+    letter-spacing: -0.03em;
+}
+.fullet .zona-portada .dibuix {
+    right: 34px;
+    top: 16px;
+    color: inherit;
+    rotate: 6deg;
+}
+.fullet .zona-portada .dibuix .icona {
+    width: 118px;
+    height: 118px;
+    stroke-width: 1;
+    --fons-dibuix: var(--marca);
+}
+.fullet .zona-oferta {
+    padding: 9px 12px 6px;
+    border: 1.5px solid var(--marca);
+    border-radius: 4px;
+}
+.fullet .zona-oferta h2 {
+    margin: 0;
+    border: 0;
+    font-size: 14.5px;
+    color: var(--impres);
+}
+.fullet .zona-oferta .crit {
+    width: fit-content;
+    margin: 6px 0 7px -12px;
+    padding: 8px 24px 8px 12px;
+    background: var(--marca);
+    clip-path: polygon(0 0, 100% 0, calc(100% - 13px) 50%, 100% 100%, 0 100%);
+    font-size: 26px;
+    color: var(--paper);
+}
+.fullet .sobre {
+    font-weight: 600;
+}
+.fullet .dibuix {
+    right: 12px;
+    top: 9px;
+    bottom: auto;
+    color: var(--marca);
+}
+.fullet .dibuix .icona {
+    width: 78px;
+    height: 78px;
+    stroke-width: 2.4;
+}
+.fullet .zona :is(dl > div, th, td) {
+    min-height: 24px;
+    height: 24px;
+}
+.fullet .preu {
+    font-weight: 700;
+}
+.fullet .preu dd {
+    font-size: 21px;
+    line-height: 1;
+    color: var(--marca);
+}

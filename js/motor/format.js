@@ -23,8 +23,17 @@ const Format = (() => {
         '€/m³': 2,
         '€/mes': 2,
         'kWh/m³': 2,
+        'kg': 3,
+        '€/kg': 2,
     };
-    const SINGULAR = { dies: 'dia', mesos: 'mes', persones: 'persona', pagues: 'paga', fills: 'fill' };
+    const SINGULAR = {
+        dies: 'dia',
+        mesos: 'mes',
+        persones: 'persona',
+        pagues: 'paga',
+        fills: 'fill',
+        paquets: 'paquet',
+    };
 
     const decimals = node => node.decimals ?? DECIMALS[node.unitat] ?? 0;
 

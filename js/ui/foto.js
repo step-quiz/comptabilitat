@@ -11,8 +11,9 @@
  * ARQUITECTURA: La càmera és { x, y, gir, k }: el punt de l'escena que queda al
  *      mig, quant s'ha girat i l'escala. Es mou amb Element.animate(), que no
  *      escriu cap atribut style. Les mides de l'escena i el lloc de cada full són
- *      a css/foto.css.
- * DEPENDÈNCIES: js/ui/dom.js, img/taula.webp
+ *      a css/foto.css. Hi ha dues fotos: 'taula', amb dos fulls que han arribat en un
+ *      sobre, i 'compra', amb un tiquet i un fullet d'ofertes.
+ * DEPENDÈNCIES: js/ui/dom.js, img/taula.webp, img/compra.webp
  * ============================================================================
  */
 'use strict';
@@ -31,11 +32,11 @@ const Foto = (() => {
 
     const entre = (x, min, max) => (min > max ? (min + max) / 2 : Math.min(Math.max(x, min), max));
 
-    function crea(cares, quanGest) {
+    function crea(cares, quanGest, quina = 'taula') {
         const escena = el(
             'div',
-            { class: 'escena' },
-            el('img', { src: 'img/taula.webp', alt: '', draggable: 'false' }),
+            { class: `escena foto-${quina}` },
+            el('img', { src: `img/${quina}.webp`, alt: '', draggable: 'false' }),
             cares
         );
         const node = el('div', { class: 'foto' }, escena);

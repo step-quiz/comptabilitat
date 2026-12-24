@@ -33,9 +33,10 @@ repositori, si n'hi ha més avall, manen sobre aquestes quan diuen una altra cos
 **Comptes clars** — static web that teaches ESO/Batxillerat pupils (and adults) to read utility bills, payslips and bank
 offers. Repo `step-quiz/comptabilitat`, host `comptabilitat.step-quiz.net` (Cloudflare Pages, connected by David). Until
 2026-12-24 both were called `factures`: old links and the Pages project may still say so. Visible title:
-«Comptes clars». Documents so far: bills (`llum`, `aigua`, `gas`), work and bank (`nomina`: a payslip and the first page of the
-contract; `prestec`, `hipoteca`: two offers each) and debts (`rapid`: a 30-day quick loan and «pay in 3», for the same phone; `targeta`:
-the statement of a revolving credit card; `refinancament`: joining three debts). David works step by step, human in the loop: one step per
+«Comptes clars». Documents so far: shopping and home (`tiquet`: a supermarket receipt and that week's leaflet of offers; the bills
+`llum`, `aigua`, `gas`), work and bank (`nomina`: a payslip and the first page of the contract; `prestec`, `hipoteca`: two offers each)
+and debts (`rapid`: a 30-day quick loan and «pay in 3», for the same phone; `targeta`: the statement of a revolving credit card;
+`refinancament`: joining three debts). David works step by step, human in the loop: one step per
 delivery, shown first in his artifact, merged to `main` only after his OK; questions through the multiple-choice dialog.
 
 **Core idea 1: a bill is a small graph of numbers.** Each number is declared **once** (`nodes`); value, explanation, column
@@ -48,7 +49,7 @@ used where numbers move («I si…?»): printed paper does not change.
 **Core idea 3** (David, 2026-12-23, after using the first public version for two minutes): **one thing to do per screen**. He got lost
 among tabs, dots, a draggable photo, «Tot el full», clickable boxes next to dead ones and links inside explanations. So:
 
-1. The first screen is a **menu** with all the activities of all the papers, small, in three groups of three: bills, work and bank, debts and cards. It is the only place where one chooses.
+1. The first screen is a **menu** with all the activities of all the papers, small, in three groups: shopping and home, work and bank, debts and cards. It is the only place where one chooses.
 2. Inside an activity there is one way out (`‹ Menú`) and one thing to do: answer, or go on (`Següent`). «No ho sé» is discreet.
    Leaving halfway is safe: the activity resumes where it was. No links inside explanations, ever.
 3. A title that looks like a question **is** a question. Nothing looks clickable unless it is: near, **every** printed line of the lit
@@ -79,10 +80,10 @@ generic sentence where it does not apply; never a rule that is approved but not 
 | File | Role |
 |---|---|
 | `js/motor/format.js` | `Format`: Catalan number formatting, decimal-safe rounding, parsing pupil input (`1.234,5`, `8.80`) |
-| `js/motor/operacions.js` | `Operacions[op] = {calcula, signe?}`: producte, suma, resta, quocient, percentatge, proporcio, apuja (x + p %); blocks: finsA, entre, mesDe, ampliat; loans: interessosMes, quota (French system), queda (outstanding debt), tae and taeAmbDespeses (bisection; several stages of instalments), taeDeCop (one repayment after n days), taeDelTin; cards: deuteNou (this month's balance), mesosFinsAcabar and totalFinsAcabar (paying off with a fixed instalment, month by month and in cents; `Infinity` if it never ends), quedaria (balance after n months, never negative); payslips: retencio. `signe` may be a list, one per operand. Without `signe` the calculation is not shown |
+| `js/motor/operacions.js` | `Operacions[op] = {calcula, signe?}`: producte, suma, resta, quocient, percentatge, proporcio, apuja (x + p %); offers: lots (how many whole lots of k in n units); blocks: finsA, entre, mesDe, ampliat; loans: interessosMes, quota (French system), queda (outstanding debt), tae and taeAmbDespeses (bisection; several stages of instalments), taeDeCop (one repayment after n days), taeDelTin; cards: deuteNou (this month's balance), mesosFinsAcabar and totalFinsAcabar (paying off with a fixed instalment, month by month and in cents; `Infinity` if it never ends), quedaria (balance after n months, never negative); payslips: retencio. `signe` may be a list, one per operand. Without `signe` the calculation is not shown |
 | `js/motor/irpf.js` | `Irpf.retencio(brut, cotitzat, fills)`: the income tax rate a company withholds from a wage. The only file with the figures of the tax (2026); loaded before `operacions.js` |
 | `js/motor/model.js` | `Model.crea(nodes, dades)` → immutable `{valor, text, numero, origen, amb}`; memoised DFS; **every op result is rounded to its unit's decimals** (as real bills do) and used rounded downstream |
-| `js/motor/linia.js` | `Linia`: what a printed line says, without drawing it: numbers in it, the one it explains, name, explanation. Shared by the screen and the tests |
+| `js/motor/linia.js` | `Linia`: what a printed line says, without drawing it: numbers in it, the one it explains (the only one, or the one its option `nombre` says), name, explanation. Shared by the screen and the tests |
 | `js/motor/preguntes.js` | `Preguntes.crea(llista, model)`: round state machine, 2 attempts, `rendeix()` («No ho sé»), ±1 last-decimal tolerance (integers: exact) |
 | `js/documents/documents.js` | `Documents` registry and what the bills share, written once: `COMUNES` (explanations of common lines), `Impres` (common zones), `quotaMensual`, `lecturesDelComptador`, `ultimAny` (two-monthly chart), `PartsDelTotal`, `perCada`, `filaDe` |
 | `js/documents/credits.js` | `Credits`: what the papers of lenders share, written once: `nodes` of a loan with equal instalments, the official forms (`consum`, or its boxes one by one: `EUROPEU`, `prestador`, `drets`, `quadre`, `signatura`) and the sheet of an offer (`full`) |
@@ -101,42 +102,47 @@ generic sentence where it does not apply; never a rule that is approved but not 
 | `js/ui/explica.js` | «Què és cada cosa?»: far, tap a zone; near, tap a line |
 | `js/ui/menu.js`, `app.js` | the menu; hash routes: `` (menu), `#llum`, `#llum-practica`, `#llum-prova`, `#llum-explica` |
 | `css/` | `tokens` (colours), `pagina` (base, layout), `menu`, `pissarra` (board), `nombres`, `full` (clean copy), `foto`, `paper` (what all printed papers share), `empreses` (how each company prints; one brand colour per company in `tokens.css`, `.de-<marca>`, shades with `color-mix`) |
-| `img/taula.webp`, `img/fusta.webp` | rendered table with two **blank** folded sheets; empty table (background of the clean copy) |
+| `img/taula.webp`, `img/compra.webp`, `img/fusta.webp` | rendered table with two **blank** folded sheets; the same table with a blank till receipt and a leaflet on a paper bag; empty table (background of the clean copy) |
+| `vendor/fonts/tiquet.woff2` | the letter of the till: Inconsolata (OFL), narrower, without the slash of the zero, 144 glyphs, 7 KB. Only downloaded by `tiquet`. Made with `tools/lletra/tiquet.py`: add any missing character there |
 | `img/<id>.webp` | menu thumbnails: `python3 tools/foto/miniatures.py`, after changing a paper |
-| `tools/foto/` | generator of the table (own C wood texture + Blender/Cycles through `bpy`): `sh tools/foto/fes.sh` |
+| `tools/foto/` | generator of the photographs (own C wood texture + Blender/Cycles through `bpy`): `sh tools/foto/fes.sh` |
 | `tools/versio.py` | refreshes the `?v=` hashes of `index.html`; run it after editing any CSS or JS (the tests check it) |
 | `.github/workflows/` | `tests`, `unzip-upload`, `comuns`: copies of compas |
 
 ### How the photograph works
 
-The image has no text. `.escena` is the scene at natural size (560 × 540 mm at 96 dpi); the two `.cara` (A4) are live HTML
-placed exactly on the blank sheets (position and rotation in `css/foto.css` = `FULLS` in `tools/foto/geometria.py`; a test
-compares them). So numbers stay sharp at any zoom, are tappable and can change per pupil. The camera is one CSS transform
+The image has no text. `.escena` is the scene at natural size (560 × 540 mm at 96 dpi); the two `.cara` are live HTML
+placed exactly on the blank sheets (position, size and rotation in `css/foto.css` = `FULLS` in `tools/foto/geometria.py`; a test
+compares them). There are two scenes, and `paper.foto` says which: `taula` (default: two A4 sheets out of an envelope) and `compra` (a
+receipt of 80 × 297 mm and an A4 leaflet). So numbers stay sharp at any zoom, are tappable and can change per pupil. The camera is one CSS transform
 animated on `.escena`; near, it straightens the sheet and never shows anything outside the image. The table is much taller than the
 sheets so that both fit on nearly square screens; in the stacked layout the far view («`.tot`») keeps 3:2 and shrinks if the board needs
-room, so that no window shape crops the sheets. All zones are half a sheet wide so that they are readable on a 360 px phone, and
-detail lines are 24 px high (tap target).
+room, so that no window shape crops the sheets. All zones are half a sheet wide (or a whole receipt) so that they are readable on a
+360 px phone, and detail lines are 24 px high (tap target; 21 on the receipt, which is always seen larger).
 
 What is lit is a list of zones of one sheet: the detail of a bill is several zones printed as one (`estil: 'detall'`), so a question can
 light only the three or four lines it needs. On a phone the board grows when there is something to explain and the camera
 re-frames: the lit zones must fit at scale ≥ 0.9; otherwise the marked lines are centred.
 
-`@media print` drops the photo and prints the bill on two A4 sheets, to hand out in class.
+`@media print` drops the photo and prints the bill on two A4 sheets, to hand out in class. The receipt is printed at its real size, in the
+middle of the sheet, with room at both sides for the calculations.
 
 ### Document schema
 
 ```
-nom, grup: menu heading; 'factures', 'banc' or 'deutes', the three groups of the menu (the order is that of the scripts in index.html)
+nom, grup: menu heading; 'casa', 'banc' or 'deutes', the three groups of the menu (the order is that of the scripts in index.html)
 nodes:     id → { nom, que?, unitat, decimals? } + ( { valor } | { op, de: [ids] } )      que: only if some line shows it
-paper:     model => { descripcio, cares: [ { nom, marca, estil?, franges: [ band: [ column: [ zone ] ] ] } ] }   two sheets
+paper:     model => { descripcio, foto?, cares: [ { nom, marca, estil?, franges: [ band: [ column: [ zone ] ] ] } ] }   two sheets
+           nom: what the sheet is called, with its article, for the button «Mira el contracte» (phones show one sheet at a time)
            estil: 'oferta' = an official form (boxes), 'nomina' = a payslip, 'contracte' = a contract (a legal sentence and, below, filled-in
-           blanks), 'extracte' = a card statement; without it, only the look of its company
+           blanks), 'extracte' = a card statement, 'tiquet' = a till receipt, 'fullet' = a leaflet; without it, only the look of its company
            zone: { id, titol?, nom?, estil? (CSS class; default id), que, cal?, cos: [ text | { tipus, … } ] }
            tipus: files|taula|text|marca|barres|esglaons|tires|codi|qr|escales|ones|dibuix
-           line (files, taula): [ label, value…, { id?, nom?, que?, cal?, classe? } ]; without `que`, that of its number.
+           line (files, taula): [ label, value…, { id?, nom?, que?, cal?, classe?, nombre? } ]; without `que`, that of its number; with several
+           numbers, `nombre` says which one the line explains.
            All the lines of a zone have an explanation, or none (then the zone is tapped whole). Tested.
            cal: 'sempre' (always look at it) | 'gestions' (only for paperwork) | 'no' (skip it) | '' ; a line inherits its zone's
-           texts: {id} = number, {id:6} = same with six decimals (only in what is printed; `que` admits {id})
+           texts: {id} = number, {id:6} = same with six decimals, {id:sol} = without its unit (these two, only in what is printed; `que` admits {id})
 investiga: { obre: { titol, text, accio }, preguntes, final: { titol, text | { [vote]: text }, apunts? } }
 practica:  { preguntes, final }
 prova:     { nom, capcalera, full: [ blocks of the clean copy: taula | barres | parts | esglaons, id? ], preguntes, final }
@@ -163,9 +169,10 @@ kind of calculation = one entry in `Operacions`. A new way of answering = one en
 - The main button is always at the bottom right; «No ho sé» at the bottom left, so that a double tap never skips an explanation.
 - Attempt 1 wrong → «Encara no. Has tocat «…».» + hint; attempt 2 wrong → the answer.
 - Landscape (≥ 640 px): photo on the left, board on the right; otherwise the board is below.
-- Menu: three groups of three papers, every paper the same compact cell. Phone: photo beside the name, activities 2 × 2 below. From 640 px:
-  one line per paper, its four activities side by side. From 1000 px: one row per group, and the whole menu is on screen without scrolling (from
-  1240 px the photo stands beside the name and the activities, and shrinks before any activity needs two lines). A tenth paper needs a rethink.
+- Menu: three groups, every paper the same compact cell. Phone: photo beside the name, activities 2 × 2 below. From 640 px: one line per
+  paper, its four activities side by side. From 1000 px: **one column per group**, names and activities aligned across the columns (subgrid), and the
+  whole menu is on screen without scrolling (from 1240 px the photo stands beside the name and the activities, and shrinks before any activity needs
+  two lines). There is room for four papers per group; a fifth in the same group needs a rethink.
 - Screen readers: dimmed zones are `aria-hidden`; far views without anything to tap are one image with a description; focus goes to the
   question, then to «Següent».
 - The bill is clearly a sample: invented company, zeros in every code (CUPS, IBAN, NIF, phones), `.example` domain, a QR that
@@ -248,6 +255,18 @@ kind of calculation = one entry in `Operacions`. A new way of answering = one en
   total cost is higher; add the fees for cancelling the old loans (≤ 1 %), which our paper leaves out on purpose and says so. It also warns
   about being asked for money in advance: usual fraud.
 
+- **Supermarket receipts and offers** (Dec 2026; `tiquet`). Looked at the format of real receipts (samples of Mercadona, Carrefour and others,
+  and programs that read them) and at the web offers of Bonpreu and Caprabo: «3x2», «2a unitat 70 % de descompte», −50 %, −20 %, offers only with the
+  card. The receipt is legally a «factura simplificada»; it must say name, NIF, address, products, date and total with the VAT broken down (Codi de
+  consum, art. 212). VAT: 4 % bread, milk, yoghurt (since 22 Dec 2024), cheese, eggs, fruit, vegetables, olive oil (since 1 Jan 2025); 10 % other food and
+  water; 21 % alcohol, drinks with sugar or sweeteners, everything else. Prices per kilo or litre are compulsory on the shelf and in offers, for the whole lot (Real Decreto
+  3423/2000 and a report of the ministry of consumer affairs, 2018). The previous price must be the lowest of the last 30 days. What a leaflet says is
+  binding (consumer act, art. 61). No law obliges a shop to accept returns of sound goods. Plastic bags cannot be free since July 2018, with few
+  exceptions. OCU bought offers in 91 supermarkets: 1 in 5 had some item charged without its offer (**2011**: always give the year); in 2024, 1 in 5
+  prices per kilo on the shelves was wrong; and «format estalvi» packs are often dearer per kilo. Shrinkflation: only a bill so far (last seen in 2026). The QR of invoices
+  (Veri*Factu) was put off to October 2028: no QR on the receipt. Prices as in Dec 2026 (milk 0.96, a dozen eggs 2.85, olive oil 4–5 €/l). **The story**: the leaflet offers
+  the second packet of coffee at half price, and the receipt does not discount it. The three offers never rebate what they seem: 2nd unit −70 % = 35 % of the two,
+  3 × 2 = 33 %, 2nd unit −50 % = 25 %.
 - **Payslips** (Nov 2026; `nomina`): 21,000 € gross a year in 14 payments, permanent contract, bakery shop. The boxes are those of the
   official model (Ordre ESS/2098/2014, «Rebut individual justificatiu del pagament de salaris»); the contract follows the clauses of the
   SEPE model. Contributions of 2026 (Orden PJC/297/2026), worker / company, % of the base: common contingencies 4.70 / 23.60, MEI 0.15 /
@@ -280,8 +299,8 @@ printing (two A4 pages per paper).
 
 1. ~~Water bill~~, ~~repo and Cloudflare Pages~~, ~~near-photograph of the three documents~~, ~~questions that ask to find something~~ done.
 2. ~~Menu first and one thing per screen~~ (published 2026-12-23; David: «la UI UX ha millorat espectacularment»).
-3. **Review of all the texts, in rounds** (in progress since 2026-12-23). There are about 1,720 sentences (600 in the
-   first three papers; those of the other six have not been reviewed yet). Round 1 is a sample to learn how he wants them: 33 sentences from 10 screens, and the writing rules, in his private artifact «Textos de Comptes clars» (slug
+3. **Review of all the texts, in rounds** (in progress since 2026-12-23). There are about 1,900 sentences (600 in the
+   first three papers; those of the other seven have not been reviewed yet). Round 1 is a sample to learn how he wants them: 33 sentences from 10 screens, and the writing rules, in his private artifact «Textos de Comptes clars» (slug
    `b2f8356d-3f5e-4f4c-ae89-28c31525701a`). What he does there is saved in the artifact's database (`db_list`):
    - `frases/r1-<code>`: `{ codi, on, original, nou, via }` if he changed it (`via`: 'escrita', or which of the two versions offered he
      picked); `{ codi, on, original, refer: true, motius? }` if I have to rewrite it. **No document = approved as it is.** N1–N8 are the rules.
@@ -290,10 +309,11 @@ printing (two A4 pages per paper).
    When he says «Revisa artifact»: apply the changes (in `original` the numbers are already written; in `js/documents` they are `{id}`), add
    what they teach to «How to write», rewrite the other sentences accordingly and show them to him as round 2, before publishing.
 4. ~~Gas, mortgage, joining debts~~ (published 2026-12-24, at his request, with the sentences as they are: not reviewed yet).
-5. ~~Payslip~~ (his choice; published 2026-12-24, sentences not reviewed yet). Also his choice: `rapid` and `targeta`, and the menu in three groups of
-   three (done 2026-12-24 in his artifact; to `main` when he says so; sentences not reviewed yet).
+5. ~~Payslip~~, ~~`rapid` and `targeta`~~ (his choices; published 2026-12-24, sentences not reviewed yet). Also his choice: `tiquet`, with the menu in
+   three columns (done 2026-12-24 in his artifact; to `main` when he says so; sentences not reviewed yet). He did not choose, but it stays as an idea: an
+   activity «Troba les errades», with an invented pupils' work like the PDF below.
 6. **Three levels** (David, 2026-12-23): ESO (what there is now), batxillerat and university, for every activity; same code, but each level
-   shows and asks different things. The proposal, with 27 points to decide, is in his private artifact «Tres nivells per a Comptes clars»
+   shows and asks different things. The proposal, with 29 points to decide, is in his private artifact «Tres nivells per a Comptes clars»
    (slug `32a7f586-a43f-4d14-bd81-471239eda8d6`), database `decisions/n1-<id>`: `{ id, titol, decisio: 'si'|'no'|'despres'|'parlem'|'', comentari }`; my answers go to
    `respostes/n1-<id>`: `{ text }`. When he says «Revisa artifact»: read them, answer there and do what he approved. **No code before that.**
 7. **Numbers that differ per pupil** (David, 2026-12-23), like `errades`: different for each pupil or the same for the whole
@@ -301,7 +321,8 @@ printing (two A4 pages per paper).
    that depends on the data into a function of the model: `toca` answers (`mesGen`, `preuVall`, `preuAigua3`, `euribor2023`, `tinTargeta`…), «més de la
    meitat», «més del doble», «més del triple», «tram 3», the statements of `prova` (44 m³, 60 €, 2,30 kW, 1.000 €, 22.000 €, 1.500 € nets), «en 3 anys has acabat», «25
    anys», the options of the first question of `nomina` («Uns 1.750 €»…) and of `targeta` (3, 4 or 10 years), in `rapid` «33 %», «una tercera
-   part», «3 € més», in `targeta` «gairebé la meitat», «4 anys», 19, 21 and 25 €, «novembre de 2030» (the tests check most of these claims), and the noise of `llum-paper.js` (meter readings, shares, tolls, 2,87 kW). The noise of the other papers already comes from the model.
+   part», «3 € més», in `targeta` «gairebé la meitat», «4 anys», 19, 21 and 25 €, «novembre de 2030», in `tiquet` «4 de 12», «una quarta part», «de 51,34 a 52
+   hi van 66 cèntims», «1,21», the names of the products in capitals (the tests check most of these claims), and the noise of `llum-paper.js` (meter readings, shares, tolls, 2,87 kW). The noise of the other papers already comes from the model.
 
 Still pending in other repositories (ask David first): entry in `step-quiz-commons/comuns.json` (`LICENSE`,
 `LLICENCIA.md`; without it `comuns.yml` does nothing) and row in `step-quiz/.github/profile/README.md`.

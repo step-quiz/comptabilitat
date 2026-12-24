@@ -683,8 +683,8 @@ Documents.nomina.paper = () => {
         descripcio:
             'Fotografia d’una nòmina i d’un contracte de treball damunt d’una taula: dos fulls plens de caselles, nombres i lletra petita.',
         cares: [
-            { nom: 'Nòmina', marca: 'forn', estil: 'nomina', franges: nomina },
-            { nom: 'Contracte', marca: 'forn', estil: 'contracte', franges: contracte },
+            { nom: 'la nòmina', marca: 'forn', estil: 'nomina', franges: nomina },
+            { nom: 'el contracte', marca: 'forn', estil: 'contracte', franges: contracte },
         ],
     };
 };

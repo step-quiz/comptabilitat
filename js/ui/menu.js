@@ -11,7 +11,7 @@
 
 const Menu = (() => {
     const { el } = Dom;
-    const GRUPS = { factures: 'Les factures de casa', banc: 'La feina i el banc', deutes: 'Deutes i targetes' };
+    const GRUPS = { casa: 'La compra i la casa', banc: 'La feina i el banc', deutes: 'Deutes i targetes' };
 
     const activitat = ({ nom, adreca, estat }) =>
         el('li', {}, el('a', { href: adreca }, nom, estat && el('span', {}, estat)));
@@ -31,10 +31,13 @@ const Menu = (() => {
             { class: 'menu' },
             el('h1', {}, 'Comptes clars'),
             el('p', {}, 'Aprèn a llegir els papers que arriben a casa.'),
-            Object.entries(GRUPS).map(([grup, titol]) => [
-                el('h2', {}, titol),
-                el('div', { class: 'papers' }, papers.filter(p => p.grup === grup).map(paper)),
-            ])
+            el(
+                'div',
+                { class: 'grups' },
+                Object.entries(GRUPS).map(([grup, titol]) =>
+                    el('div', { class: 'papers' }, el('h2', {}, titol), papers.filter(p => p.grup === grup).map(paper))
+                )
+            )
         );
 
     return { crea };

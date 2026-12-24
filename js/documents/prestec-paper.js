@@ -46,6 +46,7 @@ Documents.prestec.paper = model => {
             oferta({
                 clau: 'Boira',
                 nom: 'Banc de Boira',
+                full: 'el del Banc de Boira',
                 marca: 'boira',
                 codi: 'BB-2026-004821',
                 seu: 'Pl. de la Broma, 3, Vilaexemple',
@@ -84,6 +85,7 @@ Documents.prestec.paper = model => {
             oferta({
                 clau: 'Parc',
                 nom: 'Banc del Parc',
+                full: 'el del Banc del Parc',
                 marca: 'parc',
                 codi: '26/12/000937',
                 seu: 'Pg. dels Plàtans, 8, Vilaexemple',

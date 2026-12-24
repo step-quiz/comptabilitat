@@ -10,7 +10,7 @@ ARQUITECTURA: Cada color es declara una vegada, amb el valor clar i el fosc
      · groc: el nombre que mires; blau: d'on surt; verd: encert; rosa: error.
      Els papers de la foto tenen els colors de la seva impremta, que no canvien
      mai: cada empresa en té un, i els altres en són tons.
-DEPENDÈNCIES: vendor/fonts/archivo.woff2. Es carrega abans que cap altre CSS.
+DEPENDÈNCIES: vendor/fonts/. Es carrega abans que cap altre CSS.
 ============================================================================
 */
 @font-face {
@@ -20,10 +20,17 @@ DEPENDÈNCIES: vendor/fonts/archivo.woff2. Es carrega abans que cap altre CSS.
     font-display: swap;
     src: url('../vendor/fonts/archivo.woff2') format('woff2');
 }
+/* La de les caixes dels súpers: només es baixa si s'obre el tiquet (tools/lletra/tiquet.py) */
+@font-face {
+    font-family: 'Tiquet';
+    font-display: swap;
+    src: url('../vendor/fonts/tiquet.woff2') format('woff2');
+}
 
 :root {
     color-scheme: light dark;
     --lletra: 'Archivo', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+    --lletra-tiquet: 'Tiquet', ui-monospace, monospace;
 
     --fusta: light-dark(#a08468, #4a3d30); /* mentre no arriba la imatge */
     --llum-foto: 1;
@@ -66,6 +73,9 @@ DEPENDÈNCIES: vendor/fonts/archivo.woff2. Es carrega abans que cap altre CSS.
     --nota-G: #d3221f;
 }
 /* El color de cada empresa i, a sota, els tons que en surten */
+.de-nevera {
+    --marca: #b8142b;
+}
 .de-llum {
     --marca: #7d2436;
 }

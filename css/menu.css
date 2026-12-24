@@ -2,11 +2,11 @@
 ============================================================================
 PROJECTE: comptabilitat (Step Quiz, vanilla JS)
 FITXER: css/menu.css
-ROL: El menú: tres grups de tres papers, cada un amb la foto i les quatre activitats, i els
+ROL: El menú: tres grups de papers, cada un amb la foto i les quatre activitats, i els
      crèdits. Un paper és sempre igual, però s'adapta a l'amplada:
      · mòbil: la foto al costat del nom i, a sota, les activitats, dues i dues;
      · tauleta dreta: una línia per paper, amb les activitats de costat;
-     · ordinador o tauleta de costat: cada grup és una fila, i tot el menú es veu de cop.
+     · ordinador o tauleta de costat: cada grup és una columna, i tot el menú es veu de cop.
 DEPENDÈNCIES: css/tokens.css, css/pagina.css
 ============================================================================
 */
@@ -45,7 +45,9 @@ body:has(.menu) {
 .papers {
     display: grid;
     gap: 16px;
-    margin-top: 8px;
+}
+.papers h2 {
+    margin-bottom: -8px;
 }
 .papers section {
     display: grid;
@@ -122,17 +124,17 @@ body:has(.menu) {
         margin-top: clamp(10px, 2.4vh, 32px);
         font-size: 16px;
     }
-    .papers {
-        margin-top: 10px;
-    }
 }
 @media (min-width: 640px) and (max-width: 999px) {
     .papers {
-        gap: clamp(10px, 1.4vh, 18px);
+        gap: clamp(8px, 1vh, 16px);
+    }
+    .papers h2 {
+        margin-bottom: 0;
     }
     .papers section {
-        grid-template-columns: 96px 1fr;
-        gap: 4px 14px;
+        grid-template-columns: 84px 1fr;
+        gap: 3px 14px;
     }
     .papers img {
         grid-row: span 2;
@@ -142,35 +144,52 @@ body:has(.menu) {
         grid-template-columns: repeat(4, 1fr);
     }
     .papers a {
+        min-height: 38px;
         padding-inline: 8px;
         font-size: 14.5px;
     }
 }
-/* El nom i les activitats fan dues files comunes: encara que un nom ocupi dues línies, tot queda alineat */
+/* El nom i les activitats de cada paper fan dues files comunes a les tres columnes: encara que un nom
+   ocupi dues línies, tot queda alineat. Hi ha files de sobres: les que no es fan servir no ocupen res */
 @media (min-width: 1000px) {
-    .menu h2 {
-        margin-top: clamp(10px, 2.9vh, 44px);
+    .grups {
+        --mida: clamp(14.5px, 1.05vw, 17px);
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        column-gap: clamp(20px, 2.4vw, 40px);
     }
     .papers {
-        --mida: clamp(14.5px, 1.05vw, 17px);
-        grid-template-columns: repeat(3, 1fr);
-        gap: 0 clamp(20px, 2.4vw, 40px);
+        grid-row: 1 / span 13;
+        grid-template-rows: subgrid;
+        row-gap: 0;
+    }
+    .menu h2 {
+        margin: clamp(8px, 2.4vh, 36px) 0 clamp(8px, 1.6vh, 18px);
     }
     .papers section {
         grid-row: span 2;
-        grid-template-rows: subgrid;
-        gap: 9px 12px;
+        grid-template: subgrid / 54px 1fr;
+        gap: 0 12px;
+        padding-bottom: clamp(9px, 2.1vh, 40px);
     }
     .papers h3 {
-        font-size: clamp(19px, 1.5vw, 25px);
+        font-size: clamp(18px, 1.5vw, 25px);
     }
     .papers ul {
         align-self: start;
+        margin-top: clamp(6px, 1.1vh, 10px);
     }
     .papers a {
-        min-height: clamp(38px, 5.4vh, 52px);
+        min-height: clamp(32px, 5vh, 52px);
         padding-inline: 7px;
         font-size: var(--mida);
+    }
+}
+/* En una pantalla baixa, el subtítol va a la mateixa línia que el títol */
+@media (min-width: 1000px) and (max-height: 719px) {
+    .menu :is(h1, h1 + p) {
+        display: inline-block;
+        margin-right: 14px;
     }
 }
 /* Si hi ha prou lloc, la foto fa de costat a tot. S'encongeix, si cal, perquè cap activitat no faci dues línies */

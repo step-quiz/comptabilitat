@@ -511,8 +511,8 @@ Documents.gas.paper = model => {
         descripcio:
             'Fotografia d’una factura del gas damunt d’una taula: dos fulls plens de nombres, taules, codis i lletra petita.',
         cares: [
-            { nom: 'Full 1', marca: 'gas', franges: full1 },
-            { nom: 'Full 2', marca: 'gas', franges: full2 },
+            { nom: 'el full 1', marca: 'gas', franges: full1 },
+            { nom: 'el full 2', marca: 'gas', franges: full2 },
         ],
     };
 };

@@ -484,6 +484,6 @@ Documents.targeta.paper = model => {
     return {
         descripcio:
             'Fotografia de l’extracte d’una targeta de crèdit, amb dos fulls damunt d’una taula: en un, el resum del mes i les compres; a l’altre, quan acabaràs de pagar.',
-        cares: [full('L’extracte', extracte), full('La informació trimestral', previsio)],
+        cares: [full('el full 1', extracte), full('el full 2', previsio)],
     };
 };

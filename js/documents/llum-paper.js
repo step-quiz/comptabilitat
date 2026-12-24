@@ -530,8 +530,8 @@ Documents.llum.paper = () => {
         descripcio:
             'Fotografia d’una factura de la llum damunt d’una taula: dos fulls plens de nombres, taules, codis i lletra petita.',
         cares: [
-            { nom: 'Full 1', marca: 'llum', franges: cara1 },
-            { nom: 'Full 2', marca: 'llum', franges: cara2 },
+            { nom: 'el full 1', marca: 'llum', franges: cara1 },
+            { nom: 'el full 2', marca: 'llum', franges: cara2 },
         ],
     };
 };

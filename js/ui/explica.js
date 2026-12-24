@@ -34,7 +34,7 @@ const ModeExplica = (() => {
                     el('h2', { tabindex: -1 }, 'Toca el que no entenguis'),
                     el('p', {}, 'T’hi acostaràs i veuràs què és cada cosa.'),
                 ],
-                [!hiCaben && boto(`Mira el full ${altre}`, passa, 'principal')]
+                [!hiCaben && boto(`Mira ${paper.nomDe(altre)}`, passa, 'principal')]
             );
             paper.marca();
             paper.escolta(prop);

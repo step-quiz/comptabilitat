@@ -2,12 +2,12 @@
 ============================================================================
 PROJECTE: comptabilitat (Step Quiz, vanilla JS)
 FITXER: css/foto.css
-ROL: La fotografia: l'escena, a mida real (96 píxels per polzada), i el lloc de
-     cada full. Les mides surten de tools/foto/geometria.py, que és amb què s'ha
-     fet la imatge: si en canvia una, s'ha de canviar l'altra.
+ROL: Les fotografies: l'escena, a mida real (96 píxels per polzada), i el lloc de
+     cada full. Les mides surten de tools/foto/geometria.py, que és amb què s'han
+     fet les imatges: si en canvia una, s'ha de canviar l'altra.
      La càmera (js/ui/foto.js) mou l'escena.
      En imprimir no hi ha foto: surt la factura, en dos fulls A4.
-DEPENDÈNCIES: css/tokens.css, img/taula.webp
+DEPENDÈNCIES: css/tokens.css, img/taula.webp, img/compra.webp
 ============================================================================
 */
 .foto {
@@ -51,6 +51,19 @@ DEPENDÈNCIES: css/tokens.css, img/taula.webp
     top: 451.7px;
     rotate: 1.5deg;
 }
+/* Un tiquet, molt més estret, i un fullet (amb :where, mana el que es diu més avall per imprimir) */
+:where(.foto-compra) .cara {
+    left: 446px;
+    top: 459.2px;
+    width: 302.4px;
+    rotate: -2.6deg;
+}
+:where(.foto-compra) .cara + .cara {
+    left: 858px;
+    top: 451.7px;
+    width: 793.7px;
+    rotate: 1.7deg;
+}
 /* ── En paper: la factura sola, per repartir-la a classe ───────────────── */
 @media print {
     .taula .foto,
@@ -78,6 +91,10 @@ DEPENDÈNCIES: css/tokens.css, img/taula.webp
         break-inside: avoid;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
+    }
+    .escena .tiquet {
+        width: 80mm; /* al mig del full: a banda i banda hi ha lloc per fer-hi els comptes */
+        margin-inline: auto;
     }
     .zona {
         opacity: 1 !important;

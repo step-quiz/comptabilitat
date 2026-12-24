@@ -494,5 +494,5 @@ Documents.llum = (() => {
         },
     };
 
-    return { nom: 'La factura de la llum', grup: 'factures', nodes, investiga, practica, prova };
+    return { nom: 'La factura de la llum', grup: 'casa', nodes, investiga, practica, prova };
 })();

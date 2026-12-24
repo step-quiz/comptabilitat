@@ -4,9 +4,10 @@
  * FITXER: js/motor/linia.js
  * ROL: Què diu una línia d'un paper, sense dibuixar-la: quins nombres hi ha, quin és el
  *      que explica i què vol dir. Als documents, una línia és
- *        [etiqueta, valor, { id?, nom?, que?, cal?, classe? }]
+ *        [etiqueta, valor, { id?, nom?, que?, cal?, classe?, nombre? }]
  *      i en una taula hi pot haver uns quants valors. Si no diu `que`, és el del nombre
- *      que hi ha escrit. Sense cap `que` no és cap línia: no es toca sola, sinó tota la zona.
+ *      que hi ha escrit; si n'hi ha uns quants, `nombre` diu quin és el que s'explica. Sense
+ *      cap `que` no és cap línia: no es toca sola, sinó tota la zona.
  * DEPENDÈNCIES: cap.
  * ============================================================================
  */
@@ -20,7 +21,7 @@ const Linia = (() => {
     /**
      * `reserva`: l'id de les que no en tenen cap. Torna:
      *   id, nom, que, cal, classe, etiqueta, valors
-     *   nombre    el nombre que explica, si n'hi ha un de sol
+     *   nombre    el nombre que explica: el que digui la línia o, si n'hi ha un de sol, aquell
      *   ids       tots els que hi surten: qualsevol la fa bona, si és el que es buscava
      *   marques   el que es ressalta quan es parla d'aquesta línia
      */
@@ -28,7 +29,7 @@ const Linia = (() => {
         const opcions = typeof fila.at(-1) === 'object' ? fila.at(-1) : {};
         const [etiqueta, ...valors] = fila.filter(tros => tros !== opcions);
         const citats = valors.flatMap(cita);
-        const nombre = citats.length === 1 ? citats[0] : undefined;
+        const nombre = opcions.nombre ?? (citats.length === 1 ? citats[0] : undefined);
         const id = opcions.id ?? nombre ?? reserva;
         return {
             ...opcions,

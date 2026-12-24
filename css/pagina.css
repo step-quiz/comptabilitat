@@ -139,6 +139,7 @@ button {
         justify-self: stretch;
         aspect-ratio: auto;
     }
+    .taula:has(> .tot) .pissarra,
     .pissarra {
         max-height: none;
     }

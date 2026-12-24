@@ -16,6 +16,24 @@ const { Format, Operacions, Model, Linia, Preguntes, Documents } = require('./ca
 
 /** Els nombres clau, calculats a mà. */
 const ESPERAT = {
+    tiquet: {
+        platans: 1.68,
+        suma: 57.94,
+        rebaixat: 6.6,
+        total: 51.34,
+        baseC: 12.11,
+        quotaC: 2.54,
+        iva: 4.84,
+        dteCafe: 1.95,
+        lotCafe: 5.85,
+        kgCafe: 11.7,
+        kgPetit: 5.6,
+        kgGran: 5.9,
+        pctMacarrons: 33,
+        pctDetergent: 35,
+        pctCafe: 25,
+        cadaTots: 1.68,
+    },
     llum: { potencia: 14.9, energia: 32.46, impost: 2.46, iva: 10.79, total: 62.15, mitjana: 225 },
     aigua: { consum: 22, fix: 34.16, aigua: 29.98, canon: 14.2, iva: 6.73, total: 85.07, perMes: 42.54 },
     gas: { m3: 84, kwh: 987, consum: 87.84, fixos: 37.96, impost: 2.31, iva: 26.9, total: 155.01, mitjana: 1133 },
@@ -86,7 +104,7 @@ const ESPERAT = {
 };
 const MAX_PARAULES = 40;
 const CAL = [undefined, '', 'sempre', 'gestions', 'no'];
-const GRUPS = ['factures', 'banc', 'deutes']; // de js/ui/menu.js
+const GRUPS = ['casa', 'banc', 'deutes']; // de js/ui/menu.js
 const MARQUES_PROPIES = ['nombres', 'passos', 'resposta', 'abans', 'encerts', 'total']; // de js/ui/ronda.js
 
 const paraules = text => text.split(/\s+/).filter(Boolean).length;
@@ -128,6 +146,11 @@ for (const [id, doc] of Object.entries(Documents)) {
     for (const [n, x] of Object.entries(ESPERAT[id])) eq(`${n} = ${Format.text(x, nodes[n])}`, model.valor(n), x);
 
     // ── El paper ───────────────────────────────────────────────────────────
+    const { cares } = doc.paper(model);
+    ok(
+        `«Mira ${cares[0].nom}», «Mira ${cares[1].nom}»`,
+        cares.length === 2 && cares.every(({ nom }) => /^(el|la) \S/.test(nom)) && cares[0].nom !== cares[1].nom
+    );
     cap('cap zona no es diu igual que una altra', repetits(zones.map(z => z.id)));
     cap(
         'cada zona té nom i explicació, i diu bé si cal mirar-la',
@@ -302,6 +325,62 @@ const suma = llista =>
         llista.reduce((a, b) => a + b),
         1
     );
+
+suite('El soroll del tiquet del súper');
+{
+    const { model, filesDe, nombre } = obre(Documents.tiquet);
+    const cent = x => Format.arrodoneix(x, 2);
+    const total = llista => cent(llista.reduce((a, b) => a + b, 0));
+    const compra = ['A', 'B', 'C'].map(lletra => filesDe(`compra${lletra}`, 'taula').slice(1));
+    /** Quants n'hi ha: el nombre de davant o, si es ven a pes, els quilos. */
+    const quants = producte => nombre(producte.match(/^(\d+|\{\w+:sol\}) /)?.[1] ?? producte.match(/\{\w+\}/)[0]);
+    cap(
+        'a cada línia, quants × preu = import',
+        compra
+            .flat()
+            .filter(([producte, preu, valor]) => preu && cent(quants(producte) * nombre(preu)) !== nombre(valor))
+            .map(([producte]) => producte)
+    );
+    eq('tots els imports fan la suma', total(compra.flat().map(([, , valor]) => nombre(valor))), model.valor('suma'));
+    const articles = compra.flat().reduce((n, [producte]) => n + (/^[\d{]/.test(producte) ? quants(producte) : 1), 0);
+    eq('hi ha els articles que diu', articles, nombre(filesDe('total', 'files').find(([n]) => n === 'Articles')[1]));
+    eq(
+        'les rebaixes aplicades són les que es resten',
+        total(filesDe('ofertes', 'files').map(([, valor]) => nombre(valor))),
+        model.valor('rebaixat')
+    );
+    const iva = filesDe('iva', 'taula')
+        .slice(1)
+        .map(([, ...valors]) => valors.map(nombre));
+    ok(
+        'IVA: a cada fila, base + quota = total',
+        iva.every(([base, quota, tot]) => total([base, quota]) === tot)
+    );
+    ok(
+        'IVA: i cada columna suma l’última fila',
+        [0, 1, 2].every(i => total(iva.slice(0, -1).map(fila => fila[i])) === iva.at(-1)[i])
+    );
+    const [, avui, tots] = filesDe('client', 'files').map(([, valor]) => nombre(valor));
+    ok('un punt per euro, i els d’avui ja hi són comptats', avui === 51 && tots > avui);
+
+    // El que diuen els textos
+    const v = id => model.valor(id);
+    ok(
+        'la C és la lletra amb què menys s’ha gastat, i paga més de la meitat de l’IVA',
+        v('totalC') < Math.min(v('totalA'), v('totalB')) && v('quotaC') > v('iva') / 2
+    );
+    ok('a la C, dividir per 1,21 dona la base', v('factorC') === 1.21 && cent(v('totalC') / 1.21) === v('baseC'));
+    eq('el canvi, comptat de cap: 66 cèntims i 8 euros', cent(60 - v('total')), 8.66);
+    const rebaixes = Documents.tiquet.investiga.final.apunts.files.map(([, id]) => v(id));
+    eq('les tres ofertes, de la que rebaixa més a la que menys', rebaixes.join(), '35,33,25');
+    const [unitats, segon, menys] = Documents.tiquet.prova.preguntes;
+    const compleixen = ({ mou, fet }, posicions) =>
+        posicions.filter(x => fet(model.amb(mou.canvia(x, model)), model)).join();
+    const de = (min, max, pas) => Array.from({ length: (max - min) / pas + 1 }, (_, i) => min + i * pas);
+    eq('el 3 × 2 només guanya de tres en tres', compleixen(unitats, de(1, 12, 1)), '3,6,9,12');
+    eq('un 30 % de tots dos és un 60 % del segon, i prou', compleixen(segon, de(50, 100, 5)), '60');
+    eq('una cinquena part menys és una quarta part més car', compleixen(menys, de(400, 500, 10)), String(500 * 0.8));
+}
 
 suite('El soroll de la factura de la llum');
 {

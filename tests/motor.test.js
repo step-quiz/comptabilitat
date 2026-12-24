@@ -176,6 +176,17 @@ suite('Trams: sumar els rectangles o comptar unitat per unitat dona el mateix');
     eq('des de la quarta, s’allarga', [4, 5, 8].map(p => ampliat.calcula(12, p, 4)).join(), '16,20,32');
 }
 
+suite('Ofertes per quantitat: els lots sencers, comptant unitat per unitat');
+for (const deCadaUn of [2, 3])
+    ok(
+        `de ${deCadaUn} en ${deCadaUn}, fins a 30 unitats`,
+        Array.from({ length: 31 }, (_, unitats) => unitats).every(unitats => {
+            let lots = 0;
+            for (let unitat = 1; unitat <= unitats; unitat++) if (unitat % deCadaUn === 0) lots++;
+            return Operacions.lots.calcula(unitats, deCadaUn) === lots;
+        })
+    );
+
 suite('La retenció de l’IRPF, amb un 6,5 % de cotitzacions');
 {
     const retencio = (brut, fills) => Operacions.retencio.calcula(brut, 0.065 * brut, fills);
@@ -225,6 +236,8 @@ suite('Les línies d’un paper');
         'cost / Cost de l’energia / El que costa.'
     );
     eq('i es dona per bona amb qualsevol dels seus nombres', calcul.ids.join(), 'cost,kwh,cost');
+    const taula = Linia.llegeix(['{kwh} kWh', '{kwh}', '{cost}', { nombre: 'cost' }], nodes, 'z-2');
+    eq('si hi ha uns quants valors, explica el que se li digui', taula.nom, 'Cost de l’energia');
     const codi = Linia.llegeix(['CUPS', 'ES00', { id: 'cups', que: 'Un codi.', cal: 'no' }], nodes, 'z-1');
     eq(
         'un codi no té cap nombre, però sí nom, id i explicació',

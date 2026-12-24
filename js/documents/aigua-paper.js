@@ -480,8 +480,8 @@ Documents.aigua.paper = model => {
         descripcio:
             'Fotografia d’una factura de l’aigua damunt d’una taula: dos fulls plens de nombres, taules, gràfics i lletra petita.',
         cares: [
-            { nom: 'Full 1', marca: 'aigua', franges: full1 },
-            { nom: 'Full 2', marca: 'aigua', franges: full2 },
+            { nom: 'el full 1', marca: 'aigua', franges: full1 },
+            { nom: 'el full 2', marca: 'aigua', franges: full2 },
         ],
     };
 };

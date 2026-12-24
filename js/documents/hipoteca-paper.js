@@ -320,6 +320,7 @@ Documents.hipoteca.paper = model => {
             oferta({
                 clau: 'Gronxador',
                 nom: 'Banc Gronxador',
+                full: 'el del Banc Gronxador',
                 marca: 'gronxador',
                 codi: 'HV/2026/3307',
                 seu: 'C. de l’Esbarjo, 11, Vilaexemple',

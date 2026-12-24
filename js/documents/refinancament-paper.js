@@ -189,6 +189,7 @@ Documents.refinancament.paper = model => {
             Credits.full({
                 clau: 'Xiclet',
                 estil: 'estudi',
+                full: 'el full 1',
                 ...EMPRESA,
                 anunci: {
                     que: 'El que l’empresa vol que vegis primer: que la quota baixa molt. No és mentida, però l’asterisc avisa que falta una part.',
@@ -214,6 +215,7 @@ Documents.refinancament.paper = model => {
             }),
             Credits.full({
                 clau: 'Nou',
+                full: 'el full 2',
                 ...EMPRESA,
                 inverteix: true,
                 anunci: {

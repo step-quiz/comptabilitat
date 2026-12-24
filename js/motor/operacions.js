@@ -78,6 +78,8 @@ const Operacions = (() => {
         percentatge: { signe: 'de', calcula: (tantPerCent, total) => (tantPerCent * total) / 100 },
         proporcio: { signe: ':', calcula: (part, total) => (100 * part) / total },
         apuja: { calcula: (x, tantPerCent) => x * (1 + tantPerCent / 100) },
+        // Ofertes per quantitat: quants lots sencers surten d'unes quantes unitats («3 × 2», «la 2a unitat…»)
+        lots: { calcula: (unitats, deCadaUn) => Math.floor(unitats / deCadaUn) },
         // Tarifes per trams: d'una quantitat, la part que cau al primer tram, a un del mig o a l'últim
         finsA: { calcula: Math.min },
         entre: { calcula: (x, limit, seguent) => Math.max(0, Math.min(x, seguent) - limit) },
