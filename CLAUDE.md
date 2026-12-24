@@ -243,7 +243,7 @@ printing (two A4 pages per paper).
 4. ~~Gas, mortgage, joining debts~~: built, in branches `gas` → `hipoteca`, and shown in his private artifact; **not in `main` until he says so**.
 5. **Three levels** (David, 2026-12-23): ESO (what there is now), batxillerat and university, for every activity; same code, but each level
    shows and asks different things. The proposal, with 21 points to decide, is in his private artifact «Tres nivells per a Comptes clars»
-   (slug `__NIVELLS__`), database `decisions/n1-<id>`: `{ id, titol, decisio: 'si'|'no'|'despres'|'parlem'|'', comentari }`; my answers go to
+   (slug `32a7f586-a43f-4d14-bd81-471239eda8d6`), database `decisions/n1-<id>`: `{ id, titol, decisio: 'si'|'no'|'despres'|'parlem'|'', comentari }`; my answers go to
    `respostes/n1-<id>`: `{ text }`. When he says «Revisa artifact»: read them, answer there and do what he approved. **No code before that.**
 6. **Numbers that differ per pupil** (David, 2026-12-23), like `errades`: different for each pupil or the same for the whole
    class, depending on the link. Seeded generator (no `Math.random`) → `model.amb(dades)`. Before that, turn every literal
