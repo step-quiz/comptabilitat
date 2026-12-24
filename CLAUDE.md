@@ -202,8 +202,8 @@ kind of calculation = one entry in `Operacions`. A new way of answering = one en
 - The main button is always at the bottom right; «No ho sé» at the bottom left, so that a double tap never skips an explanation. The button that moves
   the photo in a question («Tot el paper», «Mira el contracte») is in the same place but never yellow: it does not go on.
 - Attempt 1 wrong → «Encara no. Has tocat «…».» + hint; attempt 2 wrong → the answer.
-- Landscape (≥ 640 px): photo on the left, board on the right; otherwise the board is below.
-- Menu: list on the left, chosen paper on the right (in the activities the board is on the right). Pointing changes nothing; a click chooses and «Començar» goes
+- Landscape (≥ 640 px): board on the left, photo on the right, as in the menu (David, 2026-12-24); otherwise the board is below.
+- Menu: list on the left, chosen paper on the right. Pointing changes nothing; a click chooses and «Començar» goes
   to the cover. Coming back from a paper, it is still chosen. Upright tablet: photo above, the three groups side by side below. Phone (no room for the photo):
   only the list, and each name goes straight to the cover, which has the photo and the button. A low phone on its side: three columns, no photo. It never
   scrolls from 360×640 up. The photo is the live paper seen from afar (`Paper`), not an image. Arrows in the list only where there is no mouse.
@@ -339,7 +339,7 @@ printing (two A4 pages per paper).
 
 1. ~~Water bill~~, ~~repo and Cloudflare Pages~~, ~~near-photograph of the three documents~~, ~~questions that ask to find something~~ done.
 2. ~~Menu first and one thing per screen~~ (published 2026-12-23; David: «la UI UX ha millorat espectacularment»). ~~The menu again~~: photo and list, chosen by him among
-   three pictures (published 2026-12-24). ~~List on the left, choose with a click, «Començar»~~ (his request, 2026-12-24).
+   three pictures (published 2026-12-24). ~~List and board on the left, choose with a click, «Començar»~~ (his request, published 2026-12-24).
 3. **Review of all the texts, in rounds** (in progress since 2026-12-23). There are about 1,900 sentences (600 in the
    first three papers; those of the other seven have not been reviewed yet). Round 1 is a sample to learn how he wants them: 33 sentences from 10 screens, and the writing rules, in his private artifact «Textos de Comptes clars» (slug
    `b2f8356d-3f5e-4f4c-ae89-28c31525701a`). What he does there is saved in the artifact's database (`db_list`):

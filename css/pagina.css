@@ -4,8 +4,8 @@ PROJECTE: comptabilitat (Step Quiz, vanilla JS)
 FITXER: css/pagina.css
 ROL: La base (lletra, focus, retoladors) i la disposició d'una activitat: el paper,
      el camí de tornada i la pissarra. Omple la pantalla justa: la pàgina no es
-     desplaça mai. Si la pantalla és apaïsada, el paper és a l'esquerra; si no, a sobre
-     de la pissarra.
+     desplaça mai. Si la pantalla és apaïsada, la pissarra és a l'esquerra i el paper, a la
+     dreta; si no, el paper és a sobre.
 DEPENDÈNCIES: css/tokens.css
 ============================================================================
 */
@@ -133,10 +133,10 @@ button {
 @media (min-width: 640px) and (min-aspect-ratio: 6/5) {
     .taula,
     .taula:has(> .tot) {
-        grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) var(--ample);
+        grid-template: auto minmax(0, 1fr) / var(--ample) minmax(0, 1fr);
     }
     .taula > :is(.foto, .safata) {
-        grid-area: 1 / 1 / span 2;
+        grid-area: 1 / 2 / span 2;
         justify-self: stretch;
         aspect-ratio: auto;
     }
