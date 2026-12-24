@@ -338,7 +338,7 @@ printing (two A4 pages per paper).
 
 1. ~~Water bill~~, ~~repo and Cloudflare Pages~~, ~~near-photograph of the three documents~~, ~~questions that ask to find something~~ done.
 2. ~~Menu first and one thing per screen~~ (published 2026-12-23; David: «la UI UX ha millorat espectacularment»). ~~The menu again~~: photo and list, chosen by him among
-   three pictures (2026-12-24).
+   three pictures (published 2026-12-24).
 3. **Review of all the texts, in rounds** (in progress since 2026-12-23). There are about 1,900 sentences (600 in the
    first three papers; those of the other seven have not been reviewed yet). Round 1 is a sample to learn how he wants them: 33 sentences from 10 screens, and the writing rules, in his private artifact «Textos de Comptes clars» (slug
    `b2f8356d-3f5e-4f4c-ae89-28c31525701a`). What he does there is saved in the artifact's database (`db_list`):
@@ -352,8 +352,8 @@ printing (two A4 pages per paper).
 5. ~~Payslip~~, ~~`rapid` and `targeta`~~, ~~`tiquet`, with the menu in three columns~~ (his choices; published 2026-12-24, sentences not reviewed
    yet). Ideas that he has not chosen: an activity «Troba les errades», with an invented pupils' work like the PDF above; a paper about savings (a
    deposit and an account that pays interest: compound interest and inflation).
-6. **Three levels** (David, 2026-12-23; decisions above). ~~The loan~~ done as the sample he approved (G9): 8 questions of Batxillerat and 8 of
-   university. **The other nine papers only after he has tried it.** What each one would ask is in his private artifact «Tres nivells per a Comptes
+6. **Three levels** (David, 2026-12-23; decisions above). ~~The loan~~, the sample he approved (G9): 8 questions of Batxillerat and 8 of university
+   (published 2026-12-24, sentences not reviewed yet). **The other nine papers only after he has tried it.** What each one would ask is in his private artifact «Tres nivells per a Comptes
    clars» (slug `32a7f586-a43f-4d14-bd81-471239eda8d6`): two points per paper (Batxillerat and university) with three sample questions, how they are
    answered and the solution. Database `decisions/n1-<id>`: `{ id, titol, decisio: 'si'|'no'|'despres'|'parlem'|'', comentari }`; my answers go to
    `respostes/n1-<id>`: `{ text }`. G1–G9 are answered. When he says «Revisa artifact»: read them, answer there and do what he approved.
