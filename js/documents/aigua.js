@@ -459,5 +459,5 @@ Documents.aigua = (() => {
         },
     };
 
-    return { nom: 'La factura de l’aigua', nodes, investiga, practica, prova };
+    return { nom: 'La factura de l’aigua', grup: 'factures', nodes, investiga, practica, prova };
 })();

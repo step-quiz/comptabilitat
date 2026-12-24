@@ -132,7 +132,7 @@ DEPENDÈNCIES: css/tokens.css, css/pagina.css, css/nombres.css
 .barra rect {
     fill: var(--barra);
 }
-.barra:nth-last-child(2) rect {
+.barra:last-of-type rect {
     fill: var(--part-1);
 }
 .barra[data-marca] {

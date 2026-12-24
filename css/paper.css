@@ -60,6 +60,8 @@ button.barra {
     padding: 0;
     border: 0;
     background: none;
+}
+.toc {
     text-align: inherit;
 }
 .toc:disabled,
@@ -270,7 +272,7 @@ button.barra {
 .cara .barra rect {
     fill: var(--marca-mitja);
 }
-.cara .barra:nth-last-child(2) rect {
+.cara .barra:last-of-type rect {
     fill: var(--marca);
 }
 .cara .barres svg {

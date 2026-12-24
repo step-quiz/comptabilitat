@@ -6,7 +6,7 @@
  *      més baixos; l'altra, la TAE i el total més baixos. Els bancs i les
  *      ofertes són inventats, amb tipus semblants als de finals de 2026 (TAE
  *      mitjana del crèdit al consum: 7,54 % a l'octubre, Banc d'Espanya).
- * DEPENDÈNCIES: js/documents/documents.js
+ * DEPENDÈNCIES: js/documents/documents.js, js/documents/credits.js
  * ============================================================================
  */
 'use strict';
@@ -27,70 +27,7 @@ Documents.prestec = (() => {
             valor: 6000,
             que: 'Els diners que et deixen. Els hauràs de tornar tots.',
         },
-        ...perCada(BANCS, ({ clau, mesos, tin, comissio }) => ({
-            [`mesos${clau}`]: {
-                nom: 'Durada del contracte',
-                unitat: 'mesos',
-                valor: mesos,
-                que: 'Els mesos que tardaràs a tornar els diners. Com més mesos, més interessos.',
-            },
-            [`tin${clau}`]: {
-                nom: 'TIN, tipus d’interès nominal',
-                unitat: '%',
-                valor: tin,
-                que: 'El que et cobren cada any pels diners que encara deus. No compta les comissions: per comparar ofertes, mira la TAE.',
-            },
-            [`pctComissio${clau}`]: { nom: 'Tant per cent de comissió', unitat: '%', valor: comissio },
-            [`comissio${clau}`]: {
-                nom: 'Comissió d’obertura',
-                unitat: '€',
-                op: 'percentatge',
-                de: [`pctComissio${clau}`, 'capital'],
-                que: 'El que et cobren per obrir el préstec. Es paga de cop, el primer dia.',
-            },
-            [`quota${clau}`]: {
-                nom: 'Quota de cada mes',
-                unitat: '€',
-                op: 'quota',
-                de: ['capital', `tin${clau}`, `mesos${clau}`],
-                que: 'El que pagues cada mes: una part dels diners que et van deixar i els interessos d’aquell mes.',
-            },
-            [`quotes${clau}`]: {
-                nom: 'Suma de totes les quotes',
-                unitat: '€',
-                op: 'producte',
-                de: [`quota${clau}`, `mesos${clau}`],
-                que: 'El que hauràs pagat, mes rere mes, quan s’acabi el préstec.',
-            },
-            [`interessos${clau}`]: {
-                nom: 'Interessos, en total',
-                unitat: '€',
-                op: 'resta',
-                de: [`quotes${clau}`, 'capital'],
-                que: 'El que pagues de més per tenir els diners ara.',
-            },
-            [`total${clau}`]: {
-                nom: 'Import total degut',
-                unitat: '€',
-                op: 'suma',
-                de: [`quotes${clau}`, `comissio${clau}`],
-                que: 'Tot el que hauràs pagat quan s’acabi el préstec. És el nombre que has de comparar amb el de l’altre banc.',
-            },
-            [`cost${clau}`]: {
-                nom: 'Cost total del crèdit',
-                unitat: '€',
-                op: 'suma',
-                de: [`interessos${clau}`, `comissio${clau}`],
-                que: 'El que et costa que et deixin els diners.',
-            },
-            [`tae${clau}`]: {
-                nom: 'TAE, taxa anual equivalent',
-                unitat: '%',
-                op: 'tae',
-                de: ['capital', `comissio${clau}`, `quota${clau}`, `mesos${clau}`],
-                que: 'El preu del préstec en un any, amb els interessos i també les comissions. És el que serveix per comparar ofertes.',
-            },
-        })),
+        ...perCada(BANCS, banc => Credits.nodes({ ...banc, compara: 'amb el de l’altre banc' })),
         diferencia: {
             nom: 'Diferència entre els dos bancs',
             unitat: '€',
@@ -341,5 +278,5 @@ Documents.prestec = (() => {
         },
     };
 
-    return { nom: 'Dues ofertes de préstec', nodes, investiga, practica, prova };
+    return { nom: 'Dues ofertes de préstec', grup: 'bancs', nodes, investiga, practica, prova };
 })();

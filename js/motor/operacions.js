@@ -19,13 +19,28 @@ const Operacions = (() => {
         return i === 0 ? capital / mesos : (capital * i) / (1 - (1 + i) ** -mesos);
     }
 
+    /** El que queda per tornar després d'haver pagat unes quantes quotes. */
+    function queda(capital, tin, quotaMensual, pagades) {
+        const i = tin / 1200;
+        const creix = (1 + i) ** pagades;
+        return i === 0 ? capital - quotaMensual * pagades : capital * creix - (quotaMensual * (creix - 1)) / i;
+    }
+
     /**
-     * TAE en %: el tipus que fa que les quotes, portades al primer dia, valguin just el que has rebut.
-     * El valor de les quotes baixa quan el tipus puja: es busca per bisecció (tipus mensual entre 0 i 1).
+     * TAE en %: el tipus que fa que tot el que pagues, portat al primer dia, valgui just el que has rebut.
+     * `cadaMes`: el que es paga amb cada quota, a més de la quota; `trams`: quota, mesos, quota, mesos…
+     * El valor del que pagues baixa quan el tipus puja: es busca per bisecció (tipus mensual entre 0 i 1).
      */
-    function tae(capital, comissio, quotaMensual, mesos) {
-        const rebut = capital - comissio;
-        const valorAvui = i => (quotaMensual * (1 - (1 + i) ** -mesos)) / i;
+    function taxaAnual(rebut, cadaMes, trams) {
+        function valorAvui(i) {
+            let [valor, passats] = [0, 0];
+            for (let t = 0; t < trams.length; t += 2) {
+                const [quotaMensual, mesos] = trams.slice(t, t + 2);
+                valor += ((quotaMensual + cadaMes) * (1 - (1 + i) ** -mesos)) / i / (1 + i) ** passats;
+                passats += mesos;
+            }
+            return valor;
+        }
         let [baix, alt] = [0, 1];
         for (let volta = 0; volta < 50; volta++) {
             const mig = (baix + alt) / 2;
@@ -48,7 +63,13 @@ const Operacions = (() => {
         mesDe: { calcula: (x, limit) => Math.max(0, x - limit) },
         // On acaba un tram: val per a tres persones o menys i s'allarga per cada una de més
         ampliat: { calcula: (limit, persones, extra) => limit + extra * Math.max(0, persones - 3) },
+        // Préstecs
+        interessosMes: { calcula: (deute, tin) => (deute * tin) / 1200 },
         quota: { calcula: quota },
-        tae: { calcula: tae },
+        queda: { calcula: queda },
+        tae: { calcula: (capital, comissio, ...trams) => taxaAnual(capital - comissio, 0, trams) },
+        taeAmbDespeses: {
+            calcula: (capital, inicial, cadaMes, ...trams) => taxaAnual(capital - inicial, cadaMes, trams),
+        },
     };
 })();

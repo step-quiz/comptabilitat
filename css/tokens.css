@@ -81,6 +81,15 @@ DEPENDÈNCIES: vendor/fonts/archivo.woff2. Es carrega abans que cap altre CSS.
 .de-parc {
     --marca: #2c6a3c;
 }
+.de-forta {
+    --marca: #705a16;
+}
+.de-gronxador {
+    --marca: #5b43a6;
+}
+.de-xiclet {
+    --marca: #b3246b;
+}
 .cara {
     --marca-mitja: color-mix(in srgb, var(--marca) 58%, white);
     --marca-clara: color-mix(in srgb, var(--marca) 12%, transparent); /* deixa veure el paper */

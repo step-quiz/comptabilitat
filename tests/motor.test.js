@@ -56,6 +56,44 @@ for (const [capital, tin, mesos, comissio] of [
         ok(`${nom}: sense comissió, TAE = (1 + TIN/12)^12 − 1`, prop(tae, 100 * ((1 + tin / 1200) ** 12 - 1)));
 }
 
+suite('Un préstec amb dos trams, com una hipoteca variable');
+{
+    const { quota, queda, taeAmbDespeses } = Operacions;
+    const [CAPITAL, DESPESA, CADA_MES] = [160000, 380, 22];
+    const [primer, segon] = [
+        { tin: 1.9, mesos: 12 },
+        { tin: 3.914, mesos: 288 },
+    ];
+    primer.quota = quota.calcula(CAPITAL, primer.tin, primer.mesos + segon.mesos);
+    const deute = queda.calcula(CAPITAL, primer.tin, primer.quota, primer.mesos);
+    segon.quota = quota.calcula(deute, segon.tin, segon.mesos);
+    const pagaTram = (inicial, { tin, mesos, quota: q }) => {
+        let resta = inicial;
+        for (let mes = 0; mes < mesos; mes++) resta = resta * (1 + tin / 1200) - q;
+        return resta;
+    };
+    ok('el que queda és el mateix, amb la fórmula o mes a mes', prop(pagaTram(CAPITAL, primer), deute));
+    ok('després de l’última quota no es deu res', prop(pagaTram(deute, segon), 0));
+    ok('sense interès, el que queda baixa sempre igual', queda.calcula(1200, 0, 100, 5) === 700);
+
+    const tae = taeAmbDespeses.calcula(
+        CAPITAL,
+        DESPESA,
+        CADA_MES,
+        primer.quota,
+        primer.mesos,
+        segon.quota,
+        segon.mesos
+    );
+    let valorAvui = 0;
+    for (let mes = 1; mes <= primer.mesos + segon.mesos; mes++)
+        valorAvui += ((mes <= primer.mesos ? primer : segon).quota + CADA_MES) / (1 + tae / 100) ** (mes / 12);
+    ok(
+        `a la TAE (${tae.toFixed(2)} %), tot el que es paga val el que s'ha rebut`,
+        prop(valorAvui, CAPITAL - DESPESA, 0.01)
+    );
+}
+
 suite('Trams: sumar els rectangles o comptar unitat per unitat dona el mateix');
 {
     const { finsA, entre, mesDe, ampliat } = Operacions;

@@ -3,17 +3,18 @@
 PROJECTE: factures (Step Quiz, vanilla JS)
 FITXER: css/empreses.css
 ROL: Com imprimeix cada empresa els seus papers: el que no és comú (paper.css). El
-     color de cada una és a tokens.css (.de-llum, .de-aigua…). El formulari dels
-     dos bancs és el mateix, perquè és obligatori: només canvia el que és seu.
+     color de cada una és a tokens.css (.de-llum, .de-aigua…). El formulari de
+     les ofertes és igual a tots els bancs, perquè és obligatori (.oferta): només
+     canvia el que cada un hi posa de més.
 DEPENDÈNCIES: css/tokens.css, css/paper.css
 ============================================================================
 */
 
 /* Les zones que tenen el títol dins d'una caixa plena: el text no arriba a la vora */
-:is(.de-aigua, .de-boira, .de-parc) :is(.zona:has(h2), .zona-detall) > :not(h2, .lupa) {
+:is(.de-aigua, .oferta, .estudi) :is(.zona:has(h2), .zona-detall) > :not(h2, .lupa) {
     margin-inline: 8px;
 }
-:is(.de-aigua, .de-boira, .de-parc) .zona > table {
+:is(.de-aigua, .oferta, .estudi) .zona > table {
     width: calc(100% - 16px);
 }
 
@@ -132,7 +133,7 @@ DEPENDÈNCIES: css/tokens.css, css/paper.css
     font-weight: 600;
 }
 
-/* ── Els dos bancs: el formulari, amb totes les caselles dibuixades ────── */
+/* ── Les ofertes: el formulari, amb totes les caselles dibuixades ──────── */
 .zona-membret {
     display: flex;
     align-items: center;
@@ -145,20 +146,20 @@ DEPENDÈNCIES: css/tokens.css, css/paper.css
     font-weight: 700;
     text-align: center;
 }
-:is(.de-boira, .de-parc) .zona:has(h2) {
+.oferta .zona:has(h2) {
     border: 1px solid var(--impres);
 }
-:is(.de-boira, .de-parc) .zona h2 {
+.oferta .zona h2 {
     margin: 0;
     padding: 3px 8px;
     border-bottom: 1px solid var(--impres);
     background: var(--impres-ratlla);
     color: var(--impres);
 }
-:is(.de-boira, .de-parc) .zona dl > div {
+.oferta .zona dl > div {
     min-height: 23px;
 }
-:is(.de-boira, .de-parc) .cap {
+.oferta .cap {
     margin-inline: -8px;
     padding-inline: 8px;
     border-block: 1px solid var(--impres);
@@ -187,6 +188,36 @@ DEPENDÈNCIES: css/tokens.css, css/paper.css
     border: 1px dashed var(--impres-suau);
 }
 
+/* El que et volen vendre a més del préstec */
+.zona-opcio {
+    padding: 6px 8px;
+    background: var(--marca-clara);
+}
+.zona-opcio .casella {
+    font-size: 13px;
+    font-weight: 700;
+}
+.zona-mobil .qr {
+    float: left;
+    width: 62px;
+    height: 62px;
+    margin-right: 10px;
+}
+.zona-mobil {
+    min-height: 62px;
+}
+.dibuix {
+    position: absolute;
+    right: 34px;
+    bottom: 22px;
+}
+.dibuix .icona {
+    display: block;
+    width: 220px;
+    height: 152px;
+    stroke-width: 1.6;
+}
+
 /* ── Banc de Boira ─────────────────────────────────────────────────────── */
 .de-boira .marca {
     font-weight: 500;
@@ -207,25 +238,6 @@ DEPENDÈNCIES: css/tokens.css, css/paper.css
 .de-boira .xifra + p {
     font-size: 21px;
     font-weight: 600;
-}
-.dibuix {
-    position: absolute;
-    right: 34px;
-    bottom: 22px;
-}
-.dibuix .icona {
-    display: block;
-    width: 220px;
-    height: 152px;
-    stroke-width: 1.6;
-}
-.zona-extraBoira {
-    padding: 6px 8px;
-    background: var(--marca-clara);
-}
-.zona-extraBoira .casella {
-    font-size: 13px;
-    font-weight: 700;
 }
 
 /* ── Banc del Parc ─────────────────────────────────────────────────────── */
@@ -259,12 +271,132 @@ DEPENDÈNCIES: css/tokens.css, css/paper.css
     width: 250px;
     height: 170px;
 }
-.zona-extraParc .qr {
-    float: left;
-    width: 62px;
-    height: 62px;
-    margin-right: 10px;
+
+/* ── Caixa Forta: un marc doble, com la porta d'una caixa ──────────────── */
+.de-forta .zona-anunci {
+    height: 174px;
+    padding: 17px 30px;
+    border: 7px solid var(--marca);
+    outline: 1.5px solid var(--marca-mitja);
+    outline-offset: -15px;
+    background: var(--marca-clara);
+    color: var(--marca);
 }
-.zona-extraParc {
-    min-height: 62px;
+.de-forta .crit {
+    font-size: 25px;
+}
+:is(.de-forta, .de-gronxador) .xifra {
+    font-size: 72px;
+    font-weight: 700;
+    line-height: 1.06;
+    letter-spacing: -0.03em;
+}
+:is(.de-forta, .de-gronxador) .xifra + p {
+    font-size: 17px;
+    font-weight: 600;
+}
+.de-forta .dibuix {
+    right: 40px;
+    bottom: 12px;
+}
+.de-forta .dibuix .icona {
+    width: 152px;
+    height: 131px;
+    stroke-width: 2;
+}
+
+/* ── Banc Gronxador: l'arc que fa el gronxador quan va i ve ────────────── */
+.de-gronxador .zona-anunci {
+    height: 174px;
+    padding: 14px 30px;
+    background: var(--marca)
+        radial-gradient(
+            circle at calc(100% - 122px) 18px,
+            transparent 110px,
+            var(--marca-mitja) 111px 113px,
+            transparent 114px 126px,
+            var(--marca-mitja) 127px 129px,
+            transparent 130px
+        );
+    color: var(--paper);
+}
+.de-gronxador .crit {
+    font-size: 27px;
+    font-style: oblique 12deg;
+}
+.de-gronxador .dibuix {
+    right: 32px;
+    bottom: 14px;
+}
+.de-gronxador .dibuix .icona {
+    width: 180px;
+    height: 150px;
+    stroke-width: 1.5;
+}
+
+/* ── Crèdit Xiclet: tot rodó i molt rosa, menys el formulari ───────────── */
+.de-xiclet .marca {
+    font-size: 25px;
+    letter-spacing: -0.045em;
+}
+.de-xiclet .zona-anunci {
+    height: 236px;
+    padding: 20px 34px;
+    border-radius: 36px;
+    background: var(--marca);
+    color: var(--paper);
+}
+.tatxat {
+    margin-top: 8px;
+    font-size: 32px;
+    font-weight: 600;
+    line-height: 1.15;
+    text-decoration: line-through 2px;
+}
+.de-xiclet .xifra {
+    font-size: 92px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.03em;
+}
+.de-xiclet .xifra + p {
+    font-size: 21px;
+    font-weight: 600;
+}
+.de-xiclet .dibuix {
+    right: 40px;
+    bottom: 18px;
+}
+.de-xiclet .dibuix .icona {
+    width: 230px;
+    height: 198px;
+    stroke-width: 1.5;
+}
+.estudi .zona-titol {
+    border: 0;
+    font-size: 18px;
+    color: var(--marca);
+}
+.estudi .zona:has(h2) {
+    padding-bottom: 5px;
+    border-radius: 13px;
+    background: var(--marca-clara);
+}
+.estudi .zona h2 {
+    margin-bottom: 2px;
+    padding: 4px 12px;
+    border: 0;
+    border-radius: 13px;
+    background: var(--marca);
+    color: var(--paper);
+}
+.zona-cupo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 26px;
+    border: 2px dashed var(--marca);
+    border-radius: 24px;
+    font-size: 13px;
+    color: var(--marca);
 }

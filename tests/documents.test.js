@@ -27,9 +27,31 @@ const ESPERAT = {
         taeBoira: 7.83,
         taeParc: 7.5,
     },
+    hipoteca: {
+        capital: 160000,
+        quotaForta: 775.49,
+        totalForta: 239627,
+        taeForta: 3.54,
+        quotaPrimer: 670.4,
+        quotaDespres: 830.53,
+        quotaMax: 1015.79,
+        totalGronxador: 254217.44,
+        taeGronxador: 4.07,
+    },
+    refinancament: {
+        quotaAra: 526.28,
+        faltaMobles: 2885.4,
+        faltaAra: 14779.08,
+        capital: 13200,
+        quotaNou: 196.82,
+        totalNou: 19290.72,
+        taeNou: 10.88,
+        diferencia: 4511.64,
+    },
 };
 const MAX_PARAULES = 40;
 const CAL = [undefined, '', 'sempre', 'gestions', 'no'];
+const GRUPS = ['factures', 'bancs']; // de js/ui/menu.js
 const MARQUES_PROPIES = ['nombres', 'passos', 'resposta', 'abans', 'encerts', 'total']; // de js/ui/ronda.js
 
 const paraules = text => text.split(/\s+/).filter(Boolean).length;
@@ -55,6 +77,8 @@ for (const [id, doc] of Object.entries(Documents)) {
     const model = Model.crea(nodes);
     const zones = zonesDe(doc.paper(model));
     const linies = Object.fromEntries(zones.map(z => [z.id, Linia.deZona(z, nodes)]));
+
+    ok('surt al menú', GRUPS.includes(doc.grup));
 
     // ── El graf ────────────────────────────────────────────────────────────
     cap(
@@ -300,22 +324,46 @@ suite('El soroll de la factura del gas');
     );
 }
 
-suite('El soroll de les ofertes de préstec');
-for (const clau of ['Boira', 'Parc']) {
-    const { model, filesDe, nombre } = obre(Documents.prestec);
-    const [capital, quota] = [model.valor('capital'), model.valor(`quota${clau}`)];
-    const i = model.valor(`tin${clau}`) / 1200;
-    // El que queda per pagar al cap de n mesos, amb la fórmula: el quadre ho fa mes a mes i arrodonint
-    const queda = n => capital * (1 + i) ** n - (quota * ((1 + i) ** n - 1)) / i;
-    const files = filesDe(`quadre${clau}`, 'taula').slice(1);
+/**
+ * El quadre d'amortització ho fa mes a mes i arrodonint; aquí, amb la fórmula. `trams`: el TIN i la quota de
+ * cada època i, si no és l'última, fins a quin mes.
+ */
+function comprovaQuadre(doc, clau, trams) {
+    const { model, filesDe, nombre } = obre(doc);
+    const tramDe = mes => trams.find(({ fins = Infinity }) => mes <= fins);
+    const queda = mes => {
+        const { tin, quota } = tramDe(mes);
+        const abans = trams[trams.indexOf(tramDe(mes)) - 1]?.fins ?? 0;
+        const deute = abans ? queda(abans) : model.valor('capital');
+        return Operacions.queda.calcula(deute, model.valor(tin), model.valor(quota), mes - abans);
+    };
+    const files = filesDe(`quadre${clau}`, 'taula')
+        .slice(1)
+        .map(([mes, ...valors]) => [Number(mes.slice(4)), ...valors.map(nombre)]);
     cap(
         `${clau}: a cada fila del quadre, interessos + capital = quota`,
-        files.filter(([, a, b]) => Format.arrodoneix(nombre(a) + nombre(b), 2) !== quota).map(([mes]) => mes)
+        files
+            .filter(([mes, a, b]) => Format.arrodoneix(a + b, 2) !== model.valor(tramDe(mes).quota))
+            .map(([mes]) => mes)
     );
     cap(
         `${clau}: el que queda és el que diu la fórmula`,
-        files.filter(([mes, , , q]) => Math.abs(nombre(q) - queda(Number(mes.slice(4)))) > 0.1).map(([mes]) => mes)
+        files.filter(([mes, , , q]) => Math.abs(q - queda(mes)) > 0.02 * Math.sqrt(mes) + 0.1).map(([mes]) => mes)
     );
 }
+
+suite('El soroll de les ofertes de préstec');
+for (const clau of ['Boira', 'Parc'])
+    comprovaQuadre(Documents.prestec, clau, [{ tin: `tin${clau}`, quota: `quota${clau}` }]);
+
+suite('El soroll de les ofertes d’hipoteca');
+comprovaQuadre(Documents.hipoteca, 'Forta', [{ tin: 'tinForta', quota: 'quotaForta' }]);
+comprovaQuadre(Documents.hipoteca, 'Gronxador', [
+    { tin: 'tinPrimer', quota: 'quotaPrimer', fins: 12 },
+    { tin: 'tinDespres', quota: 'quotaDespres' },
+]);
+
+suite('El soroll de l’oferta de refinançament');
+comprovaQuadre(Documents.refinancament, 'Nou', [{ tin: 'tinNou', quota: 'quotaNou' }]);
 
 finish('DOCUMENTS');

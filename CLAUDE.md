@@ -32,7 +32,7 @@ repositori, si n'hi ha més avall, manen sobre aquestes quan diuen una altra cos
 
 **Comptes clars** — static web that teaches ESO/Batxillerat pupils (and adults) to read utility bills and bank
 offers. Repo `step-quiz/factures`, host `factures.step-quiz.net` (Cloudflare Pages, connected by David). Visible title:
-«Comptes clars». Documents so far: `llum`, `aigua`, `gas`, `prestec`. David works step by step, human in the loop: one step per
+«Comptes clars». Documents so far: bills (`llum`, `aigua`, `gas`) and bank papers (`prestec`, `hipoteca`, `refinancament`). David works step by step, human in the loop: one step per
 delivery, shown first in his artifact, merged to `main` only after his OK; questions through the multiple-choice dialog.
 
 **Core idea 1: a bill is a small graph of numbers.** Each number is declared **once** (`nodes`); value, explanation, column
@@ -45,7 +45,7 @@ used where numbers move («I si…?»): printed paper does not change.
 **Core idea 3** (David, 2026-12-23, after using the first public version for two minutes): **one thing to do per screen**. He got lost
 among tabs, dots, a draggable photo, «Tot el full», clickable boxes next to dead ones and links inside explanations. So:
 
-1. The first screen is a **menu** with all the activities of all the papers, small. It is the only place where one chooses.
+1. The first screen is a **menu** with all the activities of all the papers, small, in two rows: bills and bank papers. It is the only place where one chooses.
 2. Inside an activity there is one way out (`‹ Menú`) and one thing to do: answer, or go on (`Següent`). «No ho sé» is discreet.
    Leaving halfway is safe: the activity resumes where it was. No links inside explanations, ever.
 3. A title that looks like a question **is** a question. Nothing looks clickable unless it is: near, **every** printed line of the lit
@@ -75,16 +75,17 @@ generic sentence where it does not apply; ≤ 40 words. Buttons and instructions
 | File | Role |
 |---|---|
 | `js/motor/format.js` | `Format`: Catalan number formatting, decimal-safe rounding, parsing pupil input (`1.234,5`, `8.80`) |
-| `js/motor/operacions.js` | `Operacions[op] = {calcula, signe?}`: producte, suma, resta, quocient, percentatge, proporcio; blocks: finsA, entre, mesDe, ampliat; loans: quota (French system), tae (bisection). Without `signe` the calculation is not shown |
+| `js/motor/operacions.js` | `Operacions[op] = {calcula, signe?}`: producte, suma, resta, quocient, percentatge, proporcio; blocks: finsA, entre, mesDe, ampliat; loans: interessosMes, quota (French system), queda (outstanding debt), tae and taeAmbDespeses (bisection; several stages of instalments). Without `signe` the calculation is not shown |
 | `js/motor/model.js` | `Model.crea(nodes, dades)` → immutable `{valor, text, numero, origen, amb}`; memoised DFS; **every op result is rounded to its unit's decimals** (as real bills do) and used rounded downstream |
 | `js/motor/linia.js` | `Linia`: what a printed line says, without drawing it: numbers in it, the one it explains, name, explanation. Shared by the screen and the tests |
 | `js/motor/preguntes.js` | `Preguntes.crea(llista, model)`: round state machine, 2 attempts, `rendeix()` («No ho sé»), ±1 last-decimal tolerance (integers: exact) |
 | `js/documents/documents.js` | `Documents` registry and what the bills share, written once: `COMUNES` (explanations of common lines), `Impres` (common zones), `quotaMensual`, `lecturesDelComptador`, `ultimAny` (two-monthly chart), `PartsDelTotal`, `perCada`, `filaDe` |
+| `js/documents/credits.js` | `Credits`: what the bank papers share, written once: `nodes` of a loan with equal instalments, the official forms (`consum`, `prestador`, `quadre`, `signatura`) and the sheet of an offer (`full`) |
 | `js/documents/<id>.js` | one document, data only: numbers, questions, clean copy |
 | `js/documents/<id>-paper.js` | its realistic paper and the explanation of each line: `Documents.<id>.paper = model => data`, so that even the noise follows the numbers |
 | `js/ui/dom.js` | `el`, `svg`, `boto`, `omplePlantilla` (`{id}` → whatever; joins numbers and units), `ambValors` (`{id}` → `<b>`) |
 | `js/ui/nombres.js` | the numbers of a paper: write, highlight, hide one |
-| `js/ui/full.js`, `grafics.js` | the clean copy: tables and charts (`barres`, `esglaons`, `parts`) |
+| `js/ui/full.js`, `grafics.js` | the clean copy: tables and charts (`barres`, also negative ones; `esglaons`, `parts`) |
 | `js/ui/soroll.js` | decorative drawings of a real bill: barcode, QR (encodes nothing), colour strip, A–G labels, waves, advert drawings (symbols of `index.html`) |
 | `js/ui/foto.js` | the photograph: scene + camera `{x, y, gir, k}`; `sencers(fulls)`, `aProp({cara, lloc, fila})`; reports wheel and pinch |
 | `js/ui/paper.js` | the realistic papers: `mira(on, clares?)`, `marca`, `amaga`, `escolta(fes, allunya?)`. Knows what is lit and what can be tapped |
@@ -120,9 +121,10 @@ re-frames: the lit zones must fit at scale ≥ 0.9; otherwise the marked lines a
 ### Document schema
 
 ```
-nom:       menu heading
+nom, grup: menu heading; 'factures' or 'bancs', the two rows of the menu
 nodes:     id → { nom, que?, unitat, decimals? } + ( { valor } | { op, de: [ids] } )      que: only if some line shows it
-paper:     model => { descripcio, cares: [ { nom, marca, franges: [ band: [ column: [ zone ] ] ] } ] }   two sheets
+paper:     model => { descripcio, cares: [ { nom, marca, estil?, franges: [ band: [ column: [ zone ] ] ] } ] }   two sheets
+           estil: 'oferta' = an official form (boxes); without it, only the look of its company
            zone: { id, titol?, nom?, estil? (CSS class; default id), que, cal?, cos: [ text | { tipus, … } ] }
            tipus: files|taula|text|marca|barres|esglaons|tires|codi|qr|escales|ones|dibuix
            line (files, taula): [ label, value…, { id?, nom?, que?, cal?, classe? } ]; without `que`, that of its number.
@@ -198,6 +200,19 @@ kind of calculation = one entry in `Operacions`. A new way of answering = one en
   taxes and the TUR when the date of the bill changes.** Blocks as in the bill explained by Endesa and the outline of the CNMC.
 - **Consumer credit**: mean APR of new loans 7.54 % (Oct 2026, Banco de España). Official terms: «import total del
   crèdit», «import total degut», TIN, TAE. Banks and offers are invented.
+- **Mortgages** (Dec 2026): the form is the FEIN, «Fitxa europea d'informació normalitzada» (Llei 5/2019, annex I): 15 numbered
+  sections whose Catalan titles are those of the Catalan edition of the BOE (BOE-A-2019-3814-C); the sheet has 3, 4, 6, 7, 8, 9, 11, 13
+  and, joined, 1 and 2. If the rate is variable it must say the instalment with the highest rate of the last 20 years: euríbor 5.393 %,
+  July 2008. The bank gives it at least 10 days before signing (14 in Catalonia); the notary explains it for free. The client pays the
+  valuation; the bank, notary, registry, agency and stamp duty. Early repayment fee: fixed ≤ 2 % (10 years) then 1.5 %; variable 0.25 %
+  (3 years) or 0.15 % (5 years). Late payment: rate + 3 points. Home insurance may be required, but from any company (art. 17).
+  Usual maximum: 80 % of the value; purchase tax in Catalonia 10 %. INE, Oct 2026: 177,093 € on average, 3.03 %, 25 years, 64 % fixed.
+  Market: fixed 2.80–3.35 %; variable 1.55–2.95 % the first year, then euríbor + 0.45–0.79. **The euríbor values are real** (mean of
+  each November, 2019–2026: −0.272, −0.481, −0.487, 2.828, 4.022, 2.506, 2.217, 3.314): the only real figures of the papers.
+- **Joining debts** («refinançament», «reunificació de deutes»): offers of 6,000–60,000 €, up to 96 months, nominal rate 9.5–13 % (Cetelem,
+  Younited, Cofidis, Nov–Dec 2026); credit cards about 20 %. Banco de España: the instalment falls because the term is longer, so the
+  total cost is higher; add the fees for cancelling the old loans (≤ 1 %), which our paper leaves out on purpose and says so. It also warns
+  about being asked for money in advance: usual fraud.
 
 ### Tests
 
@@ -207,7 +222,7 @@ node tests/run-all.js
 
 `motor` (against independent calculations: month-by-month loan, unit-by-unit blocks), `documents` (generic, every
 document: every line explained, every question answerable with what is on screen at that moment, hints that give nothing away, sliders that
-can be solved, plus the noise of each paper: readings, shares, litres per day, amortisation table), `repo` (house rules, ink on
+can be solved, plus the noise of each paper: readings, shares, litres per day, repayment tables), `repo` (house rules, ink on
 top of the sheets), `tools/versio.py --comprova`. UI checked with Playwright by playing every activity with mistakes at 360×640, 390×780, tablets,
 landscape phones and desktop (nothing scrolls, lit zones fit, tap targets), axe WCAG 2.1 AA light/dark, keyboard, wheel and pinch, CSP,
 printing (two A4 pages per paper).
@@ -225,12 +240,16 @@ printing (two A4 pages per paper).
 
    When he says «Revisa artifact»: apply the changes (in `original` the numbers are already written; in `js/documents` they are `{id}`), add
    what they teach to «How to write», rewrite the other sentences accordingly and show them to him as round 2, before publishing.
-4. **Numbers that differ per pupil** (David, 2026-12-23), like `errades`: different for each pupil or the same for the whole
+4. ~~Gas, mortgage, joining debts~~: built, in branches `gas` → `hipoteca`, and shown in his private artifact; **not in `main` until he says so**.
+5. **Three levels** (David, 2026-12-23): ESO (what there is now), batxillerat and university, for every activity; same code, but each level
+   shows and asks different things. The proposal, with 21 points to decide, is in his private artifact «Tres nivells per a Comptes clars»
+   (slug `__NIVELLS__`), database `decisions/n1-<id>`: `{ id, titol, decisio: 'si'|'no'|'despres'|'parlem'|'', comentari }`; my answers go to
+   `respostes/n1-<id>`: `{ text }`. When he says «Revisa artifact»: read them, answer there and do what he approved. **No code before that.**
+6. **Numbers that differ per pupil** (David, 2026-12-23), like `errades`: different for each pupil or the same for the whole
    class, depending on the link. Seeded generator (no `Math.random`) → `model.amb(dades)`. Before that, turn every literal
-   that depends on the data into a function of the model: `toca` answers (`mesGen`, `preuVall`, `preuAigua3`…), «més de la meitat», «més del
-   triple», «tram 3», the statements of `prova` (44 m³, 60 €, 2,30 kW), «en 3 anys has acabat», and the noise of `llum-paper.js` (meter
-   readings, shares, tolls, 2,87 kW). The noise of `aigua-paper.js` and `prestec-paper.js` already comes from the model.
-5. Then gas, mortgage, refinancing.
+   that depends on the data into a function of the model: `toca` answers (`mesGen`, `preuVall`, `preuAigua3`, `euribor2023`, `tinTargeta`…), «més de la
+   meitat», «més del doble», «més del triple», «tram 3», the statements of `prova` (44 m³, 60 €, 2,30 kW, 1.000 €), «en 3 anys has acabat», «25
+   anys», and the noise of `llum-paper.js` (meter readings, shares, tolls, 2,87 kW). The noise of the other papers already comes from the model.
 
 Still pending in other repositories (ask David first): entry in `step-quiz-commons/comuns.json` (`LICENSE`,
 `LLICENCIA.md`; without it `comuns.yml` does nothing) and row in `step-quiz/.github/profile/README.md`.

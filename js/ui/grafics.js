@@ -3,7 +3,8 @@
  * PROJECTE: factures (Step Quiz, vanilla JS)
  * FITXER: js/ui/grafics.js
  * ROL: Els gràfics dels papers, en SVG:
- *        barres    una barra per mes i la línia de la mitjana
+ *        barres    una barra per mes i, si cal, la línia de la mitjana. Les que són
+ *                  negatives pengen de la ratlla del zero
  *        esglaons  una tarifa per trams: l'àrea pintada és el que es paga
  *        parts     de què es compon un total (o dos totals, a la mateixa escala)
  *      Cada un dona { node, pinta(model) }. Les mides horitzontals van en % i
@@ -28,6 +29,7 @@ const Grafics = (() => {
      */
     function barres({ barres: llista, mitjana, eix }, barra) {
         let y = () => 0; // valor → píxels des de dalt; la fixa pinta(), abans que s'escriguin les barres
+        const ordre = (a, b) => a - b;
         const linia = svg('line', { x1: 0, x2: '100%' });
         const sobre = (classe, ...fills) => svg('svg', { class: classe, width: '100%', height: ALT_BARRES }, ...fills);
         const quadricula = sobre('quadricula');
@@ -35,8 +37,9 @@ const Grafics = (() => {
         const dibuixa = ({ id, etiqueta }) => {
             const rect = svg('rect', { x: '14%', width: '72%', rx: 2 });
             const node = barra(id, model => {
-                rect.setAttribute('y', y(model.valor(id)));
-                rect.setAttribute('height', ALT_BARRES - y(model.valor(id)));
+                const [dalt, baix] = [y(model.valor(id)), y(0)].sort(ordre);
+                rect.setAttribute('y', dalt);
+                rect.setAttribute('height', baix - dalt);
             });
             node.append(svg('svg', { width: '100%', height: ALT_BARRES }, rect));
             node.dataset.etiqueta = etiqueta; // l'escriu el CSS
@@ -44,11 +47,13 @@ const Grafics = (() => {
         };
 
         return {
-            node: el('div', { class: 'barres' }, quadricula, llista.map(dibuixa), sobre('mitjana', linia)),
+            node: el('div', { class: 'barres' }, quadricula, llista.map(dibuixa), mitjana && sobre('mitjana', linia)),
             pinta(model) {
-                const sostre = AIRE * Math.max(1, ...llista.map(({ id }) => model.valor(id)));
-                y = valor => ALT_BARRES * (1 - valor / sostre);
-                for (const extrem of ['y1', 'y2']) linia.setAttribute(extrem, y(model.valor(mitjana)));
+                const valors = llista.map(({ id }) => model.valor(id));
+                const sostre = AIRE * Math.max(1, ...valors);
+                const terra = AIRE * Math.min(0, ...valors);
+                y = valor => (ALT_BARRES * (sostre - valor)) / (sostre - terra);
+                if (mitjana) for (const extrem of ['y1', 'y2']) linia.setAttribute(extrem, y(model.valor(mitjana)));
                 const marques = Array.from({ length: eix ? Math.ceil(sostre / eix) : 0 }, (_, i) => i * eix).filter(
                     valor => y(valor) > ALT_MARCA // si no, el número quedaria tallat
                 );

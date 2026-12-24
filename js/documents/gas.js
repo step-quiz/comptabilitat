@@ -440,5 +440,5 @@ Documents.gas = (() => {
         },
     };
 
-    return { nom: 'La factura del gas', nodes, investiga, practica, prova };
+    return { nom: 'La factura del gas', grup: 'factures', nodes, investiga, practica, prova };
 })();

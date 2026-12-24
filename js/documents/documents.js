@@ -4,7 +4,7 @@
  * FITXER: js/documents/documents.js
  * ROL: La llista de documents i el que cal per escriure'ls. Cada fitxer d'aquesta
  *      carpeta hi afegeix un document, que només són dades:
- *        nom        com surt al menú
+ *        nom, grup  com surt al menú, i si és de les 'factures' o dels 'bancs'
  *        nodes      els nombres: { nom, que?, unitat, valor | op + de }
  *        paper      el paper tal com arriba a casa (…-paper.js)
  *        investiga  { obre: { titol, text, accio }, preguntes, final: { titol, text } }
@@ -184,9 +184,11 @@ const COMUNES = {
 /** Les peces que es repeteixen als papers (els blocs són a js/ui/paper.js). */
 const Impres = (() => {
     const files = (...llista) => ({ tipus: 'files', files: llista });
+    const taula = (capcalera, ...llista) => ({ tipus: 'taula', files: [capcalera, ...llista] });
     const text = (classe, contingut) => ({ tipus: 'text', classe, text: contingut });
     return {
         files,
+        taula,
         text,
         /** Una línia del detall: tot el que es multiplica i, al final, l'import. */
         linia: (nom, factors, id) => [`${nom} ${factors.map(factor => `{${factor}}`).join(' × ')}`, `{${id}}`],

@@ -41,9 +41,10 @@
         document.title = 'Comptes clars · Step Quiz';
         pagina.replaceChildren(
             Menu.crea(
-                Object.entries(Documents).map(([id, { nom }]) => ({
+                Object.entries(Documents).map(([id, { nom, grup }]) => ({
                     id,
                     nom,
+                    grup,
                     activitats: CLAUS.map(clau => ({
                         nom: nomDe(id, clau),
                         adreca: adreca(id, clau),

@@ -16,8 +16,9 @@
  *      lliure: allunyar-se és el que digui `allunya`, i de prop també es pot tocar una
  *      altra zona.
  *   Dades (als documents, `paper: model => …`):
- *     { descripcio, cares: [ un per full: { nom, marca, franges } ] }
+ *     { descripcio, cares: [ un per full: { nom, marca, estil?, franges } ] }
  *       marca     de quina empresa és: la classe que en dona els colors
+ *       estil     com s'imprimeix, si s'assembla als d'altres empreses ('oferta')
  *       franges   [ columnes: [ zones: [ { id, titol, nom?, estil?, que, cal?, cos } ] ] ]
  *     nom     si la zona no té títol imprès, o si en necessita un altre
  *     estil   com s'imprimeix (per defecte, l'id)
@@ -141,8 +142,8 @@ const Paper = (() => {
             );
             return imprimint.node;
         }
-        const cares = fulls.map(({ marca: empresa, franges }) => {
-            const cara = el('div', { class: `cara de-${empresa}` });
+        const cares = fulls.map(({ marca: empresa, estil = '', franges }) => {
+            const cara = el('div', { class: `cara ${estil} de-${empresa}` });
             const columna = zonesSeves =>
                 el(
                     'div',
