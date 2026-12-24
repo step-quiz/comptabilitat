@@ -48,7 +48,7 @@ const ModeRonda = (() => {
             marc.posa([
                 el('h2', { class: 'gran' }, obre.titol),
                 el('p', {}, diu(obre.text, model, quants)),
-                boto(obre.accio, comenca, 'principal gran'),
+                boto(obre.accio, comenca, 'principal'),
             ]);
             paper.mira('tot');
             paper.node.addEventListener('click', comenca); // tocar la foto també és començar
@@ -69,7 +69,7 @@ const ModeRonda = (() => {
                 el('h2', { class: 'gran' }, diu(titol, model, comptes)),
                 apunts && Comptes.apunts(model, apunts),
                 el('p', {}, diu(typeof text === 'object' ? text[sessio.vot] : text)),
-                el('a', { class: 'boto principal gran', href: seguent.adreca }, seguent.nom),
+                el('a', { class: 'boto principal', href: seguent.adreca }, seguent.nom),
             ]);
             // El paper sencer; si s'ha investigat, només es veu bé el que ha fet falta
             paper.pinta(model);
@@ -146,6 +146,7 @@ const ModeRonda = (() => {
                 marc.posa([titol, queda, missatge], [continua]);
                 continua.focus({ preventScroll: true });
                 if (tipus !== 'mou') ensenya(p, color);
+                else paper.mira(p.mira); // la pissarra ha crescut: que no tapi els últims nombres
             }
         }
 

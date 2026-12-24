@@ -506,7 +506,7 @@ Documents.tiquet = (() => {
                     { id: 'cadaSegon', etiqueta: '2n rebaixat' },
                     { id: 'cadaTots', etiqueta: 'Tots rebaixats' },
                 ],
-                columnes: ['3 × 2', '2n rebaixat', 'Tots rebaixats'],
+                columnes: ['3 × 2', 'El 2n', 'Tots'],
                 files: [
                     { nom: 'Rebaixa', nombres: [null, 'rebaixaSegon', 'rebaixaTots'] },
                     { nom: 'Pagues', nombres: ['paga3x2', 'pagaSegon', 'pagaTots'] },

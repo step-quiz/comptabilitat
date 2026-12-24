@@ -92,7 +92,6 @@ DEPENDÈNCIES: css/tokens.css, css/pagina.css (--retolador)
     margin-top: 1em;
     padding: 9px 24px;
     font-size: 1.1em;
-    letter-spacing: 0;
 }
 /* Que hi sigui, però que no cridi */
 .discret {
@@ -260,8 +259,11 @@ DEPENDÈNCIES: css/tokens.css, css/pagina.css (--retolador)
     .pissarra {
         font-size: 15px;
     }
+    .pissarra :is(th, td) {
+        padding-block: 1px;
+    }
     .cos {
-        padding-top: 8px;
+        padding-block: 4px 2px;
     }
     .cos h2 {
         font-size: 18px;
@@ -276,11 +278,18 @@ DEPENDÈNCIES: css/tokens.css, css/pagina.css (--retolador)
         min-height: 38px;
         padding-block: 3px;
     }
+    .cos .principal {
+        margin-top: 10px;
+        padding-block: 3px;
+    }
     .opcions {
         gap: 5px;
     }
     .accions {
         min-height: 50px;
         padding-block: 4px 8px;
+    }
+    .accions:empty {
+        padding-top: 0;
     }
 }
