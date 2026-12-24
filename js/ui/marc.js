@@ -34,6 +34,8 @@ const Marc = (() => {
             el('section', { 'class': 'pissarra', 'aria-label': 'Què has de fer' }, cos, accions)
         );
 
+        const botons = llista => accions.replaceChildren(...llista.filter(Boolean));
+
         return {
             node,
             /** La pregunta `n` de `total` i, si cal, de quin nivell és; sense res, ni el text ni la barra. */
@@ -43,11 +45,12 @@ const Marc = (() => {
                 if (n) [barra.max, barra.value] = [total, n];
             },
             /** El que hi ha escrit a la pissarra i els seus botons. */
-            posa(contingut, botons = []) {
+            posa(contingut, llista = []) {
                 cos.replaceChildren(...contingut.flat().filter(Boolean));
-                accions.replaceChildren(...botons.filter(Boolean));
+                botons(llista);
                 cos.scrollTop = 0;
             },
+            botons,
         };
     }
 

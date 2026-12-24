@@ -14,8 +14,6 @@
 
 Documents.prestec.paper = model => {
     const { text } = Impres;
-    const euros = x => Format.numero(x, { unitat: '€' });
-    const ASSEGURANCA = 6.9; // €/mes
 
     /** El full d'un banc. `anunci`, `carta` i `extra`: les zones on cada un diu el que vol ({ que, cos }). */
     function oferta({ clau, carta, extra, ...banc }) {
@@ -52,7 +50,7 @@ Documents.prestec.paper = model => {
                 seu: 'Pl. de la Broma, 3, Vilaexemple',
                 telefon: '000 000 200',
                 web: 'bancdeboira.example',
-                anticipat: 'Sí, amb un 1 % de comissió',
+                anticipat: 'Sí, amb un {pctAnticipat} de comissió',
                 demora: 'TIN + 2 punts, i 35 € per avís',
                 anunci: {
                     que: 'El que el banc vol que vegis primer: una quota petita. No és mentida, però l’asterisc avisa que falta una part.',
@@ -75,10 +73,10 @@ Documents.prestec.paper = model => {
                 extra: {
                     estil: 'opcio',
                     nom: 'Una assegurança opcional',
-                    que: `No és obligatòria, i per això no surt a la TAE. Sembla poca cosa, però en ${model.text('mesosBoira')} serien ${euros(ASSEGURANCA * model.valor('mesosBoira'))} € més.`,
+                    que: 'No és obligatòria, i per això no surt a la TAE. Sembla poca cosa, però en {mesosBoira} serien {asseguranca} més.',
                     cos: [
                         text('casella', '☐ Sí, vull l’assegurança de pagaments!'),
-                        `Tranquil·litat total per només ${euros(ASSEGURANCA)} € al mes.`,
+                        'Tranquil·litat total per només {assegurancaMes} al mes.',
                     ],
                 },
             }),

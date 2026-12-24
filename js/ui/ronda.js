@@ -16,11 +16,17 @@
  *     apunts    el que ja s'ha trobat als dos papers (js/ui/comptes.js)
  *     mou       un mando: { nom, unitat, min, max, pas, inici(m), canvia(x, m) → dades },
  *               amb `fet(m, inicial)`, `fins` (on ha d'arribar) i `resultats` [{ id, nom }]
- *   `pista` i `perque` també poden ser una funció del model. Als textos, {id} és el valor
- *   d'un nombre; {resposta}, el que s'havia d'escriure, i {abans}, el primer resultat
- *   abans de moure res.
- * DEPENDÈNCIES: js/motor/preguntes.js, js/ui/dom.js, js/ui/comptes.js,
- *      js/ui/respostes.js, js/ui/marc.js
+ *   Les que no són de l'ESO (`nivell`: 2 o 3) no il·luminen on és la resposta: `mira` diu
+ *   quins fulls es poden mirar, i qui respon s'hi acosta i se n'allunya. També poden tenir:
+ *     mostra    la zona o zones que s'ensenyen quan ja s'ha contestat: on eren les dades
+ *     dada      una fórmula que es dona amb la pregunta (js/ui/formula.js)
+ *     formula   la que surt amb l'explicació, o unes quantes
+ *     font      la norma d'on surt
+ *   `pista`, `perque`, `dada` i `formula` també poden ser una funció del model. Als textos,
+ *   {id} és el valor d'un nombre; {resposta}, el que s'havia d'escriure, i {abans}, el primer
+ *   resultat abans de moure res.
+ * DEPENDÈNCIES: js/motor/preguntes.js, js/ui/dom.js, js/ui/comptes.js, js/ui/formula.js,
+ *      js/ui/respostes.js, js/ui/explora.js, js/ui/marc.js
  * ============================================================================
  */
 'use strict';
@@ -40,8 +46,10 @@ const ModeRonda = (() => {
 
         /** Un text amb els valors posats: els del model `m` i els que no hi són, `altres`. */
         const diu = (text, m = model, altres = {}) =>
-            ambValors(typeof text === 'function' ? text(m) : text, id => altres[id] ?? m.text(id));
+            ambValors(delModel(text, m), id => altres[id] ?? m.text(id));
+        const delModel = (x, m = model) => (typeof x === 'function' ? x(m) : x);
         const etiqueta = (color, text) => el('span', { class: `tros ${color}` }, text);
+        let allunya = null; // si el paper es mira per lliure, com s'hi torna de lluny
 
         // ── L'última pantalla ──────────────────────────────────────────────
         function acaba() {
@@ -61,21 +69,26 @@ const ModeRonda = (() => {
             // El paper sencer; si s'ha investigat, només es veu bé el que ha fet falta
             paper.pinta(model);
             paper.marca();
-            paper.mira('tot', obre && preguntes.flatMap(({ mira }) => mira));
+            paper.mira('tot', obre && preguntes.flatMap(({ mira, mostra = mira }) => mostra));
         }
 
         // ── Una pregunta: primer es contesta i després s'explica ───────────
         function pregunta() {
             const p = ronda.pregunta;
             const tipus = Preguntes.tipus(p);
+            const nivell = Preguntes.nivellDe(p);
+            // Fora de l'ESO no s'il·lumina on és la resposta: el paper es mira per lliure
+            const lliure = nivell > 1 && tipus !== 'mou';
             const titol = el('h2', { tabindex: -1 }, diu(p.text ?? 'Quin nombre falta?'));
             const ajuda = el('p', { class: 'petit' });
             const missatge = el('div', { 'class': 'missatge', 'aria-live': 'polite' });
+            const discret = !p.vota && boto('No ho sé', noHoSe, 'discret');
 
             const resposta = Respostes[tipus]({
                 p,
                 model,
                 paper,
+                lliure,
                 respon(valor, errada) {
                     if (p.vota) sessio.vot = valor;
                     const resultat = ronda.respon(valor);
@@ -98,19 +111,33 @@ const ModeRonda = (() => {
                 explica('solucio');
             }
 
-            ajuda.textContent = p.ajuda ?? resposta.demana ?? '';
-            const nivell = Preguntes.nivellDe(p);
+            ajuda.textContent = p.ajuda ?? resposta.demana ?? (lliure ? 'Toca el paper per acostar-t’hi.' : '');
             marc.progres(ronda.index + 1, preguntes.length, nivell > 1 && Preguntes.NIVELLS[nivell - 1]);
             marc.posa(
-                [titol, ajuda.textContent && ajuda, resposta.controls, missatge],
-                [!p.vota && boto('No ho sé', noHoSe, 'discret')]
+                [
+                    titol,
+                    ajuda.textContent && ajuda,
+                    p.dada && Formula.crea(delModel(p.dada)),
+                    resposta.controls,
+                    missatge,
+                ],
+                [discret]
             );
             enfoca(titol, ajuda, resposta.camp);
+            const buit = p.falta && { groc: [p.falta] };
             if (tipus !== 'mou') {
                 paper.amaga(p.falta ?? null);
-                paper.marca(p.falta && { groc: [p.falta] });
+                paper.marca(buit);
             }
-            paper.mira(p.mira);
+            allunya = null;
+            if (lliure) {
+                allunya = Explora.crea(paper, p.mira, tipus === 'toca', (moure, toc) => {
+                    marc.botons([discret, moure]);
+                    if (toc?.linia) resposta.toca(toc);
+                    else paper.marca(buit);
+                });
+                allunya();
+            } else paper.mira(p.mira);
 
             /** `resultat`: 'be' o 'solucio'. */
             function explica(resultat) {
@@ -118,6 +145,7 @@ const ModeRonda = (() => {
                 const color = encertada ? 'verd' : 'groc';
                 const { model: ara = model, queda, textos } = resposta.acaba?.() ?? {};
                 const continua = boto('Següent', segueix, 'principal');
+                allunya = null;
                 missatge.replaceChildren(
                     el(
                         'p',
@@ -127,8 +155,10 @@ const ModeRonda = (() => {
                         p.perque && diu(p.perque, ara, textos)
                     ),
                     ...[
-                        p.falta && Comptes.deNombre(model, p.falta),
+                        p.falta && !p.formula && Comptes.deNombre(model, p.falta),
                         p.apunts && Comptes.apunts(model, p.apunts),
+                        p.formula && Formula.crea(delModel(p.formula, ara)),
+                        p.font && el('p', { class: 'petit' }, p.font),
                     ].filter(Boolean)
                 );
                 marc.posa([titol, queda, missatge], [continua]);
@@ -148,7 +178,7 @@ const ModeRonda = (() => {
                 groc: [...(color === 'groc' ? bones : []), ...(p.groc ?? [])],
                 blau: p.falta ? model.origen(p.falta) : (p.blau ?? []),
             });
-            paper.mira(p.toca && paper.esFull(p.mira) ? paper.onEs(bones).id : p.mira);
+            paper.mira(p.mostra ?? (p.toca && paper.esFull(p.mira) ? paper.onEs(bones).id : p.mira));
         }
 
         /** El focus va a la pregunta, perquè es llegeixi; si s'ha d'escriure i no surt cap teclat, al camp. */
@@ -169,6 +199,7 @@ const ModeRonda = (() => {
                 if (ronda.resolta) segueix();
                 else pregunta();
             },
+            allunya: () => allunya?.(),
         };
     }
 

@@ -51,23 +51,36 @@ const Operacions = (() => {
         return 100 * ((1 + baix) ** 12 - 1);
     }
 
+    const cents = x => Format.arrodoneix(x, 2);
+    const ambInteressos = (deute, tin) => cents(deute + cents((deute * tin) / 1200));
+
+    /** El que es deu després d'unes quantes quotes, mes a mes i al cèntim, com al quadre d'amortització. */
+    function deutePendent(deute, tin, quotaFixa, mesos) {
+        let falta = deute;
+        for (let mes = 0; mes < mesos && falta > 0; mes++) falta = Math.max(0, cents(ambInteressos(falta, tin) - quotaFixa));
+        return falta;
+    }
+
     /**
-     * Un deute que es torna amb una quota fixa, mes a mes i al cèntim, fins que no en queda res: quants
-     * `mesos` dura i el `total` que s'haurà pagat (l'última quota és només el que falta). Si la quota no
-     * passa dels interessos, no s'acaba mai.
+     * El mateix deute, fins que no en queda res: quants `mesos` dura i el `total` que s'haurà pagat
+     * (l'última quota és només el que falta). Si la quota no passa dels interessos, no s'acaba mai.
      */
     function finsAcabar(deute, tin, quotaFixa) {
-        const cents = x => Format.arrodoneix(x, 2);
-        const ambInteressos = x => cents(x + cents((x * tin) / 1200));
-        if (cents(ambInteressos(deute) - quotaFixa) >= deute) return { mesos: Infinity, total: Infinity };
+        if (cents(ambInteressos(deute, tin) - quotaFixa) >= deute) return { mesos: Infinity, total: Infinity };
         let [falta, mesos, total] = [deute, 0, 0];
         for (; falta > 0; mesos++) {
-            const deu = ambInteressos(falta);
+            const deu = ambInteressos(falta, tin);
             const paga = Math.min(quotaFixa, deu);
             falta = cents(deu - paga);
             total = cents(total + paga);
         }
         return { mesos, total };
+    }
+
+    /** El que val avui tot el que es pagarà: una part ara i una quota cada mes. `anual`: el que donen els estalvis. */
+    function valorAvui(ara, quotaMensual, mesos, anual) {
+        const i = (1 + anual / 100) ** (1 / 12) - 1;
+        return ara + (i === 0 ? quotaMensual * mesos : (quotaMensual * (1 - (1 + i) ** -mesos)) / i);
     }
 
     return {
@@ -90,6 +103,10 @@ const Operacions = (() => {
         interessosMes: { calcula: (deute, tin) => (deute * tin) / 1200 },
         quota: { calcula: quota },
         queda: { calcula: queda },
+        deutePendent: { calcula: deutePendent },
+        valorAvui: { calcula: valorAvui },
+        // Un interès, descomptant-hi el que pugen els preus
+        real: { calcula: (interes, inflacio) => 100 * ((1 + interes / 100) / (1 + inflacio / 100) - 1) },
         tae: { calcula: (capital, comissio, ...trams) => taxaAnual(capital - comissio, 0, trams) },
         taeAmbDespeses: {
             calcula: (capital, inicial, cadaMes, ...trams) => taxaAnual(capital - inicial, cadaMes, trams),

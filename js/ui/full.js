@@ -8,7 +8,8 @@
  *        pinta(model)          posa al dia els nombres i els gràfics
  *        marca({ groc, … })    hi passa el retolador
  *        mira(bloc)            va fins a un bloc que tingui `id`; amb 'tot', a dalt
- * DEPENDÈNCIES: js/ui/dom.js, js/ui/nombres.js, js/ui/grafics.js
+ *      Un bloc amb `nivell: 2` només hi és a partir de Batxillerat, com les preguntes.
+ * DEPENDÈNCIES: js/motor/preguntes.js, js/ui/dom.js, js/ui/nombres.js, js/ui/grafics.js
  * ============================================================================
  */
 'use strict';
@@ -17,8 +18,9 @@ const Full = (() => {
     const { el, icona } = Dom;
     const DIU_UNITAT = /[€%]|kWh|m³/;
 
-    function crea(doc, model) {
-        const { capcalera, full } = doc.prova;
+    function crea(doc, model, nivell) {
+        const { capcalera } = doc.prova;
+        const full = Preguntes.delNivell(doc.prova.full, nivell);
         const nombres = Nombres.crea(model);
         const grafics = [];
         const blocs = {}; // les seccions que tenen `id`
@@ -40,10 +42,10 @@ const Full = (() => {
                         columnes.map(nom => el('th', { scope: 'col' }, nom))
                     )
                 );
-            const fila = ({ nom, nombres: ids, destaca, suma }) =>
+            const fila = ({ nom, nombres: ids, destaca, suma, corba }) =>
                 el(
                     'tr',
-                    { class: destaca ? 'destaca' : suma && 'suma' },
+                    { 'class': destaca ? 'destaca' : suma && 'suma', 'data-corba': corba },
                     el('th', { scope: 'row' }, nom),
                     ids.map(id => el('td', {}, id && cella(id)))
                 );
@@ -62,6 +64,7 @@ const Full = (() => {
             barres: bloc => ambGrafic(Grafics.barres(bloc, barra), bloc),
             esglaons: bloc => ambGrafic(Grafics.esglaons(bloc), bloc),
             parts: bloc => ambGrafic(Grafics.parts(bloc), bloc),
+            corbes: bloc => ambGrafic(Grafics.corbes(bloc), bloc),
         };
 
         const { logo, emissor, titol, detall } = capcalera;

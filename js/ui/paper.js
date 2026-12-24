@@ -12,9 +12,9 @@
  *                           lluny es toquen les zones i, de prop, les línies senceres,
  *                           totes. Sense res, no es pot tocar.
  *      Amb la roda o amb dos dits es pot mirar de lluny on és el que es llegeix, i es
- *      torna al mateix lloc tocant qualsevol cosa. Amb escolta(fes, allunya) es va per
- *      lliure: allunyar-se és el que digui `allunya`, i de prop també es pot tocar una
- *      altra zona.
+ *      torna al mateix lloc tocant qualsevol cosa. Amb escolta(fes, { allunya }) es va per
+ *      lliure (js/ui/explora.js): allunyar-se és el que digui `allunya`, i de prop també es
+ *      pot tocar una altra zona. Amb `linies: false`, de prop no es poden tocar les línies.
  *   Dades (als documents, `paper: model => …`):
  *     { descripcio, foto?, cares: [ un per full: { nom, marca, estil?, franges } ] }
  *       foto      quina de les fotos: img/<foto>.webp (js/ui/foto.js)
@@ -165,6 +165,7 @@ const Paper = (() => {
         let vista; // el que es mira: { deProp, clares, enquadra }
         let quanToquen = null;
         let quanAllunyin = null;
+        let perLinies = true;
         let enlaire = false; // si algú s'ha allunyat amb la roda, només per veure on era
 
         function mira(on, nomesAquestes) {
@@ -213,7 +214,7 @@ const Paper = (() => {
                 const clara = actiu && vista.clares.includes(zona);
                 zona.lupa.hidden = vista.deProp && quanAllunyin ? clara : !clara || vista.deProp;
                 for (const { node, boto } of zona.linies) {
-                    boto.disabled = !clara || !vista.deProp;
+                    boto.disabled = !clara || !vista.deProp || !perLinies;
                     node.classList.toggle('tocable', !boto.disabled);
                 }
             }
@@ -255,8 +256,8 @@ const Paper = (() => {
             mira,
             marca: nombres.marca,
             amaga: nombres.amaga,
-            escolta(fes, allunya) {
-                [quanToquen, quanAllunyin] = [fes, allunya];
+            escolta(fes, { allunya, linies = true } = {}) {
+                [quanToquen, quanAllunyin, perLinies] = [fes, allunya, linies];
                 if (vista) prepara();
             },
             hiCabenTots: foto.hiCabenTots,

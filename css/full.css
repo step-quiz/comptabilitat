@@ -190,6 +190,41 @@ DEPENDÈNCIES: css/tokens.css, css/pagina.css, css/nombres.css
 .part-3 {
     fill: var(--part-3);
 }
+.corbes {
+    margin: 6px 0;
+}
+.corbes polyline {
+    fill: none;
+    stroke-width: 2.5;
+    stroke-linejoin: round;
+}
+.corbes circle {
+    stroke: var(--paper); /* un anell, perquè es vegi damunt de l'altra corba */
+    stroke-width: 2;
+}
+polyline.corba-1 {
+    stroke: var(--part-1);
+}
+polyline.corba-2 {
+    stroke: var(--part-2);
+}
+circle.corba-1 {
+    fill: var(--part-1);
+}
+circle.corba-2 {
+    fill: var(--part-2);
+}
+.corbes .ratlla {
+    stroke: var(--ratlla);
+}
+.corbes .ara {
+    stroke: var(--tinta);
+    stroke-width: 1.5;
+}
+.corbes text {
+    fill: var(--tinta-suau);
+    font-size: 12px;
+}
 /* Les taules de sota fan de llegenda: davant del nom, la línia de la mitjana o un quadret de color */
 .bloc-barres:has(.mitjana) tr:last-child th::before {
     content: '';
@@ -207,10 +242,18 @@ DEPENDÈNCIES: css/tokens.css, css/pagina.css, css/nombres.css
     margin-right: 7px;
     background: var(--color);
 }
-.bloc-parts tr:nth-child(1) {
+.bloc-corbes [data-corba] th::before {
+    content: '';
+    display: inline-block;
+    width: 18px;
+    margin-right: 7px;
+    border-top: 3px solid var(--color);
+    vertical-align: middle;
+}
+:is(.bloc-parts tr:nth-child(1), [data-corba='1']) {
     --color: var(--part-1);
 }
-.bloc-parts tr:nth-child(2) {
+:is(.bloc-parts tr:nth-child(2), [data-corba='2']) {
     --color: var(--part-2);
 }
 .bloc-parts tr:nth-child(3) {

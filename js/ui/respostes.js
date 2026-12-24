@@ -9,8 +9,10 @@
  *                               crida errada()
  *        encaraNo(…text)        diu l'error i, tot seguit, la pista
  *        demana(text)           canvia el que es demana, si la resposta va per parts
- *      i torna { demana, controls, acaba }: què s'ha de fer, on es fa i, quan ja està
- *      contestada, el que en queda a la pissarra i el que n'han de saber els textos.
+ *        lliure                 si el paper es mira per lliure (js/ui/explora.js)
+ *      i torna { demana, controls, toca, acaba }: què s'ha de fer, on es fa, què s'ha de fer
+ *      quan es toca una línia, si es mira per lliure, i, quan ja està contestada, el que en
+ *      queda a la pissarra i el que n'han de saber els textos.
  * DEPENDÈNCIES: js/motor/, js/ui/dom.js
  * ============================================================================
  */
@@ -20,7 +22,7 @@ const Respostes = (() => {
     const { el, boto } = Dom;
 
     /** Si es mira tot un full, primer s'ha de trobar la zona (sense penalització) i després la línia. */
-    function toca({ p, paper, respon, encaraNo, demana }) {
+    function toca({ p, paper, respon, encaraNo, demana, lliure }) {
         function linia({ linia: tocada }) {
             if (!tocada) return;
             respon(tocada.ids, () => {
@@ -34,6 +36,7 @@ const Respostes = (() => {
             paper.escolta(linia);
             paper.mira(tocada.id);
         }
+        if (lliure) return { demana: 'Busca-ho al paper i toca la línia.', toca: linia };
         const perZones = paper.esFull(p.mira);
         paper.escolta(perZones ? zona : linia);
         return { demana: perZones ? 'Toca la part del paper on deu ser.' : 'Toca-ho al paper.' };

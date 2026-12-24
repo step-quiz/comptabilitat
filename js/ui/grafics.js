@@ -21,6 +21,7 @@ const Grafics = (() => {
     const ALT_LLETRA = 18;
     const ALT_MARCA = 11; // el número de cada ratlla de l'eix
     const ALT_PARTS = 26;
+    const ALT_CORBES = 150;
     const AIRE = 1.08; // l'escala arriba una mica més amunt que la barra més alta
 
     /**
@@ -134,5 +135,52 @@ const Grafics = (() => {
         };
     }
 
-    return { barres, esglaons, parts };
+    /**
+     * Com canvien uns quants nombres, `corbes: [id, …]`, quan en canvia un altre, `x: { id, fins, pas,
+     * marques }`: es torna a calcular el model per a cada valor. La ratlla dreta diu on és ara. Amb `eix`,
+     * hi ha una ratlla i un número cada tantes unitats.
+     */
+    function corbes({ x, corbes: ids, eix }) {
+        const dalt = ALT_LLETRA / 2;
+        const terra = dalt + ALT_CORBES;
+        const dibuix = svg('svg', { width: '100%', height: terra + ALT_LLETRA });
+        const posX = valor => (100 * valor) / x.fins;
+        const vertical = (classe, valor) =>
+            svg('line', { class: classe, x1: `${posX(valor)}%`, x2: `${posX(valor)}%`, y1: dalt, y2: terra });
+
+        return {
+            // Per al lector de pantalla, els nombres d'ara són a la taula de sota, que fa de llegenda
+            node: el('div', { 'class': 'corbes', 'aria-hidden': 'true' }, dibuix),
+            pinta(model) {
+                const passos = Array.from({ length: Math.round(x.fins / x.pas) + 1 }, (_, i) => i * x.pas);
+                const punts = passos.map(valor => model.amb({ [x.id]: valor }));
+                const tots = ids.flatMap(id => punts.map(punt => punt.valor(id)));
+                const [baix, alt] = [Math.min(...tots), Math.max(...tots)].map((v, i) => eix * [Math.floor, Math.ceil][i](v / eix));
+                const y = valor => dalt + (ALT_CORBES * (alt - valor)) / (alt - baix);
+                const marques = Array.from({ length: Math.round((alt - baix) / eix) + 1 }, (_, i) => baix + i * eix);
+                const ara = model.valor(x.id);
+                const corba = (id, i) =>
+                    svg('polyline', {
+                        'class': `corba-${i + 1}`,
+                        'points': punts.map((punt, n) => `${posX(passos[n])},${y(punt.valor(id))}`).join(' '),
+                        'vector-effect': 'non-scaling-stroke',
+                    });
+                dibuix.replaceChildren(
+                    ...marques.flatMap(valor => [
+                        svg('line', { class: 'ratlla', x1: 0, x2: '100%', y1: y(valor), y2: y(valor) }),
+                        svg('text', { y: y(valor) - 3 }, valor === alt ? '' : Format.numero(valor, {})),
+                    ]),
+                    ...x.marques.map(valor =>
+                        svg('text', { 'x': `${posX(valor)}%`, 'y': terra + 14, 'text-anchor': valor ? (valor === x.fins ? 'end' : 'middle') : 'start' }, String(valor))
+                    ),
+                    vertical('ara', ara),
+                    // Les corbes s'estiren fins a l'ample que hi hagi; els punts, no: si no, serien ous
+                    svg('svg', { viewBox: `0 0 100 ${terra}`, preserveAspectRatio: 'none', width: '100%', height: terra }, ids.map(corba)),
+                    ...ids.map((id, i) => svg('circle', { class: `corba-${i + 1}`, cx: `${posX(ara)}%`, cy: y(model.valor(id)), r: 5 }))
+                );
+            },
+        };
+    }
+
+    return { barres, esglaons, parts, corbes };
 })();
