@@ -19,8 +19,9 @@ Documents.tiquet.paper = model => {
 
     // ── El tiquet ──────────────────────────────────────────────────────────
     const ARTICLES = 23; // els que es pesen compten com un
+    const PUNTS_ABANS = 1200;
     const punts = Math.floor(model.valor('total')); // un per cada euro
-    const PUNTS = 1200 + punts;
+    const totsElsPunts = PUNTS_ABANS + punts;
 
     /** Les coses que paguen un mateix IVA. Cada una: [producte, preu d'un, id de l'import]. */
     const compra = (lletra, que, ...coses) => ({
@@ -51,7 +52,7 @@ Documents.tiquet.paper = model => {
             cos: [
                 marca,
                 text('centre', 'La Nevera Plena, SCCL · NIF F-00000000'),
-                text('centre', 'C. del Rebost, 5, 00000 Vilaexemple'),
+                text('centre', 'C. de la Compra, 8, 00000 Vilaexemple'),
                 files(
                     [
                         'Factura simplificada',
@@ -208,10 +209,10 @@ Documents.tiquet.paper = model => {
                     ],
                     [
                         'Punts que tens',
-                        Format.numero(PUNTS, {}),
+                        Format.numero(totsElsPunts, {}),
                         {
                             id: 'puntsTots',
-                            que: `Cada 100 punts són 1 €, i ara en tens per ${Format.text(PUNTS / 100, { unitat: '€' })}. És com si et rebaixessin un 1 % de tot, però més tard.`,
+                            que: `Cada 100 punts són 1 €, i ara en tens per ${Format.text(totsElsPunts / 100, { unitat: '€' })}. És com si et rebaixessin un 1 % de tot, però més tard.`,
                         },
                     ]
                 ),
