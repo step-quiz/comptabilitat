@@ -32,7 +32,8 @@ repositori, si n'hi ha més avall, manen sobre aquestes quan diuen una altra cos
 
 **Comptes clars** — static web that teaches ESO/Batxillerat pupils (and adults) to read utility bills, payslips and bank
 offers. Repo `step-quiz/comptabilitat`, host `comptabilitat.step-quiz.net` (Cloudflare Pages, connected by David). Until
-2026-12-24 both were called `factures`: old links and the Pages project may still say so. Visible title:
+2026-12-24 it lived in the repo `step-quiz/factures` (host `factures.step-quiz.net`): David made this one new, with the whole history, and
+the old one is no longer used: never push there. Visible title:
 «Comptes clars». Documents so far: shopping and home (`tiquet`: a supermarket receipt and that week's leaflet of offers; the bills
 `llum`, `aigua`, `gas`), work and bank (`nomina`: a payslip and the first page of the contract; `prestec`, `hipoteca`: two offers each)
 and debts (`rapid`: a 30-day quick loan and «pay in 3», for the same phone; `targeta`: the statement of a revolving credit card;

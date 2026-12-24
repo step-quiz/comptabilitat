@@ -1,6 +1,6 @@
 # comptabilitat
 
-Interpretar correctament la informació d'una factura
+Factures, hipoteques, descomptes, préstecs
 
 **Comptes clars** (`comptabilitat.step-quiz.net`): static web (HTML, CSS, vanilla JS; no build, no server, no network) that
 teaches pupils and adults to read supermarket receipts, utility bills, payslips, bank offers (loans, mortgages) and debts (quick loans,
