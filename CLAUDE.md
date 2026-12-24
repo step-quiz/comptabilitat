@@ -228,7 +228,8 @@ kind of calculation = one entry in `Operacions`. A new way of answering = one en
   **All of it changes every January: re-check when the date of the payslip changes.** Labour law used in the explanations (Estatut dels
   Treballadors): trial period ≤ 2 months (3 in companies under 25 workers), no reason nor notice needed; 40 h/week as a yearly average (the cut to
   37.5 was rejected in 2025); 15 min break after 6 h; holidays ≥ 30 calendar days, dates known 2 months before; leave: 15 days marriage or
-  registered couple, 1 moving house, 5 ill relative; 20 working days to contest a dismissal; 1 year to claim unpaid wages (art. 59);
+  registered couple, 1 moving house, 5 ill relative (art. 37.3; Real Decreto-ley 42/2026, in force since 26 November 2026, only changed the leave
+  after a death, which is not on the paper: 10 working days for a first-degree relative); 20 working days to contest a dismissal; 1 year to claim unpaid wages (art. 59);
   advances on work already done (art. 29); under 18, permission of the parents if living with them (art. 7). Unemployment benefit: 360 days
   paid in within 6 years. Where the money goes is described, never judged.
 
