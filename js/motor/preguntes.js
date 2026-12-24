@@ -62,11 +62,11 @@ const Preguntes = (() => {
         mou: (p, nou, model) => p.fet(nou, model),
     };
 
-    /** `des`: per quina es comença, si no és la primera. */
-    function crea(llista, model, des = 0) {
+    /** `des`: per quina es comença (1, 2, 3…), si no és la primera. */
+    function crea(llista, model, des = 1) {
         const errors = llista.map(() => 0);
         const resolta = llista.map(() => false);
-        let actual = Math.min(des, llista.length - 1);
+        let actual = Math.min(des, llista.length) - 1;
 
         return {
             llista,

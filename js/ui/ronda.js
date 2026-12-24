@@ -14,8 +14,9 @@
  *     perque    l'explicació, quan ja s'ha contestat
  *     groc, blau  el que s'hi ressalta: el nombre de què es parla i d'on surt
  *     apunts    el que ja s'ha trobat als dos papers (js/ui/comptes.js)
- *     mou       un mando: { nom, unitat, min, max, pas, inici(m), canvia(x, m) → dades },
- *               amb `fet(m, inicial)`, `fins` (on ha d'arribar) i `resultats` [{ id, nom }]
+ *     mou       un mando: { nom, unitat, min, max, pas, inici(m), canvia(x, m) → dades, punt },
+ *               amb `fet(m, inicial)`, `fins` (on ha d'arribar) i `resultats` [{ id, nom }].
+ *               `punt`: no canvia res, només tria un punt d'una corba, i no hi ha cap «abans»
  *   Les que no són de l'ESO (`nivell`: 2 o 3) no il·luminen on és la resposta: `mira` diu
  *   quins fulls es poden mirar, i qui respon s'hi acosta i se n'allunya. També poden tenir:
  *     mostra    la zona o zones que s'ensenyen quan ja s'ha contestat: on eren les dades
@@ -35,18 +36,17 @@ const ModeRonda = (() => {
     const { el, boto, ambValors } = Dom;
 
     /**
-     * `dades`: { preguntes, final }, amb les preguntes del nivell; `des`: per quina es comença;
-     * `sessio`: el que s'ha de recordar si se'n surt i s'hi torna; `seguent`: { nom, adreca } de
-     * l'activitat que ve després.
+     * `dades`: { preguntes, final }, amb les preguntes del nivell; `sessio`: el que s'ha de recordar
+     * si se'n surt i s'hi torna (`des`: per quina es comença, si no és la primera); `seguent`:
+     * { nom, adreca } de l'activitat que ve després.
      */
-    function crea({ model, paper, marc, dades, des, sessio, seguent }) {
+    function crea({ model, paper, marc, dades, sessio, seguent }) {
         const { obre, preguntes, final } = dades; // `obre`: només en té «Investiga»
         if (sessio.ronda?.acabada) sessio.ronda = null;
-        const ronda = (sessio.ronda ??= Preguntes.crea(preguntes, model, des));
+        const ronda = (sessio.ronda ??= Preguntes.crea(preguntes, model, sessio.des));
 
         /** Un text amb els valors posats: els del model `m` i els que no hi són, `altres`. */
-        const diu = (text, m = model, altres = {}) =>
-            ambValors(delModel(text, m), id => altres[id] ?? m.text(id));
+        const diu = (text, m = model, altres = {}) => ambValors(delModel(text, m), id => altres[id] ?? m.text(id));
         const delModel = (x, m = model) => (typeof x === 'function' ? x(m) : x);
         const etiqueta = (color, text) => el('span', { class: `tros ${color}` }, text);
         let allunya = null; // si el paper es mira per lliure, com s'hi torna de lluny
@@ -132,7 +132,7 @@ const ModeRonda = (() => {
             allunya = null;
             if (lliure) {
                 allunya = Explora.crea(paper, p.mira, tipus === 'toca', (moure, toc) => {
-                    marc.botons([discret, moure]);
+                    marc.botons([discret, moure && boto(...moure)]);
                     if (toc?.linia) resposta.toca(toc);
                     else paper.marca(buit);
                 });
@@ -176,7 +176,7 @@ const ModeRonda = (() => {
             paper.marca({
                 [color]: bones,
                 groc: [...(color === 'groc' ? bones : []), ...(p.groc ?? [])],
-                blau: p.falta ? model.origen(p.falta) : (p.blau ?? []),
+                blau: p.blau ?? (p.falta ? model.origen(p.falta) : []),
             });
             paper.mira(p.mostra ?? (p.toca && paper.esFull(p.mira) ? paper.onEs(bones).id : p.mira));
         }

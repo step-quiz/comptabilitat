@@ -80,7 +80,7 @@ const Respostes = (() => {
 
     /** Es mou un nombre i el paper es torna a calcular sencer: groc, el que es mou; blau, el que canvia de retruc. */
     function mou({ p, model, paper, respon }) {
-        const { nom, min, max, pas, inici, canvia } = p.mou;
+        const { nom, min, max, pas, inici, canvia, punt } = p.mou;
         const camp = el('input', { type: 'range', min, max, step: pas, oninput: mostra, onchange: comprova });
         const posicio = el('output');
         const totals = p.resultats.map(({ id, nom: deQue }) => {
@@ -101,7 +101,7 @@ const Respostes = (() => {
             camp.setAttribute('aria-valuetext', posicio.textContent);
             for (const { id, ara, abans } of totals) {
                 ara.textContent = nou.text(id);
-                abans.textContent = canviat(id) ? `(abans, ${model.text(id)})` : '';
+                abans.textContent = canviat(id) && !punt ? `(abans, ${model.text(id)})` : '';
             }
         }
         /** Només quan es deixa anar: passar-hi per sobre no compta. */

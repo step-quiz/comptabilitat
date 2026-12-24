@@ -191,7 +191,10 @@ DEPENDÈNCIES: css/tokens.css, css/pagina.css, css/nombres.css
     fill: var(--part-3);
 }
 .corbes {
-    margin: 6px 0;
+    margin: 6px 8px 6px 38px; /* els números de l'eix són al marge */
+}
+.corbes > svg {
+    overflow: visible;
 }
 .corbes polyline {
     fill: none;
@@ -224,6 +227,12 @@ circle.corba-2 {
 .corbes text {
     fill: var(--tinta-suau);
     font-size: 12px;
+}
+.corbes .nom {
+    fill: var(--tinta);
+    stroke: var(--paper); /* que cap ratlla no el tatxi */
+    stroke-width: 4;
+    paint-order: stroke;
 }
 /* Les taules de sota fan de llegenda: davant del nom, la línia de la mitjana o un quadret de color */
 .bloc-barres:has(.mitjana) tr:last-child th::before {

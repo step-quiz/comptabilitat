@@ -39,7 +39,7 @@ const Foto = (() => {
             el('img', { src: `img/${quina}.webp`, alt: '', draggable: 'false' }),
             cares
         );
-        const node = el('div', { class: 'foto' }, escena);
+        const node = el('div', { class: 'foto', tabindex: -1 }, escena);
         let enquadra = null; // () => càmera: l'última cosa que s'ha demanat mirar
         let moviment = null; // l'última animació
         let finestra = ''; // la mida amb què s'ha calculat la càmera

@@ -59,9 +59,17 @@ Documents.prestec = (() => {
         // ── Pagar abans d'hora ─────────────────────────────────────────────
         avanc: { nom: 'El que hi poses de més cada mes', unitat: '€', decimals: 0, valor: 50 },
         quotaAvanc: opera('Quota, amb el que hi afegeixes', '€', 'suma', ['quotaParc', 'avanc']),
-        mesosAvanc: opera('Mesos, si hi poses més diners', 'mesos', 'mesosFinsAcabar', ['capital', 'tinParc', 'quotaAvanc']),
+        mesosAvanc: opera('Mesos, si hi poses més diners', 'mesos', 'mesosFinsAcabar', [
+            'capital',
+            'tinParc',
+            'quotaAvanc',
+        ]),
         mesosMenys: opera('Mesos que t’estalvies', 'mesos', 'resta', ['mesosParc', 'mesosAvanc']),
-        totalAvanc: opera('Total, si hi poses més diners', '€', 'totalFinsAcabar', ['capital', 'tinParc', 'quotaAvanc']),
+        totalAvanc: opera('Total, si hi poses més diners', '€', 'totalFinsAcabar', [
+            'capital',
+            'tinParc',
+            'quotaAvanc',
+        ]),
         estalviAvanc: opera('El que t’estalvies', '€', 'resta', ['totalParc', 'totalAvanc']),
         pctAnticipat: { nom: 'Comissió per pagar abans d’hora', unitat: '%', decimals: 0, valor: 1 },
         mesosPagats: { nom: 'Mesos que ja has pagat', unitat: 'mesos', valor: 24 },
@@ -199,24 +207,25 @@ Documents.prestec = (() => {
             {
                 nivell: 2,
                 text: 'El primer mes, quin tant per cent de la quota del Banc de Boira són interessos?',
+                ajuda: 'Amb un decimal. Toca el paper per acostar-t’hi.',
                 escriu: m => m.valor('partInteressos'),
                 unitat: '%',
                 decimals: 1,
                 mira: 'full1',
-                mostra: ['producteBoira', 'despesesBoira', 'quadreBoira'],
+                mostra: 'quadreBoira',
                 pista: 'Primer busca quants euros són: surten al quadre d’amortització.',
-                perque: 'Són {interessosPrimer} de {quotaBoira}. Cada mes en són menys, perquè cada mes deus menys diners.',
+                perque: 'Un {partInteressos}: {interessosPrimer} de {quotaBoira}. Cada mes en són menys, perquè cada mes deus menys diners.',
                 formula: m =>
                     `{C · i}/{Q} = {${m.numero('capital')} · ${perU(m.valor('tinBoira'), 3)}/12}/{${m.numero('quotaBoira')}}`,
-                blau: ['quotaBoira', 'mes1Boira'],
+                blau: ['mes1Boira'],
             },
             {
                 nivell: 2,
                 text: 'Saps el que devies el mes passat. Com trobes el que deus ara?',
                 tria: [
-                    'Hi sumes els interessos d’un mes i en restes la quota',
-                    'En restes la quota i hi sumes els interessos del que queda',
-                    'En restes la quota: els interessos ja hi són comptats',
+                    'Sumes els interessos i restes la quota',
+                    'Restes la quota i sumes els interessos del que queda',
+                    'Restes la quota i prou',
                 ],
                 mira: 'full1',
                 mostra: 'quadreBoira',
@@ -243,7 +252,7 @@ Documents.prestec = (() => {
                 pista: 'Primer, la i: és el TIN dividit per 12.',
                 perque: m =>
                     `Surt ${mesosExactes(m)}, i per tant {mesosPetita}: {mesosDeMes} més que ara. Per aïllar un exponent calen logaritmes.`,
-                formula: 'n = −{log (1 − C · i/Q)}/{log (1 + i)}',
+                formula: 'n = −{log (1 − C · i / Q)}/{log (1 + i)}',
                 blau: ['capital', 'tinParc'],
             },
 
@@ -256,7 +265,7 @@ Documents.prestec = (() => {
                 mira: 'tot',
                 mostra: 'extraBoira',
                 pista: 'És una casella petita del seu paper. Mira quant val cada mes.',
-                perque: 'Són {asseguranca} més. Com que no és obligatòria, la TAE del paper no la compta: amb l’assegurança, passa d’un {taeBoira} a un {taeAssegurada}.',
+                perque: '{totalAssegurat}: són {asseguranca} més. Com que no és obligatòria, la TAE del paper no la compta. Amb l’assegurança, passaria d’un {taeBoira} a un {taeAssegurada}.',
                 font: 'Llei 16/2011, article 6: la TAE només compta les assegurances obligatòries.',
                 blau: ['assegurancaMes'],
             },
@@ -271,7 +280,7 @@ Documents.prestec = (() => {
                 mira: 'tot',
                 mostra: 'despesesBoira',
                 pista: 'Prova-ho amb el Banc de Boira: {tinBoira} més {pctComissioBoira} no fan {taeBoira}.',
-                perque: 'Un euro d’aquí a un any val menys que un d’avui, i la TAE diu quant menys. Per això serveix per comparar préstecs que duren temps diferents.',
+                perque: 'Un euro d’aquí a un any val menys que un d’avui, i la TAE diu quant menys. Per això serveix per comparar préstecs.',
                 formula: m =>
                     `${m.numero('capital')} − ${m.numero('comissioBoira')} = ${valorAvui(m.numero('quotaBoira'), 'TAE', m.valor('mesosBoira'))}`,
                 font: 'Llei 16/2011, annex I.',
@@ -286,7 +295,7 @@ Documents.prestec = (() => {
                 mira: 'tot',
                 mostra: 'dretsParc',
                 pista: 'A cada fila, el que deus: el d’abans, més un dotzè del TIN, menys la quota i els {avanc}.',
-                perque: 'Acabes en {mesosAvanc} i t’estalvies {estalviAvanc}. En aquest banc, avançar diners és gratis; a l’altre et cobren un {pctAnticipat} del que avances.',
+                perque: '{mesosMenys} abans: acabes en {mesosAvanc} i t’estalvies {estalviAvanc}. En aquest banc, avançar diners és gratis; a l’altre et cobren un {pctAnticipat} del que avances.',
                 formula: m => `D_{n + 1} = D_{n} · (1 + i) − (Q + ${m.numero('avanc')})`,
                 blau: ['anticipatParc'],
             },
@@ -370,8 +379,8 @@ Documents.prestec = (() => {
                 unitat: '€',
                 mira: 'full2',
                 mostra: ['producteParc', 'despesesParc'],
-                pista: 'Primer, la i: és el TIN dividit per 12.',
-                perque: 'Cada mes pagaries {quotaMenys} menys. Però en total pagaries {totalMes} més, perquè tindries els diners més temps.',
+                pista: 'Primer, la i: és el TIN dividit per 12. No l’arrodoneixis fins al final.',
+                perque: '{quotaLlarga}: cada mes pagaries {quotaMenys} menys. Però en total pagaries {totalMes} més, perquè tindries els diners més temps.',
                 formula: m => {
                     const i = perU(m.valor('tinParc') / 12, 6);
                     return `Q = {${m.numero('capital')} · ${i}}/{1 − (1 + ${i})^{−${m.valor('mesosLlarg')}}}`;
@@ -380,12 +389,10 @@ Documents.prestec = (() => {
             },
             {
                 nivell: 2,
-                text: 'Avui, la quota del primer mes val Q/(1 + i); la del segon, Q/(1 + i)²; la del tercer, Q/(1 + i)³… Què formen?',
-                tria: [
-                    'Una progressió geomètrica de raó 1/(1 + i)',
-                    'Una progressió geomètrica de raó 1 + i',
-                    'Una progressió aritmètica de diferència −i',
-                ],
+                text: 'Com més tard pagues les quotes, menys valen avui. Quina progressió formen?',
+                ajuda: 'El que val avui cada una, per ordre:',
+                dada: '{Q}/{1 + i} ,  {Q}/{(1 + i)^{2}} ,  {Q}/{(1 + i)^{3}} , …',
+                tria: ['Geomètrica, de raó 1/(1 + i)', 'Geomètrica, de raó 1 + i', 'Aritmètica, de diferència −i'],
                 mira: 'full1',
                 mostra: 'producteBoira',
                 pista: 'Divideix cada terme pel d’abans.',
@@ -400,7 +407,7 @@ Documents.prestec = (() => {
                 mira: 'full2',
                 mostra: 'despesesParc',
                 pista: 'Primer, l’interès d’un mes: {tinParc} dividit per 12.',
-                perque: 'Per això la TAE és una mica més alta que el TIN, encara que no hi hagi cap comissió.',
+                perque: 'Un {taeParc}: una mica més que el TIN, encara que no hi hagi cap comissió.',
                 formula: m => `TAE = (1 + {${perU(m.valor('tinParc'), 4)}}/{12})^{12} − 1`,
                 blau: ['tinParc'],
             },
@@ -414,12 +421,12 @@ Documents.prestec = (() => {
                 mira: 'tot',
                 mostra: 'quadreBoira',
                 pista: 'Primer, el que encara deus aquell dia: surt al quadre d’amortització.',
-                perque: 'Deus {deutePagats}, i et cobren {comissioAnticipat} per acabar abans d’hora. Però t’estalvies {interessosFalten} d’interessos.',
+                perque: '{cancella}: en deus {deutePagats} i et cobren {comissioAnticipat} per acabar abans d’hora. Però t’estalvies {interessosFalten} d’interessos.',
                 blau: ['mes24Boira'],
             },
             {
                 nivell: 3,
-                text: 'La carta del Banc de Boira diu que el préstec ja està «preaprovat». I la lletra petita, què diu?',
+                text: 'La carta del Banc de Boira diu que el préstec ja està «preaprovat». I\u00a0la lletra petita, què diu?',
                 tria: [
                     'Que encara t’han de dir que sí',
                     'Que ja te l’han concedit',
@@ -433,13 +440,14 @@ Documents.prestec = (() => {
             {
                 nivell: 3,
                 text: 'Si els preus pugen un {inflacio} cada any, quin interès real pagues al Banc del Parc?',
+                ajuda: 'Amb dos decimals. Toca el paper per acostar-t’hi.',
                 escriu: m => m.valor('interesReal'),
                 unitat: '%',
                 mira: 'tot',
                 mostra: 'despesesParc',
                 pista: m =>
                     `Al cap d’un any, per cada 100 € en tornes ${Format.numero(100 + m.valor('taeParc'), { decimals: 2 })}. Quant valen, als preus d’avui?`,
-                perque: 'No es resten: es divideixen. Quan hi ha inflació, els euros que tornes valen menys que els que et van deixar, i el deute pesa menys.',
+                perque: 'Un {interesReal}. No es resten: es divideixen. Quan hi ha inflació, els euros que tornes valen menys que els que et van deixar, i el deute pesa menys.',
                 formula: m => `1 + r = {1 + ${perU(m.valor('taeParc'), 4)}}/{1 + ${perU(m.valor('inflacio'), 2)}}`,
                 blau: ['taeParc'],
             },
@@ -455,6 +463,8 @@ Documents.prestec = (() => {
     const fila = (nom, id, opcions) => ({ nom, nombres: deCadaBanc(id), ...opcions });
     const filaCapital = { nom: 'Import total del crèdit', nombres: BANCS.map(() => 'capital') };
     const totals = BANCS.map(({ clau, banc }) => ({ id: 'total' + clau, nom: banc }));
+    /** Les dues corbes, amb el nom de cada banc on hi ha lloc. */
+    const nomsDe = (id, on) => BANCS.map(({ clau, banc }, i) => ({ id: id + clau, nom: banc, on: on[i] }));
     const corbesDe = id => BANCS.map(({ clau, banc }, i) => ({ nom: banc, nombres: [id + clau], corba: i + 1 }));
     /** Que passi `prova` ara i, si es fa un `pas` enrere amb el mando, encara no. */
     const primer = (id, pas, prova) => m => prova(m) && !prova(m.amb({ [id]: m.valor(id) + pas }));
@@ -512,7 +522,7 @@ Documents.prestec = (() => {
                 titol: 'El que deus, mes a mes',
                 x: { id: 'mes', fins: 60, pas: 1, marques: [0, 12, 24, 36, 48, 60] },
                 eix: 1500,
-                corbes: deCadaBanc('deute'),
+                corbes: nomsDe('deute', [40, 18]),
                 files: [{ nom: 'Mesos que fa que pagues', nombres: ['mes'] }, ...corbesDe('deute')],
             },
             {
@@ -522,7 +532,7 @@ Documents.prestec = (() => {
                 titol: 'El que val avui tot el que pagaràs',
                 x: { id: 'rendibilitat', fins: 12, pas: 0.5, marques: [0, 2, 4, 6, 8, 10, 12] },
                 eix: 500,
-                corbes: deCadaBanc('valor'),
+                corbes: nomsDe('valor', [2, 4]),
                 files: [{ nom: 'El que et donen pels estalvis', nombres: ['rendibilitat'] }, ...corbesDe('valor')],
             },
         ],
@@ -577,13 +587,14 @@ Documents.prestec = (() => {
                     pas: 1,
                     inici: m => m.valor('mes'),
                     canvia: mes => ({ mes }),
+                    punt: true,
                 },
                 fet: primer('mes', -1, m => m.valor('deuteBoira') <= m.valor('capital') / 2),
                 fins: 33,
                 resultats: BANCS.map(({ clau, banc }) => ({ id: 'deute' + clau, nom: `Deus al ${banc}` })),
                 mira: 'corbaDeute',
                 perque: m =>
-                    `El ${m.valor('mes')}, i no el ${m.valor('mesosBoira') / 2}, que és la meitat del temps. Al principi, una part més gran de cada quota són interessos, i el deute baixa més a poc a poc.`,
+                    `El ${m.valor('mes')}, i no el ${m.valor('mesosBoira') / 2}, que és la meitat del temps. Al principi, cada quota porta més interessos, i el deute baixa més a poc a poc.`,
                 formula: 'D_{n} = C · (1 + i)^{n} − Q · {(1 + i)^{n} − 1}/{i}',
             },
             {
@@ -602,14 +613,14 @@ Documents.prestec = (() => {
                 fins: 3.25,
                 resultats: totals,
                 mira: 'dibuixParts',
-                perque: 'Cal un {tinBoira}, la meitat que ara. Són 24 mesos més pagant interessos, i això pesa més que el tipus.',
+                perque: 'Un {tinBoira}, la meitat que ara: 24 mesos més d’interessos pesen més que un tipus baix.',
                 formula: m => `Total = n · {C · i}/{1 − (1 + i)^{−n}} + ${m.numero('comissioBoira')}`,
             },
 
             // ── Universitat ────────────────────────────────────────────────
             {
                 nivell: 3,
-                text: 'Cada mes, el Banc de Boira et cobra {difQuotes} menys, i els pots estalviar. Quin interès t’haurien de donar perquè et convingués?',
+                text: 'Al Banc de Boira pagues {difQuotes} menys cada mes. Si els estalvies, a partir de quin interès et convé?',
                 mou: {
                     nom: 'El que et donen pels estalvis',
                     unitat: '%',
@@ -618,12 +629,13 @@ Documents.prestec = (() => {
                     pas: 0.5,
                     inici: m => m.valor('rendibilitat'),
                     canvia: rendibilitat => ({ rendibilitat }),
+                    punt: true,
                 },
                 fet: primer('rendibilitat', -0.5, m => m.valor('valorBoira') < m.valor('valorParc')),
                 fins: 8.5,
                 resultats: BANCS.map(({ clau, banc }) => ({ id: 'valor' + clau, nom: `Avui val, ${banc}` })),
                 mira: 'corbaValor',
-                perque: 'Un {rendibilitat}, més del que et cobren tots dos. Cap banc no et donarà pels estalvis més del que cobra pels préstecs: et convé el del Parc.',
+                perque: 'Un {rendibilitat}. Cap banc no et donarà pels estalvis més del que et cobra pel préstec: et convé el del Parc.',
                 formula: m => `V = ${m.numero('comissioBoira')} + ${valorAvui('Q', 'r', m.valor('mesosBoira'))}`,
             },
             {

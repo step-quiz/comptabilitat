@@ -211,6 +211,9 @@ body:has(.taula) .peu {
         --fila: 32px;
         margin-top: 4px;
     }
+    .pissarra:has(.nivells) .cos > p {
+        display: none; /* amb els nivells no hi cabria tot, i el títol ja diu de què va */
+    }
 }
 
 /* ── L'enllaç per a la classe ──────────────────────────────────────────── */

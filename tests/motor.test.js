@@ -57,6 +57,39 @@ for (const [capital, tin, mesos, comissio] of [
         ok(`${nom}: sense comissió, TAE = (1 + TIN/12)^12 − 1`, prop(tae, 100 * ((1 + tin / 1200) ** 12 - 1)));
 }
 
+suite('El deute mes a mes i el temps');
+{
+    const { quota, queda, deutePendent, tae, valorAvui, real } = Operacions;
+    const [CAPITAL, TIN, MESOS] = [6000, 6.5, 60];
+    const exacta = quota.calcula(CAPITAL, TIN, MESOS);
+    const fixa = Format.arrodoneix(exacta, 2);
+    ok(
+        'mes a mes i al cèntim, el mateix que amb la fórmula',
+        [0, 1, 12, 33, 59].every(mes =>
+            prop(deutePendent.calcula(CAPITAL, TIN, fixa, mes), queda.calcula(CAPITAL, TIN, fixa, mes), 0.3)
+        )
+    );
+    eq('abans de pagar res es deu tot', deutePendent.calcula(CAPITAL, TIN, fixa, 0), CAPITAL);
+    eq('i quan s’ha acabat, res', deutePendent.calcula(CAPITAL, TIN, fixa, MESOS + 1), 0);
+
+    // Portar a avui cada quota, una per una
+    const valor = (ara, anual) => {
+        let total = ara;
+        for (let mes = 1; mes <= MESOS; mes++) total += fixa / (1 + anual / 100) ** (mes / 12);
+        return total;
+    };
+    ok(
+        'el que val avui tot el que es pagarà: quota per quota, el mateix',
+        [0, 3, 8.5].every(anual => prop(valorAvui.calcula(150, fixa, MESOS, anual), valor(150, anual)))
+    );
+    ok(
+        'si els estalvis donen la TAE, val just els diners que et deixen',
+        prop(valorAvui.calcula(150, exacta, MESOS, tae.calcula(CAPITAL, 150, exacta, MESOS)), CAPITAL, 0.01)
+    );
+    ok('un 10 % quan els preus pugen un 10 % no és res', prop(real.calcula(10, 10), 0));
+    ok('100 € al 21 %, si els preus pugen un 10 %, valen 110 €', prop(real.calcula(21, 10), 10));
+}
+
 suite('Un préstec amb dos trams, com una hipoteca variable');
 {
     const { quota, queda, taeAmbDespeses } = Operacions;
@@ -314,7 +347,7 @@ suite('Els nivells');
 {
     const llista = [{ vota: [] }, { nivell: 3, vota: [] }, { nivell: 2, vota: [] }, { vota: [] }];
     eq('s’acumulen', [1, 2, 3].map(n => Preguntes.delNivell(llista, n).length).join(), '2,3,4');
-    const ronda = Preguntes.crea(llista, null, 2);
+    const ronda = Preguntes.crea(llista, null, 3);
     ronda.respon();
     ronda.seguent();
     ronda.respon();

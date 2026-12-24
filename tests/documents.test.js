@@ -79,6 +79,17 @@ const ESPERAT = {
         totalParc: 6694.2,
         taeBoira: 7.83,
         taeParc: 7.5,
+        partInteressos: 27.7,
+        mesosPetita: 46,
+        quotaLlarga: 144.37,
+        totalMes: 235.56,
+        mesosMenys: 8,
+        estalviAvanc: 160.07,
+        cancella: 3868.58,
+        interessosFalten: 396.12,
+        totalAssegurat: 7608,
+        taeAssegurada: 10.47,
+        interesReal: 4.37,
     },
     hipoteca: {
         capital: 160000,
@@ -118,6 +129,12 @@ function textos(x, model) {
 }
 const zonesDe = paper =>
     paper.cares.flatMap(({ franges }, i) => franges.flat(2).map(z => ({ ...z, full: `full${i + 1}` })));
+/** Una fórmula ben escrita (js/ui/formula.js): cada clau és d'un exponent, d'un subíndex o d'una fracció. */
+function formulaBona(text) {
+    const peca = /[\^_]\{[^{}]+\}|\{[^{}]+\}\/\{[^{}]+\}/g;
+    const reduida = text.replace(peca, 'x');
+    return reduida === text ? !/[{}^_]/.test(text) : formulaBona(reduida);
+}
 /** Els nombres que hi ha impresos en una zona, també a la lletra petita i als gràfics. */
 const nombresDe = ({ cos }) => [
     ...textos(cos).flatMap(Linia.cita),
@@ -205,6 +222,12 @@ for (const [id, doc] of Object.entries(Documents)) {
         )
     );
     ok(
+        'les preguntes van per nivells: primer les de l’ESO',
+        [investiga, practica, prova].every(({ preguntes: llista }) =>
+            llista.map(Preguntes.nivellDe).every((n, i, tots) => !i || tots[i - 1] <= n)
+        )
+    );
+    ok(
         'si es demana una opinió, al final se’n parla, trïi el que trïi',
         investiga.preguntes.every(p => !p.vota || p.vota.every(opcio => opcio in investiga.final.text))
     );
@@ -218,18 +241,30 @@ for (const [id, doc] of Object.entries(Documents)) {
             const ronda = Preguntes.crea([p], model);
             return respostes.map(ronda.respon).at(-1);
         };
-        const tot = p.mira === 'tot';
-        const mirades = zones.filter(z => tot || z.full === p.mira || [p.mira].flat().includes(z.id));
-        const visibles = mirades.flatMap(nombresDe);
+        const sencer = on => ['tot', 'full1', 'full2'].includes(on);
+        const zonesDeMira = on => zones.filter(z => on === 'tot' || z.full === on || [on].flat().includes(z.id));
+        const unSolFull = on => on === 'tot' || new Set(zonesDeMira(on).map(z => z.full)).size === 1;
+        /** El que s'hi pot ressaltar: els nombres i les línies. */
+        const esVeu = on => zonesDeMira(on).flatMap(z => [...nombresDe(z), ...linies[z.id].map(l => l.id)]);
+        const mirades = zonesDeMira(p.mira);
+        const visibles = esVeu(p.mira);
         const tocables = mirades.flatMap(z => linies[z.id]);
-        ok(
-            `${nom}: el paper va a un lloc que existeix, d’un sol full`,
-            tot || (mirades.length > 0 && new Set(mirades.map(z => z.full)).size === 1)
+        ok(`${nom}: el paper va a un lloc que existeix, d’un sol full`, unSolFull(p.mira));
+        if (Preguntes.nivellDe(p) > 1) {
+            ok(`${nom}: s’ha de buscar al paper i, després, s’ensenya on era`, sencer(p.mira) && p.mostra);
+            ok(
+                `${nom}: el que s’ensenya és en un sol full, i s’hi podia arribar`,
+                unSolFull(p.mostra) && zonesDeMira(p.mostra).every(z => mirades.includes(z))
+            );
+        } else ok(`${nom}: a l’ESO s’il·lumina el lloc on s’ha de mirar`, !p.mostra && !p.dada && !p.formula);
+        cap(
+            `${nom}: les fórmules estan ben escrites`,
+            textos([p.dada, p.formula], model).filter(f => !formulaBona(f))
         );
         ok(`${nom}: té explicació i, si es pot fallar, pista`, (p.perque || p.falta) && (p.pista || p.vota));
         cap(
             `${nom}: el que s’hi ressalta es veu`,
-            [p.groc, p.blau].flatMap(ids => ids ?? []).filter(n => !visibles.includes(n))
+            [p.groc, p.blau].flatMap(ids => ids ?? []).filter(n => !esVeu(p.mostra ?? p.mira).includes(n))
         );
 
         if (tipus === 'toca') {
@@ -251,11 +286,20 @@ for (const [id, doc] of Object.entries(Documents)) {
         if (tipus === 'falta' || tipus === 'escriu') {
             const { valor, node } = Preguntes.esperat(p, model);
             ok(`${nom}: el nombre bo és bo i un altre, no`, respon(valor) === 'be' && respon(valor + 1) === 'pista');
-            const calen = p.falta ? [p.falta, ...model.origen(p.falta)] : p.blau;
+            const calen = p.blau ?? [p.falta, ...model.origen(p.falta)];
             cap(
                 `${nom}: tots els nombres que calen per fer el compte són a la vista`,
                 calen.filter(n => !visibles.includes(n))
             );
+            if (p.escriu) {
+                const [explicacio] = textos(p.perque, model);
+                const valorDe = n => (n === 'resposta' ? Format.text(valor, node) : model.text(n));
+                const diu = explicacio.replace(/\{(\w+)\}/g, (_, n) => valorDe(n));
+                ok(
+                    `${nom}: qui no ho sap, ho llegeix a l’explicació`,
+                    [node, {}].some(com => diu.includes(Format.numero(valor, com))) // «3,00» o «3»
+                );
+            }
             ok(`${nom}: la pista no diu la resposta`, !textos(p.pista, model)[0].includes(Format.numero(valor, node)));
         }
         if (tipus === 'tria') {
@@ -267,11 +311,12 @@ for (const [id, doc] of Object.entries(Documents)) {
     });
 
     // ── «I si…?» ───────────────────────────────────────────────────────────
-    const blocs = prova.full.map(b => b.id).filter(Boolean);
     const delFull = prova.full.flatMap(b => [
         ...b.files.flatMap(f => f.nombres),
         ...(b.barres ?? []).flatMap(({ id: i, parts }) => parts ?? [i]),
         ...(b.trams ?? []).flatMap(t => [t.preu, t.limit]),
+        ...(b.corbes ?? []).map(({ id: i }) => i),
+        b.x?.id,
         b.gastat,
         b.mitjana,
     ]);
@@ -282,6 +327,7 @@ for (const [id, doc] of Object.entries(Documents)) {
     prova.preguntes.forEach((p, i) => {
         const { min, max, pas, inici, canvia } = p.mou;
         const posa = x => model.amb(canvia(x, model));
+        const blocs = Preguntes.delNivell(prova.full, Preguntes.nivellDe(p)).map(b => b.id);
         const enUnPas = x => x >= min && x <= max && Math.abs((x - min) / pas - Math.round((x - min) / pas)) < 1e-9;
         const nom = `repte ${i + 1}`;
         ok(
@@ -298,7 +344,7 @@ for (const [id, doc] of Object.entries(Documents)) {
             !p.fet(model, model) && enUnPas(p.fins) && p.fet(posa(p.fins), model)
         );
         ok(
-            `${nom}: va a un bloc de la còpia neta i els resultats existeixen`,
+            `${nom}: va a un bloc de la còpia neta que ja hi és en aquest nivell, i els resultats existeixen`,
             blocs.includes(p.mira) && [...p.resultats.map(r => r.id), ...(p.groc ?? [])].every(n => n in nodes)
         );
     });
@@ -507,6 +553,39 @@ function comprovaQuadre(doc, clau, trams, capital = 'capital') {
 suite('El soroll de les ofertes de préstec');
 for (const clau of ['Boira', 'Parc'])
     comprovaQuadre(Documents.prestec, clau, [{ tin: `tin${clau}`, quota: `quota${clau}` }]);
+{
+    const { model, filesDe, nombre } = obre(Documents.prestec);
+    const v = id => model.valor(id);
+    cap(
+        'el deute de les preguntes és el del quadre d’amortització',
+        ['Boira', 'Parc'].flatMap(clau =>
+            filesDe(`quadre${clau}`, 'taula')
+                .slice(1)
+                .filter(([mes, , , queda]) => {
+                    const mesos = Number(mes.slice(4));
+                    return model.amb({ mes: mesos }).valor(`deute${clau}`) !== nombre(queda);
+                })
+                .map(([mes]) => `${clau}, ${mes}`)
+        )
+    );
+    // El que diuen els textos de Batxillerat i d'universitat
+    ok('l’altre banc dura dos anys més', v('mesosBoira') - v('mesosParc') === 24);
+    const exactes = Math.log(1 - (v('capital') * v('tinParc')) / 1200 / v('quotaPetita'));
+    ok(
+        `amb ${v('quotaPetita')} € cada mes: amb logaritmes o mes a mes, el mateix`,
+        Math.ceil(-exactes / Math.log(1 + v('tinParc') / 1200)) === v('mesosPetita')
+    );
+    const [mes, tin, rendibilitat, comissio] = Documents.prestec.prova.preguntes
+        .filter(p => Preguntes.nivellDe(p) > 1)
+        .map(({ mou, fins }) => model.amb(mou.canvia(fins, model)));
+    ok('a mig camí del Banc de Boira encara es deu més de la meitat', mes.valor('mes') > v('mesosBoira') / 2);
+    ok('el TIN hauria de ser la meitat', tin.valor('tinBoira') === v('tinBoira') / 2);
+    ok(
+        'els estalvis haurien de donar més del que cobren els dos bancs',
+        rendibilitat.valor('rendibilitat') > Math.max(v('taeBoira'), v('taeParc'))
+    );
+    ok('amb la mateixa TAE, encara es paga més en total', comissio.valor('totalBoira') > v('totalParc'));
+}
 
 suite('El soroll de les ofertes d’hipoteca');
 comprovaQuadre(Documents.hipoteca, 'Forta', [{ tin: 'tinForta', quota: 'quotaForta' }]);

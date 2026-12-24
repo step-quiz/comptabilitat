@@ -26,7 +26,7 @@ const Formula = (() => {
 
     function llegeix(text) {
         const peces = [];
-        for (let i = 0; i < text.length; ) {
+        for (let i = 0; i < text.length;) {
             if (text[i] === '{') {
                 const [dalt, barra] = grup(text, i);
                 const [baix, final] = grup(text, barra + 1);

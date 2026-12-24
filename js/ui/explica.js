@@ -11,7 +11,7 @@
 'use strict';
 
 const ModeExplica = (() => {
-    const { el, ambValors } = Dom;
+    const { el, boto, ambValors } = Dom;
     const CAL = {
         sempre: 'Mira-ho sempre',
         gestions: 'Només per fer gestions',
@@ -19,7 +19,8 @@ const ModeExplica = (() => {
     };
 
     function crea({ model, paper, marc }) {
-        const lluny = Explora.crea(paper, 'tot', true, (moure, toc) => {
+        const lluny = Explora.crea(paper, 'tot', true, (mou, toc) => {
+            const moure = mou && boto(...mou, 'principal');
             if (toc) prop(moure, toc);
             else
                 marc.posa(

@@ -53,7 +53,7 @@
     }
 
     /** Qualsevol pantalla d'un paper. `fixat`: el nivell que porta l'adreça, si en porta. */
-    function obrePaper({ id, pantalla, nivell: fixat, pregunta = 1 }) {
+    function obrePaper({ id, pantalla, nivell: fixat, pregunta }) {
         const doc = Documents[id];
         const quants = Math.max(...CLAUS.flatMap(clau => doc[clau]?.preguntes ?? []).map(Preguntes.nivellDe));
         const nivell = Math.min(fixat ?? nivellTriat, quants);
@@ -74,13 +74,15 @@
 
         if (Mode) {
             const seguent = CLAUS[CLAUS.indexOf(pantalla) + 1];
+            const sessio = sessioDe(pantalla, nivell);
+            // Si l'adreça diu per quina pregunta es comença, s'hi va, encara que ja se n'haguessin fet d'altres
+            if (pregunta && pregunta !== sessio.des) Object.assign(sessio, { ronda: null, des: pregunta });
             return Mode.crea({
                 model,
                 paper,
                 marc,
                 dades: { ...doc[pantalla], preguntes: preguntesDe(pantalla, nivell) },
-                des: pregunta - 1,
-                sessio: sessioDe(pantalla, nivell),
+                sessio,
                 seguent:
                     seguent in doc
                         ? { nom: nomDe(seguent), adreca: adreca(seguent) }

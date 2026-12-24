@@ -25,7 +25,7 @@ const Marc = (() => {
             el(
                 'header',
                 { class: 'capcal' },
-                el('a', { class: 'torna', href: torna.adreca }, icona('enrere'), torna.nom),
+                el('a', { class: 'torna', href: torna.adreca }, icona('enrere'), el('span', {}, torna.nom)),
                 el('h1', { class: 'ocult' }, titol),
                 compta,
                 barra

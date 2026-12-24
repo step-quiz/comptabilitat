@@ -13,26 +13,28 @@
 'use strict';
 
 const Model = (() => {
-    /** El valor de cada node. Recorre el graf en profunditat i desa el que ja ha calculat. */
+    /**
+     * Una funció que dona el valor de cada node. Recorre el graf en profunditat, només fins on cal, i desa
+     * el que ja ha calculat: un gràfic pot fer un model per a cada punt.
+     */
     function avalua(nodes, dades) {
         const valors = {};
-        const valor = id => (valors[id] ??= dades[id] ?? calcula(nodes[id]));
+        const valor = id => (valors[id] ??= dades[id] ?? calcula(nodes[id] ?? {})); // si no hi és, no té valor
         // Cada resultat s'arrodoneix, com a les factures de debò: els imports, al cèntim.
         const calcula = node =>
             node.op
                 ? Format.arrodoneix(Operacions[node.op].calcula(...node.de.map(valor)), Format.decimals(node))
                 : node.valor;
-        Object.keys(nodes).forEach(valor);
-        return valors;
+        return valor;
     }
 
     function crea(nodes, dades = {}) {
-        const valors = avalua(nodes, dades);
+        const valor = avalua(nodes, dades);
         return {
             nodes,
-            valor: id => valors[id],
-            text: id => Format.text(valors[id], nodes[id]),
-            numero: id => Format.numero(valors[id], nodes[id]),
+            valor,
+            text: id => Format.text(valor(id), nodes[id]),
+            numero: id => Format.numero(valor(id), nodes[id]),
             /** Els nombres d'on surt. */
             origen: id => nodes[id].de ?? [],
             amb: canvis => crea(nodes, { ...dades, ...canvis }),

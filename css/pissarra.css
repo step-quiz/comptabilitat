@@ -93,7 +93,7 @@ a.boto {
 .principal:focus-visible {
     outline-color: var(--guix);
 }
-.accions .principal {
+.accions > :last-child:not(.discret) {
     margin-left: auto; /* a l'altra banda del «No ho sé»: qui clica dues vegades no se salta l'explicació */
 }
 .cos .principal {
@@ -186,6 +186,7 @@ a.boto {
     gap: 6px;
 }
 .formules p {
+    font-size: 0.94em;
     line-height: 2;
 }
 .formules :is(sup, sub) {
@@ -303,6 +304,12 @@ a.boto {
     .accions {
         min-height: 58px;
         padding-top: 4px;
+    }
+}
+/* Si hi ha poc lloc i ja s'ha contestat, el mando no hi fa res: n'hi ha prou amb on ha quedat */
+@media (max-height: 460px), (max-width: 639px) and (max-height: 680px) {
+    .mando input:disabled {
+        display: none;
     }
 }
 

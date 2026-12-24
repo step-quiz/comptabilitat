@@ -84,11 +84,11 @@ generic sentence where it does not apply; never a rule that is approved but not 
 | File | Role |
 |---|---|
 | `js/motor/format.js` | `Format`: Catalan number formatting, decimal-safe rounding, parsing pupil input (`1.234,5`, `8.80`) |
-| `js/motor/operacions.js` | `Operacions[op] = {calcula, signe?}`: producte, suma, resta, quocient, percentatge, proporcio, apuja (x + p %); offers: lots (how many whole lots of k in n units); blocks: finsA, entre, mesDe, ampliat; loans: interessosMes, quota (French system), queda (outstanding debt), tae and taeAmbDespeses (bisection; several stages of instalments), taeDeCop (one repayment after n days), taeDelTin; cards: deuteNou (this month's balance), mesosFinsAcabar and totalFinsAcabar (paying off with a fixed instalment, month by month and in cents; `Infinity` if it never ends), quedaria (balance after n months, never negative); payslips: retencio. `signe` may be a list, one per operand. Without `signe` the calculation is not shown |
+| `js/motor/operacions.js` | `Operacions[op] = {calcula, signe?}`: producte, suma, resta, quocient, percentatge, proporcio, apuja (x + p %); offers: lots (how many whole lots of k in n units); blocks: finsA, entre, mesDe, ampliat; loans: interessosMes, quota (French system), queda (outstanding debt, by formula), deutePendent (the same month by month and in cents, as printed), valorAvui (present value of everything one will pay), real (interest net of inflation), tae and taeAmbDespeses (bisection; several stages of instalments), taeDeCop (one repayment after n days), taeDelTin; cards: deuteNou (this month's balance), mesosFinsAcabar and totalFinsAcabar (paying off with a fixed instalment, month by month and in cents; `Infinity` if it never ends), quedaria (balance after n months, never negative); payslips: retencio. `signe` may be a list, one per operand. Without `signe` the calculation is not shown |
 | `js/motor/irpf.js` | `Irpf.retencio(brut, cotitzat, fills)`: the income tax rate a company withholds from a wage. The only file with the figures of the tax (2026); loaded before `operacions.js` |
 | `js/motor/model.js` | `Model.crea(nodes, dades)` → immutable `{valor, text, numero, origen, amb}`; memoised DFS; **every op result is rounded to its unit's decimals** (as real bills do) and used rounded downstream |
 | `js/motor/linia.js` | `Linia`: what a printed line says, without drawing it: numbers in it, the one it explains (the only one, or the one its option `nombre` says), name, explanation. Shared by the screen and the tests |
-| `js/motor/preguntes.js` | `Preguntes.crea(llista, model, des)`: round state machine, 2 attempts, `rendeix()` («No ho sé»), ±1 last-decimal tolerance (integers: exact). `NIVELLS`, `delNivell(llista, n)`: the levels, which accumulate |
+| `js/motor/preguntes.js` | `Preguntes.crea(llista, model, des)`: round state machine, 2 attempts, `rendeix()` («No ho sé»), ±1 last-decimal tolerance (integers: exact). `des`: first question (1-based). `NIVELLS`, `nivellDe(p)`, `delNivell(llista, n)`: the levels, which accumulate |
 | `js/motor/adreca.js` | `Adreca.llegeix(search, hash)` and `escriu({ id, pantalla, nivell, pregunta })`: `#prestec` (cover), `#prestec-investiga?nivell=2&pregunta=5`, `#prestec-enllac`. The parameters are also read from the search part, as in the repo `operacions` |
 | `js/documents/documents.js` | `Documents` registry and what the bills share, written once: `COMUNES` (explanations of common lines), `Impres` (common zones), `quotaMensual`, `lecturesDelComptador`, `ultimAny` (two-monthly chart), `PartsDelTotal`, `perCada`, `filaDe` |
 | `js/documents/credits.js` | `Credits`: what the papers of lenders share, written once: `nodes` of a loan with equal instalments, the official forms (`consum`, or its boxes one by one: `EUROPEU`, `prestador`, `drets`, `quadre`, `signatura`) and the sheet of an offer (`full`) |
@@ -96,12 +96,14 @@ generic sentence where it does not apply; never a rule that is approved but not 
 | `js/documents/<id>-paper.js` | its realistic paper and the explanation of each line: `Documents.<id>.paper = model => data`, so that even the noise follows the numbers |
 | `js/ui/dom.js` | `el`, `svg`, `boto`, `omplePlantilla` (`{id}` → whatever; joins numbers and units), `ambValors` (`{id}` → `<b>`) |
 | `js/ui/nombres.js` | the numbers of a paper: write, highlight, hide one |
-| `js/ui/full.js`, `grafics.js` | the clean copy: tables and charts (`barres`, also negative ones, `ara` = the bar of the present, the last one by default; `esglaons`, `parts`) |
+| `js/ui/full.js`, `grafics.js` | the clean copy: tables and charts (`barres`, also negative ones, `ara` = the bar of the present, the last one by default; `esglaons`, `parts`; `corbes`: numbers as a function of another one, recomputing the model at every step) |
 | `js/ui/soroll.js` | decorative drawings of a real bill: barcode, QR (encodes nothing), colour strip, A–G labels, waves, advert drawings (symbols of `index.html`) |
 | `js/ui/foto.js` | the photograph: scene + camera `{x, y, gir, k}`; `sencers(fulls)`, `aProp({cara, lloc, fila})`; reports wheel and pinch |
 | `js/ui/paper.js` | the realistic papers: `mira(on, clares?)`, `marca`, `amaga`, `escolta(fes, allunya?)`. Knows what is lit and what can be tapped |
 | `js/ui/marc.js` | the frame of every screen of a paper: way back, progress, paper, board, buttons |
 | `js/ui/comptes.js` | tables on the board: a number's calculation in a column; notes of two papers side by side |
+| `js/ui/formula.js` | formulas on the board, a tiny TeX: `{a}/{b}`, `^{…}`, `_{…}`; single letters in italics; `role="math"` |
+| `js/ui/explora.js` | looking at a paper freely: far, tap a zone; near, tap another one or go back («Tot el paper», wheel, pinch, Escape). Shared by `explica.js` and by the questions above ESO |
 | `js/ui/respostes.js` | one way of answering per question type: tap, write, choose, move a slider |
 | `js/ui/ronda.js` | flow of `investiga`, `practica` and `prova`: question → explanation → … → end |
 | `js/ui/explica.js` | «Què és cada cosa?»: far, tap a zone; near, tap a line |
@@ -158,10 +160,35 @@ question:  { text, mira, pista, perque, ajuda?, groc?, blau?, apunts? } + one of
            escriu: m => x, unitat a number that is not on the paper
            tria: [good, bad, bad] (or m => [...]); the UI sorts them
            vota: [options]        an opinion; `final.text` answers it at the end
-           mou: { nom, unitat, min, max, pas, inici(m), canvia(x, m) → data }, fet(m, inicial), fins (a solution), resultats: [{ id, nom }]
+           mou: { nom, unitat, min, max, pas, inici(m), canvia(x, m) → data, punt? }, fet(m, inicial), fins (a solution), resultats: [{ id, nom }]
+                                  punt: the slider changes nothing, it only picks a point of a curve (then there is no «abans»)
            mira: zone id | [zone ids of the same sheet] | 'full1' | 'full2' | 'tot'; in `prova`, id of a block
-           pista must never contain the answer (tested). perque may use {id}, {resposta}, {abans}
+           pista must never contain the answer (tested). perque may use {id}, {resposta}, {abans}; with `escriu` it must say the answer
+           nivell: 2 | 3          Batxillerat, university (none: ESO). In each list, sorted by level. Only for these:
+             mira: 'full1' | 'full2' | 'tot', what can be looked at: nothing gives away where the answer is
+             mostra: zone id (or several of the same sheet), shown once it is answered
+             dada?: a formula given with the question; formula?: the one of the explanation (or a list); both may be m => …
+             font?: the act and article it comes from (university)
+block of the clean copy: nivell? as in the questions; corbes: { x: { id, fins, pas, marques }, eix, corbes: [ { id, nom, on } ], files }
+           on: at which x the name of the curve is written; the first curve above it, the second below. files: rows with `corba: 1 | 2`
 ```
+
+### The three levels (David's decisions, 2026-12-24)
+
+ESO (his pupils: 2nd to 4th year), Batxillerat and university. `prestec` is the only paper that has them so far.
+
+- **They accumulate**: Batxillerat also does the ESO questions, and university does them all. ESO = read and decide; Batxillerat = the maths of
+  the 1st and 2nd year (percentages one after another, sequences, logarithms, functions and their graphs); university = small print, law, time and
+  money, deciding.
+- «Universitat» is **not** engineering: it may be a graduate in Philosophy, Catalan philology or History. **Never ask for a program**; at most,
+  a spreadsheet with one row per month.
+- For everybody, only the four ways of answering that exist (tap, choose, write a number, move a slider): **no formulas to type, no CSV**.
+- The same photo: at ESO the zone is lit; above, the paper is looked at freely (`Explora`) and the zone is shown after answering.
+- Everybody gets the hint after the first mistake.
+- After answering: Batxillerat, the formula with letters and the graph if there is one; university, also a short argument and the act it comes from.
+- The level is chosen **before starting**, on the cover, or comes in the link of the teacher (`?nivell=2`, as in his repo `operacions`) and then it is
+  fixed. Never inside an activity. The link can also start at any question.
+- «Què és cada cosa?» has no levels.
 
 **Adding a document** = two files in `js/documents/`, two `<script>` and one logo `<symbol id="i-…">` in `index.html`, its colour in
 `tokens.css`, its style in `css/empreses.css` and its key numbers in `ESPERAT` (`tests/documents.test.js`). A new
@@ -172,7 +199,8 @@ kind of calculation = one entry in `Operacions`. A new way of answering = one en
 - Three materials: wooden table (photo), paper (the document: **official vocabulary**), green board (plain words, 2nd person
   singular). Four highlighters with fixed meaning: yellow = the number you look at (or move), blue = where it comes from (or what
   changes as a consequence), green = right, pink = wrong; always with text.
-- The main button is always at the bottom right; «No ho sé» at the bottom left, so that a double tap never skips an explanation.
+- The main button is always at the bottom right; «No ho sé» at the bottom left, so that a double tap never skips an explanation. The button that moves
+  the photo in a question («Tot el paper», «Mira el contracte») is in the same place but never yellow: it does not go on.
 - Attempt 1 wrong → «Encara no. Has tocat «…».» + hint; attempt 2 wrong → the answer.
 - Landscape (≥ 640 px): photo on the left, board on the right; otherwise the board is below.
 - Menu: same layout as the activities, photo on the left and list on the board, so that going into a paper moves nothing. Upright tablet: photo above, the
@@ -221,6 +249,9 @@ kind of calculation = one entry in `Operacions`. A new way of answering = one en
   taxes and the TUR when the date of the bill changes.** Blocks as in the bill explained by Endesa and the outline of the CNMC.
 - **Consumer credit**: mean APR of new loans 7.54 % (Oct 2026, Banco de España). Official terms: «import total del
   crèdit», «import total degut», TIN, TAE. Banks and offers are invented.
+- **What the APR counts** (Llei 16/2011, de 24 de juny, de contractes de crèdit al consum): article 6, the cost of an insurance only counts if it
+  is compulsory to get the credit (or to get it on those terms); annex I, the equation: the rate at which what one receives equals what one pays,
+  brought to the first day, with time in years (`x/12`). In `prestec`, the optional insurance (6.90 €/month) takes the APR from 7.83 % to 10.47 %.
 - **Mortgages** (Dec 2026): the form is the FEIN, «Fitxa europea d'informació normalitzada» (Llei 5/2019, annex I): 15 numbered
   sections whose Catalan titles are those of the Catalan edition of the BOE (BOE-A-2019-3814-C); the sheet has 3, 4, 6, 7, 8, 9, 11, 13
   and, joined, 1 and 2. If the rate is variable it must say the instalment with the highest rate of the last 20 years: euríbor 5.393 %,
@@ -294,9 +325,10 @@ node tests/run-all.js
 ```
 
 `motor` (against independent calculations: month-by-month loan, unit-by-unit blocks, published income tax rates), `documents` (generic, every
-document: every line explained, every question answerable with what is on screen at that moment, hints that give nothing away, sliders that
-can be solved, plus the noise of each paper: readings, shares, litres per day, repayment tables, sums of the payslip), `repo` (house rules, ink on
-top of the sheets), `tools/versio.py --comprova`. UI checked with Playwright by playing every activity with mistakes at 360×640, 390×780, tablets,
+document: every line explained, every question answerable with what is on screen at that moment, hints that give nothing away, explanations that
+give the answer, formulas with balanced braces, levels in order, sliders that can be solved, plus the noise of each paper: readings, shares, litres
+per day, repayment tables, sums of the payslip, and the claims made in the texts), `repo` (house rules, ink on top of the sheets),
+`tools/versio.py --comprova`. UI checked with Playwright by playing every activity with mistakes at 360×640, 390×780, tablets,
 landscape phones and desktop (nothing scrolls, lit zones fit, tap targets), axe WCAG 2.1 AA light/dark, keyboard, wheel and pinch, CSP,
 printing (two A4 pages per paper).
 
@@ -316,13 +348,13 @@ printing (two A4 pages per paper).
    what they teach to «How to write», rewrite the other sentences accordingly and show them to him as round 2, before publishing.
 4. ~~Gas, mortgage, joining debts~~ (published 2026-12-24, at his request, with the sentences as they are: not reviewed yet).
 5. ~~Payslip~~, ~~`rapid` and `targeta`~~, ~~`tiquet`, with the menu in three columns~~ (his choices; published 2026-12-24, sentences not reviewed
-   yet). **Now it is his turn** (2026-12-24: «primer reviso jo»): no new step until he answers in the artifacts of points 3 and 6 or asks for something.
-   Ideas that he has not chosen: an activity «Troba les errades», with an invented pupils' work like the PDF above; a paper about savings (a deposit and an
-   account that pays interest: compound interest and inflation).
-6. **Three levels** (David, 2026-12-23): ESO (what there is now), batxillerat and university, for every activity; same code, but each level
-   shows and asks different things. The proposal, with 29 points to decide, is in his private artifact «Tres nivells per a Comptes clars»
-   (slug `32a7f586-a43f-4d14-bd81-471239eda8d6`), database `decisions/n1-<id>`: `{ id, titol, decisio: 'si'|'no'|'despres'|'parlem'|'', comentari }`; my answers go to
-   `respostes/n1-<id>`: `{ text }`. When he says «Revisa artifact»: read them, answer there and do what he approved. **No code before that.**
+   yet). Ideas that he has not chosen: an activity «Troba les errades», with an invented pupils' work like the PDF above; a paper about savings (a
+   deposit and an account that pays interest: compound interest and inflation).
+6. **Three levels** (David, 2026-12-23; decisions above). ~~The loan~~ done as the sample he approved (G9): 8 questions of Batxillerat and 8 of
+   university. **The other nine papers only after he has tried it.** What each one would ask is in his private artifact «Tres nivells per a Comptes
+   clars» (slug `32a7f586-a43f-4d14-bd81-471239eda8d6`): two points per paper (Batxillerat and university) with three sample questions, how they are
+   answered and the solution. Database `decisions/n1-<id>`: `{ id, titol, decisio: 'si'|'no'|'despres'|'parlem'|'', comentari }`; my answers go to
+   `respostes/n1-<id>`: `{ text }`. G1–G9 are answered. When he says «Revisa artifact»: read them, answer there and do what he approved.
 7. **Numbers that differ per pupil** (David, 2026-12-23), like `errades`: different for each pupil or the same for the whole
    class, depending on the link. Seeded generator (no `Math.random`) → `model.amb(dades)`. Before that, turn every literal
    that depends on the data into a function of the model: `toca` answers (`mesGen`, `preuVall`, `preuAigua3`, `euribor2023`, `tinTargeta`…), «més de la

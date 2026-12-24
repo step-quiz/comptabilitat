@@ -57,7 +57,8 @@ const Operacions = (() => {
     /** El que es deu després d'unes quantes quotes, mes a mes i al cèntim, com al quadre d'amortització. */
     function deutePendent(deute, tin, quotaFixa, mesos) {
         let falta = deute;
-        for (let mes = 0; mes < mesos && falta > 0; mes++) falta = Math.max(0, cents(ambInteressos(falta, tin) - quotaFixa));
+        for (let mes = 0; mes < mesos && falta > 0; mes++)
+            falta = Math.max(0, cents(ambInteressos(falta, tin) - quotaFixa));
         return falta;
     }
 
