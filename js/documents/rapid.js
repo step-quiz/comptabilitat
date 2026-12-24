@@ -45,6 +45,14 @@ Documents.rapid = (() => {
             de: ['interesDia', 'capital'],
             que: 'El que et costa tenir els diners un dia més.',
         },
+        diesAny: { nom: 'Dies d’un any', unitat: 'dies', valor: 365 },
+        tinRapid: {
+            nom: 'TIN, tipus d’interès nominal',
+            unitat: '%',
+            op: 'producte',
+            de: ['interesDia', 'diesAny'],
+            que: 'L’interès de cada dia, multiplicat pels dies d’un any. La TAE és molt més alta perquè compta que els interessos, si no els pagues, també fan interessos.',
+        },
         interessos: {
             nom: 'Interessos, en total',
             unitat: '€',
@@ -127,12 +135,12 @@ Documents.rapid = (() => {
             que: 'Els dies que passen des d’avui, quan pagues el primer termini, fins a l’últim.',
         },
         mesosTerminis: { nom: 'Mesos que falten per acabar', unitat: 'mesos', valor: 2 },
-        interesTerminis: {
-            nom: 'Interès',
+        tinTerminis: {
+            nom: 'TIN, tipus d’interès nominal',
             unitat: '%',
             decimals: 0,
             valor: 0,
-            que: 'No et cobren interessos. Però mira les despeses de gestió, dues línies més avall.',
+            que: 'És zero: no et cobren interessos. Però mira les despeses de gestió, dues línies més avall.',
         },
         interessosTerminis: {
             nom: 'Interessos, en total',
@@ -147,6 +155,22 @@ Documents.rapid = (() => {
             de: ['preu', 'avui', 'termini', 'mesosTerminis'],
             que: 'El preu de pagar a terminis, com si durés tot un any. No és zero perquè també hi compten les despeses de gestió.',
         },
+
+        // El mateix mòbil, de tres maneres més. El banc i la targeta són els d'uns altres papers
+        esperant: { nom: 'Esperar i estalviar', unitat: '€', valor: 0 },
+        tinBanc: { nom: 'TIN d’un banc', unitat: '%', valor: 7.25 },
+        quotaBanc: { nom: 'Quota d’un banc', unitat: '€', op: 'quota', de: ['preu', 'tinBanc', 'terminis'] },
+        totalBanc: { nom: 'Total amb un banc', unitat: '€', op: 'producte', de: ['quotaBanc', 'terminis'] },
+        ambBanc: { nom: 'El que costa amb un banc', unitat: '€', op: 'resta', de: ['totalBanc', 'preu'] },
+        tinTargeta: { nom: 'TIN d’una targeta', unitat: '%', valor: 19.92 },
+        quotaTargeta: { nom: 'Quota d’una targeta', unitat: '€', decimals: 0, valor: 40 },
+        totalTargeta: {
+            nom: 'Total amb una targeta',
+            unitat: '€',
+            op: 'totalFinsAcabar',
+            de: ['preu', 'tinTargeta', 'quotaTargeta'],
+        },
+        ambTargeta: { nom: 'El que costa amb una targeta', unitat: '€', op: 'resta', de: ['totalTargeta', 'preu'] },
     };
 
     /** Els dos papers, a la pissarra i de costat. */
@@ -213,7 +237,7 @@ Documents.rapid = (() => {
                 text: 'La TAE serveix per comparar préstecs. Quina és la del préstec ràpid?',
                 toca: ['taeRapid'],
                 mira: 'costosRapid',
-                pista: 'És un tant per cent molt gros.',
+                pista: 'TAE vol dir «taxa anual equivalent».',
                 perque: 'No és cap errada. Si el deute anés creixent així tot un any, {capital} es convertirien en {unAny}. La TAE dels terminis és del {taeTerminis}.',
             },
         ],
@@ -390,8 +414,18 @@ Documents.rapid = (() => {
             },
         ],
         final: {
-            titol: 'Ja saps què fa car un préstec ràpid',
-            text: 'Els dies. Un 1,1 % sembla poc, però és cada dia, i no para fins que ho has tornat tot.',
+            titol: 'El mateix mòbil, de cinc maneres',
+            text: 'És el que pagues de més per tenir-lo avui.',
+            apunts: {
+                columnes: ['De més'],
+                files: [
+                    ['Esperar i estalviar', 'esperant'],
+                    ['Un banc, al 7,25 %', 'ambBanc'],
+                    ['A terminis', 'gestio'],
+                    ['La targeta, 40 € al mes', 'ambTargeta'],
+                    ['El préstec ràpid', 'interessos'],
+                ],
+            },
         },
     };
 

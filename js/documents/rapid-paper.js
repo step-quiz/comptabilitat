@@ -41,7 +41,7 @@ Documents.rapid.paper = model => {
             titol: '3. Costos del crèdit',
             que: 'Què et costa que et deixin els diners. La TAE ho resumeix tot en un sol nombre.',
             etiquetes: [
-                'Tipus deutor (interès)',
+                'Tipus deutor (TIN)',
                 'Interessos, en total',
                 'Despeses de gestió',
                 'Taxa anual equivalent (TAE)',
@@ -118,7 +118,7 @@ Documents.rapid.paper = model => {
             ['{tornar}', TOTAL],
         ],
         costos: [
-            ['{interesDia} cada dia'],
+            ['{tinRapid}'],
             ['{interessos}'],
             [
                 RES,
@@ -171,11 +171,11 @@ Documents.rapid.paper = model => {
                 id: 'cartaRapid',
                 estil: 'carta',
                 nom: 'La carta de l’empresa',
-                que: 'El primer préstec el fan sense interessos perquè en demanis un altre. Aquest ja és el segon, i es paga.',
+                que: 'El primer préstec el fan sense interessos perquè en demanis un altre. Aquest ja és el segon, i es paga. I cada vegada te’n deixen més.',
                 cos: [
                     'Hola una altra vegada!',
-                    'Te’n recordes, del teu primer préstec? 300 € sense interessos, i els vas tornar el dia que tocava. Moltes gràcies!',
-                    text('regal', 'Ja en tens un altre d’aprovat!'),
+                    'El teu primer préstec, sense interessos, el vas tornar el dia que tocava. Moltes gràcies! Per això, ara te’n podem deixar fins a 600 €.',
+                    text('regal', 'I aquest ja el tens aprovat!'),
                     text('petita', 'A partir del segon préstec s’apliquen els interessos d’aquesta oferta.'),
                 ],
             },
@@ -216,7 +216,7 @@ Documents.rapid.paper = model => {
         ],
         asterisc: {
             que: 'L’asterisc de l’anunci porta aquí. Hi ha el que l’anunci no diu en gros: els dies, quant has de tornar i la TAE.',
-            text: '* Exemple: {capital} a tornar en {dies}, en un sol pagament de {tornar}. Interès, {interesDia} cada dia; TAE, {taeRapid}. El primer préstec no té interessos si es torna a temps.',
+            text: '* Exemple: {capital} a tornar en {dies}, en un sol pagament de {tornar}. Interès, {interesDia} cada dia; TIN, {tinRapid}; TAE, {taeRapid}. El primer préstec no té interessos si es torna a temps.',
         },
     });
 
@@ -266,7 +266,7 @@ Documents.rapid.paper = model => {
             ['{totalTerminis}', TOTAL],
         ],
         costos: [
-            ['{interesTerminis}'],
+            ['{tinTerminis}'],
             ['{interessosTerminis}'],
             ['{gestio}'],
             ['{taeTerminis}', TAE],
@@ -274,7 +274,7 @@ Documents.rapid.paper = model => {
                 '15 € per termini',
                 {
                     id: 'retardTerminis',
-                    que: 'El que et cobren cada vegada que un termini no es pot cobrar. És més del triple que les despeses de gestió.',
+                    que: 'El que et cobren cada vegada que un termini no es pot cobrar. S’afegeix al termini següent. I si no pagues, també et poden apuntar en una llista de morosos.',
                 },
             ],
         ],
@@ -351,7 +351,7 @@ Documents.rapid.paper = model => {
         ],
         asterisc: {
             que: 'L’asterisc de l’anunci porta aquí. Hi ha el que l’anunci no diu en gros: les despeses, la TAE i el total.',
-            text: '* Exemple: compra de {preu} en 3 terminis de {termini}, el primer avui i els altres cada 30 dies. TIN, {interesTerminis}; despeses de gestió, {gestio}; TAE, {taeTerminis}; import total degut, {totalTerminis}.',
+            text: '* Exemple: compra de {preu} en 3 terminis de {termini}, el primer avui i els altres cada 30 dies. TIN, {tinTerminis}; despeses de gestió, {gestio}; TAE, {taeTerminis}; import total degut, {totalTerminis}.',
         },
     });
 

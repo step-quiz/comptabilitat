@@ -145,6 +145,11 @@ suite('Préstecs ràpids i targetes');
         );
         ok(`…i ${total} € en total`, prop(totalFinsAcabar.calcula(deute, tinDe(taxa), fixa), total, 0.5));
     }
+    // I dos de les empreses mateixes: 48 quotes de 47,25 € (l'última, més petita) i 400 € per 558,40 € en un mes
+    eq('1.500 € al 21,58 %, a 47,25 € cada mes', mesosFinsAcabar.calcula(1500, 21.58, 47.25), 48);
+    ok('…i 2.245,02 € en total', prop(totalFinsAcabar.calcula(1500, 21.58, 47.25), 2245.02, 3));
+    ok('…amb una TAE del 23,85 %', prop(taeDelTin.calcula(21.58), 23.85, 0.005));
+    ok('400 € per 558,40 €: 5.378,04 %', prop(taeDeCop.calcula(400, 558.4, 365 / 12), 5378.04, 0.005));
     eq('si la quota no passa dels interessos, no s’acaba mai', mesosFinsAcabar.calcula(1300, 19.92, 21.58), Infinity);
     eq('amb un cèntim més, sí', Number.isFinite(mesosFinsAcabar.calcula(1300, 19.92, 21.59)), true);
     eq('quan ja no es deu res, no es deu res', quedaria.calcula(1300, 19.92, 40, 60), 0);

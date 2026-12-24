@@ -472,6 +472,15 @@ suite('El soroll del préstec ràpid i dels terminis');
         `el recàrrec d’un termini (${recarrec} €) és més del triple que les despeses`,
         recarrec > 3 * model.valor('gestio')
     );
+    const { files } = Documents.rapid.prova.final.apunts;
+    const deMes = files.map(([, id]) => model.valor(id));
+    ok('de les cinc maneres, de la més barata a la més cara', deMes.join() === [...deMes].sort((a, b) => a - b).join());
+    const [prestec, targeta] = [Documents.prestec, Documents.targeta].map(doc => Model.crea(doc.nodes));
+    ok(
+        'el banc i la targeta són els dels altres papers',
+        model.valor('tinBanc') === prestec.valor('tinParc') &&
+            ['tin', 'quota'].every(id => model.valor(`${id}Targeta`) === targeta.valor(id))
+    );
     ok('un 33 % en 30 dies', model.valor('dies') === 30 && model.valor('interessos') === 0.33 * model.valor('capital'));
 }
 

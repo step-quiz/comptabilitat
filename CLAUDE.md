@@ -32,8 +32,9 @@ repositori, si n'hi ha més avall, manen sobre aquestes quan diuen una altra cos
 
 **Comptes clars** — static web that teaches ESO/Batxillerat pupils (and adults) to read utility bills, payslips and bank
 offers. Repo `step-quiz/factures`, host `factures.step-quiz.net` (Cloudflare Pages, connected by David). Visible title:
-«Comptes clars». Documents so far: bills (`llum`, `aigua`, `gas`), work (`nomina`: a payslip and the first page of the
-contract) and bank papers (`prestec`, `hipoteca`, `refinancament`). David works step by step, human in the loop: one step per
+«Comptes clars». Documents so far: bills (`llum`, `aigua`, `gas`), work and bank (`nomina`: a payslip and the first page of the
+contract; `prestec`, `hipoteca`: two offers each) and debts (`rapid`: a 30-day quick loan and «pay in 3», for the same phone; `targeta`:
+the statement of a revolving credit card; `refinancament`: joining three debts). David works step by step, human in the loop: one step per
 delivery, shown first in his artifact, merged to `main` only after his OK; questions through the multiple-choice dialog.
 
 **Core idea 1: a bill is a small graph of numbers.** Each number is declared **once** (`nodes`); value, explanation, column
@@ -46,7 +47,7 @@ used where numbers move («I si…?»): printed paper does not change.
 **Core idea 3** (David, 2026-12-23, after using the first public version for two minutes): **one thing to do per screen**. He got lost
 among tabs, dots, a draggable photo, «Tot el full», clickable boxes next to dead ones and links inside explanations. So:
 
-1. The first screen is a **menu** with all the activities of all the papers, small, in two groups: bills, and work and bank. It is the only place where one chooses.
+1. The first screen is a **menu** with all the activities of all the papers, small, in three groups of three: bills, work and bank, debts and cards. It is the only place where one chooses.
 2. Inside an activity there is one way out (`‹ Menú`) and one thing to do: answer, or go on (`Següent`). «No ho sé» is discreet.
    Leaving halfway is safe: the activity resumes where it was. No links inside explanations, ever.
 3. A title that looks like a question **is** a question. Nothing looks clickable unless it is: near, **every** printed line of the lit
@@ -76,18 +77,18 @@ generic sentence where it does not apply; ≤ 40 words. Buttons and instructions
 | File | Role |
 |---|---|
 | `js/motor/format.js` | `Format`: Catalan number formatting, decimal-safe rounding, parsing pupil input (`1.234,5`, `8.80`) |
-| `js/motor/operacions.js` | `Operacions[op] = {calcula, signe?}`: producte, suma, resta, quocient, percentatge, proporcio; blocks: finsA, entre, mesDe, ampliat; loans: interessosMes, quota (French system), queda (outstanding debt), tae and taeAmbDespeses (bisection; several stages of instalments); payslips: retencio. Without `signe` the calculation is not shown |
+| `js/motor/operacions.js` | `Operacions[op] = {calcula, signe?}`: producte, suma, resta, quocient, percentatge, proporcio, apuja (x + p %); blocks: finsA, entre, mesDe, ampliat; loans: interessosMes, quota (French system), queda (outstanding debt), tae and taeAmbDespeses (bisection; several stages of instalments), taeDeCop (one repayment after n days), taeDelTin; cards: deuteNou (this month's balance), mesosFinsAcabar and totalFinsAcabar (paying off with a fixed instalment, month by month and in cents; `Infinity` if it never ends), quedaria (balance after n months, never negative); payslips: retencio. `signe` may be a list, one per operand. Without `signe` the calculation is not shown |
 | `js/motor/irpf.js` | `Irpf.retencio(brut, cotitzat, fills)`: the income tax rate a company withholds from a wage. The only file with the figures of the tax (2026); loaded before `operacions.js` |
 | `js/motor/model.js` | `Model.crea(nodes, dades)` → immutable `{valor, text, numero, origen, amb}`; memoised DFS; **every op result is rounded to its unit's decimals** (as real bills do) and used rounded downstream |
 | `js/motor/linia.js` | `Linia`: what a printed line says, without drawing it: numbers in it, the one it explains, name, explanation. Shared by the screen and the tests |
 | `js/motor/preguntes.js` | `Preguntes.crea(llista, model)`: round state machine, 2 attempts, `rendeix()` («No ho sé»), ±1 last-decimal tolerance (integers: exact) |
 | `js/documents/documents.js` | `Documents` registry and what the bills share, written once: `COMUNES` (explanations of common lines), `Impres` (common zones), `quotaMensual`, `lecturesDelComptador`, `ultimAny` (two-monthly chart), `PartsDelTotal`, `perCada`, `filaDe` |
-| `js/documents/credits.js` | `Credits`: what the bank papers share, written once: `nodes` of a loan with equal instalments, the official forms (`consum`, `prestador`, `quadre`, `signatura`) and the sheet of an offer (`full`) |
+| `js/documents/credits.js` | `Credits`: what the papers of lenders share, written once: `nodes` of a loan with equal instalments, the official forms (`consum`, or its boxes one by one: `EUROPEU`, `prestador`, `drets`, `quadre`, `signatura`) and the sheet of an offer (`full`) |
 | `js/documents/<id>.js` | one document, data only: numbers, questions, clean copy |
 | `js/documents/<id>-paper.js` | its realistic paper and the explanation of each line: `Documents.<id>.paper = model => data`, so that even the noise follows the numbers |
 | `js/ui/dom.js` | `el`, `svg`, `boto`, `omplePlantilla` (`{id}` → whatever; joins numbers and units), `ambValors` (`{id}` → `<b>`) |
 | `js/ui/nombres.js` | the numbers of a paper: write, highlight, hide one |
-| `js/ui/full.js`, `grafics.js` | the clean copy: tables and charts (`barres`, also negative ones; `esglaons`, `parts`) |
+| `js/ui/full.js`, `grafics.js` | the clean copy: tables and charts (`barres`, also negative ones, `ara` = the bar of the present, the last one by default; `esglaons`, `parts`) |
 | `js/ui/soroll.js` | decorative drawings of a real bill: barcode, QR (encodes nothing), colour strip, A–G labels, waves, advert drawings (symbols of `index.html`) |
 | `js/ui/foto.js` | the photograph: scene + camera `{x, y, gir, k}`; `sencers(fulls)`, `aProp({cara, lloc, fila})`; reports wheel and pinch |
 | `js/ui/paper.js` | the realistic papers: `mira(on, clares?)`, `marca`, `amaga`, `escolta(fes, allunya?)`. Knows what is lit and what can be tapped |
@@ -123,17 +124,17 @@ re-frames: the lit zones must fit at scale ≥ 0.9; otherwise the marked lines a
 ### Document schema
 
 ```
-nom, grup: menu heading; 'factures' or 'diners', the two groups of the menu
+nom, grup: menu heading; 'factures', 'banc' or 'deutes', the three groups of the menu (the order is that of the scripts in index.html)
 nodes:     id → { nom, que?, unitat, decimals? } + ( { valor } | { op, de: [ids] } )      que: only if some line shows it
 paper:     model => { descripcio, cares: [ { nom, marca, estil?, franges: [ band: [ column: [ zone ] ] ] } ] }   two sheets
            estil: 'oferta' = an official form (boxes), 'nomina' = a payslip, 'contracte' = a contract (a legal sentence and, below, filled-in
-           blanks); without it, only the look of its company
+           blanks), 'extracte' = a card statement; without it, only the look of its company
            zone: { id, titol?, nom?, estil? (CSS class; default id), que, cal?, cos: [ text | { tipus, … } ] }
            tipus: files|taula|text|marca|barres|esglaons|tires|codi|qr|escales|ones|dibuix
            line (files, taula): [ label, value…, { id?, nom?, que?, cal?, classe? } ]; without `que`, that of its number.
            All the lines of a zone have an explanation, or none (then the zone is tapped whole). Tested.
            cal: 'sempre' (always look at it) | 'gestions' (only for paperwork) | 'no' (skip it) | '' ; a line inherits its zone's
-           texts: {id} = number, {id:6} = same with six decimals
+           texts: {id} = number, {id:6} = same with six decimals (only in what is printed; `que` admits {id})
 investiga: { obre: { titol, text, accio }, preguntes, final: { titol, text | { [vote]: text }, apunts? } }
 practica:  { preguntes, final }
 prova:     { nom, capcalera, full: [ blocks of the clean copy: taula | barres | parts | esglaons, id? ], preguntes, final }
@@ -160,7 +161,9 @@ kind of calculation = one entry in `Operacions`. A new way of answering = one en
 - The main button is always at the bottom right; «No ho sé» at the bottom left, so that a double tap never skips an explanation.
 - Attempt 1 wrong → «Encara no. Has tocat «…».» + hint; attempt 2 wrong → the answer.
 - Landscape (≥ 640 px): photo on the left, board on the right; otherwise the board is below.
-- Menu: every paper is the same compact cell (photo beside the name, activities 2 × 2 below); one column, two from 640 px, four from 1000 px.
+- Menu: three groups of three papers, every paper the same compact cell. Phone: photo beside the name, activities 2 × 2 below. From 640 px:
+  one line per paper, its four activities side by side. From 1000 px: one row per group, and the whole menu is on screen without scrolling (from
+  1240 px the photo stands beside the name and the activities, and shrinks before any activity needs two lines). A tenth paper needs a rethink.
 - Screen readers: dimmed zones are `aria-hidden`; far views without anything to tap are one image with a description; focus goes to the
   question, then to «Següent».
 - The bill is clearly a sample: invented company, zeros in every code (CUPS, IBAN, NIF, phones), `.example` domain, a QR that
@@ -213,6 +216,30 @@ kind of calculation = one entry in `Operacions`. A new way of answering = one en
   Usual maximum: 80 % of the value; purchase tax in Catalonia 10 %. INE, Oct 2026: 177,093 € on average, 3.03 %, 25 years, 64 % fixed.
   Market: fixed 2.80–3.35 %; variable 1.55–2.95 % the first year, then euríbor + 0.45–0.79. **The euríbor values are real** (mean of
   each November, 2019–2026: −0.272, −0.481, −0.487, 2.828, 4.022, 2.506, 2.217, 3.314): the only real figures of the papers.
+- **The new consumer credit law** (Real Decreto-ley 44/2026, BOE 25 Nov 2026, validated by Congress on 22 Dec 2026; read in law firms' and press
+  summaries, not in the BOE): in force on 25 January 2027. From **25 February 2027**, and until the regulation comes: APR ≤ 22 % for new
+  credit; for purchases ≤ 1,500 € paid in under 12 months, the higher of that and 7 % of the amount; «high-cost» loans (the quick ones) only from lenders authorised by the
+  Banco de España, ≤ 6 % a month, fee ≤ 15 € (10 € if repeated), 3 to 12 monthly instalments; cards with a fixed instalment signed before:
+  nominal rate ≤ 22 %. It covers interest-free credit and loans under 200 € for the first time. **Re-check every figure when the regulation is published**, and the papers dated
+  December 2026 (`rapid` would not be legal later: the texts say «des del febrer de 2027, la llei hi posa un límit»).
+- **Quick loans** (Dec 2026): 50–300 € for new clients (first one usually free), 5–30 days, about 1.1 % a day: 99–105 € for 300 € in 30 days, APR
+  3,100–3,500 % (Asufin; the figure of `rapid`, 3,112.64 %, is one that a real lender publishes). Extension: interest of 30 more days; late: 25–30 € + 1–1.5 % a day.
+  One signs with a code sent by SMS. APR = (repaid / lent)^(365 / days) − 1.
+- **David's class worksheet** («Investigació sobre tipus de préstec», a PDF he gave me on 2026-12-24 with what some pupils found on the web) compares four options: A quick
+  loan, B a purchase in instalments, C a bank loan, D a revolving card. For each: the most one can borrow, the price, what happens if one cannot
+  pay, and every percentage (TIN, TAE, opening fee, penalties). **A lender's paper must let a pupil answer those four questions**: A and B are `rapid`, C is `prestec`, D is
+  `targeta`; the last screen of «I si trigues més?» compares the four (and waiting) for the same phone. Figures of real companies checked there: Vivus, 300 € the first time and up to
+  1,400 € later, 0.8 % a day if late; Moneyman, 400 € → 558.40 € in 30 days (TIN 475.20 %, TAE 5,378.04 % with 12 periods), 1.3 % a day + 30 € if late;
+  Cofidis, 1,500 € at 21.58 % (TAE 23.85 %), 47 × 47.25 € + 24.27 €: these are test cases of `motor`. Mistakes in it, typical and useful for teaching: totals that are not the sum of the
+  instalments (3 × 1,011.69 € is 3,035.07, not 3,046; 6 × 170.09 € is 1,020.54, not 1,024.16), «no law sets a maximum» (it does from February 2027), TAE
+  as «total interest», «0 % interest» as «free», one is listed as a defaulter only after 3 months (no such wait).
+- **Paying in 3** («compra ara i paga després»): 0 % nominal, but often a fee: 1.79 € for 120 € (APR 19.46 %), 2.95 % of the price, 9 € for 300 €. Each
+  purchase is small; the risk is having several at once. If the goods are faulty, one also claims against the lender (linked credit).
+- **Cards with a fixed instalment** («revolving», «crèdit revolvent»): APR 20–26 %, mean nominal rate 18.27 % (Sept 2026, Banco de España). Orden EHA/2899/2011, art. 33
+  quinquies (added by Orden ETD/699/2020): every three months the lender must tell the estimated end date and the total to pay, what would
+  happen with the instalment 20, 50 and 100 % higher, and the instalment that ends in one year. App cards (Revolut and others) offer the same three ways as the paper: everything at the
+  end of the month (free), one purchase in instalments, fixed instalment. Cash withdrawal ≈ 4 %, min. 3 €; foreign currency ≈ 3 %; unpaid
+  instalment 35 €. Checked against two published examples (tests). After reporting a theft one no longer pays for its use.
 - **Joining debts** («refinançament», «reunificació de deutes»): offers of 6,000–60,000 €, up to 96 months, nominal rate 9.5–13 % (Cetelem,
   Younited, Cofidis, Nov–Dec 2026); credit cards about 20 %. Banco de España: the instalment falls because the term is longer, so the
   total cost is higher; add the fees for cancelling the old loans (≤ 1 %), which our paper leaves out on purpose and says so. It also warns
@@ -250,8 +277,8 @@ printing (two A4 pages per paper).
 
 1. ~~Water bill~~, ~~repo and Cloudflare Pages~~, ~~near-photograph of the three documents~~, ~~questions that ask to find something~~ done.
 2. ~~Menu first and one thing per screen~~ (published 2026-12-23; David: «la UI UX ha millorat espectacularment»).
-3. **Review of all the texts, in rounds** (in progress since 2026-12-23). There are about 1,350 sentences (600 before gas, mortgage,
-   joining debts and payslip, which he has not reviewed yet). Round 1 is a sample to learn how he wants them: 33 sentences from 10 screens, and the writing rules, in his private artifact «Textos de Comptes clars» (slug
+3. **Review of all the texts, in rounds** (in progress since 2026-12-23). There are about 1,720 sentences (600 in the
+   first three papers; those of the other six have not been reviewed yet). Round 1 is a sample to learn how he wants them: 33 sentences from 10 screens, and the writing rules, in his private artifact «Textos de Comptes clars» (slug
    `b2f8356d-3f5e-4f4c-ae89-28c31525701a`). What he does there is saved in the artifact's database (`db_list`):
    - `frases/r1-<code>`: `{ codi, on, original, nou, via }` if he changed it (`via`: 'escrita', or which of the two versions offered he
      picked); `{ codi, on, original, refer: true, motius? }` if I have to rewrite it. **No document = approved as it is.** N1–N8 are the rules.
@@ -260,17 +287,18 @@ printing (two A4 pages per paper).
    When he says «Revisa artifact»: apply the changes (in `original` the numbers are already written; in `js/documents` they are `{id}`), add
    what they teach to «How to write», rewrite the other sentences accordingly and show them to him as round 2, before publishing.
 4. ~~Gas, mortgage, joining debts~~ (published 2026-12-24, at his request, with the sentences as they are: not reviewed yet).
-5. ~~Payslip~~ (his choice; published 2026-12-24, sentences not reviewed yet). Next, also his choice: fast money, i.e. quick loans, paying in
-   instalments and credit cards with a fixed instalment.
+5. ~~Payslip~~ (his choice; published 2026-12-24, sentences not reviewed yet). Also his choice: `rapid` and `targeta`, and the menu in three groups of
+   three (done 2026-12-24 in his artifact; to `main` when he says so; sentences not reviewed yet).
 6. **Three levels** (David, 2026-12-23): ESO (what there is now), batxillerat and university, for every activity; same code, but each level
-   shows and asks different things. The proposal, with 23 points to decide, is in his private artifact «Tres nivells per a Comptes clars»
+   shows and asks different things. The proposal, with 27 points to decide, is in his private artifact «Tres nivells per a Comptes clars»
    (slug `32a7f586-a43f-4d14-bd81-471239eda8d6`), database `decisions/n1-<id>`: `{ id, titol, decisio: 'si'|'no'|'despres'|'parlem'|'', comentari }`; my answers go to
    `respostes/n1-<id>`: `{ text }`. When he says «Revisa artifact»: read them, answer there and do what he approved. **No code before that.**
 7. **Numbers that differ per pupil** (David, 2026-12-23), like `errades`: different for each pupil or the same for the whole
    class, depending on the link. Seeded generator (no `Math.random`) → `model.amb(dades)`. Before that, turn every literal
    that depends on the data into a function of the model: `toca` answers (`mesGen`, `preuVall`, `preuAigua3`, `euribor2023`, `tinTargeta`…), «més de la
    meitat», «més del doble», «més del triple», «tram 3», the statements of `prova` (44 m³, 60 €, 2,30 kW, 1.000 €, 22.000 €, 1.500 € nets), «en 3 anys has acabat», «25
-   anys», the options of the first question of `nomina` («Uns 1.750 €»…), and the noise of `llum-paper.js` (meter readings, shares, tolls, 2,87 kW). The noise of the other papers already comes from the model.
+   anys», the options of the first question of `nomina` («Uns 1.750 €»…) and of `targeta` (3, 4 or 10 years), in `rapid` «33 %», «una tercera
+   part», «3 € més», in `targeta` «gairebé la meitat», «4 anys», 19, 21 and 25 €, «novembre de 2030» (the tests check most of these claims), and the noise of `llum-paper.js` (meter readings, shares, tolls, 2,87 kW). The noise of the other papers already comes from the model.
 
 Still pending in other repositories (ask David first): entry in `step-quiz-commons/comuns.json` (`LICENSE`,
 `LLICENCIA.md`; without it `comuns.yml` does nothing) and row in `step-quiz/.github/profile/README.md`.

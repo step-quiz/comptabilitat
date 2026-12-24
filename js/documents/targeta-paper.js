@@ -369,7 +369,7 @@ Documents.targeta.paper = model => {
                                 '35 €',
                                 {
                                     id: 'impagada',
-                                    que: 'Si aquell dia no hi ha prou diners al compte. És gairebé com pagar dues quotes.',
+                                    que: 'Si aquell dia no hi ha prou diners al compte. És gairebé com pagar dues quotes i, mentre no pagues, l’interès puja 2 punts.',
                                 },
                             ]
                         ),
