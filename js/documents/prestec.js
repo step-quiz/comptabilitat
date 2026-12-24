@@ -216,7 +216,7 @@ Documents.prestec = (() => {
                 pista: 'Primer busca quants euros són: surten al quadre d’amortització.',
                 perque: 'Un {partInteressos}: {interessosPrimer} de {quotaBoira}. Cada mes en són menys, perquè cada mes deus menys diners.',
                 formula: m =>
-                    `{C · i}/{Q} = {${m.numero('capital')} · ${perU(m.valor('tinBoira'), 3)}/12}/{${m.numero('quotaBoira')}}`,
+                    `{C · i}/{Q} = {${m.numero('capital')} · ${perU(m.valor('tinBoira'), 3)}/12}/{${m.numero('quotaBoira')}} = ${perU(m.valor('partInteressos'), 3)}`,
                 blau: ['mes1Boira'],
             },
             {
@@ -252,7 +252,7 @@ Documents.prestec = (() => {
                 pista: 'Primer, la i: és el TIN dividit per 12.',
                 perque: m =>
                     `Surt ${mesosExactes(m)}, i per tant {mesosPetita}: {mesosDeMes} més que ara. Per aïllar un exponent calen logaritmes.`,
-                formula: 'n = −{log (1 − C · i / Q)}/{log (1 + i)}',
+                formula: m => `n = −{log (1 − C · i / Q)}/{log (1 + i)} = ${mesosExactes(m)}`,
                 blau: ['capital', 'tinParc'],
             },
 
@@ -383,7 +383,7 @@ Documents.prestec = (() => {
                 perque: '{quotaLlarga}: cada mes pagaries {quotaMenys} menys. Però en total pagaries {totalMes} més, perquè tindries els diners més temps.',
                 formula: m => {
                     const i = perU(m.valor('tinParc') / 12, 6);
-                    return `Q = {${m.numero('capital')} · ${i}}/{1 − (1 + ${i})^{−${m.valor('mesosLlarg')}}}`;
+                    return `Q = {${m.numero('capital')} · ${i}}/{1 − (1 + ${i})^{−${m.valor('mesosLlarg')}}} = ${m.numero('quotaLlarga')}`;
                 },
                 blau: ['capital', 'tinParc'],
             },
@@ -408,7 +408,8 @@ Documents.prestec = (() => {
                 mostra: 'despesesParc',
                 pista: 'Primer, l’interès d’un mes: {tinParc} dividit per 12.',
                 perque: 'Un {taeParc}: una mica més que el TIN, encara que no hi hagi cap comissió.',
-                formula: m => `TAE = (1 + {${perU(m.valor('tinParc'), 4)}}/{12})^{12} − 1`,
+                formula: m =>
+                    `TAE = (1 + {${perU(m.valor('tinParc'), 4)}}/{12})^{12} − 1 = ${perU(m.valor('taeParc'), 4)}`,
                 blau: ['tinParc'],
             },
 
@@ -448,7 +449,8 @@ Documents.prestec = (() => {
                 pista: m =>
                     `Al cap d’un any, per cada 100 € en tornes ${Format.numero(100 + m.valor('taeParc'), { decimals: 2 })}. Quant valen, als preus d’avui?`,
                 perque: 'Un {interesReal}. No es resten: es divideixen. Quan hi ha inflació, els euros que tornes valen menys que els que et van deixar, i el deute pesa menys.',
-                formula: m => `1 + r = {1 + ${perU(m.valor('taeParc'), 4)}}/{1 + ${perU(m.valor('inflacio'), 2)}}`,
+                formula: m =>
+                    `1 + r = {1 + ${perU(m.valor('taeParc'), 4)}}/{1 + ${perU(m.valor('inflacio'), 2)}} = ${perU(100 + m.valor('interesReal'), 4)}`,
                 blau: ['taeParc'],
             },
         ],
