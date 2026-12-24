@@ -43,6 +43,7 @@ DEPENDÈNCIES: vendor/fonts/. Es carrega abans que cap altre CSS.
         0 1px 2px light-dark(rgb(20 48 42 / 0.18), rgb(0 0 0 / 0.5)),
         0 10px 24px -14px light-dark(rgb(20 48 42 / 0.45), rgb(0 0 0 / 0.8));
 
+    --net: light-dark(#f5f7f6, #0f1b17); /* el menú, quan encara no s'ha triat res */
     --pissarra: light-dark(#1d4a3e, #18392f);
     --pestanya: light-dark(#47705f, #2a4c41);
     --guix: #ffffff;

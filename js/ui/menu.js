@@ -2,9 +2,12 @@
  * ============================================================================
  * PROJECTE: comptabilitat (Step Quiz, vanilla JS)
  * FITXER: js/ui/menu.js
- * ROL: El menú: la llista dels papers i, al costat, la foto del que s'assenyala. Només es
- *      tria una cosa: quin paper. Què se'n vol fer es tria després, a la seva portada.
- *      En un mòbil no hi ha foto: hi ha la llista sencera, que és el que s'hi ve a buscar.
+ * ROL: El menú: la llista dels papers i, al costat, la foto del que s'ha triat. Es tria amb
+ *      un clic i es confirma amb «Començar», que porta a la portada del paper: passar-hi el
+ *      ratolí per damunt no canvia res. Mentre no se n'ha triat cap, en lloc de la foto hi
+ *      ha una frase que convida a triar.
+ *      En un mòbil només hi ha la llista, i cada nom ja porta a la portada, que té la foto
+ *      i el botó per començar.
  * DEPENDÈNCIES: js/ui/dom.js
  * ============================================================================
  */
@@ -13,18 +16,19 @@
 const Menu = (() => {
     const { el, icona } = Dom;
     const GRUPS = { casa: 'La compra i la casa', banc: 'La feina i el banc', deutes: 'Deutes i targetes' };
-    const ESPERA = 90; // mil·lisegons: si el ratolí només hi passa per damunt, la foto no canvia
 
     /**
      * `papers`: [{ id, nom, grup, adreca }]; `darrer`: l'id de l'últim que s'ha mirat; `fotoDe(id)`: el
      * paper a la foto, vist de lluny.
      */
     function crea(papers, darrer, fotoDe) {
-        // La foto també porta al paper, però per al teclat i per al lector de pantalla ja hi ha la llista
-        const vista = el('a', { 'class': 'vista', 'tabindex': -1, 'aria-hidden': 'true' });
-        let espera;
+        const invita = el('p', { class: 'invita' }, icona('fletxa'), 'Escull una activitat');
+        const fotos = el('div', { class: 'fotos' }, invita);
+        const comenca = el('a', { class: 'boto principal', hidden: true }, 'Començar');
+        const vista = el('section', { 'class': 'vista', 'aria-label': 'El paper triat' }, fotos, comenca);
 
-        const enllac = ({ id, nom, adreca }) => el('a', { 'href': adreca, 'data-id': id }, nom, icona('enrere'));
+        const enllac = ({ id, nom, adreca }) =>
+            el('a', { 'href': adreca, 'data-id': id, 'onclick': tria }, nom, icona('enrere'));
         const enllacos = papers.map(enllac);
         const grup = ([clau, titol]) =>
             el(
@@ -38,40 +42,54 @@ const Menu = (() => {
                 )
             );
 
+        const esVeu = () => vista.clientWidth > 0; // en un mòbil, no
+
+        /** Un clic tria; si no hi ha lloc per a la foto, l'enllaç hi va directament. */
+        function tria(e) {
+            if (!esVeu() || e.ctrlKey || e.metaKey || e.shiftKey) return;
+            e.preventDefault();
+            mostra(e.currentTarget);
+        }
         function mostra(node) {
-            if (node.matches('.ara') || !vista.clientWidth) return;
-            enllacos.forEach(altre => altre.classList.toggle('ara', altre === node));
+            if (node.matches('.ara')) return;
+            for (const altre of enllacos) {
+                altre.classList.toggle('ara', altre === node);
+                altre.setAttribute('aria-current', altre === node);
+            }
+            comenca.href = node.href;
+            comenca.setAttribute('aria-label', `Començar: ${node.textContent}`);
+            comenca.hidden = false;
             const foto = fotoDe(node.dataset.id);
-            vista.href = node.href;
-            vista.append(foto);
-            // La nova apareix a poc a poc damunt de l'altra
+            fotos.append(foto);
+            // La nova apareix a poc a poc damunt del que hi havia
             const quiet = matchMedia('(prefers-reduced-motion: reduce)').matches;
             foto.animate({ opacity: [0, 1] }, quiet ? 0 : 220).onfinish = () => {
-                while (vista.lastElementChild === foto && vista.childElementCount > 1) vista.firstElementChild.remove();
+                while (fotos.lastElementChild === foto && fotos.childElementCount > 1) fotos.firstElementChild.remove();
             };
         }
-        const primer = enllacos.find(node => node.dataset.id === darrer) ?? enllacos[0];
-        new ResizeObserver(() => vista.childElementCount || mostra(primer)).observe(vista);
 
-        const main = el(
+        const node = el(
             'main',
             { class: 'menu' },
-            vista,
             el(
                 'nav',
                 { 'class': 'index', 'aria-label': 'Els papers' },
                 el('h1', {}, 'Comptes clars'),
                 el('p', {}, 'Quin paper vols mirar?'),
                 el('div', { class: 'grups' }, Object.entries(GRUPS).map(grup))
-            )
+            ),
+            vista
         );
-        main.addEventListener('pointerover', ({ target }) => {
-            clearTimeout(espera);
-            const node = enllacos.find(altre => altre.contains(target));
-            if (node) espera = setTimeout(mostra, ESPERA, node);
-        });
-        main.addEventListener('focusin', ({ target }) => enllacos.includes(target) && mostra(target));
-        return { node: main, entra: () => darrer && primer.focus({ preventScroll: true }) };
+        return {
+            node,
+            /** Si es torna d'un paper, encara és el triat. */
+            entra() {
+                const primer = enllacos.find(({ dataset }) => dataset.id === darrer);
+                if (!primer) return;
+                if (esVeu()) mostra(primer);
+                primer.focus({ preventScroll: true });
+            },
+        };
     }
 
     return { crea };

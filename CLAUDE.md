@@ -50,8 +50,8 @@ used where numbers move («I si…?»): printed paper does not change.
 **Core idea 3** (David, 2026-12-23, after using the first public version for two minutes): **one thing to do per screen**. He got lost
 among tabs, dots, a draggable photo, «Tot el full», clickable boxes next to dead ones and links inside explanations. So:
 
-1. One choice at a time. The **menu** only asks which paper: ten names in three groups (shopping and home, work and bank, debts and cards) and one big photo,
-   that of the name one points at. Then the **cover** of the paper: the whole photo, one yellow button («Investiguem-la») and, small, the other activities.
+1. One choice at a time. The **menu** only asks which paper: ten names in three groups (shopping and home, work and bank, debts and cards) on the **left** and, on the
+   right, «Escull una activitat» with an arrow; a **click** (never mouse over: David, 2026-12-24) shows the photo of that paper and the button «Començar». Then the **cover** of the paper: the whole photo, one yellow button («Investiguem-la») and, small, the other activities.
    Until 2026-12-24 the menu had the four activities of every paper, 40 equal buttons in green, yellow and red: «sembla un estampat nadalenc d'un jersei»,
    «blocking», «overwhelming» (David). So: **no grids of repeated buttons, at most one yellow button per screen, no red next to the green board**.
 2. Inside an activity there is one way out (back to the cover) and one thing to do: answer, or go on (`Següent`). «No ho sé» is discreet.
@@ -203,9 +203,10 @@ kind of calculation = one entry in `Operacions`. A new way of answering = one en
   the photo in a question («Tot el paper», «Mira el contracte») is in the same place but never yellow: it does not go on.
 - Attempt 1 wrong → «Encara no. Has tocat «…».» + hint; attempt 2 wrong → the answer.
 - Landscape (≥ 640 px): photo on the left, board on the right; otherwise the board is below.
-- Menu: same layout as the activities, photo on the left and list on the board, so that going into a paper moves nothing. Upright tablet: photo above, the
-  three groups side by side. Phone: only the list (no photo). A low phone on its side: three columns, no photo. It never scrolls from 360×640 up. The photo is the
-  live paper seen from afar (`Paper`), not an image; it changes 90 ms after pointing, with a cross-fade. Arrows only where there is no mouse.
+- Menu: list on the left, chosen paper on the right (in the activities the board is on the right). Pointing changes nothing; a click chooses and «Començar» goes
+  to the cover. Coming back from a paper, it is still chosen. Upright tablet: photo above, the three groups side by side below. Phone (no room for the photo):
+  only the list, and each name goes straight to the cover, which has the photo and the button. A low phone on its side: three columns, no photo. It never
+  scrolls from 360×640 up. The photo is the live paper seen from afar (`Paper`), not an image. Arrows in the list only where there is no mouse.
 - Screen readers: dimmed zones are `aria-hidden`; far views without anything to tap are one image with a description; focus goes to the
   question, then to «Següent».
 - The bill is clearly a sample: invented company, zeros in every code (CUPS, IBAN, NIF, phones), `.example` domain, a QR that
@@ -338,7 +339,7 @@ printing (two A4 pages per paper).
 
 1. ~~Water bill~~, ~~repo and Cloudflare Pages~~, ~~near-photograph of the three documents~~, ~~questions that ask to find something~~ done.
 2. ~~Menu first and one thing per screen~~ (published 2026-12-23; David: «la UI UX ha millorat espectacularment»). ~~The menu again~~: photo and list, chosen by him among
-   three pictures (published 2026-12-24).
+   three pictures (published 2026-12-24). ~~List on the left, choose with a click, «Començar»~~ (his request, 2026-12-24).
 3. **Review of all the texts, in rounds** (in progress since 2026-12-23). There are about 1,900 sentences (600 in the
    first three papers; those of the other seven have not been reviewed yet). Round 1 is a sample to learn how he wants them: 33 sentences from 10 screens, and the writing rules, in his private artifact «Textos de Comptes clars» (slug
    `b2f8356d-3f5e-4f4c-ae89-28c31525701a`). What he does there is saved in the artifact's database (`db_list`):
