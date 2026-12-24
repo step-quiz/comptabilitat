@@ -25,9 +25,10 @@ const Grafics = (() => {
 
     /**
      * `barra(id, escriu)` dona el node de cada barra: `escriu(model)` la posa al dia. Amb `eix`, hi
-     * ha una ratlla i un número cada tantes unitats.
+     * ha una ratlla i un número cada tantes unitats. `ara`: la barra d'ara, que es veu més fosca; si no
+     * es diu, és l'última.
      */
-    function barres({ barres: llista, mitjana, eix }, barra) {
+    function barres({ barres: llista, mitjana, eix, ara = llista.at(-1).id }, barra) {
         let y = () => 0; // valor → píxels des de dalt; la fixa pinta(), abans que s'escriguin les barres
         const ordre = (a, b) => a - b;
         const linia = svg('line', { x1: 0, x2: '100%' });
@@ -43,6 +44,7 @@ const Grafics = (() => {
             });
             node.append(svg('svg', { width: '100%', height: ALT_BARRES }, rect));
             node.dataset.etiqueta = etiqueta; // l'escriu el CSS
+            node.classList.toggle('ara', id === ara);
             return node;
         };
 

@@ -132,7 +132,7 @@ DEPENDÈNCIES: css/tokens.css, css/pagina.css, css/nombres.css
 .barra rect {
     fill: var(--barra);
 }
-.barra:last-of-type rect {
+.barra.ara rect {
     fill: var(--part-1);
 }
 .barra[data-marca] {
@@ -191,7 +191,7 @@ DEPENDÈNCIES: css/tokens.css, css/pagina.css, css/nombres.css
     fill: var(--part-3);
 }
 /* Les taules de sota fan de llegenda: davant del nom, la línia de la mitjana o un quadret de color */
-.bloc-barres tr:last-child th::before {
+.bloc-barres:has(.mitjana) tr:last-child th::before {
     content: '';
     display: inline-block;
     width: 24px;

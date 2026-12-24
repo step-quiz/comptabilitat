@@ -278,5 +278,5 @@ Documents.prestec = (() => {
         },
     };
 
-    return { nom: 'Dues ofertes de préstec', grup: 'diners', nodes, investiga, practica, prova };
+    return { nom: 'Dues ofertes de préstec', grup: 'banc', nodes, investiga, practica, prova };
 })();

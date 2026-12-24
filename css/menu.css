@@ -2,9 +2,11 @@
 ============================================================================
 PROJECTE: factures (Step Quiz, vanilla JS)
 FITXER: css/menu.css
-ROL: El menú: cada paper amb la seva foto i les seves activitats, i els crèdits. Els papers
-     són sempre iguals (la foto al costat del nom i, a sota, les activitats, dues i dues) i en
-     fan una, dues o quatre columnes, segons l'amplada.
+ROL: El menú: tres grups de tres papers, cada un amb la foto i les quatre activitats, i els
+     crèdits. Un paper és sempre igual, però s'adapta a l'amplada:
+     · mòbil: la foto al costat del nom i, a sota, les activitats, dues i dues;
+     · tauleta dreta: una línia per paper, amb les activitats de costat;
+     · ordinador o tauleta de costat: cada grup és una fila, i tot el menú es veu de cop.
 DEPENDÈNCIES: css/tokens.css, css/pagina.css
 ============================================================================
 */
@@ -106,8 +108,6 @@ body:has(.menu) {
         outline: 1px solid var(--guix);
     }
 }
-/* Dues columnes. El nom i les activitats fan dues files comunes: encara que un nom ocupi dues línies, tot
-   queda alineat */
 @media (min-width: 640px) {
     .menu {
         padding: clamp(12px, 3.2vh, 40px) clamp(24px, 3vw, 48px) 12px;
@@ -119,36 +119,73 @@ body:has(.menu) {
         font-size: 18px;
     }
     .menu h2 {
-        margin-top: clamp(10px, 2.6vh, 32px);
+        margin-top: clamp(10px, 2.4vh, 32px);
         font-size: 16px;
     }
     .papers {
-        grid-template-columns: repeat(2, 1fr);
-        gap: clamp(14px, 2.4vh, 26px) clamp(20px, 2.2vw, 36px);
         margin-top: 10px;
+    }
+}
+@media (min-width: 640px) and (max-width: 999px) {
+    .papers {
+        gap: clamp(10px, 1.4vh, 18px);
+    }
+    .papers section {
+        grid-template-columns: 96px 1fr;
+        gap: 4px 14px;
+    }
+    .papers img {
+        grid-row: span 2;
+    }
+    .papers ul {
+        grid-column: 2;
+        grid-template-columns: repeat(4, 1fr);
+    }
+    .papers a {
+        padding-inline: 8px;
+        font-size: 14.5px;
+    }
+}
+/* El nom i les activitats fan dues files comunes: encara que un nom ocupi dues línies, tot queda alineat */
+@media (min-width: 1000px) {
+    .menu h2 {
+        margin-top: clamp(10px, 2.9vh, 44px);
+    }
+    .papers {
+        --mida: clamp(14.5px, 1.05vw, 17px);
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0 clamp(20px, 2.4vw, 40px);
     }
     .papers section {
         grid-row: span 2;
-        grid-template-columns: clamp(72px, 7.6vw, 146px) 1fr;
         grid-template-rows: subgrid;
         gap: 9px 12px;
+    }
+    .papers h3 {
+        font-size: clamp(19px, 1.5vw, 25px);
     }
     .papers ul {
         align-self: start;
     }
-}
-/* Quatre: un ordinador o una tauleta de costat */
-@media (min-width: 1000px) {
-    .papers {
-        grid-template-columns: repeat(4, 1fr);
-    }
-    .papers h3 {
-        font-size: clamp(18px, 1.5vw, 26px);
-    }
     .papers a {
-        min-height: clamp(40px, 2.6vw, 50px);
-        padding-inline: 8px;
-        font-size: clamp(14.5px, 1.05vw, 17px);
+        min-height: clamp(38px, 5.4vh, 52px);
+        padding-inline: 7px;
+        font-size: var(--mida);
+    }
+}
+/* Si hi ha prou lloc, la foto fa de costat a tot. S'encongeix, si cal, perquè cap activitat no faci dues línies */
+@media (min-width: 1240px) {
+    .papers section {
+        grid-template-columns: minmax(56px, 124px) minmax(calc(17.4 * var(--mida) + 40px), 1fr);
+        column-gap: 14px;
+    }
+    .papers img {
+        grid-row: span 2;
+        align-self: start;
+        margin-top: 3px;
+    }
+    .papers ul {
+        grid-column: 2;
     }
 }
 

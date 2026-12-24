@@ -78,6 +78,15 @@ DEPENDÈNCIES: vendor/fonts/archivo.woff2. Es carrega abans que cap altre CSS.
 .de-forn {
     --marca: #0d6b68;
 }
+.de-llampec {
+    --marca: #2347c5;
+}
+.de-tres {
+    --marca: #c0382b;
+}
+.de-baldufa {
+    --marca: #2b2b36;
+}
 .de-boira {
     --marca: #4b5478;
 }

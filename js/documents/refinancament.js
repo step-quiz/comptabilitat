@@ -337,5 +337,5 @@ Documents.refinancament = (() => {
         },
     };
 
-    return { nom: 'Ajuntar tres deutes', grup: 'diners', nodes, investiga, practica, prova };
+    return { nom: 'Ajuntar tres deutes', grup: 'deutes', nodes, investiga, practica, prova };
 })();

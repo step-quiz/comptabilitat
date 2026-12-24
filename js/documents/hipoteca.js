@@ -482,5 +482,5 @@ Documents.hipoteca = (() => {
         },
     };
 
-    return { nom: 'Dues hipoteques', grup: 'diners', nodes, investiga, practica, prova };
+    return { nom: 'Dues hipoteques', grup: 'banc', nodes, investiga, practica, prova };
 })();

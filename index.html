@@ -7,15 +7,15 @@
     <meta name="description" content="Aprèn a llegir les factures i les ofertes que arriben a casa: la llum, l’aigua, el gas, la nòmina, els préstecs i les hipoteques.">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="prefetch" href="img/taula.webp">
-    <link rel="stylesheet" href="css/tokens.css?v=e5c6c7bf">
-    <link rel="stylesheet" href="css/pagina.css?v=eef75958">
-    <link rel="stylesheet" href="css/menu.css?v=a55ee110">
+    <link rel="stylesheet" href="css/tokens.css?v=3b3ac6a2">
+    <link rel="stylesheet" href="css/pagina.css?v=55e7010f">
+    <link rel="stylesheet" href="css/menu.css?v=8d76a5da">
     <link rel="stylesheet" href="css/pissarra.css?v=07897124">
     <link rel="stylesheet" href="css/nombres.css?v=f4143a1b">
-    <link rel="stylesheet" href="css/full.css?v=4dbc0360">
+    <link rel="stylesheet" href="css/full.css?v=ca852cda">
     <link rel="stylesheet" href="css/foto.css?v=dea92381">
-    <link rel="stylesheet" href="css/paper.css?v=337d0a8a">
-    <link rel="stylesheet" href="css/empreses.css?v=f3f449a7">
+    <link rel="stylesheet" href="css/paper.css?v=44ac60f5">
+    <link rel="stylesheet" href="css/empreses.css?v=9ea4ef08">
 </head>
 <body>
     <svg hidden>
@@ -34,6 +34,11 @@
         <symbol id="i-pis" viewBox="0 0 88 76"><path d="M14 74V10h40v64M54 30h22v44"/><path class="ple" d="M10 4h48v6H10zM54 24h26v6H54z"/><path class="ple" d="M22 18h8v9h-8zM38 18h8v9h-8zM22 35h8v9h-8zM38 35h8v9h-8zM22 52h8v9h-8zM61 38h8v9h-8zM61 54h8v9h-8zM37 54h10v20H37z"/><path d="M4 74.5h80"/></symbol>
         <symbol id="i-xiclet" viewBox="0 0 24 24"><circle cx="13.5" cy="11" r="8"/><path d="M9.5 9.5a4.4 4.4 0 0 1 3.4-3"/><path class="ple" d="M2.5 20.5c.3-2.6 2.4-4.2 5.2-3.9l2.2 1.6c-.4 2.2-2.2 3.5-4.4 3.3-1.4-.1-2.4-.4-3-1z"/></symbol>
         <symbol id="i-bombolla" viewBox="0 0 88 76"><circle cx="56" cy="34" r="30"/><path d="M41 28a17 17 0 0 1 13-11"/><path class="ple" d="M4 70c1-9 9-15 19-14l9 6c-2 8-9 13-17 12-5-.4-9-2-11-4z"/><path d="M30 59l6-3"/></symbol>
+        <symbol id="i-llampec" viewBox="0 0 24 24"><path class="ple" d="M13.6 2.4L5 13.4h5.3L8.6 21.6 18.6 9.9h-5.9z"/></symbol>
+        <symbol id="i-tres" viewBox="0 0 24 24"><circle class="ple" cx="5" cy="12" r="3"/><circle class="ple" cx="12" cy="12" r="3"/><circle cx="19" cy="12" r="3"/></symbol>
+        <symbol id="i-monedes" viewBox="0 0 168 60"><circle class="ple" cx="30" cy="30" r="26"/><path class="buit" d="M19 31l8 8 15-17"/><circle cx="86" cy="30" r="26"/><circle cx="86" cy="30" r="19"/><circle cx="140" cy="30" r="26" stroke-dasharray="7 7"/></symbol>
+        <symbol id="i-baldufa" viewBox="0 0 24 24"><path d="M12 2.2v3.6"/><path d="M3.6 9.4c0-2.2 3.7-3.6 8.4-3.6s8.4 1.4 8.4 3.6c0 4.2-5 7.6-8.4 12.4-3.4-4.8-8.4-8.2-8.4-12.4z"/><path class="ple" d="M4.6 12.4c4.4 1.8 10.4 1.8 14.8 0-1.1 1.8-2.6 3.4-4.1 5-2.1.4-4.5.4-6.6 0-1.5-1.6-3-3.2-4.1-5z"/></symbol>
+        <symbol id="i-plastic" viewBox="0 0 156 98"><rect class="ple" x="2" y="2" width="152" height="94" rx="9"/><g class="buit"><rect x="16" y="34" width="22" height="17" rx="3"/><path d="M16 42.5h22M27 34v17M47 36c3.5 4 3.5 9 0 13M53 33c5.5 6 5.5 13 0 19M16 68h18M42 68h18M68 68h18M94 68h18M16 83h52"/><circle cx="121" cy="80" r="8"/><circle cx="133" cy="80" r="8"/></g><path class="buit" d="M129 12v5M118.5 21.5c0-2.8 4.6-4.5 10.5-4.5s10.5 1.7 10.5 4.5c0 5-6.3 9-10.5 14.5-4.2-5.5-10.5-9.5-10.5-14.5z"/></symbol>
         <symbol id="i-banc" viewBox="0 0 24 24"><path class="ple" d="M3 9l9-6 9 6z"/><path d="M5.5 12v5M10 12v5M14 12v5M18.5 12v5M3 20.5h18"/></symbol>
     </svg>
 
@@ -45,39 +50,43 @@
 
     <script src="js/motor/format.js?v=e28f922e"></script>
     <script src="js/motor/irpf.js?v=e72a3093"></script>
-    <script src="js/motor/operacions.js?v=e4e240ea"></script>
+    <script src="js/motor/operacions.js?v=22004cc8"></script>
     <script src="js/motor/model.js?v=18c803f0"></script>
     <script src="js/motor/linia.js?v=75de9773"></script>
     <script src="js/motor/preguntes.js?v=75725c0f"></script>
-    <script src="js/documents/documents.js?v=00a48f50"></script>
-    <script src="js/documents/credits.js?v=7f3b5e17"></script>
+    <script src="js/documents/documents.js?v=b791c61f"></script>
+    <script src="js/documents/credits.js?v=395c8715"></script>
     <script src="js/documents/llum.js?v=6cf81102"></script>
     <script src="js/documents/llum-paper.js?v=04f49904"></script>
     <script src="js/documents/aigua.js?v=c999dce0"></script>
     <script src="js/documents/aigua-paper.js?v=3bbd732b"></script>
     <script src="js/documents/gas.js?v=dd893d45"></script>
     <script src="js/documents/gas-paper.js?v=6f4a8625"></script>
-    <script src="js/documents/nomina.js?v=6b7f6355"></script>
+    <script src="js/documents/nomina.js?v=4d528aca"></script>
     <script src="js/documents/nomina-paper.js?v=094ba30a"></script>
-    <script src="js/documents/prestec.js?v=1d2e0a84"></script>
+    <script src="js/documents/prestec.js?v=fb01785d"></script>
     <script src="js/documents/prestec-paper.js?v=d135c3f3"></script>
-    <script src="js/documents/hipoteca.js?v=9fa22612"></script>
+    <script src="js/documents/hipoteca.js?v=edb5f160"></script>
     <script src="js/documents/hipoteca-paper.js?v=be418b0e"></script>
-    <script src="js/documents/refinancament.js?v=f4ab66c9"></script>
+    <script src="js/documents/rapid.js?v=b2478eda"></script>
+    <script src="js/documents/rapid-paper.js?v=7992bf75"></script>
+    <script src="js/documents/targeta.js?v=73bd8db0"></script>
+    <script src="js/documents/targeta-paper.js?v=26a8c6ee"></script>
+    <script src="js/documents/refinancament.js?v=42d1e3b6"></script>
     <script src="js/documents/refinancament-paper.js?v=503ae069"></script>
     <script src="js/ui/dom.js?v=90555299"></script>
-    <script src="js/ui/grafics.js?v=3e4c7576"></script>
+    <script src="js/ui/grafics.js?v=b291b492"></script>
     <script src="js/ui/nombres.js?v=6febb923"></script>
     <script src="js/ui/full.js?v=bf74ae19"></script>
     <script src="js/ui/soroll.js?v=11e2729b"></script>
     <script src="js/ui/foto.js?v=ca989e87"></script>
     <script src="js/ui/paper.js?v=1325caab"></script>
-    <script src="js/ui/comptes.js?v=99322cf2"></script>
+    <script src="js/ui/comptes.js?v=bd1bddf2"></script>
     <script src="js/ui/marc.js?v=fbfd666e"></script>
     <script src="js/ui/respostes.js?v=424b3c55"></script>
     <script src="js/ui/ronda.js?v=6605c863"></script>
-    <script src="js/ui/explica.js?v=70f3a799"></script>
-    <script src="js/ui/menu.js?v=8a312591"></script>
+    <script src="js/ui/explica.js?v=ff6b37c2"></script>
+    <script src="js/ui/menu.js?v=5220cc2a"></script>
     <script src="js/ui/app.js?v=3bdb41e5"></script>
 </body>
 </html>

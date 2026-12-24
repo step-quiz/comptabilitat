@@ -12,7 +12,7 @@
 'use strict';
 
 const ModeExplica = (() => {
-    const { el, boto } = Dom;
+    const { el, boto, ambValors } = Dom;
     const CAL = {
         sempre: 'Mira-ho sempre',
         gestions: 'Només per fer gestions',
@@ -48,7 +48,7 @@ const ModeExplica = (() => {
                 [
                     el('h2', { 'tabindex': -1, 'aria-live': 'polite' }, nom),
                     cal && el('p', { class: 'petit' }, CAL[cal]),
-                    el('p', {}, que),
+                    el('p', {}, ambValors(que, model.text)),
                     compte,
                     !linia &&
                         zona.linies.length > 0 &&

@@ -95,6 +95,61 @@ suite('Un préstec amb dos trams, com una hipoteca variable');
     );
 }
 
+suite('Préstecs ràpids i targetes');
+{
+    const { taeDeCop, taeDelTin, tae, deuteNou, mesosFinsAcabar, totalFinsAcabar, quedaria, quota } = Operacions;
+    // L'exemple que publica una d'aquestes empreses: 100 € i 33 € d'interessos en 30 dies
+    eq('100 € per 133 € en 30 dies: la TAE publicada', Number(taeDeCop.calcula(100, 133, 30).toFixed(2)), 3112.64);
+    eq('en un any just, la TAE és l’interès', Number(taeDeCop.calcula(100, 120, 365).toFixed(6)), 20);
+    const trimestral = taeDelTin.calcula(12);
+    ok('un 1 % cada mes són 12,68 % en un any', prop(trimestral, 12.682503));
+    ok(
+        'la TAE d’un TIN és la d’un préstec sense comissions',
+        prop(tae.calcula(1000, 0, quota.calcula(1000, 19.92, 24), 24), taeDelTin.calcula(19.92), 1e-4)
+    );
+    eq('el deute nou', deuteNou.calcula(1200, 19.92, 120.08, 40), 1300);
+
+    // Com una llibreta: cada mes s'hi apunten els interessos i es resta la quota
+    const llibreta = (deute, tin, fixa) => {
+        const cents = x => Math.round(x * 100);
+        let [deu, pagat, mesos] = [cents(deute), 0, 0];
+        while (deu > 0) {
+            deu += Math.round((deu * tin) / 1200);
+            const paga = Math.min(deu, cents(fixa));
+            [deu, pagat, mesos] = [deu - paga, pagat + paga, mesos + 1];
+        }
+        return `${mesos} mesos, ${pagat / 100} €`;
+    };
+    for (const [deute, tin, fixa] of [
+        [1300, 19.92, 40],
+        [1300, 19.92, 25],
+        [1700, 19.92, 40],
+        [3000, 26, 70],
+        [600, 0, 100],
+    ])
+        eq(
+            `${deute} € al ${tin} %, a ${fixa} € cada mes`,
+            `${mesosFinsAcabar.calcula(deute, tin, fixa)} mesos, ${totalFinsAcabar.calcula(deute, tin, fixa)} €`,
+            llibreta(deute, tin, fixa)
+        );
+    // Dos exemples publicats, que donen la TAE
+    const tinDe = taxa => 1200 * ((1 + taxa / 100) ** (1 / 12) - 1);
+    for (const [deute, taxa, fixa, mesos, total] of [
+        [1000, 25, 30, 53, 1585.19],
+        [3000, 18.26, 60, 88, 5222],
+    ]) {
+        eq(
+            `${deute} € a ${fixa} € cada mes, TAE del ${taxa} %`,
+            mesosFinsAcabar.calcula(deute, tinDe(taxa), fixa),
+            mesos
+        );
+        ok(`…i ${total} € en total`, prop(totalFinsAcabar.calcula(deute, tinDe(taxa), fixa), total, 0.5));
+    }
+    eq('si la quota no passa dels interessos, no s’acaba mai', mesosFinsAcabar.calcula(1300, 19.92, 21.58), Infinity);
+    eq('amb un cèntim més, sí', Number.isFinite(mesosFinsAcabar.calcula(1300, 19.92, 21.59)), true);
+    eq('quan ja no es deu res, no es deu res', quedaria.calcula(1300, 19.92, 40, 60), 0);
+}
+
 suite('Trams: sumar els rectangles o comptar unitat per unitat dona el mateix');
 {
     const { finsA, entre, mesDe, ampliat } = Operacions;

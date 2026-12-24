@@ -31,6 +31,29 @@ const ESPERAT = {
         costEmpresa: 2065.26,
         netAny: 17432,
     },
+    rapid: {
+        interessos: 99,
+        tornar: 399,
+        taeRapid: 3112.64,
+        unAny: 9637.92,
+        ambProrroga: 498,
+        avui: 104.5,
+        totalTerminis: 304.5,
+        taeTerminis: 20,
+    },
+    targeta: {
+        tinMes: 1.66,
+        interessos: 19.92,
+        compres: 120.08,
+        deute: 1300,
+        disponible: 700,
+        tae: 21.84,
+        mesos: 48,
+        aPagar: 1884.05,
+        mesos100: 20,
+        aPagar100: 1527.61,
+        quotaAny: 120.38,
+    },
     prestec: {
         quotaBoira: 117.4,
         quotaParc: 185.95,
@@ -63,7 +86,7 @@ const ESPERAT = {
 };
 const MAX_PARAULES = 40;
 const CAL = [undefined, '', 'sempre', 'gestions', 'no'];
-const GRUPS = ['factures', 'diners']; // de js/ui/menu.js
+const GRUPS = ['factures', 'banc', 'deutes']; // de js/ui/menu.js
 const MARQUES_PROPIES = ['nombres', 'passos', 'resposta', 'abans', 'encerts', 'total']; // de js/ui/ronda.js
 
 const paraules = text => text.split(/\s+/).filter(Boolean).length;
@@ -242,6 +265,11 @@ for (const [id, doc] of Object.entries(Documents)) {
             `${nom}: el mando comença on és la factura`,
             enUnPas(inici(model)) && Object.keys(nodes).every(n => posa(inici(model)).valor(n) === model.valor(n))
         );
+        const posicions = Array.from({ length: Math.round((max - min) / pas) + 1 }, (_, n) => min + n * pas);
+        cap(
+            `${nom}: cap posició del mando no dona un nombre impossible`,
+            posicions.filter(x => !Object.keys(nodes).every(n => Number.isFinite(posa(x).valor(n))))
+        );
         ok(
             `${nom}: no és fet d’entrada i es pot fer`,
             !p.fet(model, model) && enUnPas(p.fins) && p.fet(posa(p.fins), model)
@@ -371,15 +399,15 @@ suite('El soroll de la nòmina');
 
 /**
  * El quadre d'amortització ho fa mes a mes i arrodonint; aquí, amb la fórmula. `trams`: el TIN i la quota de
- * cada època i, si no és l'última, fins a quin mes.
+ * cada època i, si no és l'última, fins a quin mes; `capital`, el que es deu al principi.
  */
-function comprovaQuadre(doc, clau, trams) {
+function comprovaQuadre(doc, clau, trams, capital = 'capital') {
     const { model, filesDe, nombre } = obre(doc);
     const tramDe = mes => trams.find(({ fins = Infinity }) => mes <= fins);
     const queda = mes => {
         const { tin, quota } = tramDe(mes);
         const abans = trams[trams.indexOf(tramDe(mes)) - 1]?.fins ?? 0;
-        const deute = abans ? queda(abans) : model.valor('capital');
+        const deute = abans ? queda(abans) : model.valor(capital);
         return Operacions.queda.calcula(deute, model.valor(tin), model.valor(quota), mes - abans);
     };
     const files = filesDe(`quadre${clau}`, 'taula')
@@ -410,5 +438,80 @@ comprovaQuadre(Documents.hipoteca, 'Gronxador', [
 
 suite('El soroll de l’oferta de refinançament');
 comprovaQuadre(Documents.refinancament, 'Nou', [{ tin: 'tinNou', quota: 'quotaNou' }]);
+
+suite('El soroll del préstec ràpid i dels terminis');
+{
+    const { model, filesDe, nombre } = obre(Documents.rapid);
+    const data = text => {
+        const [dia, mes, any] = text.split('/').map(Number);
+        return Date.UTC(any, mes - 1, dia) / 864e5;
+    };
+    const [[, avui, primer], [, dia2, segon], [, dia3, tercer], [, , total]] = filesDe('calendari', 'taula').slice(1);
+    eq('els tres pagaments sumen el total', suma([primer, segon, tercer].map(nombre)), nombre(total));
+    eq('els altres dos són al cap de 30 i de 60 dies', [dia2, dia3].map(d => data(d) - data(avui)).join(), '30,60');
+    const dia = filesDe('producteRapid', 'files').find(([nom]) => nom === 'Pagaments')[1];
+    eq('el préstec es torna el dia que toca', data(dia.split(' ').at(-1)) - data(avui), model.valor('dies'));
+
+    const [dies, ...preus] = filesDe('preus', 'taula');
+    cap(
+        'taula de preus: el que es torna és el que es demana i els interessos de cada dia',
+        preus.flatMap(([demana, ...torna]) =>
+            torna.filter((x, i) => {
+                const interessos = (nombre(demana) * model.valor('interesDia') * nombre(dies[i])) / 100;
+                return Math.abs(nombre(x) - nombre(demana) - interessos) > 0.005;
+            })
+        )
+    );
+    eq('i l’última casella és el préstec del paper', nombre(preus.at(-1).at(-1)), model.valor('tornar'));
+    ok(
+        'l’1 % de cada dia de retard són 3 €',
+        filesDe('costosRapid', 'files').at(-1)[1].endsWith('un 1 % cada dia') && model.valor('capital') === 300
+    );
+    const recarrec = nombre(filesDe('costosTerminis', 'files').at(-1)[1]);
+    ok(
+        `el recàrrec d’un termini (${recarrec} €) és més del triple que les despeses`,
+        recarrec > 3 * model.valor('gestio')
+    );
+    ok('un 33 % en 30 dies', model.valor('dies') === 30 && model.valor('interessos') === 0.33 * model.valor('capital'));
+}
+
+suite('El soroll de l’extracte de la targeta');
+{
+    const { model, filesDe, nombre } = obre(Documents.targeta);
+    const moviments = filesDe('moviments', 'taula').slice(1);
+    eq(
+        'les compres sumen el total',
+        Format.arrodoneix(
+            moviments.slice(0, -1).reduce((total, [, , valor]) => total + nombre(valor), 0),
+            2
+        ),
+        nombre(moviments.at(-1)[2])
+    );
+    const [mes, tots, valen] = filesDe('punts', 'files').map(([, valor]) => nombre(valor));
+    eq('un punt per cada euro gastat', mes, Math.floor(model.valor('compres')));
+    eq('1.000 punts són 2 €', valen, (2 * tots) / 1000);
+    const acaba = new Date(Date.UTC(2026, 10 + model.valor('mesos')));
+    eq(
+        'la primera quota és al desembre de 2026 i l’última, al novembre de 2030',
+        acaba.toISOString().slice(0, 7),
+        '2030-11'
+    );
+    // El que diuen els textos
+    const interessos = model.valor('interessos') / model.valor('pagada');
+    ok('gairebé la meitat de la quota són interessos', interessos > 0.45 && interessos < 0.5);
+    eq('si no hi hagués interessos, menys de 3 anys', Math.ceil(model.valor('deute') / model.valor('quota')), 33);
+    const poc = model.amb({ quota: 25 });
+    ok('amb 25 € són 10 anys…', Math.round(poc.valor('mesos') / 12) === 10);
+    ok('…i es paga més del doble del que es deu', poc.valor('aPagar') > 2 * poc.valor('deute'));
+    ok(
+        'amb 21 € o amb 19 € no s’acaba mai',
+        [21, 19].every(
+            quota => Operacions.mesosFinsAcabar.calcula(model.valor('deute'), model.valor('tin'), quota) === Infinity
+        )
+    );
+    const ambPatinet = model.amb({ compres: model.valor('compres') + 400 });
+    ok('un patinet de 400 € en costa més de 1.000', ambPatinet.valor('aPagar') - model.valor('aPagar') > 1000);
+    comprovaQuadre(Documents.targeta, 'Targeta', [{ tin: 'tin', quota: 'quota' }], 'deute');
+}
 
 finish('DOCUMENTS');

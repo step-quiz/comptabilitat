@@ -24,12 +24,13 @@ const Comptes = (() => {
         const { op, de } = model.nodes[id] ?? {};
         const signe = Operacions[op]?.signe;
         if (!signe || de.length > MAX_FILES) return null;
-        const linia = (davant, node, classe) =>
-            fila([el('td', {}, davant), nom(model.nodes[node].nom), el('td', {}, model.text(node))], classe);
+        const linia = (operacio, node, classe) =>
+            fila([el('td', {}, operacio), nom(model.nodes[node].nom), el('td', {}, model.text(node))], classe);
+        const davant = i => (Array.isArray(signe) ? signe[i] : i ? signe : '');
         return el(
             'table',
             { class: 'compte' },
-            de.map((node, i) => linia(i ? signe : '', node)),
+            de.map((node, i) => linia(davant(i), node)),
             linia('=', id, 'resultat')
         );
     }

@@ -285,13 +285,13 @@ DEPENDÈNCIES: css/tokens.css, css/paper.css
 .de-forta .crit {
     font-size: 25px;
 }
-:is(.de-forta, .de-gronxador) .xifra {
+:is(.de-forta, .de-gronxador, .de-llampec, .de-tres, .de-baldufa) .xifra {
     font-size: 72px;
     font-weight: 700;
     line-height: 1.06;
     letter-spacing: -0.03em;
 }
-:is(.de-forta, .de-gronxador) .xifra + p {
+:is(.de-forta, .de-gronxador, .de-llampec, .de-tres, .de-baldufa) .xifra + p {
     font-size: 17px;
     font-weight: 600;
 }
@@ -497,4 +497,106 @@ DEPENDÈNCIES: css/tokens.css, css/paper.css
     border-bottom: 0.75px solid var(--impres-suau);
     font-weight: 600;
     text-align: center;
+}
+
+/* ── Préstec Llampec: tot inclinat, com qui té pressa ──────────────────── */
+.de-llampec .marca {
+    font-size: 24px;
+    font-style: oblique 12deg;
+}
+.de-llampec .zona-anunci {
+    height: 214px;
+    padding: 26px 34px;
+    background: linear-gradient(112deg, var(--marca) 64%, var(--marca-mitja) 64.2%);
+    color: var(--paper);
+}
+.de-llampec .crit {
+    font-size: 27px;
+    font-style: oblique 12deg;
+}
+.de-llampec .dibuix {
+    right: 34px;
+    bottom: 6px;
+}
+.de-llampec .dibuix .icona {
+    width: 200px;
+    height: 200px;
+    stroke-width: 0.6;
+    color: var(--groc);
+}
+
+/* ── Tres i No Res: tres monedes, i l'última encara no hi és ───────────── */
+.de-tres .marca {
+    font-size: 23px;
+    letter-spacing: -0.04em;
+}
+.de-tres .zona-anunci {
+    height: 214px;
+    padding: 26px 34px;
+    border-radius: 14px;
+    background: var(--marca-clara);
+    color: var(--marca);
+}
+.de-tres .crit {
+    font-size: 25px;
+}
+.de-tres .dibuix {
+    right: 30px;
+    bottom: 34px;
+}
+.de-tres .dibuix .icona {
+    width: 292px;
+    height: 104px;
+    stroke-width: 3;
+}
+
+/* ── Baldufa: una targeta negra i gairebé res més, com els papers de les apps ── */
+.de-baldufa .marca {
+    font-size: 26px;
+    letter-spacing: -0.05em;
+}
+.de-baldufa .zona-anunci {
+    height: 196px;
+    padding: 22px 34px;
+    border-radius: 18px;
+    background: var(--marca-clara);
+    color: var(--marca);
+}
+.de-baldufa .zona-anunci .crit {
+    font-size: 19px;
+    font-weight: 600;
+}
+.de-baldufa .dibuix {
+    right: 40px;
+    bottom: 22px;
+    rotate: 4deg;
+}
+.de-baldufa .dibuix .icona {
+    width: 236px;
+    height: 148px;
+    stroke-width: 2;
+}
+.extracte {
+    font-size: 12.5px;
+}
+.extracte .zona-titol {
+    padding: 0;
+    border: 0;
+    font-size: 19px;
+    text-align: left;
+}
+.extracte .zona h2 {
+    font-size: 13.5px;
+}
+.extracte .zona dl > div {
+    min-height: 25px;
+}
+.extracte .zona :is(th, td) {
+    height: 25px;
+}
+.extracte .cap {
+    border-top: 1px solid var(--marca);
+}
+.extracte .zona-adreca {
+    margin-top: 6px;
 }

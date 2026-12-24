@@ -5,9 +5,10 @@
  * ROL: Les operacions que fan els nombres d'un document. Cada operació diu com
  *      es calcula i com s'explica:
  *        calcula(...valors) → nombre
- *        signe  el que es posa davant de cada nombre, a partir del segon. Si no n'hi
- *               ha, el càlcul no s'ensenya: no es pot llegir d'una ullada
- * DEPENDÈNCIES: js/motor/irpf.js
+ *        signe  el que es posa davant de cada nombre, a partir del segon (o, si no és
+ *               sempre igual, una llista: el de cada un). Si no n'hi ha, el càlcul no
+ *               s'ensenya: no es pot llegir d'una ullada
+ * DEPENDÈNCIES: js/motor/format.js, js/motor/irpf.js
  * ============================================================================
  */
 'use strict';
@@ -50,6 +51,25 @@ const Operacions = (() => {
         return 100 * ((1 + baix) ** 12 - 1);
     }
 
+    /**
+     * Un deute que es torna amb una quota fixa, mes a mes i al cèntim, fins que no en queda res: quants
+     * `mesos` dura i el `total` que s'haurà pagat (l'última quota és només el que falta). Si la quota no
+     * passa dels interessos, no s'acaba mai.
+     */
+    function finsAcabar(deute, tin, quotaFixa) {
+        const cents = x => Format.arrodoneix(x, 2);
+        const ambInteressos = x => cents(x + cents((x * tin) / 1200));
+        if (cents(ambInteressos(deute) - quotaFixa) >= deute) return { mesos: Infinity, total: Infinity };
+        let [falta, mesos, total] = [deute, 0, 0];
+        for (; falta > 0; mesos++) {
+            const deu = ambInteressos(falta);
+            const paga = Math.min(quotaFixa, deu);
+            falta = cents(deu - paga);
+            total = cents(total + paga);
+        }
+        return { mesos, total };
+    }
+
     return {
         producte: { signe: '×', calcula: (...factors) => factors.reduce((a, b) => a * b) },
         suma: { signe: '+', calcula: (...sumands) => sumands.reduce((a, b) => a + b) },
@@ -57,6 +77,7 @@ const Operacions = (() => {
         quocient: { signe: ':', calcula: (a, b) => a / b },
         percentatge: { signe: 'de', calcula: (tantPerCent, total) => (tantPerCent * total) / 100 },
         proporcio: { signe: ':', calcula: (part, total) => (100 * part) / total },
+        apuja: { calcula: (x, tantPerCent) => x * (1 + tantPerCent / 100) },
         // Tarifes per trams: d'una quantitat, la part que cau al primer tram, a un del mig o a l'últim
         finsA: { calcula: Math.min },
         entre: { calcula: (x, limit, seguent) => Math.max(0, Math.min(x, seguent) - limit) },
@@ -71,6 +92,17 @@ const Operacions = (() => {
         taeAmbDespeses: {
             calcula: (capital, inicial, cadaMes, ...trams) => taxaAnual(capital - inicial, cadaMes, trams),
         },
+        // La TAE quan es torna tot de cop al cap d'uns quants dies, i la d'un interès que es cobra cada mes
+        taeDeCop: { calcula: (rebut, tornat, dies) => 100 * ((tornat / rebut) ** (365 / dies) - 1) },
+        taeDelTin: { calcula: tin => 100 * ((1 + tin / 1200) ** 12 - 1) },
+        // Targetes: el que es deu d'un mes per l'altre i, si no es compra res més, quan s'acaba
+        deuteNou: {
+            signe: ['', '+', '+', '−'],
+            calcula: (abans, interessos, compres, pagat) => abans + interessos + compres - pagat,
+        },
+        mesosFinsAcabar: { calcula: (...deute) => finsAcabar(...deute).mesos },
+        totalFinsAcabar: { calcula: (...deute) => finsAcabar(...deute).total },
+        quedaria: { calcula: (...deute) => Math.max(0, queda(...deute)) },
         // Nòmines
         retencio: { calcula: Irpf.retencio },
     };

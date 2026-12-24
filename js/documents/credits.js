@@ -10,6 +10,7 @@
  *        consum     les caselles del formulari obligatori dels préstecs, la «Informació
  *                   normalitzada europea sobre el crèdit al consum»
  *        prestador, quadre, signatura   caselles que també té el de les hipoteques
+ *        EUROPEU, prestador, drets      les del dels préstecs que no es tornen amb quotes iguals
  *      Els formularis són iguals a tots els bancs (mateixes caselles, mateix ordre), i per
  *      això cada un es fa una sola vegada. El disseny i els textos són inventats.
  * DEPENDÈNCIES: js/motor/, js/documents/documents.js
@@ -115,7 +116,8 @@ const Credits = (() => {
         };
     }
 
-    const prestador = ({ clau, titol, nom, seu, telefon, web }) => ({
+    /** `registre`: què s'ha de saber de l'empresa, si no és un banc. */
+    const prestador = ({ clau, titol, nom, seu, telefon, web, registre }) => ({
         id: `prestador${clau}`,
         estil: 'prestador',
         titol,
@@ -127,7 +129,9 @@ const Credits = (() => {
                     'Prestador',
                     `${nom}, SA`,
                     {
-                        que: 'L’empresa que et deixa els diners. Si no la coneixes, mira si és al registre del Banc d’Espanya: hi ha tots els bancs que poden treballar aquí.',
+                        que:
+                            registre ??
+                            'L’empresa que et deixa els diners. Si no la coneixes, mira si és al registre del Banc d’Espanya: hi ha tots els bancs que poden treballar aquí.',
                     },
                 ],
                 [
@@ -135,14 +139,14 @@ const Credits = (() => {
                     'A-00000000',
                     { que: 'El número que identifica l’empresa, com el DNI d’una persona.', cal: 'no' },
                 ],
-                ['Adreça', seu, { que: 'La seu del banc.', cal: 'no' }],
+                ['Adreça', seu, { que: 'La seu de l’empresa.', cal: 'no' }],
                 ['Telèfon', telefon, { que: 'Per fer preguntes abans de signar.' }],
-                ['Web', web, { que: 'El web del banc. Aquest és inventat.', cal: 'no' }],
+                ['Web', web, COMUNES.web],
                 [
                     'Intermediari',
                     'No n’hi ha',
                     {
-                        que: 'Seria algú que et busca un préstec i cobra per fer-ho. Aquí no n’hi ha: parles directament amb el banc.',
+                        que: 'Seria algú que et busca un préstec i cobra per fer-ho. Aquí no n’hi ha: tractes directament amb qui et deixa els diners.',
                         cal: 'no',
                     },
                 ]
@@ -158,16 +162,66 @@ const Credits = (() => {
         cos: ['He rebut aquesta informació.', text('petita', 'Data i signatura')],
     });
 
+    /** El títol del formulari obligatori. */
+    const EUROPEU = {
+        nom: 'El formulari europeu',
+        que: 'Tothom qui deixa diners a la Unió Europea te l’ha de donar abans de signar, i sempre amb les mateixes caselles. Per això serveix per comparar.',
+        cos: ['Informació normalitzada europea sobre el crèdit al consum'],
+    };
+
+    /** `anticipat`: què et cobren si pagues abans d'hora. */
+    const drets = ({ clau, anticipat }) => ({
+        id: `drets${clau}`,
+        estil: 'drets',
+        titol: '4. Altres drets',
+        que: 'El que pots fer abans i després de signar.',
+        cal: 'gestions',
+        cos: [
+            files(
+                [
+                    'Dret de desistiment',
+                    '14 dies',
+                    {
+                        id: `desistiment${clau}`,
+                        que: 'Els dies que tens per fer-te enrere després de signar, sense donar cap explicació. Hauràs de tornar els diners i els interessos d’aquells dies.',
+                    },
+                ],
+                [
+                    'Devolució anticipada',
+                    anticipat,
+                    {
+                        id: `anticipat${clau}`,
+                        que: 'Pots tornar els diners abans d’hora i estalviar-te els interessos que falten. Aquí diu si et cobren per fer-ho.',
+                    },
+                ],
+                [
+                    'Còpia del contracte',
+                    'Sí, gratis',
+                    { que: 'Pots demanar-la abans de signar i llegir-te-la a casa amb calma.' },
+                ],
+                [
+                    'Consulta a fitxers de morosos',
+                    'Sí',
+                    {
+                        que: 'Abans de deixar-te els diners, miren si surts en una llista de gent que té deutes pendents.',
+                        cal: 'no',
+                    },
+                ],
+                [
+                    'Validesa de l’oferta',
+                    '30 dies',
+                    { que: 'Fins llavors, no poden canviar les condicions. Tens temps de comparar.' },
+                ]
+            ),
+        ],
+    });
+
     /**
      * Les caselles del formulari dels préstecs, amb els nombres de `nodes`. `anticipat` i `demora`: què et
      * cobren si pagues abans d'hora o tard; `mesos`: els que surten al quadre; `aprova`: qui decideix.
      */
     const consum = (model, { clau, anticipat, demora, mesos, aprova = 'del banc', ...empresa }) => ({
-        titol: {
-            nom: 'El formulari europeu',
-            que: 'Tots els bancs de la Unió Europea te l’han de donar abans de signar, i tots amb les mateixes caselles. Per això serveix per comparar.',
-            cos: ['Informació normalitzada europea sobre el crèdit al consum'],
-        },
+        titol: EUROPEU,
         prestador: prestador({ clau, titol: '1. Identitat del prestador', ...empresa }),
         producte: {
             id: `producte${clau}`,
@@ -224,51 +278,7 @@ const Credits = (() => {
                 ),
             ],
         },
-        drets: {
-            id: `drets${clau}`,
-            estil: 'drets',
-            titol: '4. Altres drets',
-            que: 'El que pots fer abans i després de signar.',
-            cal: 'gestions',
-            cos: [
-                files(
-                    [
-                        'Dret de desistiment',
-                        '14 dies',
-                        {
-                            id: `desistiment${clau}`,
-                            que: 'Els dies que tens per fer-te enrere després de signar, sense donar cap explicació. Hauràs de tornar els diners i els interessos d’aquells dies.',
-                        },
-                    ],
-                    [
-                        'Devolució anticipada',
-                        anticipat,
-                        {
-                            id: `anticipat${clau}`,
-                            que: 'Pots tornar els diners abans d’hora i estalviar-te els interessos que falten. Aquí diu si et cobren per fer-ho.',
-                        },
-                    ],
-                    [
-                        'Còpia del contracte',
-                        'Sí, gratis',
-                        { que: 'Pots demanar-la abans de signar i llegir-te-la a casa amb calma.' },
-                    ],
-                    [
-                        'Consulta a fitxers de morosos',
-                        'Sí',
-                        {
-                            que: 'Abans de deixar-te els diners, el banc mira si surts en una llista de gent que té deutes pendents.',
-                            cal: 'no',
-                        },
-                    ],
-                    [
-                        'Validesa de l’oferta',
-                        '30 dies',
-                        { que: 'Fins llavors, el banc no pot canviar les condicions. Tens temps de comparar.' },
-                    ]
-                ),
-            ],
-        },
+        drets: drets({ clau, anticipat }),
         quadre: quadre({
             clau,
             titol: 'Quadre d’amortització (€)',
@@ -322,10 +332,10 @@ const Credits = (() => {
                         cos: [asterisc.text],
                     },
                 ],
-                [{ ...peu(`peu${clau}`), que: 'Aquesta oferta no és de cap banc: és feta per aprendre.' }],
+                [{ ...peu(`peu${clau}`), que: 'Aquesta oferta no és de cap empresa de debò: és feta per aprendre.' }],
             ],
         ],
     });
 
-    return { nodes, consum, prestador, quadre, signatura, full };
+    return { nodes, consum, EUROPEU, prestador, drets, quadre, signatura, full };
 })();

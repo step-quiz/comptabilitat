@@ -256,6 +256,9 @@ button.barra {
 .zona th[scope='row'] {
     text-align: left;
 }
+.zona .cap > :is(th, td) {
+    font-weight: 700;
+}
 
 /* ── Gràfics ───────────────────────────────────────────────────────────── */
 .cara svg:is(.codi, .qr) {
@@ -272,7 +275,7 @@ button.barra {
 .cara .barra rect {
     fill: var(--marca-mitja);
 }
-.cara .barra:last-of-type rect {
+.cara .barra.ara rect {
     fill: var(--marca);
 }
 .cara .barres svg {

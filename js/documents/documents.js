@@ -4,7 +4,7 @@
  * FITXER: js/documents/documents.js
  * ROL: La llista de documents i el que cal per escriure'ls. Cada fitxer d'aquesta
  *      carpeta hi afegeix un document, que només són dades:
- *        nom, grup  com surt al menú, i a quina fila: 'factures' o 'diners'
+ *        nom, grup  com surt al menú, i a quin grup: 'factures', 'banc' o 'deutes'
  *        nodes      els nombres: { nom, que?, unitat, valor | op + de }
  *        paper      el paper tal com arriba a casa (…-paper.js)
  *        investiga  { obre: { titol, text, accio }, preguntes, final: { titol, text } }

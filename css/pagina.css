@@ -73,6 +73,10 @@ button {
 .ple {
     fill: currentColor;
 }
+/* El que hi ha dibuixat damunt d'una part plena: del color del fons */
+.buit {
+    stroke: var(--fons-dibuix, var(--paper));
+}
 .ocult {
     position: absolute;
     width: 1px;

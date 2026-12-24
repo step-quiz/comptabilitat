@@ -484,5 +484,5 @@ Documents.nomina = (() => {
         },
     };
 
-    return { nom: 'La nòmina', grup: 'diners', nodes, investiga, practica, prova };
+    return { nom: 'La nòmina', grup: 'banc', nodes, investiga, practica, prova };
 })();
