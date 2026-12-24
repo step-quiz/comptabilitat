@@ -261,7 +261,7 @@ printing (two A4 pages per paper).
 4. ~~Gas, mortgage, joining debts~~ (published 2026-12-24, at his request, with the sentences as they are: not reviewed yet).
 5. Payslip (his choice, 2026-12-24): done, shown first in his artifact. **Not on `main` until he says so.**
 6. **Three levels** (David, 2026-12-23): ESO (what there is now), batxillerat and university, for every activity; same code, but each level
-   shows and asks different things. The proposal, with 21 points to decide, is in his private artifact «Tres nivells per a Comptes clars»
+   shows and asks different things. The proposal, with 23 points to decide, is in his private artifact «Tres nivells per a Comptes clars»
    (slug `32a7f586-a43f-4d14-bd81-471239eda8d6`), database `decisions/n1-<id>`: `{ id, titol, decisio: 'si'|'no'|'despres'|'parlem'|'', comentari }`; my answers go to
    `respostes/n1-<id>`: `{ text }`. When he says «Revisa artifact»: read them, answer there and do what he approved. **No code before that.**
 7. **Numbers that differ per pupil** (David, 2026-12-23), like `errades`: different for each pupil or the same for the whole
