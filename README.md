@@ -3,7 +3,7 @@
 Interpretar correctament la informació d'una factura
 
 **Comptes clars** (`factures.step-quiz.net`): static web (HTML, CSS, vanilla JS; no build, no server, no network) that
-teaches pupils and adults to read utility bills and bank offers.
+teaches pupils and adults to read utility bills and bank offers (loans, mortgages, joining debts).
 
 - **Cold start**: read [`CLAUDE.md`](CLAUDE.md): architecture, document schema, UI rules, facts behind the content, roadmap.
 - **Run**: open `index.html` (works from `file://`) or serve the root with any static server.
