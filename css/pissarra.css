@@ -9,6 +9,7 @@ DEPENDÈNCIES: css/tokens.css, css/pagina.css (--retolador)
 */
 .pissarra {
     --marge: max(18px, 50% - 15rem); /* en una tauleta, el text no s'allarga de banda a banda */
+    --baix: 14px; /* sota els botons */
     font-size: 17px;
 }
 .cos {
@@ -37,7 +38,7 @@ DEPENDÈNCIES: css/tokens.css, css/pagina.css (--retolador)
     display: flex;
     align-items: center;
     min-height: 66px;
-    padding: 6px var(--marge) calc(14px + env(safe-area-inset-bottom, 0px));
+    padding: 6px var(--marge) calc(var(--baix) + env(safe-area-inset-bottom, 0px));
 }
 .accions:empty {
     min-height: 0;
@@ -254,9 +255,27 @@ DEPENDÈNCIES: css/tokens.css, css/pagina.css (--retolador)
     white-space: nowrap;
 }
 
+/* ── Un mòbil petit: tot una mica més junt ─────────────────────────────── */
+@media (max-width: 639px) and (max-height: 680px) {
+    .pissarra {
+        --baix: 10px;
+    }
+    .cos {
+        padding-block: 10px 4px;
+    }
+    .cos > * + * {
+        margin-top: 7px;
+    }
+    .accions {
+        min-height: 58px;
+        padding-top: 4px;
+    }
+}
+
 /* ── Un mòbil de costat: hi ha molt poca alçada ────────────────────────── */
 @media (max-height: 460px) {
     .pissarra {
+        --baix: 8px;
         font-size: 15px;
     }
     .pissarra :is(th, td) {
@@ -287,7 +306,7 @@ DEPENDÈNCIES: css/tokens.css, css/pagina.css (--retolador)
     }
     .accions {
         min-height: 50px;
-        padding-block: 4px 8px;
+        padding-top: 4px;
     }
     .accions:empty {
         padding-top: 0;
