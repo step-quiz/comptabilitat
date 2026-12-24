@@ -11,7 +11,7 @@
 
 const Menu = (() => {
     const { el } = Dom;
-    const GRUPS = { factures: 'Les factures de casa', bancs: 'Els papers del banc' };
+    const GRUPS = { factures: 'Les factures de casa', diners: 'La feina i el banc' };
 
     const activitat = ({ nom, adreca, estat }) =>
         el('li', {}, el('a', { href: adreca }, nom, estat && el('span', {}, estat)));

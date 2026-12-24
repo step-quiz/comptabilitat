@@ -2,8 +2,9 @@
  * ============================================================================
  * PROJECTE: factures (Step Quiz, vanilla JS)
  * FITXER: tests/motor.test.js
- * ROL: El motor contra comptes fets d'una altra manera: el format, la quota i la
- *      TAE (simulant el préstec mes a mes), el graf, les línies i la ronda de preguntes.
+ * ROL: El motor contra comptes fets d'una altra manera: el format, la quota i la TAE
+ *      (simulant el préstec mes a mes), l'IRPF (amb els valors publicats), el graf, les
+ *      línies i la ronda de preguntes.
  * ÚS: node tests/motor.test.js
  * ============================================================================
  */
@@ -113,6 +114,26 @@ suite('Trams: sumar els rectangles o comptar unitat per unitat dona el mateix');
     ok('de 1 a 60 m³', !diferents.length, diferents.join(', '));
     eq('fins a tres persones, el límit no canvia', [1, 2, 3].map(p => ampliat.calcula(12, p, 4)).join(), '12,12,12');
     eq('des de la quarta, s’allarga', [4, 5, 8].map(p => ampliat.calcula(12, p, 4)).join(), '16,20,32');
+}
+
+suite('La retenció de l’IRPF, amb un 6,5 % de cotitzacions');
+{
+    const retencio = (brut, fills) => Operacions.retencio.calcula(brut, 0.065 * brut, fills);
+    // Els que donen les taules i els simuladors del 2026
+    for (const [brut, fills, pct] of [
+        [17094, 0, 3.06], // el salari mínim
+        [22000, 0, 11.96],
+        [22000, 1, 11.05],
+        [22000, 2, 10.03],
+        [30000, 0, 16.42],
+    ])
+        eq(`${brut} €, ${fills} fills`, retencio(brut, fills), pct);
+    eq('un sou molt baix no paga', retencio(14000, 0), 0);
+
+    const baixen = [];
+    const net = brut => brut * (1 - 0.065 - retencio(brut, 0) / 100);
+    for (let brut = 14000; brut <= 70000; brut += 100) if (net(brut + 100) <= net(brut)) baixen.push(brut);
+    ok('canviar de tram no fa perdre mai diners: si puja el brut, puja el net', !baixen.length, baixen.join(', '));
 }
 
 suite('El graf');

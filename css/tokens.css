@@ -75,6 +75,9 @@ DEPENDÈNCIES: vendor/fonts/archivo.woff2. Es carrega abans que cap altre CSS.
 .de-gas {
     --marca: #a8450b;
 }
+.de-forn {
+    --marca: #0d6b68;
+}
 .de-boira {
     --marca: #4b5478;
 }

@@ -11,10 +11,10 @@ DEPENDÈNCIES: css/tokens.css, css/paper.css
 */
 
 /* Les zones que tenen el títol dins d'una caixa plena: el text no arriba a la vora */
-:is(.de-aigua, .oferta, .estudi) :is(.zona:has(h2), .zona-detall) > :not(h2, .lupa) {
+:is(.de-aigua, .oferta, .estudi, .nomina) :is(.zona:has(h2), .zona-detall) > :not(h2, .lupa) {
     margin-inline: 8px;
 }
-:is(.de-aigua, .oferta, .estudi) .zona > table {
+:is(.de-aigua, .oferta, .estudi, .nomina) .zona > table {
     width: calc(100% - 16px);
 }
 
@@ -399,4 +399,102 @@ DEPENDÈNCIES: css/tokens.css, css/paper.css
     border-radius: 24px;
     font-size: 13px;
     color: var(--marca);
+}
+
+/* ── El Pa de Cada Dia: la nòmina, amb caselles, com les dels programes de nòmines ── */
+.de-forn .marca {
+    font-size: 22px;
+}
+.de-forn .zona-titol {
+    border-color: var(--marca);
+    font-size: 14px;
+}
+.nomina .zona:has(h2) {
+    border: 1px solid var(--marca-mitja);
+    border-radius: 3px;
+}
+.nomina .zona h2 {
+    margin: 0 0 1px;
+    padding: 2px 8px;
+    border: 0;
+    background: var(--marca-clara);
+    font-size: 12px;
+}
+.nomina .cap {
+    border-top: 1px solid var(--marca);
+}
+.nomina .suma {
+    font-weight: 600;
+}
+.nomina .gros {
+    margin: 2px -8px 0;
+    padding-block: 2px;
+}
+.zona-titolBases {
+    padding-top: 7px;
+    border-top: 1.5px solid var(--marca);
+    font-size: 10.5px;
+    font-weight: 600;
+    text-align: center;
+}
+.zona-avisPlantilla {
+    padding: 6px 8px;
+    border: 1px dashed var(--impres-suau);
+}
+/* Qui signa: el segell de l'empresa, una mica tort, i les firmes */
+.de-forn .zona-signatura {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    height: 92px;
+}
+.de-forn .zona-signatura .marca {
+    position: absolute;
+    left: 12px;
+    bottom: 13px;
+    padding: 4px 8px;
+    border: 2px solid;
+    border-radius: 6px;
+    font-size: 14px;
+    letter-spacing: 0;
+    rotate: -6deg;
+    opacity: 0.6;
+}
+.zona-signatura .dibuix {
+    left: 46px;
+    bottom: 4px;
+}
+.zona-signatura .dibuix:last-child {
+    left: 62%;
+    rotate: 5deg;
+}
+.zona-signatura .dibuix .icona {
+    width: 122px;
+    height: 46px;
+    stroke-width: 1.6;
+}
+
+/* El contracte: una frase de llei i, a sota, les respostes damunt d'una ratlla */
+.contracte {
+    font-size: 12.5px;
+}
+.contracte .zona h2 {
+    margin: 0;
+    border: 0;
+    font-size: 13px;
+    color: var(--impres);
+}
+.contracte h2 + .petita {
+    margin: 0 0 3px;
+}
+.contracte .zona dl > div {
+    align-items: baseline;
+    min-height: 27px;
+    border-top: 0;
+}
+.contracte .zona dd {
+    flex: 1;
+    border-bottom: 0.75px solid var(--impres-suau);
+    font-weight: 600;
+    text-align: center;
 }

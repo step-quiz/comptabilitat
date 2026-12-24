@@ -19,6 +19,18 @@ const ESPERAT = {
     llum: { potencia: 14.9, energia: 32.46, impost: 2.46, iva: 10.79, total: 62.15, mitjana: 225 },
     aigua: { consum: 22, fix: 34.16, aigua: 29.98, canon: 14.2, iva: 6.73, total: 85.07, perMes: 42.54 },
     gas: { m3: 84, kwh: 987, consum: 87.84, fixos: 37.96, impost: 2.31, iva: 26.9, total: 155.01, mitjana: 1133 },
+    nomina: {
+        paga: 1500,
+        base: 1750,
+        cotitzacions: 113.76,
+        pctIrpfSou: 10.49,
+        irpf: 157.35,
+        deduir: 271.11,
+        liquid: 1228.89,
+        aportacio: 565.26,
+        costEmpresa: 2065.26,
+        netAny: 17432,
+    },
     prestec: {
         quotaBoira: 117.4,
         quotaParc: 185.95,
@@ -51,7 +63,7 @@ const ESPERAT = {
 };
 const MAX_PARAULES = 40;
 const CAL = [undefined, '', 'sempre', 'gestions', 'no'];
-const GRUPS = ['factures', 'bancs']; // de js/ui/menu.js
+const GRUPS = ['factures', 'diners']; // de js/ui/menu.js
 const MARQUES_PROPIES = ['nombres', 'passos', 'resposta', 'abans', 'encerts', 'total']; // de js/ui/ronda.js
 
 const paraules = text => text.split(/\s+/).filter(Boolean).length;
@@ -321,6 +333,39 @@ suite('El soroll de la factura del gas');
     ok(
         'el consum d’un any és el del grup RL.2: de 5.000 a 15.000 kWh',
         model.valor('kwhAny') > 5000 && model.valor('kwhAny') <= 15000
+    );
+}
+
+suite('El soroll de la nòmina');
+{
+    const { model, filesDe, nombre } = obre(Documents.nomina);
+    const imports = id => filesDe(id, 'files').map(([, valor]) => nombre(valor));
+    const total = llista =>
+        Format.arrodoneix(
+            llista.reduce((a, b) => a + b),
+            2
+        );
+    const guanyat = imports('meritacions');
+    eq('les meritacions sumen el total', total(guanyat.slice(0, -1)), guanyat.at(-1));
+    const [comunes, mei, atur, formacio, cotitzat, ...altres] = imports('deduccions');
+    eq('les quatre cotitzacions sumen el seu total', total([comunes, mei, atur, formacio]), cotitzat);
+    eq('i amb la resta, el total a deduir', total([cotitzat, ...altres.slice(0, -1)]), altres.at(-1));
+    const empresa = imports('aportacio');
+    eq('el que hi posa l’empresa suma el seu total', total(empresa.slice(0, -2)), empresa.at(-2));
+    eq('la nòmina paga el que diu el contracte', model.valor('meritat'), model.valor('paga'));
+
+    // Amb qualsevol dels sous que es poden posar a «I si…?»
+    const { min, max } = Documents.nomina.prova.preguntes[0].mou;
+    ok('cap sou no és més baix que el mínim: 17.094 € l’any el 2026', min >= 17094);
+    ok(
+        'cap base no passa de la màxima: 5.101,20 € al mes el 2026',
+        model.amb({ brutAny: max }).valor('base') <= 5101.2
+    );
+    const enUnAny = pagues => model.amb({ pagues }).valor('netAny');
+    eq(
+        'en 12, en 14 o en 16 pagues, en un any arriba el mateix',
+        [12, 16].map(enUnAny).join(),
+        [14, 14].map(enUnAny).join()
     );
 }
 

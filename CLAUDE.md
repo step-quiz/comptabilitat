@@ -30,9 +30,10 @@ repositori, si n'hi ha més avall, manen sobre aquestes quan diuen una altra cos
 
 ## This repository (English from here on: written for an AI starting cold)
 
-**Comptes clars** — static web that teaches ESO/Batxillerat pupils (and adults) to read utility bills and bank
+**Comptes clars** — static web that teaches ESO/Batxillerat pupils (and adults) to read utility bills, payslips and bank
 offers. Repo `step-quiz/factures`, host `factures.step-quiz.net` (Cloudflare Pages, connected by David). Visible title:
-«Comptes clars». Documents so far: bills (`llum`, `aigua`, `gas`) and bank papers (`prestec`, `hipoteca`, `refinancament`). David works step by step, human in the loop: one step per
+«Comptes clars». Documents so far: bills (`llum`, `aigua`, `gas`), work (`nomina`: a payslip and the first page of the
+contract) and bank papers (`prestec`, `hipoteca`, `refinancament`). David works step by step, human in the loop: one step per
 delivery, shown first in his artifact, merged to `main` only after his OK; questions through the multiple-choice dialog.
 
 **Core idea 1: a bill is a small graph of numbers.** Each number is declared **once** (`nodes`); value, explanation, column
@@ -45,7 +46,7 @@ used where numbers move («I si…?»): printed paper does not change.
 **Core idea 3** (David, 2026-12-23, after using the first public version for two minutes): **one thing to do per screen**. He got lost
 among tabs, dots, a draggable photo, «Tot el full», clickable boxes next to dead ones and links inside explanations. So:
 
-1. The first screen is a **menu** with all the activities of all the papers, small, in two rows: bills and bank papers. It is the only place where one chooses.
+1. The first screen is a **menu** with all the activities of all the papers, small, in two groups: bills, and work and bank. It is the only place where one chooses.
 2. Inside an activity there is one way out (`‹ Menú`) and one thing to do: answer, or go on (`Següent`). «No ho sé» is discreet.
    Leaving halfway is safe: the activity resumes where it was. No links inside explanations, ever.
 3. A title that looks like a question **is** a question. Nothing looks clickable unless it is: near, **every** printed line of the lit
@@ -75,7 +76,8 @@ generic sentence where it does not apply; ≤ 40 words. Buttons and instructions
 | File | Role |
 |---|---|
 | `js/motor/format.js` | `Format`: Catalan number formatting, decimal-safe rounding, parsing pupil input (`1.234,5`, `8.80`) |
-| `js/motor/operacions.js` | `Operacions[op] = {calcula, signe?}`: producte, suma, resta, quocient, percentatge, proporcio; blocks: finsA, entre, mesDe, ampliat; loans: interessosMes, quota (French system), queda (outstanding debt), tae and taeAmbDespeses (bisection; several stages of instalments). Without `signe` the calculation is not shown |
+| `js/motor/operacions.js` | `Operacions[op] = {calcula, signe?}`: producte, suma, resta, quocient, percentatge, proporcio; blocks: finsA, entre, mesDe, ampliat; loans: interessosMes, quota (French system), queda (outstanding debt), tae and taeAmbDespeses (bisection; several stages of instalments); payslips: retencio. Without `signe` the calculation is not shown |
+| `js/motor/irpf.js` | `Irpf.retencio(brut, cotitzat, fills)`: the income tax rate a company withholds from a wage. The only file with the figures of the tax (2026); loaded before `operacions.js` |
 | `js/motor/model.js` | `Model.crea(nodes, dades)` → immutable `{valor, text, numero, origen, amb}`; memoised DFS; **every op result is rounded to its unit's decimals** (as real bills do) and used rounded downstream |
 | `js/motor/linia.js` | `Linia`: what a printed line says, without drawing it: numbers in it, the one it explains, name, explanation. Shared by the screen and the tests |
 | `js/motor/preguntes.js` | `Preguntes.crea(llista, model)`: round state machine, 2 attempts, `rendeix()` («No ho sé»), ±1 last-decimal tolerance (integers: exact) |
@@ -121,10 +123,11 @@ re-frames: the lit zones must fit at scale ≥ 0.9; otherwise the marked lines a
 ### Document schema
 
 ```
-nom, grup: menu heading; 'factures' or 'bancs', the two rows of the menu
+nom, grup: menu heading; 'factures' or 'diners', the two groups of the menu
 nodes:     id → { nom, que?, unitat, decimals? } + ( { valor } | { op, de: [ids] } )      que: only if some line shows it
 paper:     model => { descripcio, cares: [ { nom, marca, estil?, franges: [ band: [ column: [ zone ] ] ] } ] }   two sheets
-           estil: 'oferta' = an official form (boxes); without it, only the look of its company
+           estil: 'oferta' = an official form (boxes), 'nomina' = a payslip, 'contracte' = a contract (a legal sentence and, below, filled-in
+           blanks); without it, only the look of its company
            zone: { id, titol?, nom?, estil? (CSS class; default id), que, cal?, cos: [ text | { tipus, … } ] }
            tipus: files|taula|text|marca|barres|esglaons|tires|codi|qr|escales|ones|dibuix
            line (files, taula): [ label, value…, { id?, nom?, que?, cal?, classe? } ]; without `que`, that of its number.
@@ -157,6 +160,7 @@ kind of calculation = one entry in `Operacions`. A new way of answering = one en
 - The main button is always at the bottom right; «No ho sé» at the bottom left, so that a double tap never skips an explanation.
 - Attempt 1 wrong → «Encara no. Has tocat «…».» + hint; attempt 2 wrong → the answer.
 - Landscape (≥ 640 px): photo on the left, board on the right; otherwise the board is below.
+- Menu: every paper is the same compact cell (photo beside the name, activities 2 × 2 below); one column, two from 640 px, four from 1000 px.
 - Screen readers: dimmed zones are `aria-hidden`; far views without anything to tap are one image with a description; focus goes to the
   question, then to «Següent».
 - The bill is clearly a sample: invented company, zeros in every code (CUPS, IBAN, NIF, phones), `.example` domain, a QR that
@@ -214,15 +218,29 @@ kind of calculation = one entry in `Operacions`. A new way of answering = one en
   total cost is higher; add the fees for cancelling the old loans (≤ 1 %), which our paper leaves out on purpose and says so. It also warns
   about being asked for money in advance: usual fraud.
 
+- **Payslips** (Nov 2026; `nomina`): 21,000 € gross a year in 14 payments, permanent contract, bakery shop. The boxes are those of the
+  official model (Ordre ESS/2098/2014, «Rebut individual justificatiu del pagament de salaris»); the contract follows the clauses of the
+  SEPE model. Contributions of 2026 (Orden PJC/297/2026), worker / company, % of the base: common contingencies 4.70 / 23.60, MEI 0.15 /
+  0.75, unemployment 1.55 / 5.50 (temporary contract: 1.60 / 6.70), training 0.10 / 0.60, FOGASA – / 0.20, accidents – / 1.65 (CNAE 47.24, bread
+  retail). Base = pay of the month + extra payments spread over 12 months, between 1,424.40 and 5,101.20 €/month; so the extra payments
+  pay only income tax. Minimum wage 2026: 17,094 €/year. Income tax withholding: see `irpf.js` (scale 19/24/30/37/45/47, reduction for
+  low wages, 43 % cap up to 35,200 €; checked against published figures: 22,000 € → 11.96 %, 30,000 € → 16.42 %, minimum wage → 3.06 %).
+  **All of it changes every January: re-check when the date of the payslip changes.** Labour law used in the explanations (Estatut dels
+  Treballadors): trial period ≤ 2 months (3 in companies under 25 workers), no reason nor notice needed; 40 h/week as a yearly average (the cut to
+  37.5 was rejected in 2025); 15 min break after 6 h; holidays ≥ 30 calendar days, dates known 2 months before; leave: 15 days marriage or
+  registered couple, 1 moving house, 5 ill relative; 20 working days to contest a dismissal; 1 year to claim unpaid wages (art. 59);
+  advances on work already done (art. 29); under 18, permission of the parents if living with them (art. 7). Unemployment benefit: 360 days
+  paid in within 6 years. Where the money goes is described, never judged.
+
 ### Tests
 
 ```
 node tests/run-all.js
 ```
 
-`motor` (against independent calculations: month-by-month loan, unit-by-unit blocks), `documents` (generic, every
+`motor` (against independent calculations: month-by-month loan, unit-by-unit blocks, published income tax rates), `documents` (generic, every
 document: every line explained, every question answerable with what is on screen at that moment, hints that give nothing away, sliders that
-can be solved, plus the noise of each paper: readings, shares, litres per day, repayment tables), `repo` (house rules, ink on
+can be solved, plus the noise of each paper: readings, shares, litres per day, repayment tables, sums of the payslip), `repo` (house rules, ink on
 top of the sheets), `tools/versio.py --comprova`. UI checked with Playwright by playing every activity with mistakes at 360×640, 390×780, tablets,
 landscape phones and desktop (nothing scrolls, lit zones fit, tap targets), axe WCAG 2.1 AA light/dark, keyboard, wheel and pinch, CSP,
 printing (two A4 pages per paper).
@@ -231,8 +249,8 @@ printing (two A4 pages per paper).
 
 1. ~~Water bill~~, ~~repo and Cloudflare Pages~~, ~~near-photograph of the three documents~~, ~~questions that ask to find something~~ done.
 2. ~~Menu first and one thing per screen~~ (published 2026-12-23; David: «la UI UX ha millorat espectacularment»).
-3. **Review of all the texts, in rounds** (in progress since 2026-12-23). There are about 1,100 sentences (600 before gas, mortgage and
-   joining debts, which he has not reviewed yet). Round 1 is a sample to learn how he wants them: 33 sentences from 10 screens, and the writing rules, in his private artifact «Textos de Comptes clars» (slug
+3. **Review of all the texts, in rounds** (in progress since 2026-12-23). There are about 1,350 sentences (600 before gas, mortgage,
+   joining debts and payslip, which he has not reviewed yet). Round 1 is a sample to learn how he wants them: 33 sentences from 10 screens, and the writing rules, in his private artifact «Textos de Comptes clars» (slug
    `b2f8356d-3f5e-4f4c-ae89-28c31525701a`). What he does there is saved in the artifact's database (`db_list`):
    - `frases/r1-<code>`: `{ codi, on, original, nou, via }` if he changed it (`via`: 'escrita', or which of the two versions offered he
      picked); `{ codi, on, original, refer: true, motius? }` if I have to rewrite it. **No document = approved as it is.** N1–N8 are the rules.
@@ -241,15 +259,16 @@ printing (two A4 pages per paper).
    When he says «Revisa artifact»: apply the changes (in `original` the numbers are already written; in `js/documents` they are `{id}`), add
    what they teach to «How to write», rewrite the other sentences accordingly and show them to him as round 2, before publishing.
 4. ~~Gas, mortgage, joining debts~~ (published 2026-12-24, at his request, with the sentences as they are: not reviewed yet).
-5. **Three levels** (David, 2026-12-23): ESO (what there is now), batxillerat and university, for every activity; same code, but each level
+5. Payslip (his choice, 2026-12-24): done, shown first in his artifact. **Not on `main` until he says so.**
+6. **Three levels** (David, 2026-12-23): ESO (what there is now), batxillerat and university, for every activity; same code, but each level
    shows and asks different things. The proposal, with 21 points to decide, is in his private artifact «Tres nivells per a Comptes clars»
    (slug `32a7f586-a43f-4d14-bd81-471239eda8d6`), database `decisions/n1-<id>`: `{ id, titol, decisio: 'si'|'no'|'despres'|'parlem'|'', comentari }`; my answers go to
    `respostes/n1-<id>`: `{ text }`. When he says «Revisa artifact»: read them, answer there and do what he approved. **No code before that.**
-6. **Numbers that differ per pupil** (David, 2026-12-23), like `errades`: different for each pupil or the same for the whole
+7. **Numbers that differ per pupil** (David, 2026-12-23), like `errades`: different for each pupil or the same for the whole
    class, depending on the link. Seeded generator (no `Math.random`) → `model.amb(dades)`. Before that, turn every literal
    that depends on the data into a function of the model: `toca` answers (`mesGen`, `preuVall`, `preuAigua3`, `euribor2023`, `tinTargeta`…), «més de la
-   meitat», «més del doble», «més del triple», «tram 3», the statements of `prova` (44 m³, 60 €, 2,30 kW, 1.000 €), «en 3 anys has acabat», «25
-   anys», and the noise of `llum-paper.js` (meter readings, shares, tolls, 2,87 kW). The noise of the other papers already comes from the model.
+   meitat», «més del doble», «més del triple», «tram 3», the statements of `prova` (44 m³, 60 €, 2,30 kW, 1.000 €, 22.000 €, 1.500 € nets), «en 3 anys has acabat», «25
+   anys», the options of the first question of `nomina` («Uns 1.750 €»…), and the noise of `llum-paper.js` (meter readings, shares, tolls, 2,87 kW). The noise of the other papers already comes from the model.
 
 Still pending in other repositories (ask David first): entry in `step-quiz-commons/comuns.json` (`LICENSE`,
 `LLICENCIA.md`; without it `comuns.yml` does nothing) and row in `step-quiz/.github/profile/README.md`.

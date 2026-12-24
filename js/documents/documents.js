@@ -4,7 +4,7 @@
  * FITXER: js/documents/documents.js
  * ROL: La llista de documents i el que cal per escriure'ls. Cada fitxer d'aquesta
  *      carpeta hi afegeix un document, que només són dades:
- *        nom, grup  com surt al menú, i si és de les 'factures' o dels 'bancs'
+ *        nom, grup  com surt al menú, i a quina fila: 'factures' o 'diners'
  *        nodes      els nombres: { nom, que?, unitat, valor | op + de }
  *        paper      el paper tal com arriba a casa (…-paper.js)
  *        investiga  { obre: { titol, text, accio }, preguntes, final: { titol, text } }
@@ -96,23 +96,24 @@ function ultimAny({ prefix, que, unitat, valors, ara, total }) {
 /**
  * «On van els teus diners»: les parts d'un total, en euros i en tant per cent.
  * Cada part: { id, pct, nom }, amb `id` el node de l'import i `pct` el del tant per cent.
+ * `total`: el node que se suma amb totes les parts.
  */
 const PartsDelTotal = {
-    nodes: parts =>
+    nodes: (parts, total = 'total') =>
         perCada(parts, ({ id, pct, nom }) => ({
             [pct]: {
                 nom: `${nom}, en tant per cent`,
                 unitat: '%',
                 decimals: 1,
                 op: 'proporcio',
-                de: [id, 'total'],
-                que: 'De cada 100 € que pagues, els que van a parar aquí.',
+                de: [id, total],
+                que: 'De cada 100 €, els que van a parar aquí.',
             },
         })),
-    bloc: parts => ({
+    bloc: (parts, titol = 'On van els teus diners') => ({
         tipus: 'parts',
         id: 'parts',
-        titol: 'On van els teus diners',
+        titol,
         columnes: ['€', '%'],
         barres: [{ parts: parts.map(({ id }) => id) }],
         files: parts.map(({ id, pct, nom }) => ({ nom, nombres: [id, pct] })),

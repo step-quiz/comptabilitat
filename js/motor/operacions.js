@@ -7,7 +7,7 @@
  *        calcula(...valors) → nombre
  *        signe  el que es posa davant de cada nombre, a partir del segon. Si no n'hi
  *               ha, el càlcul no s'ensenya: no es pot llegir d'una ullada
- * DEPENDÈNCIES: cap.
+ * DEPENDÈNCIES: js/motor/irpf.js
  * ============================================================================
  */
 'use strict';
@@ -71,5 +71,7 @@ const Operacions = (() => {
         taeAmbDespeses: {
             calcula: (capital, inicial, cadaMes, ...trams) => taxaAnual(capital - inicial, cadaMes, trams),
         },
+        // Nòmines
+        retencio: { calcula: Irpf.retencio },
     };
 })();
