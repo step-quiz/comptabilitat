@@ -122,5 +122,9 @@ suite('Les fotos');
 
 suite('Les capçaleres');
 ok("_headers: la CSP diu connect-src 'none'", /connect-src 'none'/.test(llegeix('_headers')));
+ok(
+    '_headers: només step-quiz.net (el tour) pot mostrar el web dins d’un marc',
+    /frame-ancestors 'self' https:\/\/step-quiz\.net$/m.test(llegeix('_headers'))
+);
 
 finish('REPOSITORI');

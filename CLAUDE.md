@@ -71,7 +71,8 @@ generic sentence where it does not apply; never a rule that is approved but not 
 ### Hard constraints (same as compas/peces)
 
 - Classic scripts, works from `file://`; no ES modules, `fetch`, network, `Math.random`, `innerHTML`, inline
-  script/style or `style` attributes (CSP in `_headers`). SVG geometry uses presentation attributes; the camera uses
+  script/style or `style` attributes (CSP in `_headers`; its `frame-ancestors` lets `https://step-quiz.net` show the site inside the
+  teachers' tour, `tour.html` of the `operacions` repo). SVG geometry uses presentation attributes; the camera uses
   `Element.animate()`, which writes no `style`.
 - Each JS file defines **one global constant** via an IIFE (`const Model = (() => {…})()`); later scripts see it. Order
   is fixed in `index.html`: `js/motor` → `js/documents` → `js/ui`. No UMD wrapper: `tests/carrega.js` runs the
