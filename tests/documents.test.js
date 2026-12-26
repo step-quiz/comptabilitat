@@ -619,6 +619,31 @@ function comprovaQuadre(doc, clau, trams, capital = 'capital') {
     );
 }
 
+suite('Els gràfics de corbes, amb cada mando als dos extrems');
+for (const [id, doc] of Object.entries(Documents)) {
+    const model = Model.crea(doc.nodes);
+    const grafics = doc.prova.full.filter(({ tipus }) => tipus === 'corbes');
+    const llocs = doc.prova.preguntes.flatMap(({ mou }) =>
+        mou ? [mou.min, mou.max].map(valor => model.amb(mou.canvia(valor, model))) : []
+    );
+    // On no surt cap nombre (un deute que no s'acabaria mai) no hi ha corba, però el nom sempre hi ha de ser
+    cap(
+        `${id}: el nom de cada corba és sempre en un lloc on n’hi ha, i se’n veu més de la meitat`,
+        grafics.flatMap(({ id: grafic, x, corbes }) => {
+            const { des = 0, fins, pas } = x;
+            const passos = Array.from({ length: Math.round((fins - des) / pas) + 1 }, (_, i) => des + i * pas);
+            return corbes
+                .filter(({ id: corba, on }) =>
+                    llocs.some(lloc => {
+                        const hiEs = valor => Number.isFinite(lloc.amb({ [x.id]: valor }).valor(corba));
+                        return !hiEs(on) || !hiEs(on + pas) || 2 * passos.filter(hiEs).length <= passos.length;
+                    })
+                )
+                .map(({ nom }) => `${grafic}: ${nom}`);
+        })
+    );
+}
+
 suite('El soroll de les ofertes de préstec');
 for (const clau of ['Mestral', 'Garbi'])
     comprovaQuadre(Documents.prestec, clau, [{ tin: `tin${clau}`, quota: `quota${clau}` }]);

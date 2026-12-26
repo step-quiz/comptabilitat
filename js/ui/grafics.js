@@ -161,17 +161,21 @@ const Grafics = (() => {
                 const tots = [
                     ...llista.flatMap(({ id }) => punts.map(punt => punt.valor(id))),
                     ...mesures.map(([, id]) => model.valor(id)),
-                ];
+                ].filter(Number.isFinite);
                 const baix = eix * Math.floor(Math.min(...tots) / eix);
                 const alt = eix * Math.ceil(Math.max(...tots) / eix);
                 const y = valor => dalt + (ALT_CORBES * (alt - valor)) / (alt - baix);
                 const marques = Array.from({ length: Math.round((alt - baix) / eix) + 1 }, (_, i) => baix + i * eix);
                 const ara = model.valor(x.id);
                 const esVeu = ara >= des && ara <= x.fins;
+                // On no surt cap nombre (un deute que no s'acabaria mai), no hi ha corba
                 const corba = ({ id }, i) =>
                     svg('polyline', {
                         'class': `corba-${i + 1}`,
-                        'points': punts.map((punt, n) => `${posX(passos[n])},${y(punt.valor(id))}`).join(' '),
+                        'points': punts
+                            .map((punt, n) => [posX(passos[n]), y(punt.valor(id))])
+                            .filter(([, alt]) => Number.isFinite(alt))
+                            .join(' '),
                         'vector-effect': 'non-scaling-stroke',
                     });
                 // El nom va cap a la banda on la corba se n'allunya, i així no la tapa
@@ -188,6 +192,8 @@ const Grafics = (() => {
                         r: 5,
                     });
                 const punt = ({ id }, i) =>
+                    esVeu &&
+                    Number.isFinite(model.valor(id)) &&
                     svg('circle', { class: `corba-${i + 1}`, cx: `${posX(ara)}%`, cy: y(model.valor(id)), r: 5 });
                 dibuix.replaceChildren(
                     ...marques.flatMap(valor => [
@@ -208,7 +214,7 @@ const Grafics = (() => {
                     ),
                     ...mesures.map(mesura),
                     ...llista.map(nomDe),
-                    ...(esVeu ? llista.map(punt) : [])
+                    ...llista.map(punt).filter(Boolean)
                 );
             },
         };
