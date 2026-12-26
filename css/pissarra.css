@@ -172,6 +172,9 @@ a.boto {
 .apunts tr + tr {
     border-top: 1px solid var(--pestanya);
 }
+.apunts :is(th, td) {
+    padding-block: 2px;
+}
 .apunts th[scope='col'] {
     font-size: 0.9em;
     color: var(--guix-suau);
@@ -290,11 +293,14 @@ a.boto {
     white-space: nowrap;
 }
 
-/* Al mòbil, quan ja hi ha una pista o la resposta, la pregunta es fa petita: el lloc és per al que s'ha de
-   llegir ara i per al paper */
+/* Al mòbil, quan ja hi ha una pista o la resposta, la pregunta es fa petita i l'opció que no era se'n va: el
+   lloc és per al que s'ha de llegir ara i per al paper */
 @media (max-width: 639px), (max-height: 460px) {
     .cos .llegida {
         font-size: 1em;
+    }
+    .opcions .boto:disabled {
+        display: none;
     }
 }
 
@@ -321,10 +327,9 @@ a.boto {
         padding-top: 4px;
     }
 }
-/* Si hi ha poc lloc, el que ja no serveix no es queda: el mando, si ja s'ha contestat, i l'opció que no era */
+/* Si hi ha poc lloc i ja s'ha contestat, el mando no hi fa res: n'hi ha prou amb on ha quedat */
 @media (max-height: 460px), (max-width: 639px) and (max-height: 680px) {
-    .mando input:disabled,
-    .opcions .boto:disabled {
+    .mando input:disabled {
         display: none;
     }
     .opcions {

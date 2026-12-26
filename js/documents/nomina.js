@@ -342,7 +342,7 @@ Documents.nomina = (() => {
             // ── Batxillerat ────────────────────────────────────────────────
             {
                 nivell: 2,
-                text: 'L’IRPF es calcula per trams. Quina gràfica fa l’impost, segons els diners que guanyes?',
+                text: 'Quina gràfica fa l’IRPF, segons els diners que guanyes?',
                 ajuda: 'En un any, cada tros del que guanyes paga:',
                 dada: TRAMS_IRPF,
                 tria: ['Una línia trencada, sense cap salt', 'Una escala, amb un salt a cada tram', 'Una recta'],
