@@ -7,7 +7,9 @@
  *      la meitat de la quota se'n va en interessos, i el deute triga anys a acabar-se. Si
  *      no es canvia res, es paga com si ja no s'hi comprés res més.
  *      La targeta és inventada; l'interès és com els de finals de 2026 (TAE del 20 al 26 %).
- * DEPENDÈNCIES: js/documents/documents.js
+ *      A Batxillerat, el deute mes a mes i les seves asímptotes; a la universitat, el que el
+ *      paper calla, la llei de la usura i què s'ha de fer amb un deute així.
+ * DEPENDÈNCIES: js/documents/documents.js, js/documents/credits.js
  * ============================================================================
  */
 'use strict';
@@ -208,7 +210,48 @@ Documents.targeta = (() => {
         // Treure diners d'un caixer
         pctCaixer: { nom: 'Comissió del caixer', unitat: '%', decimals: 0, valor: 4 },
         minimCaixer: { nom: 'Comissió mínima del caixer', unitat: '€', decimals: 0, valor: 3 },
+
+        // ── El deute, mes a mes, amb la quota d'ara ────────────────────────
+        mes: { nom: 'Mesos que fa que pagues', unitat: 'mesos', valor: 0 },
+        deuteMes: opera('El que deuràs', '€', 'quedaria', ['deute', 'tin', 'quota', 'mes']),
+        interessosProxims: opera('Interessos del mes que ve', '€', 'percentatge', ['tinMes', 'deute']),
+
+        // ── Comprar cada mes una mica i pagar la quota ─────────────────────
+        compresMes: { nom: 'El que compres cada mes', unitat: '€', decimals: 0, valor: 120 },
+        quotaNeta: opera('La quota, menys les compres', '€', 'resta', ['quota', 'compresMes']),
+        deuteUnAny: opera('El que deuràs d’aquí a un any', '€', 'queda', ['deute', 'tin', 'quotaNeta', 'any1'], {
+            decimals: 0,
+        }),
+
+        // ── Un banc que et deixa els diners per pagar la targeta de cop ────
+        tinNou: { nom: 'TIN del préstec nou', unitat: '%', valor: 19.92 },
+        mesosNou: opera('Mesos amb el préstec nou', 'mesos', 'mesosFinsAcabar', ['deute', 'tinNou', 'quota']),
+        totalNou: opera('Total amb el préstec nou', '€', 'totalFinsAcabar', ['deute', 'tinNou', 'quota']),
+        interessosNou: opera('Interessos del préstec nou', '€', 'resta', ['totalNou', 'deute']),
     };
+
+    // ── Els mateixos càlculs, amb uns altres nombres ───────────────────────
+    const { QUOTA: FORMULA, DEUTE } = Credits;
+    const { mesosFinsAcabar } = Operacions;
+    const dec = (x, decimals = 2) => Format.numero(x, { decimals });
+    const sencer = x => Format.numero(x, {});
+    const cadaMes = m => m.valor('tinMes') / 100; // l'interès d'un mes, en tant per u
+    const PAGANT = 100; // € cada mes
+    const PUNTS = { tens: 1340, valen: 2.68 }; // els que diu el paper
+    const perPagarInteressos = m => (m.valor('interessos') * PUNTS.tens) / PUNTS.valen;
+    const PART = 0.05; // del que es deu: el que cobra cada mes una altra targeta
+    const raoAmbPart = m => (1 + cadaMes(m)) * (1 - PART);
+    const tornesDelCaixer = m => DEL_CAIXER * (1 + cadaMes(m)) + m.valor('minimCaixer');
+    const COMPRES_CADA_MES = 120; // €
+    /** Mesos comprant sempre el mateix i pagant la quota, fins que no queda crèdit. */
+    function finsAlLimit(m) {
+        let mesos = 0;
+        for (let deute = m.valor('deute'); deute < m.valor('limit'); mesos++)
+            deute += deute * cadaMes(m) + COMPRES_CADA_MES - m.valor('quota');
+        return mesos;
+    }
+    const MITJANA = { tin: 18.27, marge: 6 }; // Banc d'Espanya, setembre de 2026; i els punts del Tribunal Suprem
+    const ESTALVIS = 2; // % que donen cada any
 
     /** La quota d'ara i el doble, a la pissarra i de costat. */
     const apunts = {
@@ -283,6 +326,97 @@ Documents.targeta = (() => {
                 pista: 'Busca on diu 0 %.',
                 perque: 'Tot a final de mes. Així la targeta no costa res: compres avui i ho pagues uns quants dies després.',
             },
+
+            // ── Batxillerat ────────────────────────────────────────────────
+            {
+                nivell: 2,
+                text: 'Hi ha un deute que, pagant {quota} cada mes, no baixaria mai, encara que no compressis res més. Quin?',
+                escriu: m => m.valor('quota') / cadaMes(m),
+                unitat: '€',
+                marge: 0.5,
+                mira: 'full1',
+                mostra: 'interes',
+                pista: 'Si x és el deute, quants interessos et cobren cada mes? Haurien de ser la quota sencera.',
+                perque: m =>
+                    `Amb {resposta}, els interessos de cada mes són {quota}: la quota sencera. El teu límit és de {limit}, i l’empresa te’l vol apujar fins a ${sencer(2 * m.valor('limit'))} €.`,
+                formula: m => `x · ${tantPerU(m.valor('tinMes'), 4)} = ${m.numero('quota')}`,
+                blau: ['tinMes'],
+            },
+            {
+                nivell: 2,
+                text: `Si paguessis ${PAGANT} € cada mes, i no compressis res més, en quants mesos acabaries?`,
+                ajuda: 'Q és la quota; C, el que deus ara; n, els mesos, i la i és l’interès d’un mes.',
+                dada: FORMULA,
+                escriu: m => mesosFinsAcabar.calcula(m.valor('deute'), m.valor('tin'), PAGANT),
+                unitat: 'mesos',
+                mira: 'full2',
+                mostra: 'augments',
+                pista: 'Posa els nombres del paper a la fórmula i aïlla la n. L’última quota pot ser més petita.',
+                perque: m =>
+                    `En {resposta}, i no en ${m.valor('mesos')}. El paper només porta els exemples que demana la llei, però amb la fórmula pots provar la quota que vulguis.`,
+                formula: 'n = −{log (1 − C · i / Q)}/{log (1 + i)} = 14,8',
+                blau: ['mesos100', 'mesosAny'],
+            },
+            {
+                nivell: 2,
+                text: 'Si pagues el doble cada mes, acabes en la meitat de temps?',
+                tria: ['En menys de la meitat', 'Just en la meitat', 'En més de la meitat'],
+                mira: 'full2',
+                mostra: 'augments',
+                pista: 'De la primera quota, quants euros són interessos? I de la que fa el doble?',
+                perque: m => {
+                    const [ara, doble] = ['quota', 'quota100'].map(id => m.valor(id) - m.valor('interessosProxims'));
+                    return `Els interessos del mes no depenen de la quota. Per això, dels {quota} només ${dec(ara)} serveixen per deure menys; de {quota100}, ${dec(doble)}: més del triple. Acabes en {mesos100}, i no en 24.`;
+                },
+                blau: ['quota100', 'mesos100'],
+            },
+
+            // ── Universitat ────────────────────────────────────────────────
+            {
+                nivell: 3,
+                text: 'El paper diu: «{quota} i ni un euro més, compris el que compris!». És mentida?',
+                tria: [
+                    'No, però calla que el deute creix',
+                    'Sí: pagaràs més cada mes',
+                    'No: la resta la paga l’empresa',
+                ],
+                mira: 'tot',
+                mostra: 'evolucio',
+                pista: 'Cada mes has pagat la quota. Mira què li ha passat al deute.',
+                perque: 'La quota és aquesta, però les compres i els interessos s’afegeixen al deute: en cinc mesos ha passat de {saldoJuny} a {deute}.',
+                font: 'Llei 3/1991, de competència deslleial, article 7: callar una informació important també és enganyar.',
+                blau: ['saldoJuny', 'deute'],
+            },
+            {
+                nivell: 3,
+                text: `Si cada mes compres ${COMPRES_CADA_MES} € i en pagues {quota}, en quants mesos arribes al límit de crèdit?`,
+                ajuda: 'Ho pots fer amb un full de càlcul: una fila per a cada mes.',
+                escriu: finsAlLimit,
+                unitat: 'mesos',
+                mira: 'tot',
+                mostra: 'credit',
+                pista: 'A cada fila, el que deus: el d’abans, més els interessos, més les compres, menys la quota.',
+                perque: m =>
+                    `En {resposta}. Llavors ja no hi podràs comprar res, però continuaràs devent {limit}. Amb una quota de {quota}, trigaries ${sencer(mesosFinsAcabar.calcula(m.valor('limit'), m.valor('tin'), m.valor('quota')) / 12)} anys a tornar-los.`,
+                formula: m =>
+                    `D_{n + 1} = D_{n} · ${dec(1 + cadaMes(m), 4)} + ${COMPRES_CADA_MES} − ${m.numero('quota')}`,
+                blau: ['deute', 'limit'],
+            },
+            {
+                nivell: 3,
+                text: `Per al Tribunal Suprem, una targeta així és usura si supera en ${MITJANA.marge} punts la mitjana, que el setembre del 2026 era del ${dec(MITJANA.tin)} %. Ho és?`,
+                tria: [
+                    `No: hauria de passar del ${dec(MITJANA.tin + MITJANA.marge)} %`,
+                    'Sí: passa de la mitjana',
+                    'Sí: ho és qualsevol interès de més del 20 %',
+                ],
+                mira: 'tot',
+                mostra: 'interes',
+                pista: 'Suma els punts a la mitjana i compara-ho amb la TAE.',
+                perque: 'És cara, però no prou. Si ho fos, el contracte seria nul: només hauries de tornar els diners que t’han deixat, sense cap interès. Molta gent ho ha reclamat i ha guanyat.',
+                font: 'Llei de 23 de juliol de 1908, de repressió de la usura, i sentència 258/2023 del Tribunal Suprem.',
+                blau: ['tae'],
+            },
         ],
         final: {
             titol: 'Quota petita, deute llarg',
@@ -347,6 +481,97 @@ Documents.targeta = (() => {
                 pista: 'Pensa què és el límit: els diners que tens o els que pots deure?',
                 perque: 'Cada euro que gastis l’has de tornar, i amb interessos. No has de dir que sí: el límit pot quedar com està.',
             },
+
+            // ── Batxillerat ────────────────────────────────────────────────
+            {
+                nivell: 2,
+                text: 'Quants euros hauries de gastar en un mes perquè els punts et paguessin els interessos, {interessos}?',
+                ajuda: 'Sense decimals. Toca el paper per acostar-t’hi.',
+                escriu: perPagarInteressos,
+                unitat: '€',
+                decimals: 0,
+                marge: 20,
+                mira: 'full2',
+                mostra: 'punts',
+                pista: 'Cada euro que gastes és un punt. I quants diners val un punt?',
+                perque: m =>
+                    `{resposta}! Els punts et tornen un ${dec((100 * PUNTS.valen) / PUNTS.tens, 1)} % del que gastes. En canvi, el que deus et costa un {tinMes} cada mes.`,
+                formula: [`{${dec(PUNTS.valen)}}/{${sencer(PUNTS.tens)}} = 0,002`, `{19,92}/{0,002} = 9.960`],
+                blau: ['puntsTots', 'puntsValen'],
+            },
+            {
+                nivell: 2,
+                text: `Una altra targeta, amb el mateix interès, et fa pagar cada mes un ${sencer(100 * PART)} % del que deus. En quants mesos deuries la meitat, si no compressis res més?`,
+                escriu: m => Math.ceil(Math.log(0.5) / Math.log(raoAmbPart(m))),
+                unitat: 'mesos',
+                mira: 'full1',
+                mostra: 'interes',
+                pista: 'Cada mes, primer creix amb els interessos i després baixa un 5 %. Per quin nombre es multiplica el deute?',
+                perque: m =>
+                    `En {resposta}. És una progressió geomètrica de raó ${dec(raoAmbPart(m), 4)}: el deute es fa cada vegada més petit, però no arriba mai a zero. I cada mes pagues menys.`,
+                formula: m => [
+                    `${dec(1 + cadaMes(m), 4)} · ${dec(1 - PART)} = ${dec(raoAmbPart(m), 4)}`,
+                    `n = {log 0,5}/{log ${dec(raoAmbPart(m), 4)}} = ${dec(Math.log(0.5) / Math.log(raoAmbPart(m)), 1)}`,
+                ],
+                blau: ['tinMes'],
+            },
+            {
+                nivell: 2,
+                text: `Treus ${DEL_CAIXER} € d’un caixer amb la targeta i els tornes al cap d’un mes. Amb la comissió i els interessos, quina TAE pagues?`,
+                ajuda: 'Sense decimals. Toca el paper per acostar-t’hi.',
+                escriu: m => 100 * ((tornesDelCaixer(m) / DEL_CAIXER) ** 12 - 1),
+                unitat: '%',
+                decimals: 0,
+                marge: 3,
+                mira: 'full2',
+                mostra: 'comissions',
+                pista: 'Quants euros has de tornar? I si aquest creixement es repetís cada mes, durant un any?',
+                perque: m =>
+                    `Un {resposta}: per tenir ${DEL_CAIXER} € durant un mes, en tornes ${dec(tornesDelCaixer(m))}. Una comissió de {minimCaixer} sembla petita, però en un import petit és molt.`,
+                formula: m =>
+                    `({${dec(tornesDelCaixer(m))}}/{${DEL_CAIXER}})^{12} − 1 = ${dec((tornesDelCaixer(m) / DEL_CAIXER) ** 12 - 1)}`,
+                blau: ['pctCaixer', 'minimCaixer'],
+            },
+
+            // ── Universitat ────────────────────────────────────────────────
+            {
+                nivell: 3,
+                text: m =>
+                    `Deus ${sencer(m.valor('deute'))} € a la targeta i tens ${sencer(m.valor('deute'))} € d’estalvis, que et donen un ${ESTALVIS} % l’any. Què et convé més?`,
+                tria: [
+                    'Pagar tota la targeta',
+                    'Guardar els estalvis i pagar la quota',
+                    'És igual: són els mateixos diners',
+                ],
+                mira: 'tot',
+                mostra: 'interes',
+                pista: 'Què et donen els estalvis en un any? I què et costa el deute?',
+                perque: m =>
+                    `En un any, els estalvis donen ${sencer((m.valor('deute') * ESTALVIS) / 100)} €; el deute, si no en tornes res, en costa ${sencer((m.valor('deute') * m.valor('tae')) / 100)}. Si no et vols quedar sense res, paga’n una part: cada euro que tornes compta.`,
+                blau: ['tae'],
+            },
+            {
+                nivell: 3,
+                text: 'El segon full explica quant t’estalviaries amb una quota més alta. Per què l’hi posen?',
+                tria: ['Perquè ho mana la llei', 'Perquè volen que acabis abans', 'Perquè els ho has demanat'],
+                mira: 'tot',
+                mostra: 'augments',
+                pista: 'Si apugessis la quota, qui hi guanyaria i qui hi perdria?',
+                perque: 'Cada tres mesos han de dir quan acabaràs, quant pagaràs i què passaria si paguessis més. A ells no els convé: si acabes abans, cobren {estalvi} menys d’interessos.',
+                font: 'Ordre EHA/2899/2011, de transparència dels serveis bancaris, article 33 quinquies.',
+                blau: ['quota100', 'aPagar100'],
+            },
+            {
+                nivell: 3,
+                text: 'T’han robat la targeta i, abans que hi truquessis, algú hi ha gastat 400 €. Quant has de pagar tu, com a màxim?',
+                tria: ['50 €', 'Els 400 €', 'Res'],
+                mira: 'tot',
+                mostra: 'telefons',
+                pista: 'La llei reparteix aquesta pèrdua entre tu i l’empresa, però no a parts iguals.',
+                perque: 'I del que hi gastin després que hagis trucat, res. Però si tenies el PIN apuntat al costat de la targeta, ho pots haver de pagar tot: és una negligència greu.',
+                font: 'Reial decret llei 19/2018, de serveis de pagament, article 46.',
+                blau: ['robada'],
+            },
         ],
         final: {
             titol: '{encerts} de {total} a la primera',
@@ -401,6 +626,63 @@ Documents.targeta = (() => {
                     { nom: 'Interessos', nombres: ['interessosFuturs'] },
                 ],
             },
+            {
+                nivell: 2,
+                tipus: 'corbes',
+                id: 'corbaDeute',
+                titol: 'El que deuràs, mes a mes',
+                x: { id: 'mes', fins: 48, pas: 1, marques: [0, 12, 24, 36, 48] },
+                eix: 500,
+                corbes: [{ id: 'deuteMes', nom: 'El deute', on: 14 }],
+                files: [
+                    { nom: 'Mesos que fa que pagues', nombres: ['mes'] },
+                    { nom: 'Deuràs', nombres: ['deuteMes'], corba: 1 },
+                ],
+            },
+            {
+                nivell: 2,
+                tipus: 'corbes',
+                id: 'corbaTotal',
+                titol: 'El que pagaràs en total, segons la quota',
+                x: { id: 'quota', des: 22, fins: 60, pas: 1, marques: [30, 40, 50, 60] },
+                eix: 1000,
+                corbes: [{ id: 'aPagar', nom: 'En total', on: 45 }],
+                files: [
+                    { nom: 'Quota de cada mes', nombres: ['quota'] },
+                    { nom: 'Pagaràs, en total', nombres: ['aPagar'], corba: 1 },
+                ],
+            },
+            {
+                nivell: 3,
+                tipus: 'corbes',
+                id: 'corbaCompres',
+                titol: 'El que deuràs, segons el que compres',
+                x: { id: 'compresMes', fins: 120, pas: 10, marques: [0, 20, 40, 60, 80, 100, 120] },
+                eix: 500,
+                corbes: [
+                    { id: 'deuteUnAny', nom: 'D’aquí a un any', on: 100 },
+                    { id: 'deute', nom: 'Ara', on: 115 },
+                ],
+                files: [
+                    { nom: 'Compres de cada mes', nombres: ['compresMes'] },
+                    { nom: 'D’aquí a un any', nombres: ['deuteUnAny'], corba: 1 },
+                    { nom: 'Ara', nombres: ['deute'], corba: 2 },
+                ],
+            },
+            {
+                nivell: 3,
+                tipus: 'corbes',
+                id: 'corbaBanc',
+                titol: 'Els interessos, segons el TIN del préstec nou',
+                x: { id: 'tinNou', des: 1.92, fins: 19.92, pas: 1, marques: [5, 10, 15] },
+                eix: 200,
+                corbes: [{ id: 'interessosNou', nom: 'Interessos', on: 17.92 }],
+                files: [
+                    { nom: 'TIN del préstec nou', nombres: ['tinNou'] },
+                    { nom: 'Et falten', nombres: ['mesosNou'] },
+                    { nom: 'Interessos, en total', nombres: ['interessosNou'], corba: 1 },
+                ],
+            },
         ],
         preguntes: [
             {
@@ -439,6 +721,82 @@ Documents.targeta = (() => {
                 resultats: [{ id: 'aPagar', nom: 'Pagaràs, en total' }],
                 mira: 'dibuixDeute',
                 perque: 'Puja tant que el patinet t’acabaria costant més de 1.000 €. I trigaries {mesos} a no deure res.',
+            },
+
+            // ── Batxillerat ────────────────────────────────────────────────
+            {
+                nivell: 2,
+                text: 'Si no compres res més, quin és el primer mes que deuràs menys de la meitat?',
+                mou: {
+                    nom: 'Mesos que fa que pagues',
+                    unitat: 'mesos',
+                    min: 0,
+                    max: 48,
+                    pas: 1,
+                    inici: m => m.valor('mes'),
+                    canvia: mes => ({ mes }),
+                    punt: true,
+                },
+                fet: primerCop('mes', -1, m => m.valor('deuteMes') < m.valor('deute') / 2),
+                fins: 29,
+                resultats: [{ id: 'deuteMes', nom: 'Deuràs' }],
+                mira: 'corbaDeute',
+                perque: m =>
+                    `El ${m.valor('mes')}, i no el ${m.valor('mesos') / 2}, que és la meitat del temps. Al principi, més de la meitat de la quota són interessos. Després, el deute baixa cada vegada més de pressa.`,
+                formula: DEUTE,
+            },
+            {
+                nivell: 2,
+                text: 'Abaixa la quota fins que acabis pagant, en total, més del doble del que deus.',
+                mou: { ...mouQuota, min: 22, max: 60, pas: 1 },
+                fet: primerCop('quota', 1, m => m.valor('aPagar') > 2 * m.valor('deute')),
+                fins: 27,
+                resultats: [
+                    { id: 'aPagar', nom: 'Pagaràs, en total' },
+                    { id: 'mesos', nom: 'Et falten' },
+                ],
+                mira: 'corbaTotal',
+                perque: 'Amb {quota}. Com més s’acosta la quota als {interessosProxims} d’interessos, més creix el total, sense límit: és una asímptota. Amb una quota més petita, no acabaries mai.',
+            },
+
+            // ── Universitat ────────────────────────────────────────────────
+            {
+                nivell: 3,
+                text: 'Vols continuar comprant amb la targeta i pagant {quota} cada mes. Quant hi pots gastar cada mes, com a màxim, sense que el deute creixi?',
+                mou: {
+                    nom: 'El que compres cada mes',
+                    unitat: '€',
+                    decimals: 0,
+                    min: 0,
+                    max: 120,
+                    pas: 2,
+                    inici: m => m.valor('compresMes'),
+                    canvia: compresMes => ({ compresMes }),
+                },
+                fet: primerCop('compresMes', 2, m => m.valor('deuteUnAny') <= m.valor('deute')),
+                fins: 18,
+                resultats: [{ id: 'deuteUnAny', nom: 'Deuràs, en un any' }],
+                mira: 'corbaCompres',
+                perque: 'Uns {compresMes}. Dels {quota} que pagues, {interessosProxims} són interessos, i només queda la resta. I així no tornes res: per deure menys, hi has de gastar encara menys.',
+            },
+            {
+                nivell: 3,
+                text: m =>
+                    `Un banc et deixa els ${sencer(m.valor('deute'))} € per pagar la targeta de cop, i continues pagant {quota} cada mes. Amb quin TIN pagaries la meitat d’interessos?`,
+                mou: {
+                    nom: 'TIN del préstec nou',
+                    unitat: '%',
+                    min: 1.92,
+                    max: 19.92,
+                    pas: 1,
+                    inici: m => m.valor('tinNou'),
+                    canvia: tinNou => ({ tinNou }),
+                },
+                fet: primerCop('tinNou', 1, m => m.valor('interessosNou') <= m.valor('interessosFuturs') / 2),
+                fins: 11.92,
+                resultats: [{ id: 'interessosNou', nom: 'Interessos, en total' }],
+                mira: 'corbaBanc',
+                perque: 'Amb un {tinNou}: {interessosNou} en comptes de {interessosFuturs}. Hi ha bancs que en cobren menys d’un 8. Però només serveix si no tornes a omplir la targeta: si no, deuràs dues coses.',
             },
         ],
         final: {

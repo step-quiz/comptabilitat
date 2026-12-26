@@ -123,6 +123,10 @@ const ESPERAT = {
         mesos100: 20,
         aPagar100: 1527.61,
         quotaAny: 120.38,
+        deuteMes: 1300,
+        interessosProxims: 21.58,
+        deuteUnAny: 2637,
+        interessosNou: 584.05,
     },
     prestec: {
         quotaMestral: 117.4,

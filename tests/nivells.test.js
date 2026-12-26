@@ -377,6 +377,53 @@ const APART = {
             },
         };
     },
+
+    targeta() {
+        const TIN = 19.92;
+        const total = (quota, tin = TIN) => quota * mesosExactes(1300, tin, quota);
+        const interessos = tin => total(40, tin) - 1300;
+        const limit = (() => {
+            let [deute, mesos] = [1300, 0];
+            for (; deute < 2000; mesos++) deute = deute * 1.0166 + 120 - 40;
+            return mesos;
+        })();
+        const caixer = (50 * 1.0166 + 3) / 50;
+        return {
+            respostes: [
+                40 / 0.0166,
+                mesosPagant(1300, TIN, 100),
+                null,
+                null,
+                limit,
+                null,
+                19.92 / (2 / 1000),
+                Math.ceil(Math.log(0.5) / Math.log(1.0166 * 0.95)),
+                100 * (caixer ** 12 - 1),
+                null,
+                null,
+                null,
+                de(0, 48, 1).find(mes => deu(1300, TIN, 40, mes) < 650),
+                de(22, 60, 1).findLast(quota => total(quota) > 2 * 1300),
+                de(0, 120, 2).findLast(compres => deu(1300, TIN, 40 - compres, 12) <= 1300),
+                Format.arrodoneix(
+                    de(1.92, 19.92, 1).findLast(tin => interessos(tin) <= interessos(TIN) / 2),
+                    2
+                ),
+            ],
+            diuen: {
+                'pagant el doble, menys de la meitat del temps': mesosPagant(1300, TIN, 80) === 20 && 20 < 48 / 2,
+                'dels 80 €, més del triple que dels 40 serveixen per deure menys':
+                    80 - 1300 * 0.0166 > 3 * (40 - 1300 * 0.0166),
+                'de 2.000 €, amb 40 €, 9 anys': Math.round(mesosPagant(2000, TIN, 40) / 12) === 9,
+                'la TAE passa de la mitjana, però no 6 punts': 21.84 > 18.27 && 21.84 < 24.27,
+                'els estalvis en donen 26 i el deute en costa 284':
+                    1300 * 0.02 === 26 && vora(1300 * (1.0166 ** 12 - 1), 284, 0.5),
+                'amb la quota doble, 356,44 € menys d’interessos': vora(total(40) - total(80), 356.44, 0.3),
+                'al principi, més de la meitat de la quota són interessos': 1300 * 0.0166 > 20,
+                'amb menys de 21,58 €, no s’acaba mai': vora(1300 * 0.0166, 21.58, 0.001),
+            },
+        };
+    },
 };
 
 for (const [id, doc] of Object.entries(Documents)) {
