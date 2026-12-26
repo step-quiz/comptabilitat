@@ -7,7 +7,9 @@
  *      interessos», però amb despeses de gestió. Les empreses són inventades; els preus són
  *      com els de finals de 2026: els préstecs ràpids cobren un 1,1 % cada dia (uns 100 €
  *      per 300 € en un mes) i els terminis, entre un 1 i un 3 % del que es compra.
- * DEPENDÈNCIES: js/documents/documents.js
+ *      A Batxillerat, un deute que creix com una exponencial i què vol dir una TAE de quatre
+ *      xifres; a la universitat, el risc, la llei d'ara i la que comença el febrer del 2027.
+ * DEPENDÈNCIES: js/documents/documents.js, js/documents/credits.js
  * ============================================================================
  */
 'use strict';
@@ -171,7 +173,65 @@ Documents.rapid = (() => {
             de: ['preu', 'tinTargeta', 'quotaTargeta'],
         },
         ambTargeta: { nom: 'El que costa amb una targeta', unitat: '€', op: 'resta', de: ['totalTargeta', 'preu'] },
+
+        // ── Un deute que no es paga: cada mes, un altre préstec per tornar el d'abans
+        pctMes: opera('Interès d’un mes', '%', 'producte', ['interesDia', 'diesProrroga'], { decimals: 0 }),
+        mesosDeute: { nom: 'Mesos sense pagar res', unitat: 'mesos', valor: 0 },
+        acumulat: opera('Amb interessos sobre els interessos', '€', 'apuja', ['capital', 'pctMes', 'mesosDeute'], {
+            decimals: 0,
+        }),
+        senseAcumular: opera(
+            'Només sobre els diners del principi',
+            '€',
+            'recta',
+            ['mesosDeute', 'prorroga', 'capital'],
+            {
+                decimals: 0,
+            }
+        ),
+        pctProva: { nom: 'Un altre interès de cada mes', unitat: '%', decimals: 0, valor: 15 },
+        mesosAny: { nom: 'Mesos d’un any', unitat: 'mesos', valor: 12 },
+        ambProva: opera('El que deuries al cap d’un any', '€', 'apuja', ['capital', 'pctProva', 'mesosAny'], {
+            decimals: 0,
+        }),
+        dos: { nom: 'El doble', unitat: 'vegades', valor: 2 },
+        doble: opera('El doble del que et deixen', '€', 'producte', ['dos', 'capital'], { decimals: 0 }),
+
+        // ── Els clients que no tornen res ──────────────────────────────────
+        cent: { nom: 'Tots els clients', unitat: '%', decimals: 0, valor: 100 },
+        noTornen: { nom: 'Clients que no tornen res', unitat: '%', decimals: 0, valor: 0 },
+        paguen: opera('Clients que ho tornen tot', '%', 'resta', ['cent', 'noTornen'], { decimals: 0 }),
+        cobra: opera('El que cobra de mitjana', '€', 'percentatge', ['paguen', 'tornar']),
+        guany: opera('El que hi guanya, de mitjana', '€', 'resta', ['cobra', 'capital']),
     };
+
+    // ── Els mateixos càlculs, amb uns altres nombres ───────────────────────
+    const { llei } = Credits;
+    const { taeDeCop, quota } = Operacions;
+    const dec = (x, decimals = 2) => Format.numero(x, { decimals });
+    const sencer = x => Format.numero(x, {});
+    const ANUNCI = { deixa: 100, torna: 110, dies: 10 }; // el d'una altra empresa
+    const taeAnunci = taeDeCop.calcula(ANUNCI.deixa, ANUNCI.torna, ANUNCI.dies);
+    const TAE_TARGETA = 21.84; // %
+    const comUnaTargeta = m => m.valor('capital') * ((1 + TAE_TARGETA / 100) ** (30 / 365) - 1);
+    const ABANS = 10; // dies, si els tornes aviat
+    const siTornesAviat = m => {
+        const interessos = m.valor('preuDia') * ABANS;
+        return { interessos, tae: taeDeCop.calcula(m.valor('capital'), m.valor('capital') + interessos, ABANS) };
+    };
+    /** El que et deixen de debò quan compres a terminis, i l'interès mensual que surt de l'equació. */
+    const deixen = m => m.valor('preu') - m.valor('avui');
+    const interesMensual = m => {
+        const [a, b] = [deixen(m), m.valor('termini')];
+        return (b + Math.sqrt(b ** 2 + 4 * a * b)) / (2 * a) - 1;
+    };
+    const LLEI_NOVA = { des: '25 de febrer de 2027', mes: 6, comissio: 15, quotes: 3, terminis: 7 }; // %, €, quotes i %
+    const ambLaLleiNova = m => {
+        const cadaMes = Format.arrodoneix(quota.calcula(m.valor('capital'), 12 * LLEI_NOVA.mes, LLEI_NOVA.quotes), 2);
+        return { cadaMes, cost: cadaMes * LLEI_NOVA.quotes - m.valor('capital') + LLEI_NOVA.comissio };
+    };
+    const [DE_CADA, NO_TORNEN] = [10, 1]; // un de cada deu clients
+    const ET_REPENSES = 5; // dies
 
     /** Els dos papers, a la pissarra i de costat. */
     const apunts = {
@@ -239,6 +299,95 @@ Documents.rapid = (() => {
                 mira: 'costosRapid',
                 pista: 'TAE vol dir «taxa anual equivalent».',
                 perque: 'No és cap errada. Si el deute anés creixent així tot un any, {capital} es convertirien en {unAny}. La TAE dels terminis és del {taeTerminis}.',
+            },
+
+            // ── Batxillerat ────────────────────────────────────────────────
+            {
+                nivell: 2,
+                text: 'La TAE del préstec ràpid és del {taeRapid}. Si el deute creixés així durant tot un any, per quin nombre es multiplicaria?',
+                escriu: m => 1 + m.valor('taeRapid') / 100,
+                decimals: 2,
+                mira: 'full1',
+                mostra: 'costosRapid',
+                pista: 'Si una cosa creix un 100 %, es multiplica per 2, i no per 1.',
+                perque: 'Per {resposta}: els {capital} es convertirien en {unAny}. El TIN només és del {tinRapid}, perquè no compta que els interessos també fan interessos.',
+                formula: m =>
+                    `({${sencer(m.valor('tornar'))}}/{${m.numero('capital')}})^{365/30} = ${dec(1 + m.valor('taeRapid') / 100)}`,
+                blau: ['taeRapid'],
+            },
+            {
+                nivell: 2,
+                text: 'Amb un {interesDia} cada dia, sempre sobre els {capital} que et deixen, en quants dies deuries el doble?',
+                escriu: m => Math.ceil(m.valor('capital') / m.valor('preuDia')),
+                unitat: 'dies',
+                mira: 'full1',
+                mostra: 'calcul',
+                pista: 'Per deure el doble, els interessos han de ser com els diners que et deixen.',
+                perque: m =>
+                    `En {resposta}: tres mesos. I si cada mes els interessos s’afegissin al deute, en ${Math.ceil((30 * Math.log(2)) / Math.log(m.valor('tornar') / m.valor('capital')))} dies. En el primer cas, el deute creix com una recta; en el segon, com una exponencial.`,
+                formula: ['300 + 3,30x = 600', '300 · 1,33^{x/30} = 600'],
+                blau: ['preuDia'],
+            },
+            {
+                nivell: 2,
+                text: m =>
+                    `A terminis, avui ja pagues {avui}. És com si et deixessin ${dec(deixen(m))} €, i en tornes 100 cada mes, durant dos mesos. Quin interès mensual hi ha, de debò?`,
+                ajuda: 'Amb dos decimals. Toca el paper per acostar-t’hi.',
+                escriu: m => 100 * interesMensual(m),
+                unitat: '%',
+                marge: 0.02,
+                mira: 'full2',
+                mostra: 'calendari',
+                pista: 'Si i és l’interès d’un mes, posa x = 1 + i. Surt una equació de segon grau.',
+                perque: 'Un {resposta}. Encara que l’anunci digui «0 %», les despeses fan el mateix que un interès. Acumulat durant dotze mesos, és la TAE del paper: un {taeTerminis}.',
+                formula: m => [
+                    `${dec(deixen(m))} = {100}/{x} + {100}/{x^{2}}`,
+                    `${dec(deixen(m))}x^{2} − 100x − 100 = 0`,
+                    `x = ${dec(1 + interesMensual(m), 4)}`,
+                ],
+                blau: ['avui', 'termini'],
+            },
+
+            // ── Universitat ────────────────────────────────────────────────
+            {
+                nivell: 3,
+                text: 'L’anunci diu «sense papers». Per llei, què ha de fer l’empresa abans de deixar-te els diners?',
+                tria: ['Mirar si els podràs tornar', 'Només demanar-te el DNI', 'Res: ja ho diu l’anunci'],
+                mira: 'tot',
+                mostra: 'dretsRapid',
+                pista: 'Pensa a qui protegeix aquesta llei.',
+                perque: '«Sense papers» vol dir que no et demanen cap nòmina, i no que no ho hagin de comprovar: aquí diu que miren els fitxers de morosos. Si et deixen diners sabent que no els podràs tornar, els poden multar.',
+                font: llei('article 14'),
+                blau: ['consultaRapid'],
+            },
+            {
+                nivell: 3,
+                text: 'Si un de cada deu clients no tornés res, quin interès hauria de cobrar l’empresa per no perdre-hi diners?',
+                ajuda: 'Amb un decimal. Toca el paper per acostar-t’hi.',
+                escriu: () => (100 * NO_TORNEN) / (DE_CADA - NO_TORNEN),
+                unitat: '%',
+                decimals: 1,
+                mira: 'tot',
+                mostra: 'calcul',
+                pista: 'Imagina que deixa 100 € a cada un. Qui paga els que no torna el desè?',
+                perque: 'Un {resposta}: els nou que paguen han de tornar els diners de tots deu. Xaloc en cobra un {pctMes}. El risc explica una part del preu, però no tot.',
+                formula: '{10}/{9} − 1 = 0,111',
+                blau: ['interessos'],
+            },
+            {
+                nivell: 3,
+                text: `A partir del ${LLEI_NOVA.des}, un préstec així no pot cobrar més d’un ${LLEI_NOVA.mes} % al mes i ${LLEI_NOVA.comissio} € de comissió. En tres quotes iguals, quant costarien {capital}?`,
+                ajuda: 'Compta-hi els interessos i la comissió. Ho pots fer amb un full de càlcul.',
+                escriu: m => ambLaLleiNova(m).cost,
+                unitat: '€',
+                marge: 0.05,
+                mira: 'tot',
+                mostra: 'costosRapid',
+                pista: 'Cada mes pagues interessos només pels diners que encara deus.',
+                perque: m =>
+                    `{resposta}: tres quotes de ${dec(ambLaLleiNova(m).cadaMes)} € i la comissió. Aquest paper, que és d’abans, en cobra {interessos} per un sol mes.`,
+                font: 'Reial decret llei 44/2026, de contractes de crèdit al consum.',
+                blau: ['interessos'],
             },
         ],
         final: {
@@ -314,6 +463,83 @@ Documents.rapid = (() => {
                 pista: '15 € són un 30 % de 50 €. I els dies?',
                 perque: 'Xaloc cobra un 33 % per {dies}. Aquí, en {dies}, serien dues vegades el 30 %: gairebé el doble.',
             },
+
+            // ── Batxillerat ────────────────────────────────────────────────
+            {
+                nivell: 2,
+                text: `Una altra empresa anuncia: «Et deixem ${ANUNCI.deixa} € i, al cap de ${ANUNCI.dies} dies, en tornes ${ANUNCI.torna}». Quina TAE és?`,
+                ajuda: 'Sense decimals. Un any té 365 dies.',
+                escriu: () => taeAnunci,
+                unitat: '%',
+                decimals: 0,
+                marge: 5,
+                mira: 'full1',
+                mostra: 'costosRapid',
+                pista: `Per quin nombre es multiplica el deute cada ${ANUNCI.dies} dies? I quantes vegades hi ha ${ANUNCI.dies} dies en un any?`,
+                perque: 'Un {resposta}, com la de Xaloc. Deu euros semblen molt pocs, però és un 10 % en només deu dies.',
+                formula: `1,1^{365/10} − 1 = ${dec(taeAnunci / 100)}`,
+                blau: ['taeRapid'],
+            },
+            {
+                nivell: 2,
+                text: `Una targeta de crèdit té una TAE del ${dec(TAE_TARGETA)} %. Si Xaloc cobrés el mateix, quants euros d’interessos pagaries per {capital} en 30 dies?`,
+                escriu: comUnaTargeta,
+                unitat: '€',
+                marge: 0.05,
+                mira: 'full1',
+                mostra: 'costosRapid',
+                pista: 'La TAE és per a 365 dies. Quin exponent has de posar perquè sigui per a 30?',
+                perque: '{resposta}, i no {interessos}: vint vegades menys. I les targetes ja es consideren cares.',
+                formula: m => `${m.numero('capital')} · (1,2184^{30/365} − 1) = ${dec(comUnaTargeta(m))}`,
+                blau: ['interessos'],
+            },
+            {
+                nivell: 2,
+                text: `Si tornes els diners al cap de ${ABANS} dies, pagues ${ABANS} dies d’interessos, i no 30. Què li passa a la TAE?`,
+                tria: ['Puja, encara que paguis menys', 'Baixa, perquè pagues menys', 'Es queda igual'],
+                mira: 'full1',
+                mostra: 'costosRapid',
+                pista: 'La TAE és com si ho repetissis tot un any. Quantes vegades l’any hi ha 10 dies?',
+                perque: m =>
+                    `Pagues ${sencer(siTornesAviat(m).interessos)} € en comptes de {interessos}, però la TAE és d’un ${sencer(siTornesAviat(m).tae)} %, perquè els interessos s’acumularien més sovint. Per a uns quants dies, val més comparar euros.`,
+                formula: ['1,11^{365/10} − 1 = 44,11', '1,33^{365/30} − 1 = 31,13'],
+                blau: ['taeRapid'],
+            },
+
+            // ── Universitat ────────────────────────────────────────────────
+            {
+                nivell: 3,
+                text: 'El mòbil surt defectuós, i la botiga no te’l vol arreglar ni canviar. A qui més ho pots reclamar?',
+                tria: ['A Gregal Pay, que te’l finança', 'Al banc de la teva targeta', 'A ningú: només a la botiga'],
+                mira: 'tot',
+                mostra: 'compra',
+                pista: 'A qui deus els terminis?',
+                perque: 'Aquest crèdit només serveix per pagar el mòbil, i la llei diu que són dos contractes lligats. Primer reclama a la botiga i, si no et fa cas, demana el mateix a Gregal Pay.',
+                font: llei('article 29'),
+            },
+            {
+                nivell: 3,
+                text: 'No pagues el deute, i t’apunten en un fitxer de morosos. Quant de temps hi pots sortir, com a màxim?',
+                tria: ['Cinc anys', 'Un any', 'Tota la vida'],
+                mira: 'tot',
+                mostra: 'retard',
+                pista: 'La llei de protecció de dades hi posa un límit, però és llarg.',
+                perque: 'Si pagues, te n’han d’esborrar. Per un mòbil de 300 € et podries passar cinc anys sense que et donin una hipoteca. Per menys de 50 €, no t’hi poden apuntar.',
+                font: 'Llei orgànica 3/2018, de protecció de dades, article 20 i disposició addicional sisena.',
+                blau: ['morosos'],
+            },
+            {
+                nivell: 3,
+                text: `Al cap de ${ET_REPENSES} dies de demanar el préstec ràpid, t’ho repenses i et fas enrere. Quant has de tornar?`,
+                escriu: m => m.valor('capital') + ET_REPENSES * m.valor('preuDia'),
+                unitat: '€',
+                mira: 'tot',
+                mostra: 'calcul',
+                pista: 'Els primers 14 dies et pots fer enrere sense donar cap explicació. Però els dies que has tingut els diners es paguen.',
+                perque: `{resposta}: els diners i els interessos de ${ET_REPENSES} dies. Ho has de dir en els 14 primers dies, per escrit, i després en tens 30 per tornar-los.`,
+                font: llei('article 28'),
+                blau: ['preuDia'],
+            },
         ],
         final: {
             titol: '{encerts} de {total} a la primera',
@@ -372,6 +598,66 @@ Documents.rapid = (() => {
                     { nom: 'D’aquí a 60 dies', nombres: ['termini'] },
                 ],
             },
+            {
+                nivell: 2,
+                tipus: 'corbes',
+                id: 'corbaDeute',
+                titol: 'El que deuries, si no paguessis res',
+                x: { id: 'mesosDeute', fins: 12, pas: 1, marques: [0, 3, 6, 9, 12] },
+                eix: 2000,
+                corbes: [
+                    { id: 'senseAcumular', nom: 'Recta', on: 12 },
+                    { id: 'acumulat', nom: 'Exponencial', on: 9.6 },
+                ],
+                files: [
+                    { nom: 'Mesos sense pagar res', nombres: ['mesosDeute'] },
+                    { nom: 'Acumulant interessos', nombres: ['acumulat'], corba: 2 },
+                    { nom: 'Sense acumular-ne', nombres: ['senseAcumular'], corba: 1 },
+                ],
+            },
+            {
+                nivell: 2,
+                tipus: 'corbes',
+                id: 'corbaDoble',
+                titol: 'El que deuries al cap d’un any',
+                x: { id: 'pctProva', fins: 15, pas: 1, marques: [0, 3, 6, 9, 12, 15] },
+                eix: 300,
+                corbes: [
+                    { id: 'ambProva', nom: 'El deute', on: 13 },
+                    { id: 'doble', nom: 'El doble', on: 14 },
+                ],
+                files: [
+                    { nom: 'Interès de cada mes', nombres: ['pctProva'] },
+                    { nom: 'El deute', nombres: ['ambProva'], corba: 1 },
+                    { nom: 'El doble de 300 €', nombres: ['doble'], corba: 2 },
+                ],
+            },
+            {
+                nivell: 3,
+                tipus: 'corbes',
+                id: 'corbaMorosos',
+                titol: 'El que guanya Xaloc amb cada client, de mitjana',
+                x: { id: 'noTornen', fins: 50, pas: 5, marques: [0, 10, 20, 30, 40, 50] },
+                eix: 50,
+                corbes: [{ id: 'guany', nom: 'Euros', on: 30 }],
+                files: [
+                    { nom: 'Clients que no tornen res', nombres: ['noTornen'] },
+                    { nom: 'El que hi guanya', nombres: ['guany'], corba: 1 },
+                ],
+            },
+            {
+                nivell: 3,
+                tipus: 'corbes',
+                id: 'corbaTerminis',
+                titol: 'La TAE de pagar a terminis',
+                x: { id: 'gestio', fins: 30, pas: 1.5, marques: [0, 5, 10, 15, 20, 25, 30] },
+                eix: 50,
+                corbes: [{ id: 'taeTerminis', nom: 'TAE', on: 27 }],
+                files: [
+                    { nom: 'Despeses de gestió', nombres: ['gestio'] },
+                    { nom: 'TAE', nombres: ['taeTerminis'], corba: 1 },
+                ],
+            },
         ],
         preguntes: [
             {
@@ -409,6 +695,87 @@ Documents.rapid = (() => {
                 resultats: [{ id: 'interessos', nom: 'Interessos' }],
                 mira: 'dibuixParts',
                 perque: 'Baixarien de {abans} a {interessos}. A part, podrien cobrar una comissió de 15 € com a molt.',
+            },
+
+            // ── Batxillerat ────────────────────────────────────────────────
+            {
+                nivell: 2,
+                text: 'Cada mes demanes un altre préstec ràpid per tornar el d’abans, amb els interessos. En quants mesos deuries més de 3.000 €?',
+                mou: {
+                    nom: 'Mesos sense pagar res',
+                    unitat: 'mesos',
+                    min: 0,
+                    max: 12,
+                    pas: 1,
+                    inici: m => m.valor('mesosDeute'),
+                    canvia: mesosDeute => ({ mesosDeute }),
+                    punt: true,
+                },
+                fet: primerCop('mesosDeute', -1, m => m.valor('acumulat') > 3000),
+                fins: 9,
+                resultats: [{ id: 'acumulat', nom: 'Deuries' }],
+                mira: 'corbaDeute',
+                perque: 'En {mesosDeute}, {acumulat}: tretze mòbils com aquest. Hi ha gent que hi queda atrapada així. Si n són els mesos, el deute és:',
+                formula: '300 · 1,33^{n}',
+            },
+            {
+                nivell: 2,
+                text: 'Amb Xaloc, un deute que no es paga es multiplica per 30 en un any. Amb quin interès de cada mes només es multiplicaria per 2?',
+                mou: {
+                    nom: 'Interès de cada mes',
+                    unitat: '%',
+                    decimals: 0,
+                    min: 1,
+                    max: 15,
+                    pas: 1,
+                    inici: m => m.valor('pctProva'),
+                    canvia: pctProva => ({ pctProva }),
+                },
+                fet: primerCop('pctProva', -1, m => m.valor('ambProva') >= m.valor('doble')),
+                fins: 6,
+                resultats: [{ id: 'ambProva', nom: 'Al cap d’un any' }],
+                mira: 'corbaDoble',
+                perque: `Amb un {pctProva}, el màxim legal a partir del ${LLEI_NOVA.des}. Amb un {pctMes}, cinc vegades i mitja més, el deute és quinze vegades més gran.`,
+                formula: ['1,06^{12} = 2,01', '1,33^{12} = 30,64'],
+            },
+
+            // ── Universitat ────────────────────────────────────────────────
+            {
+                nivell: 3,
+                text: 'Xaloc deixa diners a gairebé tothom. Quants clients podrien no tornar res, sense que l’empresa hi perdés?',
+                mou: {
+                    nom: 'Clients que no tornen res',
+                    unitat: '%',
+                    decimals: 0,
+                    min: 0,
+                    max: 50,
+                    pas: 1,
+                    inici: m => m.valor('noTornen'),
+                    canvia: noTornen => ({ noTornen }),
+                },
+                fet: primerCop('noTornen', 1, m => m.valor('guany') >= 0),
+                fins: 24,
+                resultats: [{ id: 'guany', nom: 'Hi guanya, de cada un' }],
+                mira: 'corbaMorosos',
+                perque: 'Un {noTornen}: gairebé un de cada quatre. Per això no necessita mirar gaire a qui els deixa. Els clients que ho tornen tot, paguen també pels altres.',
+            },
+            {
+                nivell: 3,
+                text: `A partir del ${LLEI_NOVA.des}, una compra així no pot costar més d’un ${LLEI_NOVA.terminis} % de despeses. Puja-les fins al màxim. Quina TAE seria?`,
+                mou: {
+                    nom: 'Despeses de gestió',
+                    unitat: '€',
+                    min: 0,
+                    max: 30,
+                    pas: 1.5,
+                    inici: m => m.valor('gestio'),
+                    canvia: gestio => ({ gestio }),
+                },
+                fet: primerCop('gestio', 1.5, m => m.valor('gestio') <= (LLEI_NOVA.terminis * m.valor('preu')) / 100),
+                fins: 21,
+                resultats: [{ id: 'taeTerminis', nom: 'TAE' }],
+                mira: 'corbaTerminis',
+                perque: 'Amb {gestio}, la TAE seria d’un {taeTerminis}, i seria legal. Quan un crèdit dura tan poc, la TAE espanta molt i no ajuda gaire: compara euros amb euros.',
             },
         ],
         final: {

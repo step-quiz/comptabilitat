@@ -21,7 +21,7 @@ Documents.prestec = (() => {
     ];
     const COLUMNES = BANCS.map(({ banc }) => banc);
     const deCadaBanc = id => BANCS.map(({ clau }) => id + clau);
-    const { QUOTA, DEUTE, LLETRES } = Credits;
+    const { QUOTA, DEUTE, LLETRES, llei } = Credits;
 
     const nodes = {
         capital: {
@@ -264,7 +264,7 @@ Documents.prestec = (() => {
                 mostra: 'extraMestral',
                 pista: 'És una casella petita del seu paper. Mira quant val cada mes.',
                 perque: '{totalAssegurat}: són {asseguranca} més. Com que no és obligatòria, la TAE del paper no la compta. Amb l’assegurança, passaria d’un {taeMestral} a un {taeAssegurada}.',
-                font: 'Llei 16/2011, article 6: la TAE només compta les assegurances obligatòries.',
+                font: llei('article 6'),
                 blau: ['assegurancaMes'],
             },
             {
@@ -281,7 +281,7 @@ Documents.prestec = (() => {
                 perque: 'Un euro d’aquí a un any val menys que un d’avui, i la TAE diu quant menys. Per això serveix per comparar préstecs.',
                 formula: m =>
                     `${m.numero('capital')} − ${m.numero('comissioMestral')} = ${valorAvui(m.numero('quotaMestral'), 'TAE', m.valor('mesosMestral'))}`,
-                font: 'Llei 16/2011, annex I.',
+                font: llei('annex I'),
                 blau: ['taeMestral'],
             },
             {

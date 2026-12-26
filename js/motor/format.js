@@ -49,8 +49,11 @@ const Format = (() => {
         return (x < 0 ? '−' : '') + milers + (decimal ? ',' + decimal : '');
     }
 
-    /** 1234.5 → «1.234,50 €» */
-    const text = (x, node) => numero(x, node) + ESPAI_DUR + ((x === 1 && SINGULAR[node.unitat]) || node.unitat);
+    /** 1234.5 → «1.234,50 €»; si no té unitat, el nombre sol */
+    function text(x, node) {
+        const unitat = (x === 1 && SINGULAR[node.unitat]) || node.unitat;
+        return numero(x, node) + (unitat ? ESPAI_DUR + unitat : '');
+    }
 
     /** El que escriu l'alumne → nombre: «8,80», «8.80», «1.234,5 €»… NaN si no n'hi ha cap. */
     function llegeix(escrit) {

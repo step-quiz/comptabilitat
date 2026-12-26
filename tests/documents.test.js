@@ -106,6 +106,10 @@ const ESPERAT = {
         avui: 104.5,
         totalTerminis: 304.5,
         taeTerminis: 20,
+        pctMes: 33,
+        acumulat: 300,
+        ambProva: 1605,
+        guany: 99,
     },
     targeta: {
         tinMes: 1.66,

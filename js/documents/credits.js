@@ -12,6 +12,8 @@
  *        prestador, quadre, signatura   caselles que també té el de les hipoteques
  *        EUROPEU, prestador, drets      les del dels préstecs que no es tornen amb quotes iguals
  *        QUOTA, DEUTE, LLETRES          les fórmules dels préstecs, i què vol dir cada lletra
+ *        llei                           la llei dels préstecs, com es cita: n'hi ha una de nova des del
+ *                                       25 de gener de 2027, però els papers són del desembre del 2026
  *      Els formularis són iguals a tots els bancs (mateixes caselles, mateix ordre), i per
  *      això cada un es fa una sola vegada. El disseny i els textos són inventats.
  * DEPENDÈNCIES: js/motor/, js/documents/documents.js
@@ -25,6 +27,8 @@ const Credits = (() => {
 
     const QUOTA = 'Q = {C · i}/{1 − (1 + i)^{−n}}';
     const DEUTE = 'D_{n} = C · (1 + i)^{n} − Q · {(1 + i)^{n} − 1}/{i}';
+    const llei = article =>
+        `Llei 16/2011, de contractes de crèdit al consum, ${article}: la que hi havia el desembre del 2026.`;
     const LLETRES = 'Q és la quota; C, els diners que et deixen; n, els mesos, i la i és l’interès d’un mes.';
 
     /** `comissio`: el tant per cent que es paga el primer dia; `compara`: amb què s'ha de comparar el total. */
@@ -208,6 +212,7 @@ const Credits = (() => {
                     'Consulta a fitxers de morosos',
                     'Sí',
                     {
+                        id: `consulta${clau}`,
                         que: 'Abans de deixar-te els diners, miren si surts en una llista de gent que té deutes pendents.',
                         cal: 'no',
                     },
@@ -343,5 +348,5 @@ const Credits = (() => {
         ],
     });
 
-    return { QUOTA, DEUTE, LLETRES, nodes, consum, EUROPEU, prestador, drets, quadre, signatura, full };
+    return { QUOTA, DEUTE, LLETRES, llei, nodes, consum, EUROPEU, prestador, drets, quadre, signatura, full };
 })();

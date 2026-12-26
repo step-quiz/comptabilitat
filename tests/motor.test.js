@@ -20,6 +20,7 @@ eq('milers i decimals', Format.text(1234.5, EURO), '1.234,50\u00a0€');
 eq('negatius', Format.numero(-0.5, EURO), '−0,50');
 eq('sense decimals', Format.text(230, { unitat: 'kWh' }), '230\u00a0kWh');
 eq('singular', Format.text(1, { unitat: 'dies' }), '1\u00a0dia');
+eq('sense unitat, el nombre sol', Format.text(32.126, { decimals: 2 }), '32,13');
 eq('arrodoneix 1,005 cap amunt', Format.arrodoneix(1.005, 2), 1.01);
 eq('arrodoneix 10,125 cap amunt', Format.arrodoneix(10.125, 2), 10.13);
 for (const [escrit, x] of [

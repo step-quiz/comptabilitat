@@ -333,6 +333,50 @@ const APART = {
             },
         };
     },
+
+    rapid() {
+        const enUnAny = (torna, deixa, dies) => (torna / deixa) ** (365 / dies);
+        const dosPagaments = avui => (100 + Math.sqrt(1e4 + 400 * (300 - avui))) / (2 * (300 - avui)) - 1;
+        const cadaMes = quotaDe(300, 72, 3);
+        const deixaDeGuanyar = pct => cent(((100 - pct) * 399) / 100) < 300;
+        return {
+            respostes: [
+                enUnAny(399, 300, 30),
+                Math.ceil(300 / 3.3),
+                100 * dosPagaments(104.5),
+                null,
+                100 * (10 / 9 - 1),
+                3 * cadaMes - 300 + 15,
+                100 * (enUnAny(110, 100, 10) - 1),
+                300 * (1.2184 ** (30 / 365) - 1),
+                null,
+                null,
+                null,
+                300 + 5 * 3.3,
+                de(0, 12, 1).find(n => 300 * 1.33 ** n > 3000),
+                de(1, 15, 1).find(pct => (1 + pct / 100) ** 12 >= 2),
+                de(0, 50, 1).findLast(pct => !deixaDeGuanyar(pct)),
+                de(0, 30, 1.5).findLast(despeses => despeses <= 0.07 * 300),
+            ],
+            diuen: {
+                'acumulant interessos, el doble en 73 dies': Math.ceil((30 * Math.log(2)) / Math.log(1.33)) === 73,
+                'l’1,53 % de cada mes és la TAE del paper': vora(
+                    100 * ((1 + dosPagaments(104.5)) ** 12 - 1),
+                    20,
+                    0.005
+                ),
+                'el 10 % en deu dies, com Xaloc': vora(enUnAny(110, 100, 10), enUnAny(399, 300, 30), 0.5),
+                'vint vegades menys que Xaloc': vora(99 / (300 * (1.2184 ** (30 / 365) - 1)), 20, 0.5),
+                'al cap de 10 dies, 33 € i una TAE del 4.411 %':
+                    10 * 3.3 === 33 && vora(100 * (enUnAny(333, 300, 10) - 1), 4411, 0.5),
+                'en 9 mesos, tretze mòbils': Math.floor((300 * 1.33 ** 9) / 300) === 13,
+                'es multiplica per 30, quinze vegades més':
+                    vora(1.33 ** 12, 30.64, 0.005) && vora(1.33 ** 12 / 2, 15, 0.5),
+                'un 24 % és gairebé un de cada quatre': vora(24, 25, 1),
+                'amb 21 €, una TAE del 144 %': vora(100 * ((1 + dosPagaments(121)) ** 12 - 1), 144.24, 0.01),
+            },
+        };
+    },
 };
 
 for (const [id, doc] of Object.entries(Documents)) {
