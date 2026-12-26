@@ -33,6 +33,8 @@ const ESPERAT = {
         pctDetergent: 35,
         pctCafe: 25,
         cadaTots: 1.68,
+        pctIvaSou: 3.14,
+        valCalaix: 100,
     },
     llum: {
         potencia: 14.9,

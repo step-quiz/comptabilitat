@@ -190,9 +190,11 @@ suite('Préstecs ràpids i targetes');
 
 suite('Un tant per cent darrere l’altre');
 {
-    const { apuja, taxesJuntes, variacio, rebaixa, taxaMitjana, vegadesFinsA, mitjanaPonderada, recta } = Operacions;
+    const { apuja, descompta, taxesJuntes, variacio, rebaixa, taxaMitjana, vegadesFinsA, mitjanaPonderada, recta } =
+        Operacions;
     eq('apujar tres vegades un 10 %', Format.arrodoneix(apuja.calcula(100, 10, 3), 2), 133.1);
     eq('i una, si no es diu', Format.arrodoneix(apuja.calcula(100, 10), 2), 110);
+    ok('descomptar desfà el que apuja', prop(descompta.calcula(apuja.calcula(80, 3, 7), 3, 7), 80));
     eq('100 € amb un 5 % i després un 21 %', Format.arrodoneix(taxesJuntes.calcula(5, 21), 2), 27.05);
     eq('de 80 a 100 puja un 25 %', variacio.calcula(80, 100), 25);
     eq('i de 100 a 80 baixa un 20 %', Format.arrodoneix(rebaixa.calcula(100, 80), 9), 20);

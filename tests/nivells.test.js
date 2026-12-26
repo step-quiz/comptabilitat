@@ -22,6 +22,27 @@ const de = (min, max, pas) => Array.from({ length: Math.round((max - min) / pas)
 const vora = (x, y, marge) => Math.abs(x - y) <= marge;
 
 const APART = {
+    tiquet() {
+        const iva = (4.84 / 51.34) * 500; // d'un mes de compres com aquesta
+        return {
+            respostes: [
+                null,
+                5.2 + 3.9 / 2,
+                (100 * iva) / 1500,
+                100 * (Math.sqrt(51.34 / 46.9) - 1),
+                null,
+                100 * (1 - 1.45 / 1.69),
+                de(800, 5000, 100).find(sou => iva / sou < 0.02),
+                de(0, 20, 1).find(n => 100 / 1.03 ** n < 80),
+            ],
+            diuen: {
+                'amb 4.000 € de sou, un 1,2 %': vora((100 * iva) / 4000, 1.2, 0.05),
+                'en dos anys, un 9,5 %: més del doble de 4,6': vora(100 * (51.34 / 46.9 - 1), 9.5, 0.05),
+                'de la malla, 284 grams': vora(2000 * (1 - 1.45 / 1.69), 284, 0.5),
+            },
+        };
+    },
+
     llum() {
         const factura = ({ kwh = [70, 62, 98], preus = [0.205, 0.142, 0.095], kw = 3.45, iva = 21, puja = 1 } = {}) => {
             const potencia = suma([0.098, 0.046].map(preu => cent(kw * 30 * preu)));

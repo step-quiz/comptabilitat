@@ -6,6 +6,8 @@
  *      d'un quilo, l'IVA que ja va dins dels preus i què rebaixa de debò cada oferta. N'hi
  *      ha una que al tiquet no hi és: per això s'investiga. El súper és inventat; els preus
  *      són com els de finals de 2026.
+ *      No té preguntes de Batxillerat: les que es van proposar no eren de la vida de debò. Sí
+ *      d'universitat: què diuen la llei i la lletra petita, a qui pesa més l'IVA i la inflació.
  * DEPENDÈNCIES: js/documents/documents.js
  * ============================================================================
  */
@@ -340,7 +342,31 @@ Documents.tiquet = (() => {
         gramsQuilo: { nom: 'Grams d’un quilo', unitat: 'g', valor: 1000 },
         pesGaletes: opera('El que pesa un paquet', 'kg', 'quocient', ['grams', 'gramsQuilo']),
         kgGaletes: opera('Un quilo de galetes', '€/kg', 'quocient', ['preuGaletes', 'pesGaletes']),
+
+        // ── A qui pesa més l'IVA ───────────────────────────────────────────
+        despesa: { nom: 'Compres com aquesta, en un mes', unitat: '€', decimals: 0, valor: 500 },
+        pctIva: opera('Part d’aquesta compra que és IVA', '%', 'proporcio', ['iva', 'total']),
+        ivaMes: opera('IVA d’un mes de compres', '€', 'percentatge', ['pctIva', 'despesa']),
+        sou: { nom: 'El que guanya la família en un mes', unitat: '€', decimals: 0, valor: 1500 },
+        pctIvaSou: opera('Part del sou que se’n va en IVA', '%', 'proporcio', ['ivaMes', 'sou']),
+
+        // ── Diners en un calaix ────────────────────────────────────────────
+        calaix: { nom: 'Diners al calaix', unitat: '€', decimals: 0, valor: 100 },
+        inflacio: { nom: 'El que pugen els preus cada any', unitat: '%', decimals: 0, valor: 3 },
+        anysCalaix: { nom: 'Anys al calaix', unitat: 'anys', valor: 0 },
+        valCalaix: opera('El que compren, amb els preus d’avui', '€', 'descompta', [
+            'calaix',
+            'inflacio',
+            'anysCalaix',
+        ]),
     };
+
+    const dec = (x, decimals = 2) => Format.numero(x, { decimals });
+    const CAFE_CAR = 5.2; // €, el d'una altra marca
+    const FA_DOS_ANYS = 46.9; // €, la mateixa compra
+    const partIva = m => m.valor('iva') / m.valor('total');
+    const pujada = m => (m.valor('total') / FA_DOS_ANYS) ** (1 / 2) - 1; // cada any, de mitjana
+    const malbaratat = m => 1 - m.valor('kgMalla') / m.valor('kgGranel');
 
     const investiga = {
         obre: {
@@ -399,6 +425,48 @@ Documents.tiquet = (() => {
                 mira: 'iva',
                 pista: 'És la suma de les tres quotes.',
                 perque: 'Són {iva}, i ja anaven dins dels preus. La lletra de cada producte diu quin IVA paga: A, un 4 %; B, un 10 %, i C, un 21 %.',
+            },
+
+            // ── Universitat ────────────────────────────────────────────────
+            {
+                nivell: 3,
+                text: 'El fullet diu que l’oli, abans, valia {oli}. Quin preu «d’abans» hi pot posar la botiga?',
+                tria: ['El més baix de l’últim mes', 'El més alt de l’últim any', 'El que ella vulgui'],
+                mira: 'tot',
+                mostra: 'promoOli',
+                pista: 'Pensa què passaria si apugessin l’oli uns dies abans de l’oferta.',
+                perque: 'Així no serveix de res apujar-lo uns dies abans perquè la rebaixa sembli més gran. Si tens un tiquet de fa dues setmanes amb un preu més baix, pots reclamar.',
+                font: 'Llei 7/1996, d’ordenació del comerç al detall, article 20.',
+                blau: ['oli'],
+            },
+            {
+                nivell: 3,
+                text: `Agafes un cafè de {preuCafe} i un altre de ${dec(CAFE_CAR)} €, i l’oferta val per a tots dos. Quant pagaràs?`,
+                escriu: m => CAFE_CAR + (1 - m.valor('rebaixaCafe') / 100) * m.valor('preuCafe'),
+                unitat: '€',
+                mira: 'tot',
+                mostra: 'condicions',
+                pista: 'La segona unitat va a meitat de preu, però quina és la segona? Ho diu la lletra petita del fullet.',
+                perque: m =>
+                    `{resposta}: es rebaixa la més barata de les dues. Si rebaixessin l’altra, pagaries ${dec(m.valor('preuCafe') + CAFE_CAR / 2)} €. Per això, amb aquestes ofertes convé agafar dues coses que valguin igual.`,
+                formula: m => `${dec(CAFE_CAR)} + {${m.numero('preuCafe')}}/{2}`,
+                blau: [],
+            },
+            {
+                nivell: 3,
+                text: 'Una família guanya {sou} al mes i en gasta {despesa} en compres com aquesta. Quin tant per cent del sou se li’n va en l’IVA d’aquestes compres?',
+                ajuda: 'Amb un decimal. Toca el paper per acostar-t’hi.',
+                escriu: m => (100 * partIva(m) * m.valor('despesa')) / m.valor('sou'),
+                unitat: '%',
+                decimals: 1,
+                mira: 'tot',
+                mostra: 'iva',
+                pista: 'En aquest tiquet, quina part del total és IVA?',
+                perque: m =>
+                    `Un {resposta}. Si en guanyés 4.000 i gastés el mateix, només un ${dec((100 * partIva(m) * m.valor('despesa')) / 4000, 1)} %. Per això es diu que l’IVA és un impost regressiu: pesa més a qui guanya menys.`,
+                formula: m =>
+                    `{${m.numero('iva')}}/{${m.numero('total')}} · {${m.numero('despesa')}}/{${m.numero('sou')}} = ${dec((partIva(m) * m.valor('despesa')) / m.valor('sou'), 3)}`,
+                blau: ['iva', 'total'],
             },
         ],
         final: {
@@ -478,6 +546,52 @@ Documents.tiquet = (() => {
                 perque: 'Són {resposta}. Ho pots fer de cap: de 51,34 a 52 hi van 66 cèntims i, de 52 a 60, 8 euros.',
                 blau: ['total'],
             },
+
+            // ── Universitat ────────────────────────────────────────────────
+            {
+                nivell: 3,
+                text: `Fa dos anys, aquesta mateixa compra valia ${dec(FA_DOS_ANYS)} €. Quin tant per cent s’ha apujat cada any, de mitjana?`,
+                ajuda: 'Amb un decimal. Toca el paper per acostar-t’hi.',
+                escriu: m => 100 * pujada(m),
+                unitat: '%',
+                decimals: 1,
+                mira: 'tot',
+                mostra: 'total',
+                pista: 'Si cada any s’apuja el mateix tant per cent, el preu es multiplica dues vegades pel mateix nombre.',
+                perque: m =>
+                    `Un {resposta} cada any. En dos anys, un ${dec(100 * (m.valor('total') / FA_DOS_ANYS - 1), 1)} %, una mica més del doble, perquè el segon any la pujada es calcula sobre un preu que ja havia pujat.`,
+                formula: m => `({${m.numero('total')}}/{${dec(FA_DOS_ANYS)}})^{1/2} − 1 = ${dec(pujada(m), 3)}`,
+                blau: ['total'],
+            },
+            {
+                nivell: 3,
+                text: 'Amb la targeta de client, la botiga apunta tot el que compres. Li pots demanar que t’ho ensenyi?',
+                tria: [
+                    'Sí: gratis, i en un mes com a màxim',
+                    'Sí, però t’ho pot cobrar',
+                    'No: les dades són de la botiga',
+                ],
+                mira: 'tot',
+                mostra: 'client',
+                pista: 'De qui són, aquestes dades?',
+                perque: 'Són dades teves, encara que les guardi la botiga, i també pots demanar que les esborri. Els descomptes de la targeta no són un regal: els pagues amb aquesta informació.',
+                font: 'Reglament (UE) 2016/679, de protecció de dades, articles 12, 15 i 17.',
+            },
+            {
+                nivell: 3,
+                text: 'Les mandarines surten més barates en malla que soltes, però potser alguna es farà malbé. Quin tant per cent en pots llençar, com a màxim, perquè la malla et surti a compte?',
+                ajuda: 'Amb un decimal. Toca el paper per acostar-t’hi.',
+                escriu: m => 100 * malbaratat(m),
+                unitat: '%',
+                decimals: 1,
+                mira: 'tot',
+                mostra: 'promoMandarines',
+                pista: 'Amb el que val la malla, quants quilos en compraries de soltes?',
+                perque: m =>
+                    `Un {resposta}: de {pesMalla}, uns ${Format.numero(1000 * m.valor('pesMalla') * malbaratat(m), {})} grams, tres o quatre mandarines. Si en llences més, val més comprar-les soltes.`,
+                formula: m => `1 − {${m.numero('kgMalla')}}/{${m.numero('kgGranel')}} = ${dec(malbaratat(m), 3)}`,
+                blau: ['kgMalla', 'kgGranel'],
+            },
         ],
         final: {
             titol: '{encerts} de {total} a la primera',
@@ -529,6 +643,33 @@ Documents.tiquet = (() => {
                     { nom: 'Preu del paquet', nombres: ['preuGaletes'] },
                     { nom: 'El que hi ha a dins', nombres: ['grams'] },
                     { nom: 'Preu d’un quilo', nombres: ['kgGaletes'], suma: true },
+                ],
+            },
+            {
+                nivell: 3,
+                tipus: 'corbes',
+                id: 'corbaSou',
+                titol: 'La part del sou que se’n va en IVA',
+                x: { id: 'sou', des: 800, fins: 5000, pas: 100, marques: [1000, 2000, 3000, 4000, 5000] },
+                eix: 2,
+                corbes: [{ id: 'pctIvaSou', nom: 'Tant per cent del sou', on: 1200 }],
+                files: [
+                    { nom: 'El que guanya en un mes', nombres: ['sou'] },
+                    { nom: 'IVA d’un mes de compres', nombres: ['ivaMes'] },
+                    { nom: 'IVA, del sou', nombres: ['pctIvaSou'], corba: 1 },
+                ],
+            },
+            {
+                nivell: 3,
+                tipus: 'corbes',
+                id: 'corbaCalaix',
+                titol: 'El que compraràs amb 100 €, amb els preus d’avui',
+                x: { id: 'anysCalaix', fins: 20, pas: 1, marques: [0, 5, 10, 15, 20] },
+                eix: 20,
+                corbes: [{ id: 'valCalaix', nom: 'Euros d’avui', on: 14 }],
+                files: [
+                    { nom: 'Anys al calaix', nombres: ['anysCalaix'] },
+                    { nom: 'El que hi compraràs', nombres: ['valCalaix'], corba: 1 },
                 ],
             },
         ],
@@ -587,6 +728,46 @@ Documents.tiquet = (() => {
                 resultats: [{ id: 'kgGaletes', nom: 'Preu d’un quilo' }],
                 mira: 'paquet',
                 perque: 'Hi ha una cinquena part menys de galetes, i el quilo és una quarta part més car. En diuen «reduflació».',
+            },
+
+            // ── Universitat ────────────────────────────────────────────────
+            {
+                nivell: 3,
+                text: 'En una família que guanya {sou} al mes, l’IVA d’aquestes compres és un {pctIvaSou} del sou. Amb quin sou seria menys d’un 2 %, si gastés el mateix?',
+                mou: {
+                    nom: 'El que guanya en un mes',
+                    unitat: '€',
+                    decimals: 0,
+                    min: 800,
+                    max: 5000,
+                    pas: 100,
+                    inici: m => m.valor('sou'),
+                    canvia: sou => ({ sou }),
+                },
+                fet: primerCop('sou', -100, m => m.valor('pctIvaSou') < 2),
+                fins: 2400,
+                resultats: [{ id: 'pctIvaSou', nom: 'IVA, del sou' }],
+                mira: 'corbaSou',
+                perque: 'A partir de {sou}. L’IVA és el mateix, però pesa menys en un sou més alt. Qui guanya més sol gastar més, però no en menjar i sabó.',
+            },
+            {
+                nivell: 3,
+                text: 'Guardes 100 € en un calaix, i els preus pugen un {inflacio} cada any. D’aquí a quants anys hi compraràs menys del que avui val 80 €?',
+                mou: {
+                    nom: 'Anys al calaix',
+                    unitat: 'anys',
+                    min: 0,
+                    max: 20,
+                    pas: 1,
+                    inici: m => m.valor('anysCalaix'),
+                    canvia: anysCalaix => ({ anysCalaix }),
+                },
+                fet: primerCop('anysCalaix', -1, m => m.valor('valCalaix') < 80),
+                fins: 8,
+                resultats: [{ id: 'valCalaix', nom: 'El que hi compraràs' }],
+                mira: 'corbaCalaix',
+                perque: 'D’aquí a {anysCalaix}. Al calaix hi continuarà havent 100 €, però hi compraràs el que avui val {valCalaix}. Si n són els anys:',
+                formula: '{100}/{1,03^{n}}',
             },
         ],
         final: {
