@@ -21,6 +21,21 @@ const de = (min, max, pas) => Array.from({ length: Math.round((max - min) / pas)
 /** Es compta com a l'escola: «1/3» és a prop de 0,33. */
 const vora = (x, y, marge) => Math.abs(x - y) <= marge;
 
+// ── Préstecs, sense les fórmules del motor: sumant i mes a mes ──────────────
+/** La quota que fa que totes, portades a avui, valguin els diners que et deixen. */
+const quotaExacta = (capital, tin, mesos) =>
+    capital / de(1, mesos, 1).reduce((total, mes) => total + (1 + tin / 1200) ** -mes, 0);
+const quotaDe = (...prestec) => cent(quotaExacta(...prestec));
+/** El que encara es deu després d'uns quants mesos pagant. */
+const deu = (capital, tin, quota, mesos) => de(1, mesos, 1).reduce(queda => queda * (1 + tin / 1200) - quota, capital);
+/** Quants mesos dura un deute, i amb la part que faria falta de l'últim. */
+function mesosExactes(deute, tin, quota) {
+    let mesos = 0;
+    for (; deute * (1 + tin / 1200) > quota; mesos++) deute = deute * (1 + tin / 1200) - quota;
+    return mesos + (deute * (1 + tin / 1200)) / quota;
+}
+const mesosPagant = (...prestec) => Math.ceil(mesosExactes(...prestec) - 1e-4);
+
 const APART = {
     tiquet() {
         const iva = (4.84 / 51.34) * 500; // d'un mes de compres com aquesta
@@ -252,6 +267,69 @@ const APART = {
                 'el tant per cent de tota la base va per sota del de l’últim euro': de(12500, 60000, 500).every(
                     base => impost(base) / base < (impost(base) - impost(base - 1)) / 1
                 ),
+            },
+        };
+    },
+
+    hipoteca() {
+        const PIS = 160000;
+        const [llevant, primer, segon] = [
+            quotaDe(PIS, 3.2, 300),
+            quotaDe(PIS, 1.9, 300),
+            euribor => quotaDe(deu(PIS, 1.9, quotaDe(PIS, 1.9, 300), 12), euribor + 0.6, 288),
+        ];
+        const variable = euribor => 12 * primer + 288 * segon(euribor);
+        const EURIBORS = [-0.272, -0.481, -0.487, 2.828, 4.022, 2.506, 2.217, 3.314];
+        const alCapDUnAny = deu(PIS, 3.2, llevant, 12);
+        const interessos = mes => (deu(PIS, 3.2, llevant, mes - 1) * 3.2) / 1200;
+        const acaba = avanc => mesosPagant(alCapDUnAny - avanc, 3.2, llevant);
+        return {
+            respostes: [
+                segon(4.314) - segon(3.314),
+                (100 * deu(PIS, 3.2, llevant, 150)) / PIS,
+                600 / quotaExacta(1, 3.2, 300),
+                EURIBORS.filter(euribor => variable(euribor) < 300 * llevant).length,
+                31 - (llevant - quotaDe(PIS, 2.9, 300)),
+                null,
+                100 * (segon(4.022) / segon(-0.487) - 1),
+                (PIS * 3.2) / 1200,
+                mesosPagant(PIS, 3.2, llevant + 100),
+                null,
+                40000 + 20000 + 380,
+                null,
+                de(1, 90, 1).find(mes => llevant - interessos(mes) > interessos(mes)),
+                de(10, 50, 1).find(anys => quotaDe(PIS, 3.2, 12 * anys) <= 600),
+                Format.arrodoneix(
+                    de(-0.486, 5.914, 0.1).findLast(euribor => segon(euribor) <= 0.35 * 2400),
+                    3
+                ),
+                de(0, 50000, 1000).find(avanc => acaba(avanc) <= 288 - 60),
+            ],
+            diuen: {
+                'un punt més són més de 1.000 € l’any': 12 * (segon(4.314) - segon(3.314)) > 1000,
+                'al principi, més de la meitat de la quota són interessos': interessos(1) > llevant / 2,
+                'el pis més car, de 154.700 €': vora(600 / quotaExacta(0.8, 3.2, 300), 154700, 50),
+                'el llindar és un euríbor del 2,70 %': variable(2.7) < 300 * llevant && variable(2.71) > 300 * llevant,
+                'amb 40 anys, 591,37 €': quotaDe(PIS, 3.2, 480) === 591.37,
+                'amb 100 € més, quatre anys abans': 300 - mesosPagant(PIS, 3.2, llevant + 100) >= 48,
+                '…i uns 13.000 € menys d’interessos': vora(
+                    300 * llevant - (llevant + 100) * mesosExactes(PIS, 3.2, llevant + 100),
+                    13000,
+                    100
+                ),
+                'avançar 10.000 €: uns 10.800 € acabant abans…': vora(
+                    288 * llevant - 10000 - llevant * mesosExactes(alCapDUnAny - 10000, 3.2, llevant),
+                    10800,
+                    50
+                ),
+                '…i uns 4.300 € baixant la quota': vora(
+                    288 * (llevant - quotaDe(alCapDUnAny - 10000, 3.2, 288)) - 10000,
+                    4300,
+                    50
+                ),
+                'estalviats, gairebé una tercera part del pis': vora(60380 / 200000, 1 / 3, 0.04),
+                'el 2023 passava del límit': segon(4.022) > 840 && segon(3.414) <= 840,
+                'avançar costa molt menys que 60 quotes': 1.02 * 24000 < 0.6 * 60 * llevant,
             },
         };
     },

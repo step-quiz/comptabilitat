@@ -149,6 +149,10 @@ const ESPERAT = {
         quotaMax: 1015.79,
         totalTramuntana: 254217.44,
         taeTramuntana: 4.07,
+        interessosMes: 426.67,
+        capitalMes: 348.82,
+        deuteLlevant: 155752.18,
+        mesosMenys: 0,
     },
     refinancament: {
         quotaAra: 526.28,

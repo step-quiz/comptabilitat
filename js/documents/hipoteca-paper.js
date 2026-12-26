@@ -97,7 +97,7 @@ Documents.hipoteca.paper = model => {
                     { tin: model.valor(tins[0]), quota: model.valor(quotes[0]), fins: model.valor('mesosPrimer') },
                     { tin: model.valor(tins[1]), quota: model.valor(quotes[1]) },
                 ],
-                mesos: [1, 13, 60, 120, 180, 240],
+                mesos: [1, 12, 13, 60, 120, 240],
                 que: 'Què hi ha dins de cada quota. Al principi, una bona part són interessos, perquè deus molts diners. Cada any n’hi ha menys, i tornes més diners.',
                 petita: 'Entremig, les altres 294 quotes.',
             }),

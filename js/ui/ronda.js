@@ -24,7 +24,7 @@
  *               (js/ui/comptes.js)
  *     formula   la que surt amb l'explicació, o unes quantes
  *     font      la norma d'on surt
- *   `text`, `pista`, `perque`, `dada` i `formula` també poden ser una funció del model. Als textos,
+ *   `text`, `ajuda`, `pista`, `perque`, `dada` i `formula` també poden ser una funció del model. Als textos,
  *   {id} és el valor d'un nombre; {resposta}, el que s'havia d'escriure, i {abans}, el primer
  *   resultat abans de moure res.
  * DEPENDÈNCIES: js/motor/preguntes.js, js/ui/dom.js, js/ui/comptes.js, js/ui/formula.js,
@@ -113,7 +113,8 @@ const ModeRonda = (() => {
                 explica('solucio');
             }
 
-            ajuda.textContent = p.ajuda ?? resposta.demana ?? (lliure ? 'Toca el paper per acostar-t’hi.' : '');
+            ajuda.textContent =
+                delModel(p.ajuda) ?? resposta.demana ?? (lliure ? 'Toca el paper per acostar-t’hi.' : '');
             marc.progres(ronda.index + 1, preguntes.length, nivell > 1 && Preguntes.NIVELLS[nivell - 1]);
             marc.posa(
                 [titol, ajuda.textContent && ajuda, p.dada && donada(delModel(p.dada)), resposta.controls, missatge],
