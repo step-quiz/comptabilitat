@@ -91,6 +91,11 @@ const ESPERAT = {
         aportacio: 565.26,
         costEmpresa: 2065.26,
         netAny: 17432,
+        netAra: 17432,
+        netReal: 16859,
+        pctMitja: 22.7,
+        estalviMes: 122.89,
+        estalviat: 16295,
     },
     rapid: {
         interessos: 99,

@@ -189,6 +189,72 @@ const APART = {
             },
         };
     },
+
+    nomina() {
+        const impost = base =>
+            base <= 12450
+                ? 0.19 * base
+                : base <= 20200
+                  ? 2365.5 + 0.24 * (base - 12450)
+                  : base <= 35200
+                    ? 4225.5 + 0.3 * (base - 20200)
+                    : 8725.5 + 0.37 * (base - 35200);
+        const reduccio = net =>
+            net <= 14852 ? 7302 : net <= 17673.52 ? 7302 - 1.75 * (net - 14852) : 2364.34 - 1.14 * (net - 17673.52);
+        const retencio = brut => {
+            const net = brut * (1 - 0.065);
+            const quota = impost(Math.max(0, net - 2000 - Math.max(0, reduccio(net)))) - 0.19 * 5550;
+            return Math.floor((1e4 * Math.max(0, Math.min(quota, 0.43 * (brut - 15876)))) / brut + 1e-6) / 100;
+        };
+        const nomina = brut => {
+            const paga = cent(brut / 14);
+            const base = paga + cent((2 * paga) / 12);
+            const irpf = cent((retencio(brut) * paga) / 100);
+            const mes = cent(paga - irpf - suma([4.7, 0.15, 1.55, 0.1].map(pct => cent((pct * base) / 100))));
+            return { mes, any: 12 * mes + 2 * (paga - irpf) };
+        };
+        const ara = nomina(21000);
+        const empresa = suma([23.6, 0.75, 1.65, 5.5, 0.6, 0.2].map(pct => cent((pct * 1750) / 100)));
+        /** Un tant cada mes, amb interessos mensuals que en un any fan un 2 %. */
+        const guardat = (mes, anys) => {
+            let total = 0;
+            for (let n = 0; n < 12 * anys; n++) total = total * 1.02 ** (1 / 12) + mes;
+            return total;
+        };
+        return {
+            respostes: [
+                null,
+                (100 * impost(25000)) / 25000,
+                100 - 6.5 - 10.49,
+                null,
+                (100 * ara.any) / (21000 + 12 * empresa),
+                null,
+                100 * (1 - 1.03 / 1.034),
+                Math.round(de(1, 40, 1).reduce(([total, sou]) => [total + sou, sou * 1.02], [0, 21000])[0]),
+                100 * ((1221 / 735.9) ** (1 / 8) - 1),
+                null,
+                (100 * 12 * 800) / ara.any,
+                4 * 0.7 * 1750,
+                de(10000, 60000, 1000).find(base => impost(base) >= base / 4),
+                de(20, 40, 1).find(hores => nomina((21000 * hores) / 40).mes >= 1100),
+                de(20000, 24000, 100).find(brut => Math.round(nomina(brut).any / 1.034) >= Math.round(ara.any)),
+                de(5, 50, 1).find(pct => guardat((pct * ara.mes) / 100, 10) >= 40000),
+            ],
+            diuen: {
+                '84 € de diferència': 21000 * 0.004 === 84,
+                'més d’un milió, que són 840.000 € d’avui': 40 * 21000 === 840000,
+                'el salari mínim, un 65,9 % més': vora(100 * (1221 / 735.9 - 1), 65.9, 0.05),
+                'el 2 % de 3.000 € són 60 €': 0.02 * 3000 === 60,
+                'amb 34 hores, un 15 % menys de feina i un 9 % menys de net':
+                    34 / 40 === 0.85 && vora(nomina((21000 * 34) / 40).mes / ara.mes, 0.91, 0.005),
+                '22.200 € són un 5,7 % més': vora((100 * 22200) / 21000 - 100, 5.7, 0.05),
+                'els interessos no són ni una desena part': guardat(307.22, 10) * 0.9 < 120 * 307.22,
+                'el tant per cent de tota la base va per sota del de l’últim euro': de(12500, 60000, 500).every(
+                    base => impost(base) / base < (impost(base) - impost(base - 1)) / 1
+                ),
+            },
+        };
+    },
 };
 
 for (const [id, doc] of Object.entries(Documents)) {

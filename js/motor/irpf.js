@@ -36,6 +36,9 @@ const Irpf = (() => {
     const quota = base =>
         TRAMS.reduce((total, { des, pct }, i) => total + percentatge(pct - (TRAMS[i - 1]?.pct ?? 0), base - des), 0);
 
+    /** El que paga l'últim euro de la base: el tant per cent del seu tram. */
+    const ultimEuro = base => TRAMS.findLast(({ des }) => base > des)?.pct ?? 0;
+
     /** La dels sous baixos: com menys es guanya, més gran és. Es va fent petita fins a desaparèixer. */
     function reduccio(net) {
         if (net <= 14852) return 7302;
@@ -53,5 +56,5 @@ const Irpf = (() => {
         return Math.floor(100 * pct + 1e-6) / 100; // amb dos decimals, sense arrodonir cap amunt
     }
 
-    return { retencio, quota };
+    return { retencio, quota, ultimEuro };
 })();

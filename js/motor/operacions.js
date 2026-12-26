@@ -108,7 +108,7 @@ const Operacions = (() => {
         recta: { calcula: (x, pendent, ordenada) => ordenada + pendent * x },
         // Tants per cent, un darrere l'altre: cada un es calcula sobre el que ha deixat el d'abans
         apuja: { calcula: (x, tantPerCent, vegades = 1) => x * (1 + tantPerCent / 100) ** vegades },
-        descompta: { calcula: (x, tantPerCent, vegades) => x / (1 + tantPerCent / 100) ** vegades },
+        descompta: { calcula: (x, tantPerCent, vegades = 1) => x / (1 + tantPerCent / 100) ** vegades },
         taxesJuntes: { calcula: (...taxes) => 100 * (taxes.reduce((x, taxa) => x * (1 + taxa / 100), 1) - 1) },
         variacio: { calcula: (abans, ara) => 100 * (ara / abans - 1) },
         rebaixa: { calcula: (abans, ara) => 100 * (1 - ara / abans) },
@@ -150,5 +150,6 @@ const Operacions = (() => {
         // Nòmines
         retencio: { calcula: Irpf.retencio },
         escala: { calcula: Irpf.quota },
+        ultimEuro: { calcula: Irpf.ultimEuro },
     };
 })();
