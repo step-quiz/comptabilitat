@@ -353,7 +353,7 @@ Documents.aigua = (() => {
         nom: 'I si gastes més?',
         capcalera: {
             logo: 'aigua',
-            emissor: 'Aigües Tranquil·les',
+            emissor: 'Aigües de Vilaexemple',
             titol: 'La factura, passada a net',
             detall: 'De l’1 d’octubre al 30 de novembre de 2026',
         },

@@ -314,7 +314,7 @@ Documents.gas = (() => {
         nom: 'I si baixes un grau?',
         capcalera: {
             logo: 'gas',
-            emissor: 'A Tot Gas',
+            emissor: 'Gas Vilaexemple',
             titol: 'La factura, passada a net',
             detall: 'De l’1 d’octubre al 30 de novembre de 2026',
         },

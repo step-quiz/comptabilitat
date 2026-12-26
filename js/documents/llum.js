@@ -369,7 +369,7 @@ Documents.llum = (() => {
         nom: 'I si gastes menys?',
         capcalera: {
             logo: 'llum',
-            emissor: 'Llums i Ombres',
+            emissor: 'Electra Vilaexemple',
             titol: 'La factura, passada a net',
             detall: 'De l’1 al 30 de novembre de 2026',
         },

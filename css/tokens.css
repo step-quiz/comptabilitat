@@ -89,28 +89,28 @@ DEPENDÈNCIES: vendor/fonts/. Es carrega abans que cap altre CSS.
 .de-forn {
     --marca: #0d6b68;
 }
-.de-llampec {
+.de-xaloc {
     --marca: #2347c5;
 }
-.de-tres {
+.de-gregal {
     --marca: #c0382b;
 }
-.de-baldufa {
+.de-ponent {
     --marca: #2b2b36;
 }
-.de-boira {
+.de-mestral {
     --marca: #4b5478;
 }
-.de-parc {
+.de-garbi {
     --marca: #2c6a3c;
 }
-.de-forta {
+.de-llevant {
     --marca: #705a16;
 }
-.de-gronxador {
+.de-tramuntana {
     --marca: #5b43a6;
 }
-.de-xiclet {
+.de-migjorn {
     --marca: #b3246b;
 }
 .cara {

@@ -17,8 +17,8 @@ Documents.gas.paper = model => {
     const { files, text, linia, adreca, avisos, capcalera, comparador, drets, peu } = Impres;
     const { barres, mitjana } = Documents.gas.prova.full.find(({ tipus }) => tipus === 'barres');
     const DIES = 61; // d'octubre i novembre
-    const NUM_FACTURA = 'TG26-06-003391';
-    const marca = { tipus: 'marca', logo: 'gas', nom: 'A Tot Gas' };
+    const NUM_FACTURA = 'GV26-06-003391';
+    const marca = { tipus: 'marca', logo: 'gas', nom: 'Gas Vilaexemple' };
 
     const full1 = [
         [
@@ -31,7 +31,7 @@ Documents.gas.paper = model => {
                         marca,
                         text(
                             'petita',
-                            'A Tot Gas Comercialitzadora, SL · NIF B-00000000 · C. de la Flama, 7, 00000 Vilaexemple'
+                            'Gas Vilaexemple Comercialitzadora, SL · NIF B-00000000 · Av. de la Indústria, 7, 00000 Vilaexemple'
                         ),
                     ],
                 },
@@ -173,9 +173,9 @@ Documents.gas.paper = model => {
                     cos: [
                         files(
                             ['Forma de pagament', 'Domiciliació bancària', COMUNES.domiciliacio],
-                            ['Entitat', 'Banc del Parc', COMUNES.entitat],
+                            ['Entitat', 'Banc Garbí', COMUNES.entitat],
                             ['IBAN', 'ES00 0000 0000 00** **** 0000', COMUNES.iban],
-                            ['Mandat SEPA', 'TG-000000000000-0', COMUNES.mandat]
+                            ['Mandat SEPA', 'GV-000000000000-0', COMUNES.mandat]
                         ),
                     ],
                 },
@@ -206,7 +206,7 @@ Documents.gas.paper = model => {
                                     cal: 'sempre',
                                 },
                             ],
-                            ['Web', 'atotgas.example', COMUNES.web]
+                            ['Web', 'gasvilaexemple.example', COMUNES.web]
                         ),
                     ],
                 },
@@ -225,7 +225,7 @@ Documents.gas.paper = model => {
                         text('', 'Canvia-la abans del 31 de gener i gasta fins a un 30 % menys de gas.*'),
                         text(
                             'petita',
-                            '* Comparat amb una caldera de més de 20 anys. La instal·lació no hi és inclosa. Oferta per a clients d’A Tot Gas.'
+                            '* Comparat amb una caldera de més de 20 anys. La instal·lació no hi és inclosa. Oferta per a clients de Gas Vilaexemple.'
                         ),
                     ],
                 },
@@ -249,7 +249,7 @@ Documents.gas.paper = model => {
                             ['NIF', '***0000**', COMUNES.nif],
                             [
                                 'Tarifa',
-                                'Brasa Fixa 12',
+                                'Preu Fix 12',
                                 {
                                     que: 'El nom que l’empresa ha posat a la teva tarifa. El 12 vol dir que el preu no canvia durant dotze mesos.',
                                 },
@@ -360,7 +360,7 @@ Documents.gas.paper = model => {
                     cos: [
                         files(
                             ['Serveis i comptador', '{serveis}', { classe: 'cap' }],
-                            linia('Servei Caldera Contenta', ['mesosServei', 'preuServei'], 'servei'),
+                            linia('Servei Caldera Plus', ['mesosServei', 'preuServei'], 'servei'),
                             linia('Lloguer del comptador', ['mesos', 'preuComptador'], 'comptador')
                         ),
                     ],
@@ -389,7 +389,7 @@ Documents.gas.paper = model => {
             [
                 {
                     id: 'servei',
-                    titol: 'El teu servei Caldera Contenta',
+                    titol: 'El teu Servei Caldera Plus',
                     que: 'Un servei de manteniment, que no és obligatori. Aquí diu què inclou i com te’n pots donar de baixa.',
                     cal: 'gestions',
                     cos: [

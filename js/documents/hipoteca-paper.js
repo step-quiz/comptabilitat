@@ -245,39 +245,39 @@ Documents.hipoteca.paper = model => {
             'Fotografia de dues ofertes d’hipoteca de costat, damunt d’una taula: cada banc hi ha posat un anunci i un formulari ple de nombres.',
         cares: [
             oferta({
-                clau: 'Forta',
-                nom: 'Caixa Forta',
-                marca: 'forta',
-                codi: 'CF-26-0118',
-                seu: 'Av. del Rebost, 5, Vilaexemple',
+                clau: 'Llevant',
+                nom: 'Banc Llevant',
+                marca: 'llevant',
+                codi: 'BL-26-0118',
+                seu: 'Pg. de la Ribera, 5, Vilaexemple',
                 telefon: '000 000 400',
-                web: 'caixaforta.example',
+                web: 'bancllevant.example',
                 anunci: {
                     que: 'El que el banc vol que vegis primer: que la quota no canviarà mai. L’interès no és el més baix, però també el diu en gros.',
                     cos: [
                         { tipus: 'dibuix', nom: 'pis' },
                         text('crit', 'Dorm tranquil'),
-                        text('xifra', '{tinForta}'),
-                        'TIN fix*. {quotaForta} al mes, ara i sempre.',
+                        text('xifra', '{tinLlevant}'),
+                        'TIN fix*. {quotaLlevant} al mes, ara i sempre.',
                     ],
                 },
                 tipus: [
                     'Fix',
                     {
-                        id: 'tipusForta',
+                        id: 'tipusLlevant',
                         que: 'Vol dir que l’interès no canviarà en 25 anys, i la quota tampoc. Per comparar, mira què hi diu l’altra oferta.',
                     },
                 ],
-                tins: ['tinForta', 'tinForta'],
+                tins: ['tinLlevant', 'tinLlevant'],
                 despres: [
                     'No en depèn',
                     {
-                        id: 'despresForta',
+                        id: 'despresLlevant',
                         que: 'L’euríbor és un interès que puja i baixa. Aquesta hipoteca és fixa, i no l’afecta.',
                         cal: '',
                     },
                 ],
-                quotes: ['quotaForta', 'quotaForta', 'quotaForta'],
+                quotes: ['quotaLlevant', 'quotaLlevant', 'quotaLlevant'],
                 trams: {
                     primer: 'El que pagues cada mes: una part dels diners que deus i els interessos d’aquell mes.',
                     segon: 'La mateixa. En una hipoteca fixa, la quota no depèn de l’euríbor.',
@@ -291,7 +291,7 @@ Documents.hipoteca.paper = model => {
                 nomina: 'Sí, o el TIN puja 0,5',
                 extra: [
                     {
-                        id: 'cartaForta',
+                        id: 'cartaLlevant',
                         estil: 'carta',
                         nom: 'La carta del banc',
                         que: 'Diu el que té de bo: que no canvia. No diu que, si els interessos baixessin molt, tu continuaries pagant el mateix.',
@@ -302,7 +302,7 @@ Documents.hipoteca.paper = model => {
                         ],
                     },
                     {
-                        id: 'vidaOpcionalForta',
+                        id: 'vidaOpcionalLlevant',
                         estil: 'opcio',
                         nom: 'Una assegurança opcional',
                         que: `Si et morissis, pagaria els diners que encara deguessis. No és obligatòria. En 25 anys serien ${euros(ASSEGURANCA_VIDA * model.valor('mesos'))} €: demana’n preu també a una altra empresa.`,
@@ -314,24 +314,24 @@ Documents.hipoteca.paper = model => {
                 ],
                 asterisc: {
                     que: 'L’asterisc de l’anunci porta aquí. Hi ha el que l’anunci no diu en gros: la TAE, els mesos i el total.',
-                    text: '* Exemple per a {capital} a tornar en {mesos}: TIN fix {tinForta}, TAE {taeForta}, quota {quotaForta}, import total a reemborsar {totalForta}. Cal portar-hi la nòmina. El pis és la garantia del préstec.',
+                    text: '* Exemple per a {capital} a tornar en {mesos}: TIN fix {tinLlevant}, TAE {taeLlevant}, quota {quotaLlevant}, import total a reemborsar {totalLlevant}. Cal portar-hi la nòmina. El pis és la garantia del préstec.',
                 },
             }),
             oferta({
-                clau: 'Gronxador',
-                nom: 'Banc Gronxador',
-                full: 'el del Banc Gronxador',
-                marca: 'gronxador',
+                clau: 'Tramuntana',
+                nom: 'Banc Tramuntana',
+                full: 'el del Banc Tramuntana',
+                marca: 'tramuntana',
                 codi: 'HV/2026/3307',
-                seu: 'C. de l’Esbarjo, 11, Vilaexemple',
+                seu: 'C. de Sant Pere, 11, Vilaexemple',
                 telefon: '000 000 500',
-                web: 'bancgronxador.example',
+                web: 'banctramuntana.example',
                 inverteix: true,
                 anunci: {
                     que: 'El que el banc vol que vegis primer: un interès molt baix. No és mentida, però «per començar» i l’asterisc avisen que després canvia.',
                     cos: [
-                        { tipus: 'dibuix', nom: 'gronxador' },
-                        text('crit', 'Agafa impuls!'),
+                        { tipus: 'dibuix', nom: 'claus' },
+                        text('crit', 'Comença pagant menys'),
                         text('xifra', '{tinPrimer}'),
                         'TIN* per començar. Només {quotaPrimer} al mes!',
                     ],
@@ -339,7 +339,7 @@ Documents.hipoteca.paper = model => {
                 tipus: [
                     'Variable',
                     {
-                        id: 'tipusGronxador',
+                        id: 'tipusTramuntana',
                         que: 'Vol dir que l’interès canvia amb l’euríbor. Cada any el banc torna a calcular la quota, i pot pujar o baixar.',
                     },
                 ],
@@ -347,7 +347,7 @@ Documents.hipoteca.paper = model => {
                 despres: [
                     '{euribor} + {diferencial}',
                     {
-                        id: 'despresGronxador',
+                        id: 'despresTramuntana',
                         que: 'L’euríbor és l’interès amb què els bancs es deixen diners entre ells: canvia sempre. El diferencial és el que hi afegeix el teu banc: no canvia mai.',
                     },
                 ],
@@ -365,7 +365,7 @@ Documents.hipoteca.paper = model => {
                 nomina: 'Sí, o el TIN puja 0,5',
                 extra: [
                     {
-                        id: 'euriborGronxador',
+                        id: 'euriborTramuntana',
                         estil: 'euribor',
                         titol: 'L’euríbor, el novembre de cada any (%)',
                         que: 'Quant ha canviat l’euríbor en vuit anys. La quota d’una hipoteca variable puja i baixa com aquestes barres.',
@@ -386,7 +386,7 @@ Documents.hipoteca.paper = model => {
                 ],
                 asterisc: {
                     que: 'L’asterisc de l’anunci porta aquí. Hi ha el que l’anunci no diu en gros: que el primer interès només dura un any.',
-                    text: '* TIN {tinPrimer} els primers {mesosPrimer} i, després, euríbor + {diferencial}, amb revisió anual. TAE variable {taeGronxador}, calculada amb l’euríbor de novembre de 2026 ({euribor}), per a {capital} a tornar en {mesos}. Cal portar-hi la nòmina.',
+                    text: '* TIN {tinPrimer} els primers {mesosPrimer} i, després, euríbor + {diferencial}, amb revisió anual. TAE variable {taeTramuntana}, calculada amb l’euríbor de novembre de 2026 ({euribor}), per a {capital} a tornar en {mesos}. Cal portar-hi la nòmina.',
                 },
             }),
         ],

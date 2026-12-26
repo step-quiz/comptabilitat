@@ -17,7 +17,7 @@ Documents.targeta.paper = model => {
     const { files, taula, text, adreca, peu } = Impres;
     const PUNTS = Math.floor(model.valor('compres')); // un per cada euro
     const valen = punts => Format.text((2 * punts) / 1000, { unitat: '€' });
-    const marca = { tipus: 'marca', logo: 'baldufa', nom: 'Baldufa' };
+    const marca = { tipus: 'marca', logo: 'ponent', nom: 'Ponent' };
     const membret = (full, opcions) => ({
         id: `cap${full}`,
         estil: 'membret',
@@ -169,7 +169,7 @@ Documents.targeta.paper = model => {
                     cos: [
                         taula(
                             ['Dia', 'Import'],
-                            ['Sabatilles Peu Pla', '4/11', '{sabatilles}', { cal: '' }],
+                            ['Sabatilles Vilaexemple', '4/11', '{sabatilles}', { cal: '' }],
                             ['Sèries i Més, subscripció', '10/11', '{series}', { cal: '' }],
                             ['Concerts Vilaexemple', '14/11', '{concert}', { cal: '' }],
                             ['Pizzeria La Rodona', '21/11', '{pizza}', { cal: '' }],
@@ -376,7 +376,7 @@ Documents.targeta.paper = model => {
                 },
                 {
                     id: 'punts',
-                    titol: 'Punts Baldufa',
+                    titol: 'Punts Ponent',
                     que: 'Un premi per gastar. Sembla que hi guanyis, però compara el que valen els punts amb els interessos.',
                     cal: 'no',
                     cos: [
@@ -423,7 +423,7 @@ Documents.targeta.paper = model => {
                             ],
                             [
                                 'Reclamacions',
-                                'reclama@baldufa.example',
+                                'reclama@ponent.example',
                                 {
                                     id: 'reclamacions',
                                     que: 'Primer es reclama aquí. Si no responen, o no et convenç, pots anar al Banc d’Espanya: és gratis.',
@@ -455,7 +455,7 @@ Documents.targeta.paper = model => {
                     cal: 'no',
                     cos: [
                         text('crit', 'T’apugem el límit fins a 4.000 €!'),
-                        'Digues que sí a l’app i fes girar la targeta tant com vulguis.',
+                        'Digues que sí a l’app i compra ara tot el que vulguis.',
                     ],
                 },
             ],
@@ -471,7 +471,7 @@ Documents.targeta.paper = model => {
                     cos: [
                         text(
                             'petita',
-                            'Baldufa és una marca de Voltes i Voltes, EFC, SA, NIF A-00000000, C. del Cordill, 7, Vilaexemple. Entitat de mostra: no és al registre del Banc d’Espanya.'
+                            'Ponent és una marca de Crèdits Vilaexemple, EFC, SA, NIF A-00000000, C. de la Indústria, 7, Vilaexemple. Entitat de mostra: no és al registre del Banc d’Espanya.'
                         ),
                     ],
                 },
@@ -480,7 +480,7 @@ Documents.targeta.paper = model => {
         ],
     ];
 
-    const full = (nom, franges) => ({ nom, marca: 'baldufa', estil: 'extracte', franges });
+    const full = (nom, franges) => ({ nom, marca: 'ponent', estil: 'extracte', franges });
     return {
         descripcio:
             'Fotografia de l’extracte d’una targeta de crèdit, amb dos fulls damunt d’una taula: en un, el resum del mes i les compres; a l’altre, quan acabaràs de pagar.',

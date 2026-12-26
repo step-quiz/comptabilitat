@@ -18,7 +18,7 @@ DEPENDÈNCIES: css/tokens.css, css/paper.css
     width: calc(100% - 16px);
 }
 
-/* ── Llums i Ombres ────────────────────────────────────────────────────── */
+/* ── Electra Vilaexemple ───────────────────────────────────────────────── */
 .de-llum .zona-anunci {
     padding: 22px 210px 20px 22px;
     background: var(--marca)
@@ -40,7 +40,7 @@ DEPENDÈNCIES: css/tokens.css, css/paper.css
     margin-top: 5px;
 }
 
-/* ── Aigües Tranquil·les: els títols en caixes plenes i les ones ───────── */
+/* ── Aigües de Vilaexemple: els títols en caixes plenes i les ones ─────── */
 .de-aigua .marca {
     font-size: 25px;
     font-weight: 600;
@@ -96,7 +96,7 @@ DEPENDÈNCIES: css/tokens.css, css/paper.css
     font-size: 21px;
 }
 
-/* ── A Tot Gas: la marca corre i els títols s'esvaeixen cap a la dreta ─── */
+/* ── Gas Vilaexemple: la marca, inclinada, i els títols s'esvaeixen cap a la dreta ── */
 .de-gas .marca {
     font-size: 27px;
     font-style: oblique 14deg;
@@ -218,62 +218,62 @@ DEPENDÈNCIES: css/tokens.css, css/paper.css
     stroke-width: 1.6;
 }
 
-/* ── Banc de Boira ─────────────────────────────────────────────────────── */
-.de-boira .marca {
+/* ── Banc Mestral: un color ple i un clar, tallats en biaix ────────────── */
+.de-mestral .marca {
     font-weight: 500;
     font-size: 26px;
 }
-.de-boira .zona-anunci {
+.de-mestral .zona-anunci {
     height: 214px;
     padding: 20px 26px;
-    background: linear-gradient(105deg, var(--marca) 38%, var(--marca-mitja) 70%, var(--marca-clara));
+    background: linear-gradient(105deg, var(--marca) 64%, var(--marca-mitja) 64.2%);
     color: var(--paper);
 }
-.de-boira .xifra {
+.de-mestral .xifra {
     font-size: 78px;
     font-weight: 700;
     line-height: 1.12;
     letter-spacing: -0.03em;
 }
-.de-boira .xifra + p {
+.de-mestral .xifra + p {
     font-size: 21px;
     font-weight: 600;
 }
 
-/* ── Banc del Parc ─────────────────────────────────────────────────────── */
-.de-parc .marca {
+/* ── Banc Garbí ────────────────────────────────────────────────────────── */
+.de-garbi .marca {
     font-size: 21px;
 }
-.de-parc .zona-anunci {
+.de-garbi .zona-anunci {
     height: 206px;
     padding: 22px 26px;
     border-bottom: 5px solid var(--marca);
     background: var(--marca-clara);
     color: var(--marca);
 }
-.de-parc .crit {
+.de-garbi .crit {
     font-size: 46px;
     letter-spacing: -0.02em;
 }
-.de-parc .xifra {
+.de-garbi .xifra {
     margin-top: 14px;
     font-size: 23px;
 }
-.de-parc .xifra .nombre {
+.de-garbi .xifra .nombre {
     font-size: 46px;
     font-weight: 700;
 }
-.de-parc .dibuix {
+.de-garbi .dibuix {
     right: 26px;
     bottom: 0;
 }
-.de-parc .dibuix .icona {
+.de-garbi .dibuix .icona {
     width: 250px;
     height: 170px;
 }
 
-/* ── Caixa Forta: un marc doble, com la porta d'una caixa ──────────────── */
-.de-forta .zona-anunci {
+/* ── Banc Llevant: un marc doble ───────────────────────────────────────── */
+.de-llevant .zona-anunci {
     height: 174px;
     padding: 17px 30px;
     border: 7px solid var(--marca);
@@ -282,64 +282,56 @@ DEPENDÈNCIES: css/tokens.css, css/paper.css
     background: var(--marca-clara);
     color: var(--marca);
 }
-.de-forta .crit {
+.de-llevant .crit {
     font-size: 25px;
 }
-:is(.de-forta, .de-gronxador, .de-llampec, .de-tres, .de-baldufa) .xifra {
+:is(.de-llevant, .de-tramuntana, .de-xaloc, .de-gregal, .de-ponent) .xifra {
     font-size: 72px;
     font-weight: 700;
     line-height: 1.06;
     letter-spacing: -0.03em;
 }
-:is(.de-forta, .de-gronxador, .de-llampec, .de-tres, .de-baldufa) .xifra + p {
+:is(.de-llevant, .de-tramuntana, .de-xaloc, .de-gregal, .de-ponent) .xifra + p {
     font-size: 17px;
     font-weight: 600;
 }
-.de-forta .dibuix {
+.de-llevant .dibuix {
     right: 40px;
     bottom: 12px;
 }
-.de-forta .dibuix .icona {
+.de-llevant .dibuix .icona {
     width: 152px;
     height: 131px;
     stroke-width: 2;
 }
 
-/* ── Banc Gronxador: l'arc que fa el gronxador quan va i ve ────────────── */
-.de-gronxador .zona-anunci {
+/* ── Banc Tramuntana: un color ple i un clar, tallats en biaix ─────────── */
+.de-tramuntana .zona-anunci {
     height: 174px;
     padding: 14px 30px;
-    background: var(--marca)
-        radial-gradient(
-            circle at calc(100% - 122px) 18px,
-            transparent 110px,
-            var(--marca-mitja) 111px 113px,
-            transparent 114px 126px,
-            var(--marca-mitja) 127px 129px,
-            transparent 130px
-        );
+    background: linear-gradient(75deg, var(--marca) 66%, var(--marca-mitja) 66.2%);
     color: var(--paper);
 }
-.de-gronxador .crit {
+.de-tramuntana .crit {
     font-size: 27px;
     font-style: oblique 12deg;
 }
-.de-gronxador .dibuix {
+.de-tramuntana .dibuix {
     right: 32px;
     bottom: 14px;
 }
-.de-gronxador .dibuix .icona {
+.de-tramuntana .dibuix .icona {
     width: 180px;
     height: 150px;
     stroke-width: 1.5;
 }
 
-/* ── Crèdit Xiclet: tot rodó i molt rosa, menys el formulari ───────────── */
-.de-xiclet .marca {
+/* ── Crèdit Migjorn: tot rodó, menys el formulari ──────────────────────── */
+.de-migjorn .marca {
     font-size: 25px;
     letter-spacing: -0.045em;
 }
-.de-xiclet .zona-anunci {
+.de-migjorn .zona-anunci {
     height: 236px;
     padding: 20px 34px;
     border-radius: 36px;
@@ -353,21 +345,21 @@ DEPENDÈNCIES: css/tokens.css, css/paper.css
     line-height: 1.15;
     text-decoration: line-through 2px;
 }
-.de-xiclet .xifra {
+.de-migjorn .xifra {
     font-size: 92px;
     font-weight: 700;
     line-height: 1;
     letter-spacing: -0.03em;
 }
-.de-xiclet .xifra + p {
+.de-migjorn .xifra + p {
     font-size: 21px;
     font-weight: 600;
 }
-.de-xiclet .dibuix {
+.de-migjorn .dibuix {
     right: 40px;
     bottom: 18px;
 }
-.de-xiclet .dibuix .icona {
+.de-migjorn .dibuix .icona {
     width: 230px;
     height: 198px;
     stroke-width: 1.5;
@@ -499,79 +491,79 @@ DEPENDÈNCIES: css/tokens.css, css/paper.css
     text-align: center;
 }
 
-/* ── Préstec Llampec: tot inclinat, com qui té pressa ──────────────────── */
-.de-llampec .marca {
+/* ── Xaloc: tot inclinat, com qui té pressa ────────────────────────────── */
+.de-xaloc .marca {
     font-size: 24px;
     font-style: oblique 12deg;
 }
-.de-llampec .zona-anunci {
+.de-xaloc .zona-anunci {
     height: 214px;
     padding: 26px 34px;
     background: linear-gradient(112deg, var(--marca) 64%, var(--marca-mitja) 64.2%);
     color: var(--paper);
 }
-.de-llampec .crit {
+.de-xaloc .crit {
     font-size: 27px;
     font-style: oblique 12deg;
 }
-.de-llampec .dibuix {
+.de-xaloc .dibuix {
     right: 34px;
     bottom: 6px;
 }
-.de-llampec .dibuix .icona {
+.de-xaloc .dibuix .icona {
     width: 200px;
     height: 200px;
     stroke-width: 0.6;
     color: var(--groc);
 }
 
-/* ── Tres i No Res: tres monedes, i l'última encara no hi és ───────────── */
-.de-tres .marca {
+/* ── Gregal Pay: tres monedes, i l'última encara no hi és ──────────────── */
+.de-gregal .marca {
     font-size: 23px;
     letter-spacing: -0.04em;
 }
-.de-tres .zona-anunci {
+.de-gregal .zona-anunci {
     height: 214px;
     padding: 26px 34px;
     border-radius: 14px;
     background: var(--marca-clara);
     color: var(--marca);
 }
-.de-tres .crit {
+.de-gregal .crit {
     font-size: 25px;
 }
-.de-tres .dibuix {
+.de-gregal .dibuix {
     right: 30px;
     bottom: 34px;
 }
-.de-tres .dibuix .icona {
+.de-gregal .dibuix .icona {
     width: 292px;
     height: 104px;
     stroke-width: 3;
 }
 
-/* ── Baldufa: una targeta negra i gairebé res més, com els papers de les apps ── */
-.de-baldufa .marca {
+/* ── Ponent: una targeta negra i gairebé res més, com els papers de les apps ── */
+.de-ponent .marca {
     font-size: 26px;
     letter-spacing: -0.05em;
 }
-.de-baldufa .zona-anunci {
+.de-ponent .zona-anunci {
     height: 196px;
     padding: 22px 34px;
     border-radius: 18px;
     background: var(--marca-clara);
     color: var(--marca);
 }
-.de-baldufa .zona-anunci .crit {
+.de-ponent .zona-anunci .crit {
     font-size: 19px;
     font-weight: 600;
 }
-.de-baldufa .dibuix {
+.de-ponent .dibuix {
     right: 40px;
     bottom: 22px;
     rotate: 4deg;
 }
-.de-baldufa .dibuix .icona {
+.de-ponent .dibuix .icona {
     width: 236px;
     height: 148px;
     stroke-width: 2;

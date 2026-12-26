@@ -14,8 +14,8 @@
 
 Documents.hipoteca = (() => {
     const BANCS = [
-        { clau: 'Forta', banc: 'Caixa Forta' },
-        { clau: 'Gronxador', banc: 'Banc Gronxador' },
+        { clau: 'Llevant', banc: 'Banc Llevant' },
+        { clau: 'Tramuntana', banc: 'Banc Tramuntana' },
     ];
     const COLUMNES = BANCS.map(({ banc }) => banc);
     const deCadaBanc = id => BANCS.map(({ clau }) => id + clau);
@@ -91,29 +91,29 @@ Documents.hipoteca = (() => {
         despeses: { nom: 'Taxació i assegurança', unitat: '€', op: 'suma', de: ['taxacio', 'assegurances'] },
 
         // ── La fixa ────────────────────────────────────────────────────────
-        tinForta: {
+        tinLlevant: {
             nom: 'TIN, tipus d’interès nominal',
             unitat: '%',
             valor: 3.2,
             que: 'El que et cobren cada any pels diners que encara deus. En una hipoteca fixa és sempre el mateix.',
         },
-        quotaForta: {
+        quotaLlevant: {
             ...quota,
-            de: ['capital', 'tinForta', 'mesos'],
+            de: ['capital', 'tinLlevant', 'mesos'],
             que: 'El que pagues cada mes. En una hipoteca fixa, l’última quota és igual que la primera.',
         },
-        quotesForta: {
+        quotesLlevant: {
             nom: 'Suma de totes les quotes',
             unitat: '€',
             op: 'producte',
-            de: ['quotaForta', 'mesos'],
+            de: ['quotaLlevant', 'mesos'],
         },
         // La primera quota, per dins: com que encara ho deus tot, és la que té més interessos
         interessosMes1: {
             nom: 'Interessos del primer mes',
             unitat: '€',
             op: 'interessosMes',
-            de: ['capital', 'tinForta'],
+            de: ['capital', 'tinLlevant'],
         },
 
         // ── La variable: un primer any barat i, després, el que digui l'euríbor
@@ -163,7 +163,7 @@ Documents.hipoteca = (() => {
             op: 'producte',
             de: ['quotaDespres', 'mesosDespres'],
         },
-        quotesGronxador: {
+        quotesTramuntana: {
             nom: 'Suma de totes les quotes',
             unitat: '€',
             op: 'suma',
@@ -189,8 +189,8 @@ Documents.hipoteca = (() => {
         // ── El que diuen els dos formularis ────────────────────────────────
         ...perCada(
             [
-                { clau: 'Forta', trams: ['quotaForta', 'mesos'] },
-                { clau: 'Gronxador', trams: ['quotaPrimer', 'mesosPrimer', 'quotaDespres', 'mesosDespres'] },
+                { clau: 'Llevant', trams: ['quotaLlevant', 'mesos'] },
+                { clau: 'Tramuntana', trams: ['quotaPrimer', 'mesosPrimer', 'quotaDespres', 'mesosDespres'] },
             ],
             ({ clau, trams }) => ({
                 [`interessos${clau}`]: {
@@ -235,9 +235,9 @@ Documents.hipoteca = (() => {
     const apunts = {
         columnes: COLUMNES,
         files: [
-            ['El primer any', 'quotaForta', 'quotaPrimer'],
-            ['Amb l’euríbor d’ara', 'quotaForta', 'quotaDespres'],
-            ['Amb el més alt', 'quotaForta', 'quotaMax'],
+            ['El primer any', 'quotaLlevant', 'quotaPrimer'],
+            ['Amb l’euríbor d’ara', 'quotaLlevant', 'quotaDespres'],
+            ['Amb el més alt', 'quotaLlevant', 'quotaMax'],
         ],
     };
 
@@ -255,25 +255,25 @@ Documents.hipoteca = (() => {
                 perque: 'D’acord. Ara mirarem els dos papers de prop i, al final, tornarem a parlar-ne.',
             },
             {
-                text: 'El pis val 200.000 €. Quants diners et deixa la Caixa Forta?',
+                text: 'El pis val 200.000 €. Quants diners et deixal Banc Llevant?',
                 toca: ['capital'],
-                mira: 'prestecForta',
+                mira: 'prestecLlevant',
                 pista: 'No te’ls deixa tots: només una part del que val el pis.',
                 perque: 'Et deixa {capital}, el {pctFinancat}. Els {entrada} que falten i els impostos de la compra els has de tenir estalviats.',
                 blau: ['valorPis', 'pctFinancat'],
             },
             {
-                text: 'Al cap de 25 anys, quant hauries pagat a la Caixa Forta, amb tot inclòs?',
-                toca: ['totalForta'],
-                mira: 'prestecForta',
+                text: 'Al cap de 25 anys, quant hauries pagat al Banc Llevant, amb tot inclòs?',
+                toca: ['totalLlevant'],
+                mira: 'prestecLlevant',
                 pista: 'Ha de ser més que els diners que et deixen.',
-                perque: 'Hauries pagat {totalForta}. Per cada euro que et deixen, en tornes {perEuroForta}: són els interessos de 25 anys.',
-                blau: ['capital', 'perEuroForta'],
+                perque: 'Hauries pagat {totalLlevant}. Per cada euro que et deixen, en tornes {perEuroLlevant}: són els interessos de 25 anys.',
+                blau: ['capital', 'perEuroLlevant'],
             },
             {
-                text: 'El Banc Gronxador anuncia un {tinPrimer}. Quin interès tindries a partir del segon any?',
+                text: 'El Banc Tramuntana anuncia un {tinPrimer}. Quin interès tindries a partir del segon any?',
                 toca: ['tinDespres'],
-                mira: 'interesGronxador',
+                mira: 'interesTramuntana',
                 pista: 'L’interès de l’anunci només és el del primer any. Busca el que ve després.',
                 perque: 'El {tinDespres}: l’euríbor, que canvia cada any, més un {diferencial} que no canvia. L’euríbor és l’interès amb què els bancs es deixen diners entre ells.',
                 groc: ['tinPrimer'],
@@ -282,7 +282,7 @@ Documents.hipoteca = (() => {
             {
                 text: 'Amb l’euríbor d’ara, quina quota pagaries a partir del segon any?',
                 toca: ['quotaDespres'],
-                mira: 'pagamentsGronxador',
+                mira: 'pagamentsTramuntana',
                 pista: 'La del primer any és més petita.',
                 perque: 'Passaries de {quotaPrimer} a {quotaDespres} cada mes. I cada any el banc la tornaria a calcular, amb l’euríbor d’aquell moment.',
                 blau: ['quotaPrimer'],
@@ -290,27 +290,27 @@ Documents.hipoteca = (() => {
             {
                 text: 'I si l’euríbor tornés al valor més alt dels últims 20 anys, quina quota pagaries?',
                 toca: ['quotaMax'],
-                mira: 'pagamentsGronxador',
+                mira: 'pagamentsTramuntana',
                 pista: 'El formulari ho ha de dir. Busca «el més alt».',
                 perque: 'Pagaries {quotaMax} cada mes. Va ser l’estiu del 2008. El banc t’ho ha de dir perquè pensis si podries pagar-ho.',
                 blau: ['euriborMax'],
             },
             {
-                text: 'I amb la Caixa Forta, quina quota pagaries si l’euríbor pugés tant?',
-                tria: m => ['quotaForta', 'quotaMax', 'quotaDespres'].map(m.text),
-                mira: 'pagamentsForta',
+                text: 'I amb el Banc Llevant, quina quota pagaries si l’euríbor pugés tant?',
+                tria: m => ['quotaLlevant', 'quotaMax', 'quotaDespres'].map(m.text),
+                mira: 'pagamentsLlevant',
                 pista: 'La seva hipoteca és fixa.',
                 perque: 'És la mateixa de sempre: en una hipoteca fixa, l’euríbor no hi té res a veure, ni quan puja ni quan baixa.',
-                groc: ['quotaForta'],
+                groc: ['quotaLlevant'],
                 apunts,
             },
         ],
         final: {
             titol: 'Depèn de l’euríbor',
             text: {
-                'Caixa Forta':
+                'Banc Llevant':
                     'Amb la teva saps què pagaràs fins al final. L’altra només surt més barata si l’euríbor baixa, i això no ho sap ningú.',
-                'Banc Gronxador':
+                'Banc Tramuntana':
                     'L’{tinPrimer} només dura un any. Si després l’euríbor baixa, hi surts guanyant; si puja, hauries de poder pagar {quotaMax} cada mes.',
             },
             apunts,
@@ -322,40 +322,40 @@ Documents.hipoteca = (() => {
             {
                 text: 'Mira com ha canviat l’euríbor. Quin any va ser més alt?',
                 toca: ['euribor2023'],
-                mira: 'euriborGronxador',
+                mira: 'euriborTramuntana',
                 pista: 'Busca la barra que arriba més amunt.',
                 perque: 'El 2023, amb un {euribor2023}. Dos anys abans era per sota de zero: {euribor2021}. Per això és tan difícil saber què farà.',
                 blau: ['euribor2021'],
             },
             {
                 falta: 'tinDespres',
-                mira: 'interesGronxador',
+                mira: 'interesTramuntana',
                 pista: 'És l’euríbor més el que hi afegeix el banc.',
             },
             {
                 falta: 'capital',
-                mira: 'prestecForta',
+                mira: 'prestecLlevant',
                 pista: m => `Calcula el ${m.text('pctFinancat')} del que val el pis.`,
             },
             {
-                text: 'L’euríbor baixa a l’1 %. Què li passa a la quota de la Caixa Forta?',
+                text: 'L’euríbor baixa a l’1 %. Què li passa a la quota del Banc Llevant?',
                 tria: ['No canvia', 'Baixa, com la de l’altre banc', 'Baixa, però només durant un any'],
-                mira: 'interesForta',
+                mira: 'interesLlevant',
                 pista: 'De què depèn el TIN d’aquesta hipoteca?',
                 perque: 'Si l’euríbor puja, no hi perds; si baixa, no hi guanyes.',
-                groc: ['tinForta'],
+                groc: ['tinLlevant'],
             },
             {
-                text: 'De la primera quota de la Caixa Forta, quants euros són interessos?',
+                text: 'De la primera quota del Banc Llevant, quants euros són interessos?',
                 ajuda: 'Toca la línia que ho diu.',
-                toca: ['mes1Forta'],
-                mira: 'quadreForta',
+                toca: ['mes1Llevant'],
+                mira: 'quadreLlevant',
                 pista: 'La primera quota és la del mes 1.',
                 perque: 'Són {interessosMes1}, més de la meitat de la quota. Al principi deus molts diners i, per això, pagues molts interessos.',
             },
             {
-                text: 'Vols tornar una part dels diners abans d’hora. Els primers anys, quin tant per cent et cobraria la Caixa Forta?',
-                toca: ['anticipatForta'],
+                text: 'Vols tornar una part dels diners abans d’hora. Els primers anys, quin tant per cent et cobrarial Banc Llevant?',
+                toca: ['anticipatLlevant'],
                 mira: 'full1',
                 pista: 'Al formulari, tornar els diners es diu «reemborsar».',
                 perque: 'Un 2 % dels diners que tornis abans d’hora. És el màxim que deixa la llei en una hipoteca fixa. En una de variable és molt menys.',
@@ -363,8 +363,8 @@ Documents.hipoteca = (() => {
             {
                 text: 'El banc et diu que l’assegurança de la llar l’has de contractar amb ells. És veritat?',
                 ajuda: 'Toca la línia que ho diu.',
-                toca: ['llarGronxador'],
-                mira: 'obligacionsGronxador',
+                toca: ['llarTramuntana'],
+                mira: 'obligacionsTramuntana',
                 pista: 'Mira què hi diu del costat de «Assegurança de la llar».',
                 perque: 'Pots triar l’empresa que vulguis, si l’assegurança cobreix el mateix. Compara’n els preus: l’hauràs de pagar durant 25 anys.',
             },
@@ -405,8 +405,8 @@ Documents.hipoteca = (() => {
                 titol: 'La quota de cada mes',
                 columnes: COLUMNES,
                 files: [
-                    { nom: 'El primer any', nombres: ['quotaForta', 'quotaPrimer'] },
-                    { nom: 'Després', nombres: ['quotaForta', 'quotaDespres'] },
+                    { nom: 'El primer any', nombres: ['quotaLlevant', 'quotaPrimer'] },
+                    { nom: 'Després', nombres: ['quotaLlevant', 'quotaDespres'] },
                 ],
             },
             {
@@ -431,8 +431,8 @@ Documents.hipoteca = (() => {
                 columnes: COLUMNES,
                 files: [
                     { nom: 'Euríbor', nombres: [null, 'euribor'] },
-                    { nom: 'TIN, el primer any', nombres: ['tinForta', 'tinPrimer'] },
-                    { nom: 'TIN, després', nombres: ['tinForta', 'tinDespres'] },
+                    { nom: 'TIN, el primer any', nombres: ['tinLlevant', 'tinPrimer'] },
+                    { nom: 'TIN, després', nombres: ['tinLlevant', 'tinDespres'] },
                     fila('TAE', 'tae'),
                     { nom: 'Durada', nombres: ['mesos', 'mesos'] },
                 ],
@@ -440,26 +440,26 @@ Documents.hipoteca = (() => {
         ],
         preguntes: [
             {
-                text: 'Puja l’euríbor fins que la quota del Banc Gronxador passi de 1.000 €.',
+                text: 'Puja l’euríbor fins que la quota del Banc Tramuntana passi de 1.000 €.',
                 ajuda: 'Són les mateixes hipoteques, passades a net: aquí els nombres es poden canviar.',
                 mou: mouEuribor,
                 fet: m => m.valor('quotaDespres') > 1000,
                 fins: 5.314,
                 resultats: [{ id: 'quotaDespres', nom: 'Quota' }],
                 mira: 'quotes',
-                perque: 'Amb un {euribor}, com l’estiu del 2008, pagaries {quotaDespres} cada mes. La quota de la Caixa Forta no s’ha mogut.',
+                perque: 'Amb un {euribor}, com l’estiu del 2008, pagaries {quotaDespres} cada mes. La quota del Banc Llevant no s’ha mogut.',
             },
             {
-                text: 'Ara baixa’l fins que, en total, el Banc Gronxador surti més barat.',
+                text: 'Ara baixa’l fins que, en total, el Banc Tramuntana surti més barat.',
                 mou: mouEuribor,
-                fet: m => m.valor('totalGronxador') < m.valor('totalForta'),
+                fet: m => m.valor('totalTramuntana') < m.valor('totalLlevant'),
                 fins: 2.614,
                 resultats: totals,
                 mira: 'dibuixParts',
                 perque: 'Amb un {euribor} cada any, ja sortiria més barat. El 2025 encara va ser més baix; el 2023, molt més alt.',
             },
             {
-                text: 'Torna els diners a la Caixa Forta en 20 anys. Quants interessos pagues ara?',
+                text: 'Torna els diners al Banc Llevant en 20 anys. Quants interessos pagues ara?',
                 mou: {
                     nom: 'Durada',
                     unitat: 'anys',
@@ -471,9 +471,9 @@ Documents.hipoteca = (() => {
                 },
                 fet: m => m.valor('mesos') === 240,
                 fins: 20,
-                resultats: [{ id: 'interessosForta', nom: 'Interessos' }],
+                resultats: [{ id: 'interessosLlevant', nom: 'Interessos' }],
                 mira: 'dibuixParts',
-                perque: 'En pagues {interessosForta} en comptes de {abans}. A canvi, la quota puja a {quotaForta}.',
+                perque: 'En pagues {interessosLlevant} en comptes de {abans}. A canvi, la quota puja a {quotaLlevant}.',
             },
         ],
         final: {

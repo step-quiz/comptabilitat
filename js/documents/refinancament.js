@@ -120,7 +120,7 @@ Documents.refinancament = (() => {
                 toca: ['mesosNou'],
                 mira: 'producteNou',
                 pista: 'Busca quant dura el contracte.',
-                perque: 'Són {mesosNou}, 8 anys. Per això la quota és tan petita: el deute s’ha estirat, com un xiclet.',
+                perque: 'Són {mesosNou}, 8 anys. Per això la quota és tan petita: el mateix deute es reparteix entre molts més mesos.',
                 blau: ['quotaNou'],
             },
             {
@@ -186,7 +186,7 @@ Documents.refinancament = (() => {
             {
                 text: 'El gràfic compara el que pagues en un mes. I si comparés tot el que et falta per pagar?',
                 tria: [
-                    'La barra de Crèdit Xiclet seria la més alta',
+                    'La barra de Crèdit Migjorn seria la més alta',
                     'La barra d’ara seria la més alta',
                     'Les dues barres serien iguals',
                 ],
@@ -212,7 +212,7 @@ Documents.refinancament = (() => {
                 text: 'Una altra empresa et demana 300 € només per estudiar els teus deutes. Què fas?',
                 tria: ['No els hi dono', 'Els pago, si em diuen que és urgent', 'Els pago, si em donen un rebut'],
                 mira: 'condicions',
-                pista: 'Quant cobra Crèdit Xiclet per fer l’estudi?',
+                pista: 'Quant cobra Crèdit Migjorn per fer l’estudi?',
                 perque: 'És una estafa habitual, i el Banc d’Espanya n’avisa: pagues per avançat i el préstec no arriba mai.',
             },
         ],
@@ -230,8 +230,8 @@ Documents.refinancament = (() => {
     const prova = {
         nom: 'I si treus mesos?',
         capcalera: {
-            logo: 'xiclet',
-            emissor: 'Crèdit Xiclet',
+            logo: 'migjorn',
+            emissor: 'Crèdit Migjorn',
             titol: 'Els dos camins, passats a net',
             detall: 'Continuar com ara o ajuntar els tres deutes',
         },

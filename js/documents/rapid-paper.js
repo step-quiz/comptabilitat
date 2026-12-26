@@ -18,7 +18,7 @@ Documents.rapid.paper = model => {
     const euros = x => Format.text(x, { unitat: '€' });
     const RES = euros(0);
 
-    // La taula de preus de Préstec Llampec
+    // La taula de preus de Xaloc
     const DINERS = [100, 200, 300];
     const DIES = [7, 15, 30];
     const aTornar = (diners, dies) => euros(diners * (1 + (model.valor('interesDia') / 100) * dies));
@@ -81,14 +81,14 @@ Documents.rapid.paper = model => {
         });
     }
 
-    const llampec = full({
+    const xaloc = full({
         clau: 'Rapid',
-        nom: 'Préstec Llampec',
-        marca: 'llampec',
-        codi: 'PL-26-118204',
-        seu: 'C. del Tro, 10, Vilaexemple',
+        nom: 'Xaloc',
+        marca: 'xaloc',
+        codi: 'XA-26-118204',
+        seu: 'C. del Comerç, 10, Vilaexemple',
         telefon: '000 000 700',
-        web: 'prestecllampec.example',
+        web: 'xaloc.example',
         membret: {
             nom: 'L’empresa',
             que: 'El nom de l’empresa, el número de l’oferta i la data. No és un banc: només es dedica a deixar diners per uns quants dies.',
@@ -220,14 +220,14 @@ Documents.rapid.paper = model => {
         },
     });
 
-    const tres = full({
+    const gregal = full({
         clau: 'Terminis',
-        nom: 'Tres i No Res',
-        marca: 'tres',
-        codi: '3NR-0052716',
-        seu: 'Pl. de la Truita, 3, Vilaexemple',
+        nom: 'Gregal Pay',
+        marca: 'gregal',
+        codi: 'GP-0052716',
+        seu: 'Av. de l’Estació, 3, Vilaexemple',
         telefon: '000 000 800',
-        web: 'tresinores.example',
+        web: 'gregalpay.example',
         inverteix: true,
         membret: {
             nom: 'L’empresa',
@@ -238,7 +238,7 @@ Documents.rapid.paper = model => {
             que: 'El que l’empresa vol que vegis primer: que no hi ha interessos. És veritat, però l’asterisc avisa que hi ha despeses.',
             cos: [
                 { tipus: 'dibuix', nom: 'monedes' },
-                text('crit', 'Emporta-te’l avui, en un tres i no res!'),
+                text('crit', 'Emporta-te’l avui i paga’l a terminis'),
                 text('xifra', '3 × {termini}'),
                 '0 % d’interessos*',
             ],
@@ -287,7 +287,7 @@ Documents.rapid.paper = model => {
                     files(
                         [
                             'Botiga',
-                            'Telefonia Ring-ring',
+                            'Telefonia Vilaexemple',
                             {
                                 que: 'Qui et ven el mòbil. Si surt defectuós, reclama a la botiga i avisa també l’empresa que cobra els terminis.',
                                 cal: 'gestions',
@@ -358,6 +358,6 @@ Documents.rapid.paper = model => {
     return {
         descripcio:
             'Fotografia de dos papers damunt d’una taula, per comprar el mateix mòbil: un préstec ràpid i una compra a terminis. Tots dos tenen un anunci a dalt i, a sota, un formulari ple de nombres.',
-        cares: [llampec, tres],
+        cares: [xaloc, gregal],
     };
 };

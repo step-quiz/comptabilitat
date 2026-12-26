@@ -16,12 +16,12 @@ Documents.refinancament.paper = model => {
     const { files, taula, text } = Impres;
     const ASSEGURANCA = 18.5; // €/mes
     const EMPRESA = {
-        nom: 'Crèdit Xiclet',
-        marca: 'xiclet',
-        codi: 'RX-26-00774',
-        seu: 'C. de l’Estira-i-arronsa, 9, Vilaexemple',
+        nom: 'Crèdit Migjorn',
+        marca: 'migjorn',
+        codi: 'RM-26-00774',
+        seu: 'Rda. de Sant Antoni, 9, Vilaexemple',
         telefon: '000 000 600',
-        web: 'creditxiclet.example',
+        web: 'creditmigjorn.example',
         membret: {
             nom: 'L’empresa',
             que: 'El nom de l’empresa, el número de l’oferta i la data. No és un banc: és una financera, una empresa que només es dedica a deixar diners.',
@@ -74,7 +74,7 @@ Documents.refinancament.paper = model => {
         },
         {
             id: 'proposta',
-            titol: 'Amb Crèdit Xiclet',
+            titol: 'Amb Crèdit Migjorn',
             que: 'Compara només el que pagues cada mes. No hi surt ni durant quants mesos ni quant pagaries en total.',
             cal: 'sempre',
             cos: [
@@ -156,7 +156,7 @@ Documents.refinancament.paper = model => {
         },
         {
             id: 'passos',
-            titol: 'Tan fàcil com fer una bombolla',
+            titol: 'Només són tres passos',
             que: 'Com funciona. Que sigui fàcil de signar no vol dir que et convingui.',
             cal: 'no',
             cos: [
@@ -187,14 +187,14 @@ Documents.refinancament.paper = model => {
             'Fotografia de l’oferta d’una financera damunt d’una taula: en un full, l’anunci i un estudi dels teus deutes; a l’altre, un formulari ple de nombres.',
         cares: [
             Credits.full({
-                clau: 'Xiclet',
+                clau: 'Migjorn',
                 estil: 'estudi',
                 full: 'el full 1',
                 ...EMPRESA,
                 anunci: {
                     que: 'El que l’empresa vol que vegis primer: que la quota baixa molt. No és mentida, però l’asterisc avisa que falta una part.',
                     cos: [
-                        { tipus: 'dibuix', nom: 'bombolla' },
+                        { tipus: 'dibuix', nom: 'ajunta' },
                         text('crit', 'Respira! Tots els deutes, en un de sol.'),
                         text('tatxat', '{quotaAra}'),
                         text('xifra', '{quotaNou}'),
@@ -242,7 +242,7 @@ Documents.refinancament.paper = model => {
                             files(
                                 [
                                     'Reclamacions',
-                                    'atencio@creditxiclet.example',
+                                    'atencio@creditmigjorn.example',
                                     {
                                         id: 'reclamacions',
                                         que: 'Si tens cap problema, reclama primer aquí. T’han de respondre en un mes, com a màxim.',

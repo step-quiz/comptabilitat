@@ -196,7 +196,7 @@ Documents.rapid = (() => {
                 perque: 'D’acord. Ara mirarem els dos papers de prop i, al final, tornarem a parlar-ne.',
             },
             {
-                text: 'Préstec Llampec et deixa {capital}. Quant li has de tornar?',
+                text: 'Xaloc et deixa {capital}. Quant li has de tornar?',
                 toca: ['tornar'],
                 mira: 'producteRapid',
                 pista: 'Són els diners que et deixa i els interessos, tot junt.',
@@ -312,7 +312,7 @@ Documents.rapid = (() => {
                 tria: ['Sí: és un 30 % en la meitat de dies', 'No: només són 15 €', 'No: un 30 % és menys que un 33 %'],
                 mira: 'calcul',
                 pista: '15 € són un 30 % de 50 €. I els dies?',
-                perque: 'Préstec Llampec cobra un 33 % per {dies}. Aquí, en {dies}, serien dues vegades el 30 %: gairebé el doble.',
+                perque: 'Xaloc cobra un 33 % per {dies}. Aquí, en {dies}, serien dues vegades el 30 %: gairebé el doble.',
             },
         ],
         final: {
@@ -332,8 +332,8 @@ Documents.rapid = (() => {
     const prova = {
         nom: 'I si trigues més?',
         capcalera: {
-            logo: 'llampec',
-            emissor: 'Préstec Llampec i Tres i No Res',
+            logo: 'xaloc',
+            emissor: 'Xaloc i Gregal Pay',
             titol: 'Els dos papers, passats a net',
             detall: 'El mateix mòbil, pagat de dues maneres',
         },

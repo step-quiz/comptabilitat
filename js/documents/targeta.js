@@ -369,8 +369,8 @@ Documents.targeta = (() => {
     const prova = {
         nom: 'I si pagues més?',
         capcalera: {
-            logo: 'baldufa',
-            emissor: 'Targeta Baldufa',
+            logo: 'ponent',
+            emissor: 'Targeta Ponent',
             titol: 'El deute, passat a net',
             detall: 'Des de l’1 de desembre de 2026, sense comprar res més',
         },

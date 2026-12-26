@@ -73,12 +73,12 @@ const ESPERAT = {
         quotaAny: 120.38,
     },
     prestec: {
-        quotaBoira: 117.4,
-        quotaParc: 185.95,
-        totalBoira: 7194,
-        totalParc: 6694.2,
-        taeBoira: 7.83,
-        taeParc: 7.5,
+        quotaMestral: 117.4,
+        quotaGarbi: 185.95,
+        totalMestral: 7194,
+        totalGarbi: 6694.2,
+        taeMestral: 7.83,
+        taeGarbi: 7.5,
         partInteressos: 27.7,
         mesosPetita: 46,
         quotaLlarga: 144.37,
@@ -93,14 +93,14 @@ const ESPERAT = {
     },
     hipoteca: {
         capital: 160000,
-        quotaForta: 775.49,
-        totalForta: 239627,
-        taeForta: 3.54,
+        quotaLlevant: 775.49,
+        totalLlevant: 239627,
+        taeLlevant: 3.54,
         quotaPrimer: 670.4,
         quotaDespres: 830.53,
         quotaMax: 1015.79,
-        totalGronxador: 254217.44,
-        taeGronxador: 4.07,
+        totalTramuntana: 254217.44,
+        taeTramuntana: 4.07,
     },
     refinancament: {
         quotaAra: 526.28,
@@ -551,14 +551,14 @@ function comprovaQuadre(doc, clau, trams, capital = 'capital') {
 }
 
 suite('El soroll de les ofertes de préstec');
-for (const clau of ['Boira', 'Parc'])
+for (const clau of ['Mestral', 'Garbi'])
     comprovaQuadre(Documents.prestec, clau, [{ tin: `tin${clau}`, quota: `quota${clau}` }]);
 {
     const { model, filesDe, nombre } = obre(Documents.prestec);
     const v = id => model.valor(id);
     cap(
         'el deute de les preguntes és el del quadre d’amortització',
-        ['Boira', 'Parc'].flatMap(clau =>
+        ['Mestral', 'Garbi'].flatMap(clau =>
             filesDe(`quadre${clau}`, 'taula')
                 .slice(1)
                 .filter(([mes, , , queda]) => {
@@ -569,27 +569,27 @@ for (const clau of ['Boira', 'Parc'])
         )
     );
     // El que diuen els textos de Batxillerat i d'universitat
-    ok('l’altre banc dura dos anys més', v('mesosBoira') - v('mesosParc') === 24);
-    const exactes = Math.log(1 - (v('capital') * v('tinParc')) / 1200 / v('quotaPetita'));
+    ok('l’altre banc dura dos anys més', v('mesosMestral') - v('mesosGarbi') === 24);
+    const exactes = Math.log(1 - (v('capital') * v('tinGarbi')) / 1200 / v('quotaPetita'));
     ok(
         `amb ${v('quotaPetita')} € cada mes: amb logaritmes o mes a mes, el mateix`,
-        Math.ceil(-exactes / Math.log(1 + v('tinParc') / 1200)) === v('mesosPetita')
+        Math.ceil(-exactes / Math.log(1 + v('tinGarbi') / 1200)) === v('mesosPetita')
     );
     const [mes, tin, rendibilitat, comissio] = Documents.prestec.prova.preguntes
         .filter(p => Preguntes.nivellDe(p) > 1)
         .map(({ mou, fins }) => model.amb(mou.canvia(fins, model)));
-    ok('a mig camí del Banc de Boira encara es deu més de la meitat', mes.valor('mes') > v('mesosBoira') / 2);
-    ok('el TIN hauria de ser la meitat', tin.valor('tinBoira') === v('tinBoira') / 2);
+    ok('a mig camí del Banc Mestral encara es deu més de la meitat', mes.valor('mes') > v('mesosMestral') / 2);
+    ok('el TIN hauria de ser la meitat', tin.valor('tinMestral') === v('tinMestral') / 2);
     ok(
         'els estalvis haurien de donar més del que cobren els dos bancs',
-        rendibilitat.valor('rendibilitat') > Math.max(v('taeBoira'), v('taeParc'))
+        rendibilitat.valor('rendibilitat') > Math.max(v('taeMestral'), v('taeGarbi'))
     );
-    ok('amb la mateixa TAE, encara es paga més en total', comissio.valor('totalBoira') > v('totalParc'));
+    ok('amb la mateixa TAE, encara es paga més en total', comissio.valor('totalMestral') > v('totalGarbi'));
 }
 
 suite('El soroll de les ofertes d’hipoteca');
-comprovaQuadre(Documents.hipoteca, 'Forta', [{ tin: 'tinForta', quota: 'quotaForta' }]);
-comprovaQuadre(Documents.hipoteca, 'Gronxador', [
+comprovaQuadre(Documents.hipoteca, 'Llevant', [{ tin: 'tinLlevant', quota: 'quotaLlevant' }]);
+comprovaQuadre(Documents.hipoteca, 'Tramuntana', [
     { tin: 'tinPrimer', quota: 'quotaPrimer', fins: 12 },
     { tin: 'tinDespres', quota: 'quotaDespres' },
 ]);
@@ -636,7 +636,7 @@ suite('El soroll del préstec ràpid i dels terminis');
     const [prestec, targeta] = [Documents.prestec, Documents.targeta].map(doc => Model.crea(doc.nodes));
     ok(
         'el banc i la targeta són els dels altres papers',
-        model.valor('tinBanc') === prestec.valor('tinParc') &&
+        model.valor('tinBanc') === prestec.valor('tinGarbi') &&
             ['tin', 'quota'].every(id => model.valor(`${id}Targeta`) === targeta.valor(id))
     );
     ok('un 33 % en 30 dies', model.valor('dies') === 30 && model.valor('interessos') === 0.33 * model.valor('capital'));

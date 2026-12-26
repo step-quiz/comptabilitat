@@ -15,8 +15,8 @@
 Documents.aigua.paper = model => {
     const { files, text, linia, adreca, capcalera, peu } = Impres;
     const DIES = 61; // d'octubre i novembre
-    const NUM_FACTURA = 'AT26-06-012207';
-    const marca = { tipus: 'marca', logo: 'aigua', nom: 'Aigües Tranquil·les' };
+    const NUM_FACTURA = 'AV26-06-012207';
+    const marca = { tipus: 'marca', logo: 'aigua', nom: 'Aigües de Vilaexemple' };
     const delFullNet = quin => Documents.aigua.prova.full.find(({ tipus }) => tipus === quin);
     const { trams, gastat, fins } = delFullNet('esglaons');
     const { barres, mitjana } = delFullNet('barres');
@@ -66,7 +66,7 @@ Documents.aigua.paper = model => {
                         marca,
                         text(
                             'petita',
-                            'Aigües Tranquil·les, SA · NIF A-00000000 · Pl. de la Bassa, 1, 00000 Vilaexemple. Servei municipal d’aigua potable.'
+                            'Aigües de Vilaexemple, SA · NIF A-00000000 · Pl. Major, 1, 00000 Vilaexemple. Servei municipal d’aigua potable.'
                         ),
                     ],
                 },
@@ -205,9 +205,9 @@ Documents.aigua.paper = model => {
                     cos: [
                         files(
                             ['Forma de pagament', 'Domiciliació bancària', COMUNES.domiciliacio],
-                            ['Entitat', 'Banc del Parc', COMUNES.entitat],
+                            ['Entitat', 'Banc Garbí', COMUNES.entitat],
                             ['IBAN', 'ES00 0000 0000 00** **** 0000', COMUNES.iban],
-                            ['Mandat SEPA', 'AT-000000000000-0', COMUNES.mandat]
+                            ['Mandat SEPA', 'AV-000000000000-0', COMUNES.mandat]
                         ),
                     ],
                 },
@@ -244,7 +244,7 @@ Documents.aigua.paper = model => {
                                     que: 'Si no surt aigua o si veus una fuita al carrer. Contesten a qualsevol hora.',
                                 },
                             ],
-                            ['Web', 'aiguestranquilles.example', COMUNES.web]
+                            ['Web', 'aiguesdevilaexemple.example', COMUNES.web]
                         ),
                     ],
                 },

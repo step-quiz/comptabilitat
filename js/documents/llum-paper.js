@@ -15,8 +15,8 @@
 Documents.llum.paper = () => {
     const { files, text, linia, adreca, avisos, capcalera, comparador, drets, peu } = Impres;
     const { barres, mitjana } = Documents.llum.prova.full.find(({ tipus }) => tipus === 'barres');
-    const marca = { tipus: 'marca', logo: 'llum', nom: 'Llums i Ombres' };
-    const NUM_FACTURA = 'LO26-1130-004718';
+    const marca = { tipus: 'marca', logo: 'llum', nom: 'Electra Vilaexemple' };
+    const NUM_FACTURA = 'EV26-1130-004718';
     const potencia = clau => linia(clau, [`kw${clau}`, 'dies', `preuKw${clau}:6`], `potencia${clau}`);
     const energia = clau => linia(clau, [`kwh${clau}`, `preu${clau}:6`], `energia${clau}`);
     const lectura = (nom, abans, ara, id) => [
@@ -41,11 +41,11 @@ Documents.llum.paper = () => {
                         marca,
                         text(
                             'petita',
-                            'Llums i Ombres Comercialitzadora, SL · NIF B-00000000 · C. de la Penombra, 1, 00000 Vilaexemple'
+                            'Electra Vilaexemple Comercialitzadora, SL · NIF B-00000000 · C. de l’Estació, 1, 00000 Vilaexemple'
                         ),
                         text(
                             'vertical',
-                            'Llums i Ombres Comercialitzadora, SL. Inscrita al Registre Mercantil de Vilaexemple, tom 0000, foli 000, full V-00000, inscripció 1a. NIF B-00000000. Domicili social: C. de la Penombra, 1, 00000 Vilaexemple.'
+                            'Electra Vilaexemple Comercialitzadora, SL. Inscrita al Registre Mercantil de Vilaexemple, tom 0000, foli 000, full V-00000, inscripció 1a. NIF B-00000000. Domicili social: C. de l’Estació, 1, 00000 Vilaexemple.'
                         ),
                     ],
                 },
@@ -105,9 +105,9 @@ Documents.llum.paper = () => {
                     cos: [
                         files(
                             ['Forma de pagament', 'Domiciliació bancària', COMUNES.domiciliacio],
-                            ['Entitat', 'Banc de Boira', COMUNES.entitat],
+                            ['Entitat', 'Banc Mestral', COMUNES.entitat],
                             ['IBAN', 'ES00 0000 0000 00** **** 0000', COMUNES.iban],
-                            ['Mandat SEPA', 'LO-000000000000-0', COMUNES.mandat],
+                            ['Mandat SEPA', 'EV-000000000000-0', COMUNES.mandat],
                             ['Data de càrrec', '11/12/2026', COMUNES.carrec]
                         ),
                         text('petita', 'El càrrec al compte serveix de rebut. Localitzador: 0000 1130 0047 18.'),
@@ -214,7 +214,7 @@ Documents.llum.paper = () => {
                                     que: 'Si et quedes sense llum. Hi contesta la distribuïdora, que és qui porta els cables fins a casa.',
                                 },
                             ],
-                            ['Web', 'llumsiombres.example', COMUNES.web]
+                            ['Web', 'electravilaexemple.example', COMUNES.web]
                         ),
                     ],
                 },
@@ -239,7 +239,7 @@ Documents.llum.paper = () => {
                             ['NIF', '***0000**', COMUNES.nif],
                             [
                                 'Tarifa',
-                                'Clarobscur, 3 períodes',
+                                'Llar, 3 períodes',
                                 {
                                     que: 'El nom que l’empresa ha posat a la teva tarifa. «3 períodes» vol dir que el preu canvia segons l’hora: punta, pla i vall.',
                                 },
