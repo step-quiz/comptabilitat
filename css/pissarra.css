@@ -290,9 +290,10 @@ a.boto {
     white-space: nowrap;
 }
 
-/* Al mòbil, un cop contestada, la pregunta es fa petita: el lloc és per a l'explicació i per al paper */
+/* Al mòbil, quan ja hi ha una pista o la resposta, la pregunta es fa petita: el lloc és per al que s'ha de
+   llegir ara i per al paper */
 @media (max-width: 639px), (max-height: 460px) {
-    .cos .contestada {
+    .cos .llegida {
         font-size: 1em;
     }
 }
@@ -305,21 +306,35 @@ a.boto {
     .cos {
         padding-block: 10px 4px;
     }
+    .cos h2 {
+        font-size: 19px;
+    }
     .cos > * + * {
         margin-top: 7px;
+    }
+    .opcions .boto {
+        min-height: 40px;
+        padding-block: 4px;
     }
     .accions {
         min-height: 58px;
         padding-top: 4px;
     }
 }
-/* Si hi ha poc lloc i ja s'ha contestat, el mando no hi fa res: n'hi ha prou amb on ha quedat */
+/* Si hi ha poc lloc, el que ja no serveix no es queda: el mando, si ja s'ha contestat, i l'opció que no era */
 @media (max-height: 460px), (max-width: 639px) and (max-height: 680px) {
-    .mando input:disabled {
+    .mando input:disabled,
+    .opcions .boto:disabled {
         display: none;
+    }
+    .opcions {
+        gap: 5px;
     }
     .missatge > * + * {
         margin-top: 4px;
+    }
+    .pissarra :is(th, td) {
+        padding-block: 1px;
     }
 }
 
@@ -328,9 +343,6 @@ a.boto {
     .pissarra {
         --baix: 8px;
         font-size: 15px;
-    }
-    .pissarra :is(th, td) {
-        padding-block: 1px;
     }
     .cos {
         padding-block: 4px 2px;
@@ -351,9 +363,6 @@ a.boto {
     .cos .principal {
         margin-top: 10px;
         padding-block: 3px;
-    }
-    .opcions {
-        gap: 5px;
     }
     .accions {
         min-height: 50px;

@@ -98,6 +98,7 @@ const ModeRonda = (() => {
                     else explica(resultat);
                 },
                 encaraNo(...que) {
+                    titol.classList.add('llegida');
                     missatge.replaceChildren(
                         el('p', {}, etiqueta('rosa', 'Encara no'), ' ', ...que, ' ', ...diu(p.pista))
                     );
@@ -143,7 +144,7 @@ const ModeRonda = (() => {
                 const color = encertada ? 'verd' : 'groc';
                 const { model: ara = model, queda, textos } = resposta.acaba?.() ?? {};
                 const continua = boto('Següent', segueix, 'principal');
-                titol.classList.add('contestada');
+                titol.classList.add('llegida');
                 allunya = null;
                 missatge.replaceChildren(
                     el(
