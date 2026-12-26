@@ -171,6 +171,11 @@ const ESPERAT = {
         totalNou: 19290.72,
         taeNou: 10.88,
         diferencia: 4511.64,
+        tinMitja: 9.33,
+        pagatAra: 0,
+        pagatNou: 396,
+        valorAra: 14222,
+        valorNou: 17202,
     },
 };
 const MAX_PARAULES = 40;

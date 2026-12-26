@@ -424,6 +424,67 @@ const APART = {
             },
         };
     },
+
+    refinancament() {
+        const DEUTES = [
+            [8400, 6.95, 36],
+            [2700, 8.5, 18],
+            [2100, 19.92, 24],
+        ];
+        const quotes = DEUTES.map(deute => [quotaDe(...deute), deute[2]]);
+        const ara = suma(quotes.map(([quota]) => quota));
+        const falta = suma(quotes.map(([quota, mesos]) => cent(quota * mesos)));
+        const nou = quotaDe(13200, 9.5, 96);
+        const pagatAra = mes => suma(quotes.map(([quota, mesos]) => quota * Math.min(mes, mesos)));
+        const pagatNou = mes => 396 + nou * mes;
+        const MESOS = de(0, 96, 2);
+        /** El que valen avui unes quantes quotes, si els preus pugen `puja` % cada any. */
+        const avui = (quota, mesos, puja) =>
+            de(1, mesos, 1).reduce((total, mes) => total + quota / (1 + puja / 100) ** (mes / 12), 0);
+        const avuiNou = puja => 396 + avui(nou, 96, puja);
+        const avuiAra = puja => quotes.reduce((total, [quota, mesos]) => total + avui(quota, mesos, puja), 0);
+        const dos = quotaExacta(4800, 9.5, 24);
+        return {
+            respostes: [
+                (8400 * 6.95 + 2700 * 8.5 + 2100 * 19.92) / 13200,
+                mesosPagant(13200, 9.5, ara),
+                null,
+                14,
+                null,
+                132,
+                falta / 36,
+                null,
+                dos,
+                avuiNou(3),
+                null,
+                mesosPagant(2100, 19.92, quotes[2][0] + 100),
+                MESOS.find(mes => mes > 2 && pagatNou(mes) > pagatAra(mes)), // abans, només per la comissió
+                MESOS.reduce((millor, mes) =>
+                    pagatAra(mes) - pagatNou(mes) > pagatAra(millor) - pagatNou(millor) ? mes : millor
+                ),
+                de(12, 96, 3).find(mesos => quotaDe(13200, 9.5, mesos) <= 350),
+                de(0, 20, 1).find(puja => avuiNou(puja) < avuiAra(puja)),
+            ],
+            diuen: {
+                'l’àrea dels tres esglaons és tot el que falta':
+                    suma(18 * ara, 6 * (ara - quotes[1][0]), 12 * quotes[0][0]) === falta,
+                'del cotxe deus quatre vegades el de la targeta': 8400 === 4 * 2100,
+                'al cap de 36 mesos, 9.400 €: més de dues terceres parts':
+                    vora(deu(13200, 9.5, nou, 36), 9400, 50) && deu(13200, 9.5, nou, 36) > (2 / 3) * 13200,
+                'ajuntant-ne només dos, 5.289 € en comptes de 5.449':
+                    vora(24 * dos, 5289, 0.5) && vora(18 * quotes[1][0] + 24 * quotes[2][0], 5449, 0.5),
+                '…però la comissió, 144 €, s’ho menja gairebé tot': 5449 - 5289 - 144 > 0 && 5449 - 5289 - 144 < 20,
+                'en diners d’avui, el que falta són 14.222 €, i l’altre camí, gairebé 3.000 més':
+                    vora(avuiAra(3), 14222, 1) && vora(avuiNou(3) - avuiAra(3), 3000, 30),
+                'la meitat de mesos i 244,08 € menys d’interessos': vora(
+                    quotes[2][0] * 24 - (quotes[2][0] + 100) * mesosExactes(2100, 19.92, quotes[2][0] + 100),
+                    244.08,
+                    0.1
+                ),
+                'amb 96 mesos, 4.511,64 € més': vora(pagatNou(96) - falta, 4511.64, 0.001),
+            },
+        };
+    },
 };
 
 for (const [id, doc] of Object.entries(Documents)) {

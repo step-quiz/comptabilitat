@@ -34,7 +34,7 @@
 'use strict';
 
 const ModeRonda = (() => {
-    const { el, boto, ambValors } = Dom;
+    const { el, boto, enganxa, ambValors } = Dom;
 
     /**
      * `dades`: { preguntes, final }, amb les preguntes del nivell; `sessio`: el que s'ha de recordar
@@ -113,8 +113,9 @@ const ModeRonda = (() => {
                 explica('solucio');
             }
 
-            ajuda.textContent =
-                delModel(p.ajuda) ?? resposta.demana ?? (lliure ? 'Toca el paper per acostar-t’hi.' : '');
+            ajuda.textContent = enganxa(
+                delModel(p.ajuda) ?? resposta.demana ?? (lliure ? 'Toca el paper per acostar-t’hi.' : '')
+            );
             marc.progres(ronda.index + 1, preguntes.length, nivell > 1 && Preguntes.NIVELLS[nivell - 1]);
             marc.posa(
                 [titol, ajuda.textContent && ajuda, p.dada && donada(delModel(p.dada)), resposta.controls, missatge],
