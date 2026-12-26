@@ -401,8 +401,8 @@ printing (two A4 pages per paper).
    deposit and an account that pays interest: compound interest and inflation).
 6. ~~Three levels~~ (David, 2026-12-23; decisions above). ~~The loan~~ (published 2026-12-24). ~~The other nine papers~~: he answered the 20 points of his private artifact «Tres
    nivells per a Comptes clars» (slug `32a7f586-a43f-4d14-bd81-471239eda8d6`, database `decisions/n1-<id>`, my answers in `respostes/n1-<id>`) on 2026-12-26: 19 «sí» and one «no» (C1,
-   Batxillerat of `tiquet`). One of the approved samples was wrong and has been changed (S1: three degrees less do not save 19.6 %; see the facts). The
-   sentences are not reviewed yet: he decides how (his artifact of sentences, or `?frases=1` on the site).
+   Batxillerat of `tiquet`); published the same day. One of the approved samples was wrong and has been changed (S1: three degrees less do not save 19.6 %; see the facts). The
+   sentences are not reviewed yet: he wants to do it on the site itself, with `?frases=1` (2026-12-26).
 7. **Numbers that differ per pupil** (David, 2026-12-23), like `errades`: different for each pupil or the same for the whole
    class, depending on the link. Seeded generator (no `Math.random`) → `model.amb(dades)`. Before that, turn every literal
    that depends on the data into a function of the model: `toca` answers (`mesGen`, `preuVall`, `preuAigua3`, `euribor2023`, `tinTargeta`…), «més de la
