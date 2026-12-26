@@ -735,7 +735,7 @@ Documents.rapid = (() => {
                 fins: 6,
                 resultats: [{ id: 'ambProva', nom: 'Al cap d’un any' }],
                 mira: 'corbaDoble',
-                perque: `Amb un {pctProva}, el màxim legal a partir del ${LLEI_NOVA.des}. Amb un {pctMes}, cinc vegades i mitja més, el deute és quinze vegades més gran.`,
+                perque: `Amb un {pctProva}, el màxim legal a partir del ${LLEI_NOVA.des}. Amb un {pctMes}, el deute és quinze vegades més gran.`,
                 formula: ['1,06^{12} = 2,01', '1,33^{12} = 30,64'],
             },
 

@@ -228,7 +228,8 @@ body:has(.taula) .peu {
     margin-top: 14px;
 }
 .accions:has(.nivells) {
-    flex-wrap: wrap;
+    flex-wrap: wrap; /* tres nivells i l'enllaç no sempre caben de costat */
+    column-gap: 28px;
 }
 .nivells {
     display: flex;

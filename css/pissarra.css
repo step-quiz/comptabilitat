@@ -290,6 +290,13 @@ a.boto {
     white-space: nowrap;
 }
 
+/* Al mòbil, un cop contestada, la pregunta es fa petita: el lloc és per a l'explicació i per al paper */
+@media (max-width: 639px), (max-height: 460px) {
+    .cos .contestada {
+        font-size: 1em;
+    }
+}
+
 /* ── Un mòbil petit: tot una mica més junt ─────────────────────────────── */
 @media (max-width: 639px) and (max-height: 680px) {
     .pissarra {
@@ -310,6 +317,9 @@ a.boto {
 @media (max-height: 460px), (max-width: 639px) and (max-height: 680px) {
     .mando input:disabled {
         display: none;
+    }
+    .missatge > * + * {
+        margin-top: 4px;
     }
 }
 

@@ -622,7 +622,7 @@ Documents.hipoteca = (() => {
                 mostra: 'prestecLlevant',
                 pista: 'El banc no et deixa tot el que val el pis. Quina part hi has de posar tu?',
                 perque: m =>
-                    `{resposta}: ${m.numero('entrada')} que no et deixen, ${sencer((PCT_IMPOST * m.valor('valorPis')) / 100)} d’impost i ${sencer(m.valor('taxacio'))} de la taxació. Encara hi falten la notaria i el registre. Amb 35 anys o menys i pocs ingressos, l’impost és d’un 5 %.`,
+                    `{resposta}: ${m.numero('entrada')} que no et deixen, ${sencer((PCT_IMPOST * m.valor('valorPis')) / 100)} d’impost i ${sencer(m.valor('taxacio'))} de la taxació. Encara hi falten la notaria i el registre de la compra. Amb 35 anys o menys i pocs ingressos, l’impost és d’un 5 %.`,
                 font: 'Decret legislatiu 1/2024, el llibre sisè del Codi tributari de Catalunya.',
                 blau: ['valorPis', 'capital'],
             },

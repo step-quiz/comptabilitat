@@ -143,6 +143,7 @@ const ModeRonda = (() => {
                 const color = encertada ? 'verd' : 'groc';
                 const { model: ara = model, queda, textos } = resposta.acaba?.() ?? {};
                 const continua = boto('Següent', segueix, 'principal');
+                titol.classList.add('contestada');
                 allunya = null;
                 missatge.replaceChildren(
                     el(
