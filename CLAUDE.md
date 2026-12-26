@@ -96,7 +96,7 @@ reaches an amount); mitjanaPonderada, recta; loans: interessosMes, quota (French
 | `js/motor/model.js` | `Model.crea(nodes, dades)` → immutable `{valor, text, numero, origen, amb}`; memoised DFS; **every op result is rounded to its unit's decimals** (as real bills do) and used rounded downstream |
 | `js/motor/linia.js` | `Linia`: what a printed line says, without drawing it: numbers in it, the one it explains (the only one, or the one its option `nombre` says), name, explanation. Shared by the screen and the tests |
 | `js/motor/preguntes.js` | `Preguntes.crea(llista, model, des)`: round state machine, 2 attempts, `rendeix()` («No ho sé»), ±1 last-decimal tolerance (integers: exact). `des`: first question (1-based). `NIVELLS`, `nivellDe(p)`, `delNivell(llista, n)`, `nivellsDe(document)`: the levels, which accumulate; a paper may lack one |
-| `js/motor/adreca.js` | `Adreca.llegeix(search, hash)` and `escriu({ id, pantalla, nivell, pregunta })`: `#prestec` (cover), `#prestec-investiga?nivell=2&pregunta=5`, `#prestec-enllac`. The parameters are also read from the search part, as in the repo `operacions` |
+| `js/motor/adreca.js` | `Adreca.llegeix(search, hash)` and `escriu({ id, pantalla, nivell, pregunta })`: `#prestec` (cover), `#prestec-investiga?nivell=2&pregunta=5`, `#prestec-enllac`. The parameters are also read from the search part, as in the repo `operacions`. `revisa(search)`: `?frases=1`, see «Reviewing the texts» |
 | `js/documents/documents.js` | `Documents` registry and what the bills share, written once: `COMUNES` (explanations of common lines), `Impres` (common zones), `quotaMensual`, `lecturesDelComptador`, `ultimAny` (two-monthly chart), `PartsDelTotal`, `perCada`, `opera` (a node that comes from others), `tantPerU`, `primerCop` (the `fet` of a
 slider: true here and not one step back), `filaDe` |
 | `js/documents/credits.js` | `Credits`: what the papers of lenders share, written once: `nodes` of a loan with equal instalments, the formulas with letters (`QUOTA`, `DEUTE`, `LLETRES`), `llei(article)` (how the act of
@@ -122,6 +122,7 @@ slider: true here and not one step back), `filaDe` |
 | `css/` | `tokens` (colours), `pagina` (base, layout), `menu` (menu, cover, class link), `pissarra` (board), `nombres`, `full` (clean copy), `foto`, `paper` (what all printed papers share), `empreses` (how each company prints; one brand colour per company in `tokens.css`, `.de-<marca>`, shades with `color-mix`) |
 | `img/taula.webp`, `img/compra.webp`, `img/fusta.webp` | rendered table with two **blank** folded sheets; the same table with a blank till receipt and a leaflet on a paper bag; empty table (background of the clean copy) |
 | `vendor/fonts/tiquet.woff2` | the letter of the till: Inconsolata (OFL), narrower, without the slash of the zero, 144 glyphs, 7 KB. Only downloaded by `tiquet`. Made with `tools/lletra/tiquet.py`: add any missing character there |
+| `vendor/frases-web.js`, `tools/frases.js` | the review of the texts on the site itself, and where each changed sentence is in the code. See «Reviewing the texts» |
 | `tools/foto/` | generator of the photographs (own C wood texture + Blender/Cycles through `bpy`): `sh tools/foto/fes.sh` |
 | `tools/versio.py` | refreshes the `?v=` hashes of `index.html`; run it after editing any CSS or JS (the tests check it) |
 | `.github/workflows/` | `tests`, `unzip-upload`, `comuns`: copies of compas |
@@ -244,6 +245,19 @@ kind of calculation = one entry in `Operacions`. A new way of answering = one en
   question, then to «Següent».
 - The bill is clearly a sample: invented company, zeros in every code (CUPS, IBAN, NIF, phones), `.example` domain, a QR that
   encodes nothing, and «Paper de mostra» printed on both sheets. Do not copy logos, layouts or texts of real companies.
+
+### Reviewing the texts: `?frases=1`
+
+David reviews the sentences **on the site itself** (his choice, 2026-12-26), never as a list in the chat: https://comptabilitat.step-quiz.net/?frases=1. Under each sentence of the
+board there is a box to change it; it is saved in his browser. «Copiar les frases» copies `{ frases: 1, web, canvis: [{ id, pagina, original, nou }] }`, which he pastes in the chat.
+
+- `vendor/frases-web.js` is the file of his skill `artifact-revisio`, untouched: `app.js` only loads it with that parameter (`data-auto=".cos"`: every text of the board, one box per
+  sentence). `data-sense-frases` marks what is not reviewed: labels, tables, formulas. What is printed on the papers is not reviewed yet either.
+- In this mode (`revisa`) every question comes already answered, with its options (the right one first), hint and explanation at once; the last screen shows the endings of all the
+  votes, and «Què és cada cosa?», when a zone is tapped, the explanations of all its lines.
+- When he pastes the JSON: `node tools/frases.js canvis.json` says in which texts each sentence is and prints the template, with `{id}` where the screen has numbers. His wording is
+  final (`nou: ""` = remove the sentence); a sentence that he does not touch is approved. Write it with the `{id}` back in place, look for the same claim elsewhere, run the tests, add to «How
+  to write» what the changes teach, and rewrite the sentences not reviewed yet accordingly.
 
 ### Facts behind the content (checked 2026-12-23)
 
@@ -386,15 +400,13 @@ printing (two A4 pages per paper).
 1. ~~Water bill~~, ~~repo and Cloudflare Pages~~, ~~near-photograph of the three documents~~, ~~questions that ask to find something~~ done.
 2. ~~Menu first and one thing per screen~~ (published 2026-12-23; David: «la UI UX ha millorat espectacularment»). ~~The menu again~~: photo and list, chosen by him among
    three pictures (published 2026-12-24). ~~List and board on the left, choose with a click, «Començar»~~ (his request, published 2026-12-24).
-3. **Review of all the texts, in rounds** (in progress since 2026-12-23). There are about 1,900 sentences (600 in the
-   first three papers; neither those of the other seven nor those of the two upper levels have been reviewed yet). Round 1 is a sample to learn how he wants them: 33 sentences from 10 screens, and the writing rules, in his private artifact «Textos de Comptes clars» (slug
-   `b2f8356d-3f5e-4f4c-ae89-28c31525701a`). What he does there is saved in the artifact's database (`db_list`):
+3. **Review of all the texts, on the site** with `?frases=1` (since 2026-12-26; see «Reviewing the texts»). There are about 3,600 different sentences, and none has been reviewed yet. The
+   first idea was an artifact, «Textos de Comptes clars» (slug `b2f8356d-3f5e-4f4c-ae89-28c31525701a`), with a sample of 33 sentences from 10 screens and the writing rules. He never
+   answered it, and it has the old names of the banks. If he ever does, it is all in its database (`db_list`):
    - `frases/r1-<code>`: `{ codi, on, original, nou, via }` if he changed it (`via`: 'escrita', or which of the two versions offered he
      picked); `{ codi, on, original, refer: true, motius? }` if I have to rewrite it. **No document = approved as it is.** N1–N8 are the rules.
    - `comentaris/r1-<letter>`: `{ on, text }`, one per screen. `respostes/r1-<code or letter>`: `{ text }`, my answer, shown beside it.
 
-   When he says «Revisa artifact»: apply the changes (in `original` the numbers are already written; in `js/documents` they are `{id}`), add
-   what they teach to «How to write», rewrite the other sentences accordingly and show them to him as round 2, before publishing.
 4. ~~Gas, mortgage, joining debts~~ (published 2026-12-24, at his request, with the sentences as they are: not reviewed yet).
 5. ~~Payslip~~, ~~`rapid` and `targeta`~~, ~~`tiquet`, with the menu in three columns~~ (his choices; published 2026-12-24, sentences not reviewed
    yet). Ideas that he has not chosen: an activity «Troba les errades», with an invented pupils' work like the PDF above; a paper about savings (a
@@ -402,7 +414,7 @@ printing (two A4 pages per paper).
 6. ~~Three levels~~ (David, 2026-12-23; decisions above). ~~The loan~~ (published 2026-12-24). ~~The other nine papers~~: he answered the 20 points of his private artifact «Tres
    nivells per a Comptes clars» (slug `32a7f586-a43f-4d14-bd81-471239eda8d6`, database `decisions/n1-<id>`, my answers in `respostes/n1-<id>`) on 2026-12-26: 19 «sí» and one «no» (C1,
    Batxillerat of `tiquet`); published the same day. One of the approved samples was wrong and has been changed (S1: three degrees less do not save 19.6 %; see the facts). The
-   sentences are not reviewed yet: he wants to do it on the site itself, with `?frases=1` (2026-12-26).
+   sentences are not reviewed yet: that is point 3.
 7. **Numbers that differ per pupil** (David, 2026-12-23), like `errades`: different for each pupil or the same for the whole
    class, depending on the link. Seeded generator (no `Math.random`) → `model.amb(dades)`. Before that, turn every literal
    that depends on the data into a function of the model: `toca` answers (`mesGen`, `preuVall`, `preuAigua3`, `euribor2023`, `tinTargeta`…), «més de la

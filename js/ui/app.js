@@ -29,6 +29,13 @@
     const ENLLAC = { pantalla: 'enllac', nom: 'Enllaç per a la classe' };
     const MENU = { nom: 'Menú', adreca: '#' };
 
+    // Per revisar els textos: les caselles les posa un altre fitxer, que l'alumnat no baixa mai
+    const revisa = Adreca.revisa(location.search);
+    if (revisa) {
+        document.documentElement.classList.add('revisa');
+        document.head.append(Dom.el('script', { 'src': 'vendor/frases-web.js', 'data-auto': '.cos' }));
+    }
+
     function estatDe({ ronda, feta } = {}) {
         if (ronda && !ronda.acabada && (ronda.index || ronda.resolta))
             return { comencada: true, estat: `${ronda.index + 1} de ${ronda.llista.length}` };
@@ -83,6 +90,7 @@
                 marc,
                 dades: { ...doc[pantalla], preguntes: preguntesDe(pantalla, nivell) },
                 sessio,
+                revisa,
                 seguent:
                     seguent in doc
                         ? { nom: nomDe(seguent), adreca: adreca(seguent) }

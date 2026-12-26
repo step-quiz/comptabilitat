@@ -399,6 +399,13 @@ eq(
     Adreca.escriu({ id: 'llum', pantalla: 'practica', pregunta: 1 }),
     '#llum-practica'
 );
+eq(
+    'per revisar els textos, només amb ?frases=1',
+    ['?frases=1', '?nivell=2&frases=1', '?frases=1&nivell=2', '', '?frases=0', '?frases=10', '?mesfrases=1']
+        .map(Adreca.revisa)
+        .join(),
+    'true,true,true,false,false,false,false'
+);
 
 suite('Els nivells');
 {

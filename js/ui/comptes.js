@@ -30,7 +30,7 @@ const Comptes = (() => {
         const davant = i => (Array.isArray(signe) ? signe[i] : i ? signe : '');
         return el(
             'table',
-            { class: 'compte' },
+            { 'class': 'compte', 'data-sense-frases': '' },
             de.map((node, i) => linia(davant(i), node)),
             linia('=', id, 'resultat')
         );
@@ -39,7 +39,7 @@ const Comptes = (() => {
     const apunts = (model, { columnes, files }) =>
         el(
             'table',
-            { class: 'apunts' },
+            { 'class': 'apunts', 'data-sense-frases': '' },
             columnes && fila([el('td'), columnes.map(text => nom(text, 'col'))]),
             files.map(([que, ...valors]) =>
                 fila([nom(que), valors.map(valor => el('td', {}, valor in model.nodes ? model.text(valor) : valor))])

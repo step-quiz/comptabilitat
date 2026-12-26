@@ -4,7 +4,8 @@
  * FITXER: js/ui/explica.js
  * ROL: «Què és cada cosa?»: de lluny es toca una part del paper i, de prop, una línia.
  *      De cada una es diu si s'hi ha de parar atenció o no, què és i, si és un càlcul,
- *      d'on surt. L'únic botó torna a allunyar-se o passa a l'altre full.
+ *      d'on surt. L'únic botó torna a allunyar-se o passa a l'altre full. Per revisar els
+ *      textos (`revisa`), de cada part surten les explicacions de totes les seves línies.
  * DEPENDÈNCIES: js/ui/dom.js, js/ui/comptes.js, js/ui/marc.js, js/ui/explora.js
  * ============================================================================
  */
@@ -18,7 +19,7 @@ const ModeExplica = (() => {
         no: 'T’ho pots saltar',
     };
 
-    function crea({ model, paper, marc }) {
+    function crea({ model, paper, marc, revisa }) {
         const lluny = Explora.crea(paper, 'tot', true, (mou, toc) => {
             const moure = mou && boto(...mou, 'principal');
             if (toc) prop(moure, toc);
@@ -32,6 +33,9 @@ const ModeExplica = (() => {
                 );
         });
 
+        const deLinia = ({ nom, que }) =>
+            el('p', {}, el('b', { 'data-sense-frases': '' }, `${nom}. `), ambValors(que, model.text));
+
         function prop(moure, { zona, linia }) {
             const { nom, que, cal } = linia ?? zona;
             const compte = linia?.nombre && Comptes.deNombre(model, linia.nombre);
@@ -44,6 +48,7 @@ const ModeExplica = (() => {
                     !linia &&
                         zona.linies.length > 0 &&
                         el('p', { class: 'petit' }, 'Toca una línia i et diré què vol dir.'),
+                    ...(revisa && !linia ? zona.linies.map(deLinia) : []),
                 ],
                 [moure]
             );

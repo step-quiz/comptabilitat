@@ -39,9 +39,10 @@ const ModeRonda = (() => {
     /**
      * `dades`: { preguntes, final }, amb les preguntes del nivell; `sessio`: el que s'ha de recordar
      * si se'n surt i s'hi torna (`des`: per quina es comença, si no és la primera); `seguent`:
-     * { nom, adreca } de l'activitat que ve després.
+     * { nom, adreca } de l'activitat que ve després; `revisa`: per revisar els textos, cada pregunta
+     * surt ja contestada, amb la pista i l'explicació.
      */
-    function crea({ model, paper, marc, dades, sessio, seguent }) {
+    function crea({ model, paper, marc, dades, sessio, seguent, revisa }) {
         const { obre, preguntes, final } = dades; // `obre`: només en té «Investiga»
         if (sessio.ronda?.acabada) sessio.ronda = null;
         const ronda = (sessio.ronda ??= Preguntes.crea(preguntes, model, sessio.des));
@@ -50,7 +51,8 @@ const ModeRonda = (() => {
         const diu = (text, m = model, altres = {}) => ambValors(delModel(text, m), id => altres[id] ?? m.text(id));
         const delModel = (x, m = model) => (typeof x === 'function' ? x(m) : x);
         const donada = dada => (dada.files ? Comptes.apunts(model, dada) : Formula.crea(dada));
-        const etiqueta = (color, text) => el('span', { class: `tros ${color}` }, text);
+        // `data-sense-frases`: el que no s'ha de revisar (vendor/frases-web.js)
+        const etiqueta = (color, text) => el('span', { 'class': `tros ${color}`, 'data-sense-frases': '' }, text);
         let allunya = null; // si el paper es mira per lliure, com s'hi torna de lluny
 
         // ── L'última pantalla ──────────────────────────────────────────────
@@ -60,12 +62,13 @@ const ModeRonda = (() => {
             const encerts = fetes.filter(resultat => resultat === 'primera').length;
             const comptes = { encerts: String(encerts), total: String(fetes.length) };
             const { titol, text, apunts } = final;
-            const diuAlFinal = typeof text === 'object' ? text[sessio.vot] : text;
+            // Si al començament s'ha votat, hi ha un final per a cada opció
+            const finals = typeof text === 'object' ? (revisa ? Object.values(text) : [text[sessio.vot]]) : [text];
             marc.progres();
             marc.posa([
                 el('h2', { class: 'gran' }, diu(titol, model, comptes)),
                 apunts && Comptes.apunts(model, apunts),
-                diuAlFinal && el('p', {}, diu(diuAlFinal)),
+                finals.filter(Boolean).map(frase => el('p', {}, diu(frase))),
                 el('a', { class: 'boto principal', href: seguent.adreca }, seguent.nom),
             ]);
             // El paper sencer; si s'ha investigat, només es veu bé el que ha fet falta
@@ -137,6 +140,28 @@ const ModeRonda = (() => {
                 });
                 allunya();
             } else paper.mira(p.mira);
+            if (revisa) {
+                if (p.vota) ronda.respon(Preguntes.opcions(p, model)[0]);
+                else ronda.rendeix();
+                explica('solucio');
+            }
+
+            /** El que se sol veure abans de contestar o després d'un error; la bona és la primera opció. */
+            function revisio(queda) {
+                const opcions = (p.tria || p.vota) && Preguntes.opcions(p, model);
+                return [
+                    p.ajuda && ajuda,
+                    p.dada && donada(delModel(p.dada)),
+                    opcions &&
+                        el(
+                            'ul',
+                            { class: 'opcions' },
+                            opcions.map(text => el('li', {}, text))
+                        ),
+                    queda,
+                    p.pista && el('p', {}, etiqueta('rosa', 'Pista'), ' ', diu(p.pista)),
+                ].flat();
+            }
 
             /** `resultat`: 'be' o 'solucio'. */
             function explica(resultat) {
@@ -151,7 +176,7 @@ const ModeRonda = (() => {
                         'p',
                         {},
                         !p.vota && [etiqueta(color, encertada ? (p.mou ? 'Fet!' : 'Sí!') : 'La resposta'), ' '],
-                        p.tria && [el('b', {}, Preguntes.opcions(p, model)[0]), '. '],
+                        p.tria && [el('b', { 'data-sense-frases': '' }, Preguntes.opcions(p, model)[0]), '. '],
                         p.perque && diu(p.perque, ara, textos)
                     ),
                     ...[
@@ -161,7 +186,7 @@ const ModeRonda = (() => {
                         p.font && el('p', { class: 'petit' }, p.font),
                     ].filter(Boolean)
                 );
-                marc.posa([titol, queda, missatge], [continua]);
+                marc.posa([titol, ...(revisa ? revisio(queda) : [queda]), missatge].flat(), [continua]);
                 continua.focus({ preventScroll: true });
                 if (tipus !== 'mou') ensenya(p, color);
                 else paper.mira(p.mira); // la pissarra ha crescut: que no tapi els últims nombres

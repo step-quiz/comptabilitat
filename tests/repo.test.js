@@ -48,10 +48,10 @@ cap(
     [...js, ...css].filter(f => !citats.includes(f))
 );
 cap(
-    'totes les imatges que demanen el CSS i el JS existeixen',
+    'tots els fitxers que demanen el CSS i el JS existeixen',
     [
         ...css.flatMap(f => [...llegeix(f).matchAll(/url\('\.\.\/([^']+)'\)/g)].map(m => m[1])),
-        ...js.flatMap(f => [...senseComentaris(llegeix(f)).matchAll(/'(img\/[^']+)'/g)].map(m => m[1])),
+        ...js.flatMap(f => [...senseComentaris(llegeix(f)).matchAll(/'((?:img|vendor)\/[^']+)'/g)].map(m => m[1])),
         ...FOTOS.map(foto => `img/${foto}.webp`),
     ].filter(f => !fs.existsSync(path.join(ARREL, f)))
 );

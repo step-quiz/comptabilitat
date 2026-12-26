@@ -146,6 +146,14 @@ button {
     }
 }
 
+/* Per revisar els textos (?frases=1, vendor/frases-web.js): la barra de dalt fa 66 px, i la pissarra es desplaça */
+.revisa .taula {
+    height: calc(100dvh - 66px);
+}
+.revisa .opcions li {
+    list-style: square inside;
+}
+
 /* El camí de tornada i, a sota, quant en falta */
 .capcal {
     position: relative;

@@ -54,7 +54,7 @@ const Formula = (() => {
     const crea = formules =>
         el(
             'div',
-            { class: 'formules' },
+            { 'class': 'formules', 'data-sense-frases': '' },
             [formules].flat().map(text => el('p', { 'role': 'math', 'aria-label': enLinia(text) }, llegeix(text)))
         );
 

@@ -13,6 +13,8 @@
  *        ?pregunta=4              per quina pregunta es comença
  *      Van després del coixinet (#prestec-investiga?nivell=2), però també valen davant
  *      (/?nivell=2#prestec-investiga), que és com s'escriuen a «operacions».
+ *      I un altre, només davant (/?frases=1), per revisar els textos: a cada pantalla hi són
+ *      tots, amb una casella a sota per canviar-los (vendor/frases-web.js).
  * DEPENDÈNCIES: cap.
  * ============================================================================
  */
@@ -43,5 +45,7 @@ const Adreca = (() => {
             .join('')}`;
     }
 
-    return { llegeix, escriu };
+    const revisa = cerca => /[?&]frases=1(&|$)/.test(cerca);
+
+    return { llegeix, escriu, revisa };
 })();

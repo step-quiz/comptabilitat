@@ -84,7 +84,7 @@ const Respostes = (() => {
         const camp = el('input', { type: 'range', min, max, step: pas, oninput: mostra, onchange: comprova });
         const posicio = el('output');
         const totals = p.resultats.map(({ id, nom: deQue }) => {
-            const [ara, abans] = [el('b'), el('span', { class: 'petit' })];
+            const [ara, abans] = [el('b'), el('span', { 'class': 'petit', 'data-sense-frases': '' })];
             return { id, ara, abans, node: el('p', {}, el('span', {}, `${deQue} `, abans), ara) };
         });
         let nou = model;
