@@ -454,7 +454,7 @@ Documents.aigua.paper = model => {
                     cos: [
                         text(
                             'petita',
-                            'Pots reclamar per telèfon, al web o a l’oficina. Si no et responen a temps, o la resposta no et convenç, pots anar a l’oficina de consum del teu municipi o a l’Agència Catalana del Consum.'
+                            'Pots reclamar per telèfon, al web o a l’oficina. Si no et responen a temps, o la resposta no et convenç, pots anar a l’oficina de consum del teu municipi o a l’Agència Catalana del Consum. Si no pots pagar la factura, avisa’ns: abans de tallar l’aigua hem de demanar un informe als serveis socials (Llei 24/2015).'
                         ),
                     ],
                 },

@@ -51,7 +51,18 @@ const ESPERAT = {
         estalviVall: 2.8,
         boSocialAny: 9.02,
     },
-    aigua: { consum: 22, fix: 34.16, aigua: 29.98, canon: 14.2, iva: 6.73, total: 85.07, perMes: 42.54 },
+    aigua: {
+        consum: 22,
+        fix: 34.16,
+        aigua: 29.98,
+        canon: 14.2,
+        iva: 6.73,
+        total: 85.07,
+        perMes: 42.54,
+        preuMitja: 3.87,
+        perTrams: 44.18,
+        ambPreuUnic: 44.22,
+    },
     gas: { m3: 84, kwh: 987, consum: 87.84, fixos: 37.96, impost: 2.31, iva: 26.9, total: 155.01, mitjana: 1133 },
     nomina: {
         paga: 1500,
@@ -252,7 +263,7 @@ for (const [id, doc] of Object.entries(Documents)) {
     const nomActivitat = p => (investiga.preguntes.includes(p) ? 'investiga' : 'practica');
     [...investiga.preguntes, ...practica.preguntes].forEach(p => {
         const tipus = Preguntes.tipus(p);
-        const nom = `${nomActivitat(p)}, «${(p.text ?? p.falta).slice(0, 40)}…»`;
+        const nom = `${nomActivitat(p)}, «${Preguntes.titolDe(p, model).slice(0, 40)}…»`;
         const respon = (...respostes) => {
             const ronda = Preguntes.crea([p], model);
             return respostes.map(ronda.respon).at(-1);

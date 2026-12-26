@@ -167,6 +167,7 @@ const Grafics = (() => {
                 const y = valor => dalt + (ALT_CORBES * (alt - valor)) / (alt - baix);
                 const marques = Array.from({ length: Math.round((alt - baix) / eix) + 1 }, (_, i) => baix + i * eix);
                 const ara = model.valor(x.id);
+                const esVeu = ara >= des && ara <= x.fins;
                 const corba = ({ id }, i) =>
                     svg('polyline', {
                         'class': `corba-${i + 1}`,
@@ -196,7 +197,9 @@ const Grafics = (() => {
                     ...x.marques.map(valor =>
                         lletra(Format.numero(valor, {}), `${posX(valor)}%`, terra + 14, 'middle')
                     ),
-                    svg('line', { class: 'ara', x1: `${posX(ara)}%`, x2: `${posX(ara)}%`, y1: dalt, y2: terra }),
+                    ...(esVeu
+                        ? [svg('line', { class: 'ara', x1: `${posX(ara)}%`, x2: `${posX(ara)}%`, y1: dalt, y2: terra })]
+                        : []),
                     // Les corbes s'estiren fins a l'ample que hi hagi; els punts, no: serien ous
                     svg(
                         'svg',
@@ -205,7 +208,7 @@ const Grafics = (() => {
                     ),
                     ...mesures.map(mesura),
                     ...llista.map(nomDe),
-                    ...llista.map(punt)
+                    ...(esVeu ? llista.map(punt) : [])
                 );
             },
         };

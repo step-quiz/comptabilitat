@@ -714,7 +714,7 @@ Documents.llum = (() => {
                 titol: 'El total, segons els kWh de punta',
                 x: { id: 'kwhPunta', fins: 200, pas: 10, marques: [0, 50, 100, 150, 200] },
                 eix: 20,
-                corbes: [{ id: 'total', nom: 'Total, en euros', on: 130 }],
+                corbes: [{ id: 'total', nom: 'Total, en euros', on: 195 }],
                 files: [
                     { nom: 'kWh de punta', nombres: ['kwhPunta'] },
                     { nom: 'Total', nombres: ['total'], corba: 1 },
@@ -728,8 +728,8 @@ Documents.llum = (() => {
                 x: { id: 'km', fins: 2000, pas: 100, marques: [0, 500, 1000, 1500, 2000] },
                 eix: 20,
                 corbes: [
-                    { id: 'totalPunta', nom: 'En hores punta', on: 1100 },
-                    { id: 'totalVall', nom: 'De nit', on: 1100 },
+                    { id: 'totalPunta', nom: 'En hores punta', on: 1900 },
+                    { id: 'totalVall', nom: 'De nit', on: 1300 },
                 ],
                 files: [
                     { nom: 'Quilòmetres de cada mes', nombres: ['km'] },
@@ -841,7 +841,7 @@ Documents.llum = (() => {
                     { id: 'cotxePunta', nom: 'En hores punta, puja' },
                 ],
                 mira: 'corbaCotxe',
-                perque: 'Uns {km}. Si el carreguessis en hores punta, els mateixos quilòmetres et costarien {cotxePunta}, més del doble. De nit, el que puja el total amb cada quilòmetre és:',
+                perque: 'Uns {km}. En hores punta, els mateixos quilòmetres et costarien {cotxePunta}, més del doble. De nit, cada quilòmetre fa pujar el total:',
                 formula: m => {
                     const cadaKm = m.valor('consumCotxe') / 100;
                     const preu = cadaKm * m.valor('preuVall') * (1 + m.valor('impostosJunts') / 100);
@@ -852,7 +852,7 @@ Documents.llum = (() => {
             // ── Universitat ────────────────────────────────────────────────
             {
                 nivell: 3,
-                text: 'Una altra companyia ven la llum sempre a {preuUnic}. Passa consum de la punta a la vall fins que la teva factura sigui més barata que la seva.',
+                text: 'Una altra companyia ven la llum sempre a {preuUnic}. Passa consum a la vall fins que la teva factura sigui més barata que la seva.',
                 mou: mouCapALaVall,
                 fet: m =>
                     m.valor('total') < m.valor('totalUnic') &&

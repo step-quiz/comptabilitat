@@ -24,7 +24,7 @@
  *               (js/ui/comptes.js)
  *     formula   la que surt amb l'explicació, o unes quantes
  *     font      la norma d'on surt
- *   `pista`, `perque`, `dada` i `formula` també poden ser una funció del model. Als textos,
+ *   `text`, `pista`, `perque`, `dada` i `formula` també poden ser una funció del model. Als textos,
  *   {id} és el valor d'un nombre; {resposta}, el que s'havia d'escriure, i {abans}, el primer
  *   resultat abans de moure res.
  * DEPENDÈNCIES: js/motor/preguntes.js, js/ui/dom.js, js/ui/comptes.js, js/ui/formula.js,

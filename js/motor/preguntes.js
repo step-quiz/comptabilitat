@@ -45,8 +45,12 @@ const Preguntes = (() => {
         p.falta ? { valor: model.valor(p.falta), node: model.nodes[p.falta] } : { valor: p.escriu(model), node: p };
 
     /** Com es demana, en una línia i sense cap valor per omplir. */
-    const titolDe = (p, model) =>
-        p.text?.replace(/\{(\w+)\}/g, (_, id) => model.text(id)) ?? `Quin nombre falta? ${model.nodes[p.falta].nom}`;
+    const titolDe = (p, model) => {
+        const text = typeof p.text === 'function' ? p.text(model) : p.text;
+        return (
+            text?.replace(/\{(\w+)\}/g, (_, id) => model.text(id)) ?? `Quin nombre falta? ${model.nodes[p.falta].nom}`
+        );
+    };
 
     /**
      * Escriure un nombre: es dona per bo amb un cèntim (o l'últim decimal) de diferència, pels
