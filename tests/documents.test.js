@@ -34,7 +34,23 @@ const ESPERAT = {
         pctCafe: 25,
         cadaTots: 1.68,
     },
-    llum: { potencia: 14.9, energia: 32.46, impost: 2.46, iva: 10.79, total: 62.15, mitjana: 225 },
+    llum: {
+        potencia: 14.9,
+        energia: 32.46,
+        impost: 2.46,
+        iva: 10.79,
+        total: 62.15,
+        mitjana: 225,
+        noDecideix: 48.6,
+        impostosJunts: 27.19,
+        kwhMes: 0.26,
+        preuMitja: 0.141,
+        pctPujada: 6.6,
+        baixadaIva: 9.1,
+        totalUnic: 61.52,
+        estalviVall: 2.8,
+        boSocialAny: 9.02,
+    },
     aigua: { consum: 22, fix: 34.16, aigua: 29.98, canon: 14.2, iva: 6.73, total: 85.07, perMes: 42.54 },
     gas: { m3: 84, kwh: 987, consum: 87.84, fixos: 37.96, impost: 2.31, iva: 26.9, total: 155.01, mitjana: 1133 },
     nomina: {
@@ -335,9 +351,10 @@ for (const [id, doc] of Object.entries(Documents)) {
             enUnPas(inici(model)) && Object.keys(nodes).every(n => posa(inici(model)).valor(n) === model.valor(n))
         );
         const posicions = Array.from({ length: Math.round((max - min) / pas) + 1 }, (_, n) => min + n * pas);
+        const esVeuen = [...delFull.filter(Boolean), ...p.resultats.map(r => r.id)];
         cap(
-            `${nom}: cap posició del mando no dona un nombre impossible`,
-            posicions.filter(x => !Object.keys(nodes).every(n => Number.isFinite(posa(x).valor(n))))
+            `${nom}: a cap posició del mando no es veu un nombre impossible`,
+            posicions.filter(x => !esVeuen.every(n => Number.isFinite(posa(x).valor(n))))
         );
         ok(
             `${nom}: no és fet d’entrada i es pot fer`,

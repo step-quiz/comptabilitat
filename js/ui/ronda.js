@@ -20,7 +20,8 @@
  *   Les que no són de l'ESO (`nivell`: 2 o 3) no il·luminen on és la resposta: `mira` diu
  *   quins fulls es poden mirar, i qui respon s'hi acosta i se n'allunya. També poden tenir:
  *     mostra    la zona o zones que s'ensenyen quan ja s'ha contestat: on eren les dades
- *     dada      una fórmula que es dona amb la pregunta (js/ui/formula.js)
+ *     dada      el que es dona amb la pregunta: una fórmula (js/ui/formula.js) o una taula
+ *               (js/ui/comptes.js)
  *     formula   la que surt amb l'explicació, o unes quantes
  *     font      la norma d'on surt
  *   `pista`, `perque`, `dada` i `formula` també poden ser una funció del model. Als textos,
@@ -48,6 +49,7 @@ const ModeRonda = (() => {
         /** Un text amb els valors posats: els del model `m` i els que no hi són, `altres`. */
         const diu = (text, m = model, altres = {}) => ambValors(delModel(text, m), id => altres[id] ?? m.text(id));
         const delModel = (x, m = model) => (typeof x === 'function' ? x(m) : x);
+        const donada = dada => (dada.files ? Comptes.apunts(model, dada) : Formula.crea(dada));
         const etiqueta = (color, text) => el('span', { class: `tros ${color}` }, text);
         let allunya = null; // si el paper es mira per lliure, com s'hi torna de lluny
 
@@ -114,13 +116,7 @@ const ModeRonda = (() => {
             ajuda.textContent = p.ajuda ?? resposta.demana ?? (lliure ? 'Toca el paper per acostar-t’hi.' : '');
             marc.progres(ronda.index + 1, preguntes.length, nivell > 1 && Preguntes.NIVELLS[nivell - 1]);
             marc.posa(
-                [
-                    titol,
-                    ajuda.textContent && ajuda,
-                    p.dada && Formula.crea(delModel(p.dada)),
-                    resposta.controls,
-                    missatge,
-                ],
+                [titol, ajuda.textContent && ajuda, p.dada && donada(delModel(p.dada)), resposta.controls, missatge],
                 [discret]
             );
             enfoca(titol, ajuda, resposta.camp);

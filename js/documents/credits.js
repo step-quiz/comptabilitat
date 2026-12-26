@@ -11,6 +11,7 @@
  *                   normalitzada europea sobre el crèdit al consum»
  *        prestador, quadre, signatura   caselles que també té el de les hipoteques
  *        EUROPEU, prestador, drets      les del dels préstecs que no es tornen amb quotes iguals
+ *        QUOTA, DEUTE, LLETRES          les fórmules dels préstecs, i què vol dir cada lletra
  *      Els formularis són iguals a tots els bancs (mateixes caselles, mateix ordre), i per
  *      això cada un es fa una sola vegada. El disseny i els textos són inventats.
  * DEPENDÈNCIES: js/motor/, js/documents/documents.js
@@ -21,6 +22,10 @@
 const Credits = (() => {
     const { files, text, peu } = Impres;
     const euros = x => Format.numero(x, { unitat: '€' });
+
+    const QUOTA = 'Q = {C · i}/{1 − (1 + i)^{−n}}';
+    const DEUTE = 'D_{n} = C · (1 + i)^{n} − Q · {(1 + i)^{n} − 1}/{i}';
+    const LLETRES = 'Q és la quota; C, els diners que et deixen; n, els mesos, i la i és l’interès d’un mes.';
 
     /** `comissio`: el tant per cent que es paga el primer dia; `compara`: amb què s'ha de comparar el total. */
     const nodes = ({ clau, mesos, tin, comissio, compara }) => ({
@@ -338,5 +343,5 @@ const Credits = (() => {
         ],
     });
 
-    return { nodes, consum, EUROPEU, prestador, drets, quadre, signatura, full };
+    return { QUOTA, DEUTE, LLETRES, nodes, consum, EUROPEU, prestador, drets, quadre, signatura, full };
 })();

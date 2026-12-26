@@ -188,6 +188,42 @@ suite('Préstecs ràpids i targetes');
     eq('quan ja no es deu res, no es deu res', quedaria.calcula(1300, 19.92, 40, 60), 0);
 }
 
+suite('Un tant per cent darrere l’altre');
+{
+    const { apuja, taxesJuntes, variacio, rebaixa, taxaMitjana, vegadesFinsA, mitjanaPonderada, recta } = Operacions;
+    eq('apujar tres vegades un 10 %', Format.arrodoneix(apuja.calcula(100, 10, 3), 2), 133.1);
+    eq('i una, si no es diu', Format.arrodoneix(apuja.calcula(100, 10), 2), 110);
+    eq('100 € amb un 5 % i després un 21 %', Format.arrodoneix(taxesJuntes.calcula(5, 21), 2), 27.05);
+    eq('de 80 a 100 puja un 25 %', variacio.calcula(80, 100), 25);
+    eq('i de 100 a 80 baixa un 20 %', Format.arrodoneix(rebaixa.calcula(100, 80), 9), 20);
+    const mitja = taxaMitjana.calcula(100, 150, 5);
+    ok('la taxa mitjana de cinc anys, repetida cinc vegades, dona el mateix', prop(apuja.calcula(100, mitja, 5), 150));
+    const dolents = [];
+    for (const taxa of [1, 3, 33])
+        for (const fins of [150, 200, 1000]) {
+            let [x, vegades] = [100, 0];
+            for (; x < fins; vegades++) x *= 1 + taxa / 100;
+            if (vegades !== vegadesFinsA.calcula(100, fins, taxa)) dolents.push(`${taxa} % fins a ${fins}`);
+        }
+    ok('quantes vegades calen: amb logaritmes o comptant-les', !dolents.length, dolents.join(', '));
+    eq('mitjana ponderada: 2 vegades 5 i 3 vegades 10', mitjanaPonderada.calcula(5, 2, 10, 3), 8);
+    eq('una recta', recta.calcula(3, -2, 10), 4);
+}
+
+suite('Guardar cada mes i demanar el que es pot pagar');
+{
+    const { estalviat, capitalDe, quota } = Operacions;
+    let guardat = 0;
+    const mensual = 1.02 ** (1 / 12);
+    for (let mes = 0; mes < 60; mes++) guardat = guardat * mensual + 100;
+    ok('5 anys guardant 100 €, al 2 %: mes a mes, el mateix', prop(estalviat.calcula(100, 2, 5), guardat));
+    eq('i sense interès, 6.000 €', estalviat.calcula(100, 0, 5), 6000);
+    ok(
+        'la quota del capital que surt d’una quota és aquella quota',
+        prop(quota.calcula(capitalDe.calcula(600, 3.2, 300), 3.2, 300), 600)
+    );
+}
+
 suite('Trams: sumar els rectangles o comptar unitat per unitat dona el mateix');
 {
     const { finsA, entre, mesDe, ampliat } = Operacions;
@@ -238,6 +274,24 @@ suite('La retenció de l’IRPF, amb un 6,5 % de cotitzacions');
     const net = brut => brut * (1 - 0.065 - retencio(brut, 0) / 100);
     for (let brut = 14000; brut <= 70000; brut += 100) if (net(brut + 100) <= net(brut)) baixen.push(brut);
     ok('canviar de tram no fa perdre mai diners: si puja el brut, puja el net', !baixen.length, baixen.join(', '));
+}
+
+suite('L’impost per trams');
+{
+    // Euro a euro: cada un paga el tant per cent del tram on cau
+    const TRAMS = [
+        [12450, 19],
+        [20200, 24],
+        [35200, 30],
+        [60000, 37],
+    ];
+    let impost = 0;
+    const dolents = [];
+    for (let euro = 1; euro <= 60000; euro++) {
+        impost += TRAMS.find(([fins]) => euro <= fins)[1] / 100;
+        if (euro % 5000 === 0 && !prop(Operacions.escala.calcula(euro), impost)) dolents.push(euro);
+    }
+    ok('fins a 60.000 €, comptat euro a euro', !dolents.length, dolents.join(', '));
 }
 
 suite('El graf');

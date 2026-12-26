@@ -15,7 +15,7 @@ const Portada = (() => {
 
     /**
      * `activitats(nivell)`: [{ nom, adreca, estat, passos }]; `estat` és «3 de 8», «✓» o res.
-     * `nivells`: si se'n pot triar un, { quants, ara, tria(nivell) }. `enllac`: { nom, adreca }.
+     * `nivells`: si se'n pot triar un, { llista, ara, tria(nivell) }. `enllac`: { nom, adreca }.
      */
     function crea({ doc, model, paper, marc, activitats, nivells, enllac }) {
         const { obre } = doc.investiga;
@@ -38,20 +38,20 @@ const Portada = (() => {
             );
         }
 
-        const opcio = (nom, i) =>
+        const opcio = nivell =>
             el(
                 'label',
                 {},
                 el('input', {
                     type: 'radio',
                     name: 'nivell',
-                    checked: i + 1 === nivells.ara,
+                    checked: nivell === nivells.ara,
                     onchange() {
-                        nivells.tria(i + 1);
-                        pinta(i + 1);
+                        nivells.tria(nivell);
+                        pinta(nivell);
                     },
                 }),
-                nom
+                Preguntes.NIVELLS[nivell - 1]
             );
 
         return {
@@ -65,7 +65,7 @@ const Portada = (() => {
                                 'fieldset',
                                 { class: 'nivells' },
                                 el('legend', { class: 'ocult' }, 'Nivell'),
-                                Preguntes.NIVELLS.slice(0, nivells.quants).map(opcio)
+                                nivells.llista.map(opcio)
                             ),
                         enllac && el('a', { class: 'boto discret', href: enllac.adreca }, enllac.nom),
                     ]

@@ -17,9 +17,9 @@ const ModeEnllac = (() => {
 
     /**
      * `activitats`: [{ pantalla, nom, preguntes(nivell) }]; `preguntes` són els textos, si en té;
-     * `quants`: quants nivells hi ha.
+     * `nivells`: els que té el paper.
      */
-    function crea({ id, paper, marc, activitats, quants }) {
+    function crea({ id, paper, marc, activitats, nivells }) {
         const enllac = el('output', { class: 'enllac' });
         const obre = el('a', { class: 'boto' }, 'Obre');
         const copia = boto('Copia', copiaEnllac, 'principal');
@@ -35,18 +35,22 @@ const ModeEnllac = (() => {
             'Activitat',
             activitats.map(({ nom }) => nom)
         );
-        const nivell = fila('Nivell', Preguntes.NIVELLS.slice(0, quants));
+        const nivell = fila(
+            'Nivell',
+            nivells.map(n => Preguntes.NIVELLS[n - 1])
+        );
+        const nivellTriat = () => nivells[nivell.tria.value];
         const pregunta = fila('Comença per', []);
         const adreca = () =>
             Adreca.escriu({
                 id,
                 pantalla: activitats[que.tria.value].pantalla,
-                nivell: quants > 1 && Number(nivell.tria.value) + 1,
+                nivell: nivells.length > 1 && nivellTriat(),
                 pregunta: Number(pregunta.tria.value) + 1,
             });
 
         function actualitza({ target } = {}) {
-            const preguntes = activitats[que.tria.value].preguntes?.(Number(nivell.tria.value) + 1) ?? [];
+            const preguntes = activitats[que.tria.value].preguntes?.(nivellTriat()) ?? [];
             if (target !== pregunta.tria) {
                 const abans = pregunta.tria.value;
                 omple(
@@ -55,7 +59,7 @@ const ModeEnllac = (() => {
                 );
                 if (abans < preguntes.length && target !== que.tria) pregunta.tria.value = abans || 0;
             }
-            nivell.node.hidden = quants < 2 || !preguntes.length;
+            nivell.node.hidden = nivells.length < 2 || !preguntes.length;
             pregunta.node.hidden = !preguntes.length;
             obre.href = adreca();
             enllac.textContent = WEB + adreca();

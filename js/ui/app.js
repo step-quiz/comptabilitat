@@ -55,8 +55,8 @@
     /** Qualsevol pantalla d'un paper. `fixat`: el nivell que porta l'adreça, si en porta. */
     function obrePaper({ id, pantalla, nivell: fixat, pregunta }) {
         const doc = Documents[id];
-        const quants = Math.max(...CLAUS.flatMap(clau => doc[clau]?.preguntes ?? []).map(Preguntes.nivellDe));
-        const nivell = Math.min(fixat ?? nivellTriat, quants);
+        const nivells = Preguntes.nivellsDe(doc);
+        const nivell = nivells.findLast(n => n <= (fixat ?? nivellTriat)); // el que té, sense passar-se
         const adreca = clau => Adreca.escriu({ id, pantalla: clau, nivell: fixat });
         const nomDe = clau => ACTIVITATS[clau].nom ?? doc[clau].nom;
         const preguntesDe = (clau, n) => doc[clau] && Preguntes.delNivell(doc[clau].preguntes, n);
@@ -94,7 +94,7 @@
                 id,
                 paper,
                 marc,
-                quants,
+                nivells,
                 activitats: CLAUS.map(clau => ({
                     pantalla: clau,
                     nom: nomDe(clau),
@@ -113,7 +113,7 @@
                     passos: preguntesDe(clau, n)?.length,
                     ...estatDe(sessioDe(clau, n)),
                 })),
-            nivells: !fixat && quants > 1 && { quants, ara: nivell, tria: n => (nivellTriat = n) },
+            nivells: !fixat && nivells.length > 1 && { llista: nivells, ara: nivell, tria: n => (nivellTriat = n) },
             enllac: !fixat && { nom: ENLLAC.nom, adreca: adreca(ENLLAC.pantalla) },
         });
     }

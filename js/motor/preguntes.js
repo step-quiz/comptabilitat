@@ -8,13 +8,15 @@
  *   Tipus de pregunta:
  *     { toca: ['total', …] }           tocar la línia del paper on hi ha un d'aquests
  *     { falta: 'iva' }                 el nombre s'esborra del paper i s'ha de calcular
- *     { escriu: m => …, unitat: '€' }  escriure un nombre que no és al paper
+ *     { escriu: m => …, unitat: '€' }  escriure un nombre que no és al paper (`marge`: quant se'n
+ *                                      pot allunyar, si no és l'últim decimal)
  *     { tria: ['bona', 'dolenta', …] } triar; la primera opció és la bona
  *     { vota: ['una', 'altra'] }       dir què es faria a primera vista: tot val
  *     { mou: …, fet: (m, inicial) => … } moure un nombre fins que passi una cosa
  *   Amb `tria` i `vota`, la llista també pot ser una funció del model.
  *   NIVELLS. Una pregunta és de l'ESO si no diu res; `nivell: 2` és de Batxillerat i
- *   `nivell: 3`, d'universitat. S'acumulen: a cada nivell hi ha les seves i les d'abans.
+ *   `nivell: 3`, d'universitat. S'acumulen: a cada nivell hi ha les seves i les d'abans. Un
+ *   document pot no tenir-ne d'algun nivell.
  * DEPENDÈNCIES: js/motor/format.js
  * ============================================================================
  */
@@ -29,6 +31,9 @@ const Preguntes = (() => {
     /** De quin nivell és una pregunta o un bloc de la còpia neta. */
     const nivellDe = ({ nivell = 1 }) => nivell;
     const delNivell = (llista, nivell) => llista.filter(p => nivellDe(p) <= nivell);
+    /** Els nivells que té un document: [1, 2, 3], o menys, si n'hi ha cap que no hi afegeix res. */
+    const nivellsDe = ({ investiga, practica, prova }) =>
+        [...new Set([investiga, practica, prova].flatMap(({ preguntes }) => preguntes.map(nivellDe)))].sort();
 
     const opcions = (p, model) => {
         const llista = p.tria ?? p.vota;
@@ -45,12 +50,13 @@ const Preguntes = (() => {
 
     /**
      * Escriure un nombre: es dona per bo amb un cèntim (o l'últim decimal) de diferència, pels
-     * arrodoniments. Si no té decimals, ha de ser exacte.
+     * arrodoniments. Si no té decimals, ha de ser exacte. Una pregunta pot demanar un altre `marge`, si
+     * el resultat depèn de com s'ha arrodonit pel camí.
      */
     function nombreBo(p, x, model) {
         const { valor, node } = esperat(p, model);
         const decimals = Format.decimals(node);
-        return Math.abs(x - valor) < (decimals ? 1.5 * 10 ** -decimals : 0.5);
+        return Math.abs(x - valor) < (p.marge ?? (decimals ? 1.5 * 10 ** -decimals : 0.5));
     }
 
     const ES_BONA = {
@@ -105,5 +111,5 @@ const Preguntes = (() => {
         };
     }
 
-    return { NIVELLS, nivellDe, delNivell, crea, tipus, opcions, esperat, titolDe };
+    return { NIVELLS, nivellDe, delNivell, nivellsDe, crea, tipus, opcions, esperat, titolDe };
 })();

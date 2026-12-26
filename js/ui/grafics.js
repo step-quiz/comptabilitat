@@ -7,7 +7,8 @@
  *                  negatives pengen de la ratlla del zero
  *        esglaons  una tarifa per trams: l'àrea pintada és el que es paga
  *        parts     de què es compon un total (o dos totals, a la mateixa escala)
- *        corbes    com canvien uns quants nombres quan en canvia un altre
+ *        corbes    com canvien uns quants nombres quan en canvia un altre, amb les mesures d'on
+ *                  surten, si n'hi ha
  *      Cada un dona { node, pinta(model) }. Les mides horitzontals van en % i
  *      les verticals en píxels: s'adapten a l'amplada sense tornar a dibuixar.
  * DEPENDÈNCIES: js/ui/dom.js
@@ -137,26 +138,30 @@ const Grafics = (() => {
     }
 
     /**
-     * Com canvien uns quants nombres quan en canvia un altre, `x: { id, fins, pas, marques }`: el model es
-     * torna a calcular per a cada valor. La ratlla dreta diu on és ara. `corbes`: [{ id, nom, on }]; `on`,
-     * a quin valor de `x` va el nom: el de la primera, a sobre, i el de la segona, a sota (totes baixen).
-     * `eix`: cada quantes unitats hi ha una ratlla i un número.
+     * Com canvien uns quants nombres quan en canvia un altre, `x: { id, des?, fins, pas, marques }`: el model
+     * es torna a calcular per a cada valor. La ratlla dreta diu on és ara. `corbes`: [{ id, nom, on }]; `on`,
+     * a quin valor de `x` va el nom: el de la primera, a sobre, i el de la segona, a sota. `punts`: unes
+     * quantes mesures, [[idX, idY]]. `eix`: cada quantes unitats hi ha una ratlla i un número.
      */
-    function corbes({ x, corbes: llista, eix }) {
+    function corbes({ x, corbes: llista, punts: mesures = [], eix }) {
         const dalt = ALT_LLETRA / 2;
         const terra = dalt + ALT_CORBES;
         const dibuix = svg('svg', { width: '100%', height: terra + ALT_LLETRA });
-        const posX = valor => (100 * valor) / x.fins;
+        const { des = 0 } = x;
+        const posX = valor => (100 * (valor - des)) / (x.fins - des);
         const lletra = (text, a, y, ancora, classe) =>
             svg('text', { 'class': classe, 'x': a, y, 'text-anchor': ancora }, text);
-        const passos = Array.from({ length: Math.round(x.fins / x.pas) + 1 }, (_, i) => i * x.pas);
+        const passos = Array.from({ length: Math.round((x.fins - des) / x.pas) + 1 }, (_, i) => des + i * x.pas);
 
         return {
             // Per al lector de pantalla, els nombres d'ara són a la taula de sota
             node: el('div', { 'class': 'corbes', 'aria-hidden': 'true' }, dibuix),
             pinta(model) {
                 const punts = passos.map(valor => model.amb({ [x.id]: valor }));
-                const tots = llista.flatMap(({ id }) => punts.map(punt => punt.valor(id)));
+                const tots = [
+                    ...llista.flatMap(({ id }) => punts.map(punt => punt.valor(id))),
+                    ...mesures.map(([, id]) => model.valor(id)),
+                ];
                 const baix = eix * Math.floor(Math.min(...tots) / eix);
                 const alt = eix * Math.ceil(Math.max(...tots) / eix);
                 const y = valor => dalt + (ALT_CORBES * (alt - valor)) / (alt - baix);
@@ -168,10 +173,19 @@ const Grafics = (() => {
                         'points': punts.map((punt, n) => `${posX(passos[n])},${y(punt.valor(id))}`).join(' '),
                         'vector-effect': 'non-scaling-stroke',
                     });
+                // El nom va cap a la banda on la corba se n'allunya, i així no la tapa
                 const nomDe = ({ id, nom, on }, i) => {
-                    const altura = y(model.amb({ [x.id]: on }).valor(id));
-                    return lletra(nom, `${posX(on)}%`, altura + (i ? 17 : -7), i ? 'end' : 'start', 'nom');
+                    const [ara, despres] = [on, on + x.pas].map(valor => model.amb({ [x.id]: valor }).valor(id));
+                    const ancora = despres > ara === Boolean(i) ? 'start' : 'end';
+                    return lletra(nom, `${posX(on)}%`, y(ara) + (i ? 17 : -7), ancora, 'nom');
                 };
+                const mesura = ([idX, idY]) =>
+                    svg('circle', {
+                        class: 'mesura',
+                        cx: `${posX(model.valor(idX))}%`,
+                        cy: y(model.valor(idY)),
+                        r: 5,
+                    });
                 const punt = ({ id }, i) =>
                     svg('circle', { class: `corba-${i + 1}`, cx: `${posX(ara)}%`, cy: y(model.valor(id)), r: 5 });
                 dibuix.replaceChildren(
@@ -179,7 +193,9 @@ const Grafics = (() => {
                         svg('line', { class: 'ratlla', x1: 0, x2: '100%', y1: y(valor), y2: y(valor) }),
                         lletra(Format.numero(valor, {}), -6, y(valor) + 4, 'end'), // al marge: css/full.css
                     ]),
-                    ...x.marques.map(valor => lletra(String(valor), `${posX(valor)}%`, terra + 14, 'middle')),
+                    ...x.marques.map(valor =>
+                        lletra(Format.numero(valor, {}), `${posX(valor)}%`, terra + 14, 'middle')
+                    ),
                     svg('line', { class: 'ara', x1: `${posX(ara)}%`, x2: `${posX(ara)}%`, y1: dalt, y2: terra }),
                     // Les corbes s'estiren fins a l'ample que hi hagi; els punts, no: serien ous
                     svg(
@@ -187,6 +203,7 @@ const Grafics = (() => {
                         { viewBox: `0 0 100 ${terra}`, preserveAspectRatio: 'none', width: '100%', height: terra },
                         llista.map(corba)
                     ),
+                    ...mesures.map(mesura),
                     ...llista.map(nomDe),
                     ...llista.map(punt)
                 );

@@ -428,7 +428,7 @@ Documents.llum.paper = () => {
                             ],
                             [
                                 'Peatges de transport i distribució',
-                                '16,4 %',
+                                '{pctPeatges}',
                                 {
                                     classe: 'tira-2',
                                     que: 'El que es paga per fer servir els cables, des de les centrals fins a casa. No ho decideix l’empresa que et ven la llum.',
@@ -436,7 +436,7 @@ Documents.llum.paper = () => {
                             ],
                             [
                                 'Càrrecs',
-                                '10,9 %',
+                                '{pctCarrecs}',
                                 {
                                     classe: 'tira-3',
                                     que: 'Altres costos del sistema elèctric, com ara les ajudes a les energies renovables. Els fixa el Ministeri.',

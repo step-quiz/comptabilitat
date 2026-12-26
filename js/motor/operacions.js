@@ -51,6 +51,16 @@ const Operacions = (() => {
         return 100 * ((1 + baix) ** 12 - 1);
     }
 
+    /** `parelles`: valor, pes, valor, pes… */
+    function mitjanaPonderada(parelles) {
+        let [suma, pesos] = [0, 0];
+        for (let i = 0; i < parelles.length; i += 2) {
+            const [valor, pes] = parelles.slice(i, i + 2);
+            [suma, pesos] = [suma + valor * pes, pesos + pes];
+        }
+        return suma / pesos;
+    }
+
     const cents = x => Format.arrodoneix(x, 2);
     const ambInteressos = (deute, tin) => cents(deute + cents((deute * tin) / 1200));
 
@@ -84,6 +94,9 @@ const Operacions = (() => {
         return ara + (i === 0 ? quotaMensual * mesos : (quotaMensual * (1 - (1 + i) ** -mesos)) / i);
     }
 
+    /** El que s'ha ajuntat guardant el mateix cada mes: és el valor d'avui, però amb els mesos cap enrere. */
+    const estalviat = (cadaMes, anual, anys) => -valorAvui(0, cadaMes, -12 * anys, anual);
+
     return {
         producte: { signe: '×', calcula: (...factors) => factors.reduce((a, b) => a * b) },
         suma: { signe: '+', calcula: (...sumands) => sumands.reduce((a, b) => a + b) },
@@ -91,7 +104,15 @@ const Operacions = (() => {
         quocient: { signe: ':', calcula: (a, b) => a / b },
         percentatge: { signe: 'de', calcula: (tantPerCent, total) => (tantPerCent * total) / 100 },
         proporcio: { signe: ':', calcula: (part, total) => (100 * part) / total },
-        apuja: { calcula: (x, tantPerCent) => x * (1 + tantPerCent / 100) },
+        mitjanaPonderada: { calcula: (...parelles) => mitjanaPonderada(parelles) },
+        recta: { calcula: (x, pendent, ordenada) => ordenada + pendent * x },
+        // Tants per cent, un darrere l'altre: cada un es calcula sobre el que ha deixat el d'abans
+        apuja: { calcula: (x, tantPerCent, vegades = 1) => x * (1 + tantPerCent / 100) ** vegades },
+        taxesJuntes: { calcula: (...taxes) => 100 * (taxes.reduce((x, taxa) => x * (1 + taxa / 100), 1) - 1) },
+        variacio: { calcula: (abans, ara) => 100 * (ara / abans - 1) },
+        rebaixa: { calcula: (abans, ara) => 100 * (1 - ara / abans) },
+        taxaMitjana: { calcula: (abans, ara, vegades) => 100 * ((ara / abans) ** (1 / vegades) - 1) },
+        vegadesFinsA: { calcula: (x, fins, taxa) => Math.ceil(Math.log(fins / x) / Math.log(1 + taxa / 100)) },
         // Ofertes per quantitat: quants lots sencers surten d'unes quantes unitats («3 × 2», «la 2a unitat…»)
         lots: { calcula: (unitats, deCadaUn) => Math.floor(unitats / deCadaUn) },
         // Tarifes per trams: d'una quantitat, la part que cau al primer tram, a un del mig o a l'últim
@@ -103,9 +124,11 @@ const Operacions = (() => {
         // Préstecs
         interessosMes: { calcula: (deute, tin) => (deute * tin) / 1200 },
         quota: { calcula: quota },
+        capitalDe: { calcula: (quotaMensual, tin, mesos) => quotaMensual / quota(1, tin, mesos) },
         queda: { calcula: queda },
         deutePendent: { calcula: deutePendent },
         valorAvui: { calcula: valorAvui },
+        estalviat: { calcula: estalviat },
         // Un interès, descomptant-hi el que pugen els preus
         real: { calcula: (interes, inflacio) => 100 * ((1 + interes / 100) / (1 + inflacio / 100) - 1) },
         tae: { calcula: (capital, comissio, ...trams) => taxaAnual(capital - comissio, 0, trams) },
@@ -125,5 +148,6 @@ const Operacions = (() => {
         quedaria: { calcula: (...deute) => Math.max(0, queda(...deute)) },
         // Nòmines
         retencio: { calcula: Irpf.retencio },
+        escala: { calcula: Irpf.quota },
     };
 })();

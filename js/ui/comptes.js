@@ -7,7 +7,8 @@
  *        deNombre(model, id)     el compte d'on surt un nombre, en columna i com a la
  *                                llibreta. Res, si no es pot llegir d'una ullada
  *        apunts(model, dades)    el que s'ha trobat en dos papers, de costat:
- *                                { columnes, files: [[nom, id, id]] }
+ *                                { columnes, files: [[nom, id, id]] }. En lloc d'un id hi
+ *                                pot haver un text: així es donen les dades que no són al paper
  * DEPENDÈNCIES: js/motor/operacions.js, js/ui/dom.js
  * ============================================================================
  */
@@ -39,8 +40,10 @@ const Comptes = (() => {
         el(
             'table',
             { class: 'apunts' },
-            fila([el('td'), columnes.map(text => nom(text, 'col'))]),
-            files.map(([que, ...ids]) => fila([nom(que), ids.map(id => el('td', {}, model.text(id)))]))
+            columnes && fila([el('td'), columnes.map(text => nom(text, 'col'))]),
+            files.map(([que, ...valors]) =>
+                fila([nom(que), valors.map(valor => el('td', {}, valor in model.nodes ? model.text(valor) : valor))])
+            )
         );
 
     return { deNombre, apunts };

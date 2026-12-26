@@ -22,6 +22,15 @@ const Documents = {};
 /** Nodes que es repeteixen (tres períodes, dos bancs…): uneix els que `fes` dona per a cada element. */
 const perCada = (llista, fes) => Object.assign({}, ...llista.map(fes));
 
+/** Un nombre que surt d'uns altres. `altres`: { decimals, que }, si calen. */
+const opera = (nom, unitat, op, de, altres) => ({ nom, unitat, op, de, ...altres });
+
+/** Un tant per cent en tant per u, com s'escriu a les fórmules: 6,5 → «0,065». */
+const tantPerU = (x, decimals) => Format.numero(x / 100, { decimals });
+
+/** El que ha de passar amb un mando: que es compleixi `prova` i que un `pas` enrere encara no. */
+const primerCop = (id, pas, prova) => m => prova(m) && !prova(m.amb({ [id]: m.valor(id) + pas }));
+
 /** Una fila de la còpia neta amb l'operació sencera: els nombres d'on surt `id` i el resultat. */
 const filaDe = (nodes, nom, id) => ({ nom, nombres: [...nodes[id].de, id] });
 

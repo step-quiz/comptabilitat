@@ -21,7 +21,7 @@ Documents.prestec = (() => {
     ];
     const COLUMNES = BANCS.map(({ banc }) => banc);
     const deCadaBanc = id => BANCS.map(({ clau }) => id + clau);
-    const opera = (nom, unitat, op, de) => ({ nom, unitat, op, de });
+    const { QUOTA, DEUTE, LLETRES } = Credits;
 
     const nodes = {
         capital: {
@@ -41,10 +41,13 @@ Documents.prestec = (() => {
 
         // ── Què hi ha dins d'una quota ─────────────────────────────────────
         interessosPrimer: opera('Interessos del primer mes', '€', 'interessosMes', ['capital', 'tinMestral']),
-        partInteressos: {
-            ...opera('Part de la quota que són interessos', '%', 'proporcio', ['interessosPrimer', 'quotaMestral']),
-            decimals: 1,
-        },
+        partInteressos: opera(
+            'Part de la quota que són interessos',
+            '%',
+            'proporcio',
+            ['interessosPrimer', 'quotaMestral'],
+            { decimals: 1 }
+        ),
 
         // ── El mateix préstec amb uns altres mesos o una altra quota ───────
         quotaPetita: { nom: 'El que podries pagar cada mes', unitat: '€', decimals: 0, valor: 150 },
@@ -130,11 +133,6 @@ Documents.prestec = (() => {
     };
     const anys = id => m => `{${id}} són ${m.valor(id) / 12} anys.`;
 
-    // ── Les fórmules, amb lletres o amb els nombres dels papers ────────────
-    const QUOTA = 'Q = {C · i}/{1 − (1 + i)^{−n}}';
-    const LLETRES = 'Q és la quota; C, els diners que et deixen; n, els mesos, i la i és l’interès d’un mes.';
-    /** Un tant per cent en tant per u: 6,5 → «0,065». */
-    const perU = (x, decimals) => Format.numero(x / 100, { decimals });
     /** Tot el que es paga, portat a avui: cada quota val menys com més lluny és. */
     const valorAvui = (quota, taxa, mesos) =>
         `{${quota}}/{(1 + ${taxa})^{1/12}} + … + {${quota}}/{(1 + ${taxa})^{${mesos}/12}}`;
@@ -216,7 +214,7 @@ Documents.prestec = (() => {
                 pista: 'Primer busca quants euros són: surten al quadre d’amortització.',
                 perque: 'Un {partInteressos}: {interessosPrimer} de {quotaMestral}. Cada mes en són menys, perquè cada mes deus menys diners.',
                 formula: m =>
-                    `{C · i}/{Q} = {${m.numero('capital')} · ${perU(m.valor('tinMestral'), 3)}/12}/{${m.numero('quotaMestral')}} = ${perU(m.valor('partInteressos'), 3)}`,
+                    `{C · i}/{Q} = {${m.numero('capital')} · ${tantPerU(m.valor('tinMestral'), 3)}/12}/{${m.numero('quotaMestral')}} = ${tantPerU(m.valor('partInteressos'), 3)}`,
                 blau: ['mes1Mestral'],
             },
             {
@@ -235,7 +233,7 @@ Documents.prestec = (() => {
                     const [abans, ara] = [1, 2].map(mes => m.amb({ mes }).numero('deuteMestral'));
                     return [
                         'D_{n + 1} = D_{n} · (1 + i) − Q',
-                        `${ara} = ${abans} · (1 + ${perU(m.valor('tinMestral'), 3)}/12) − ${m.numero('quotaMestral')}`,
+                        `${ara} = ${abans} · (1 + ${tantPerU(m.valor('tinMestral'), 3)}/12) − ${m.numero('quotaMestral')}`,
                     ];
                 },
                 blau: ['mes1Mestral', 'mes2Mestral'],
@@ -382,7 +380,7 @@ Documents.prestec = (() => {
                 pista: 'Primer, la i: és el TIN dividit per 12. No l’arrodoneixis fins al final.',
                 perque: '{quotaLlarga}: cada mes pagaries {quotaMenys} menys. Però en total pagaries {totalMes} més, perquè tindries els diners més temps.',
                 formula: m => {
-                    const i = perU(m.valor('tinGarbi') / 12, 6);
+                    const i = tantPerU(m.valor('tinGarbi') / 12, 6);
                     return `Q = {${m.numero('capital')} · ${i}}/{1 − (1 + ${i})^{−${m.valor('mesosLlarg')}}} = ${m.numero('quotaLlarga')}`;
                 },
                 blau: ['capital', 'tinGarbi'],
@@ -409,7 +407,7 @@ Documents.prestec = (() => {
                 pista: 'Primer, l’interès d’un mes: {tinGarbi} dividit per 12.',
                 perque: 'Un {taeGarbi}: una mica més que el TIN, encara que no hi hagi cap comissió.',
                 formula: m =>
-                    `TAE = (1 + {${perU(m.valor('tinGarbi'), 4)}}/{12})^{12} − 1 = ${perU(m.valor('taeGarbi'), 4)}`,
+                    `TAE = (1 + {${tantPerU(m.valor('tinGarbi'), 4)}}/{12})^{12} − 1 = ${tantPerU(m.valor('taeGarbi'), 4)}`,
                 blau: ['tinGarbi'],
             },
 
@@ -450,7 +448,7 @@ Documents.prestec = (() => {
                     `Al cap d’un any, per cada 100 € en tornes ${Format.numero(100 + m.valor('taeGarbi'), { decimals: 2 })}. Quant valen, als preus d’avui?`,
                 perque: 'Un {interesReal}. No es resten: es divideixen. Quan hi ha inflació, els euros que tornes valen menys que els que et van deixar, i el deute pesa menys.',
                 formula: m =>
-                    `1 + r = {1 + ${perU(m.valor('taeGarbi'), 4)}}/{1 + ${perU(m.valor('inflacio'), 2)}} = ${perU(100 + m.valor('interesReal'), 4)}`,
+                    `1 + r = {1 + ${tantPerU(m.valor('taeGarbi'), 4)}}/{1 + ${tantPerU(m.valor('inflacio'), 2)}} = ${tantPerU(100 + m.valor('interesReal'), 4)}`,
                 blau: ['taeGarbi'],
             },
         ],
@@ -468,8 +466,6 @@ Documents.prestec = (() => {
     /** Les dues corbes, amb el nom de cada banc on hi ha lloc. */
     const nomsDe = (id, on) => BANCS.map(({ clau, banc }, i) => ({ id: id + clau, nom: banc, on: on[i] }));
     const corbesDe = id => BANCS.map(({ clau, banc }, i) => ({ nom: banc, nombres: [id + clau], corba: i + 1 }));
-    /** Que passi `prova` ara i, si es fa un `pas` enrere amb el mando, encara no. */
-    const primer = (id, pas, prova) => m => prova(m) && !prova(m.amb({ [id]: m.valor(id) + pas }));
     const mesosMestral = {
         nom: 'Mesos al Banc Mestral',
         unitat: 'mesos',
@@ -591,13 +587,13 @@ Documents.prestec = (() => {
                     canvia: mes => ({ mes }),
                     punt: true,
                 },
-                fet: primer('mes', -1, m => m.valor('deuteMestral') <= m.valor('capital') / 2),
+                fet: primerCop('mes', -1, m => m.valor('deuteMestral') <= m.valor('capital') / 2),
                 fins: 33,
                 resultats: BANCS.map(({ clau, banc }) => ({ id: 'deute' + clau, nom: `Deus al ${banc}` })),
                 mira: 'corbaDeute',
                 perque: m =>
                     `El ${m.valor('mes')}, i no el ${m.valor('mesosMestral') / 2}, que és la meitat del temps. Al principi, cada quota porta més interessos, i el deute baixa més a poc a poc.`,
-                formula: 'D_{n} = C · (1 + i)^{n} − Q · {(1 + i)^{n} − 1}/{i}',
+                formula: DEUTE,
             },
             {
                 nivell: 2,
@@ -611,7 +607,7 @@ Documents.prestec = (() => {
                     inici: m => m.valor('tinMestral'),
                     canvia: tinMestral => ({ tinMestral }),
                 },
-                fet: primer('tinMestral', 0.25, m => m.valor('totalMestral') <= m.valor('totalGarbi')),
+                fet: primerCop('tinMestral', 0.25, m => m.valor('totalMestral') <= m.valor('totalGarbi')),
                 fins: 3.25,
                 resultats: totals,
                 mira: 'dibuixParts',
@@ -633,7 +629,7 @@ Documents.prestec = (() => {
                     canvia: rendibilitat => ({ rendibilitat }),
                     punt: true,
                 },
-                fet: primer('rendibilitat', -0.5, m => m.valor('valorMestral') < m.valor('valorGarbi')),
+                fet: primerCop('rendibilitat', -0.5, m => m.valor('valorMestral') < m.valor('valorGarbi')),
                 fins: 8.5,
                 resultats: BANCS.map(({ clau, banc }) => ({ id: 'valor' + clau, nom: `Avui val, ${banc}` })),
                 mira: 'corbaValor',
@@ -652,7 +648,7 @@ Documents.prestec = (() => {
                     inici: m => m.valor('pctComissioMestral'),
                     canvia: pctComissioMestral => ({ pctComissioMestral }),
                 },
-                fet: primer('pctComissioMestral', 0.1, m => m.valor('taeMestral') <= m.valor('taeGarbi')),
+                fet: primerCop('pctComissioMestral', 0.1, m => m.valor('taeMestral') <= m.valor('taeGarbi')),
                 fins: 1.7,
                 resultats: [
                     { id: 'taeMestral', nom: 'TAE del Banc Mestral' },

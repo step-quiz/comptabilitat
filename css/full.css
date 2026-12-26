@@ -211,6 +211,9 @@ polyline.corba-1 {
 polyline.corba-2 {
     stroke: var(--part-2);
 }
+circle.mesura {
+    fill: var(--part-3);
+}
 circle.corba-1 {
     fill: var(--part-1);
 }

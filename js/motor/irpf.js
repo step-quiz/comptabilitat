@@ -53,5 +53,5 @@ const Irpf = (() => {
         return Math.floor(100 * pct + 1e-6) / 100; // amb dos decimals, sense arrodonir cap amunt
     }
 
-    return { retencio };
+    return { retencio, quota };
 })();
