@@ -183,7 +183,8 @@ question:  { text, mira, pista, perque, ajuda?, groc?, blau?, apunts? } + one of
              font?: the act and article it comes from (university)
 block of the clean copy: nivell? as in the questions; corbes: { x: { id, des?, fins, pas, marques }, eix, corbes: [ { id, nom, on } ], punts?, files }
            on: at which x the name of the curve is written: the first curve above it, the second below, on the side where the curve does not cross it. No name on
-           the vertical line, neither at the start nor at the answer. The line is not drawn when the number is out of the chart. eix: a line every so many units;
+           the vertical line, neither at the start nor at the answer. The line is not drawn when the number is out of the chart, nor the curve where there
+           is no number (a debt that would never end). eix: a line every so many units;
            punts: measurements, [[id of x, id of y]]; files: rows with `corba: 1 | 2`; titles and row names in one line at 390 px
 ```
 
