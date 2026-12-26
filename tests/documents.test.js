@@ -63,7 +63,21 @@ const ESPERAT = {
         perTrams: 44.18,
         ambPreuUnic: 44.22,
     },
-    gas: { m3: 84, kwh: 987, consum: 87.84, fixos: 37.96, impost: 2.31, iva: 26.9, total: 155.01, mitjana: 1133 },
+    gas: {
+        m3: 84,
+        kwh: 987,
+        consum: 87.84,
+        fixos: 37.96,
+        impost: 2.31,
+        iva: 26.9,
+        total: 155.01,
+        mitjana: 1133,
+        kwhRecta: 1343,
+        anyContracte: 889.27,
+        anyTur: 552.45,
+        estalviCaldera: 135.28,
+        anysCaldera: 16.3,
+    },
     nomina: {
         paga: 1500,
         base: 1750,
@@ -312,7 +326,10 @@ for (const [id, doc] of Object.entries(Documents)) {
         }
         if (tipus === 'falta' || tipus === 'escriu') {
             const { valor, node } = Preguntes.esperat(p, model);
-            ok(`${nom}: el nombre bo és bo i un altre, no`, respon(valor) === 'be' && respon(valor + 1) === 'pista');
+            ok(
+                `${nom}: el nombre bo és bo i un altre, no`,
+                respon(valor) === 'be' && respon(valor + 1 + 2 * (p.marge ?? 0)) === 'pista'
+            );
             const calen = p.blau ?? [p.falta, ...model.origen(p.falta)];
             cap(
                 `${nom}: tots els nombres que calen per fer el compte són a la vista`,

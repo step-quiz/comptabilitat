@@ -15,6 +15,7 @@ const ARREL = path.resolve(__dirname, '..');
 const PROVES = [
     [process.execPath, 'tests/motor.test.js'],
     [process.execPath, 'tests/documents.test.js'],
+    [process.execPath, 'tests/nivells.test.js'],
     [process.execPath, 'tests/repo.test.js'],
     ['python3', 'tools/versio.py', '--comprova'],
 ];

@@ -6,7 +6,7 @@
  *      els que Endesa i la CNMC descriuen per a les de debò: empresa, dades de la factura,
  *      resum i pagament, consum amb el factor de conversió, ofertes i, al segon full,
  *      contracte, detall i telèfons; els consells de seguretat i la inspecció surten dels
- *      avisos oficials. El disseny, l'empresa, els codis i els textos són inventats.
+ *      avisos oficials, i els graus que es recomanen, de l'IDAE. El disseny, l'empresa, els codis i els textos són inventats.
  *      L'estructura d'aquestes dades és a js/ui/paper.js.
  * DEPENDÈNCIES: js/documents/gas.js
  * ============================================================================
@@ -107,6 +107,24 @@ Documents.gas.paper = model => {
                         files(
                             ['Aquesta factura', '{kwh}', { classe: 'llegenda-real' }],
                             ['Mitjana', '{mitjana}', { classe: 'llegenda-mitjana' }]
+                        ),
+                    ],
+                },
+                {
+                    id: 'consell',
+                    titol: 'Consells per gastar menys',
+                    que: 'Moltes factures porten consells com aquests. No diuen res del que has de pagar.',
+                    cal: 'no',
+                    cos: [
+                        files(
+                            [
+                                'Temperatura recomanada a l’hivern',
+                                'de 19 a 21 °C',
+                                {
+                                    que: 'De dia i quan hi ha algú a casa. A la nit, als dormitoris, n’hi ha prou amb uns 16 °C.',
+                                },
+                            ],
+                            ['Un grau menys de calefacció', '{pctGrau} menys de gas']
                         ),
                     ],
                 },
@@ -445,22 +463,8 @@ Documents.gas.paper = model => {
                     cal: 'gestions',
                     cos: [
                         files(
-                            [
-                                'Terme fix',
-                                '8,17 €/mes',
-                                {
-                                    nom: 'Terme fix regulat',
-                                    que: 'El que hi pagaries cada mes, encara que no gastessis gas.',
-                                },
-                            ],
-                            [
-                                'Preu del gas',
-                                '0,050428 €/kWh',
-                                {
-                                    nom: 'Preu regulat del gas',
-                                    que: 'El que hi val cada kWh. Compara’l amb el del teu contracte, que és al detall de la factura.',
-                                },
-                            ],
+                            ['Terme fix', '{fixRegulat}'],
+                            ['Preu del gas', '{preuTur:6}'],
                             [
                                 'Vigència',
                                 'de l’1/10 al 31/12/2026',
