@@ -395,9 +395,9 @@ Documents.gas = (() => {
                     'Amb la mitjana de totes les calderes',
                 ],
                 mira: 'tot',
-                mostra: 'anunci',
+                mostra: 'asterisc',
                 pista: 'Hi ha un asterisc. Busca a on porta.',
-                perque: 'Ho diu la lletra petita. A més, «fins a» vol dir que un 30 % és el màxim, i no el que estalviaràs tu. I la instal·lació es paga a part.',
+                perque: 'Ho diu la lletra petita, a baix de tot. A més, «fins a» vol dir que un 30 % és el màxim, i no el que estalviaràs tu. I la instal·lació es paga a part.',
             },
             {
                 nivell: 3,
@@ -697,7 +697,7 @@ Documents.gas = (() => {
                 x: { id: 'tempFora', des: 8, fins: 28, pas: 1, marques: [10, 15, 20, 25] },
                 eix: 500,
                 punts: any.barres.map(({ id }) => [`temp${id}`, id]),
-                corbes: [{ id: 'kwhRecta', nom: 'La recta', on: 13 }],
+                corbes: [{ id: 'kwhRecta', nom: 'La recta', on: 18 }],
                 files: [
                     { nom: 'Temperatura al carrer', nombres: ['tempFora'] },
                     { nom: 'Segons la recta', nombres: ['kwhRecta'], corba: 1 },

@@ -652,7 +652,7 @@ Documents.tiquet = (() => {
                 titol: 'La part del sou que se’n va en IVA',
                 x: { id: 'sou', des: 800, fins: 5000, pas: 100, marques: [1000, 2000, 3000, 4000, 5000] },
                 eix: 2,
-                corbes: [{ id: 'pctIvaSou', nom: 'Tant per cent del sou', on: 1200 }],
+                corbes: [{ id: 'pctIvaSou', nom: 'Tant per cent del sou', on: 3000 }],
                 files: [
                     { nom: 'El que guanya en un mes', nombres: ['sou'] },
                     { nom: 'IVA d’un mes de compres', nombres: ['ivaMes'] },
@@ -663,7 +663,7 @@ Documents.tiquet = (() => {
                 nivell: 3,
                 tipus: 'corbes',
                 id: 'corbaCalaix',
-                titol: 'El que compraràs amb 100 €, amb els preus d’avui',
+                titol: 'Què hi compraràs, any rere any',
                 x: { id: 'anysCalaix', fins: 20, pas: 1, marques: [0, 5, 10, 15, 20] },
                 eix: 20,
                 corbes: [{ id: 'valCalaix', nom: 'Euros d’avui', on: 14 }],

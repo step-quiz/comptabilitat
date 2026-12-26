@@ -116,13 +116,13 @@ DEPENDÈNCIES: css/tokens.css, css/paper.css
     color: var(--paper);
 }
 .de-gas .zona-anunci .icona {
-    width: 104px;
-    height: 104px;
-    stroke-width: 1.3;
+    width: 74px;
+    height: 74px;
+    stroke-width: 1.5;
 }
 .de-gas .zona-anunci .dibuix {
-    right: 40px;
-    bottom: 4px;
+    right: 44px;
+    bottom: 5px;
 }
 .de-gas .zona-seguretat {
     padding-bottom: 6px;

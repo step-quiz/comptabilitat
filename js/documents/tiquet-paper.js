@@ -419,8 +419,16 @@ Documents.tiquet.paper = model => {
                             'petita',
                             'Ofertes vàlides del 3 al 9 de desembre de 2026 o fins que s’acabin els productes. Màxim, 6 unitats per client. A les ofertes de la 2a unitat es rebaixa la més barata de les dues. Tots els preus porten l’IVA inclòs.'
                         ),
-                        text('mostra', MOSTRA),
                     ],
+                },
+            ],
+            [
+                {
+                    id: 'mostra2',
+                    nom: 'L’avís de mostra',
+                    que: 'Aquest fullet no és de cap botiga: és fet per aprendre.',
+                    cal: 'no',
+                    cos: [text('mostra', MOSTRA)],
                 },
             ],
         ],

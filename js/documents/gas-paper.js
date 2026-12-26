@@ -241,6 +241,18 @@ Documents.gas.paper = model => {
                         { tipus: 'dibuix', nom: 'gas' },
                         text('crit', 'Caldera nova, vida nova!'),
                         text('', 'Canvia-la abans del 31 de gener i gasta fins a un 30 % menys de gas.*'),
+                    ],
+                },
+            ],
+        ],
+        [
+            [
+                {
+                    id: 'asterisc',
+                    nom: 'L’asterisc de l’anunci',
+                    que: 'La part de l’anunci que gairebé ningú no llegeix: amb què comparen la caldera nova i què no hi és inclòs.',
+                    cal: '',
+                    cos: [
                         text(
                             'petita',
                             '* Comparat amb una caldera de més de 20 anys. La instal·lació no hi és inclosa. Oferta per a clients de Gas Vilaexemple.'
@@ -248,8 +260,8 @@ Documents.gas.paper = model => {
                     ],
                 },
             ],
+            [peu('peu1', 'Full 1 de 2')],
         ],
-        [[peu('peu1', 'Full 1 de 2')]],
     ];
 
     const full2 = [
