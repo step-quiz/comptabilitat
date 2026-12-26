@@ -232,8 +232,8 @@ kind of calculation = one entry in `Operacions`. A new way of answering = one en
   changes as a consequence), green = right, pink = wrong; always with text.
 - The main button is always at the bottom right; «No ho sé» at the bottom left, so that a double tap never skips an explanation. The button that moves
   the photo in a question («Tot el paper», «Mira el contracte») is in the same place but never yellow: it does not go on.
-- Attempt 1 wrong → «Encara no. Has tocat «…».» + hint; attempt 2 wrong → the answer. On phones, once answered, the question shrinks to the size of the text
-  (`.contestada`): the room is for the explanation and the paper.
+- Attempt 1 wrong → «Encara no. Has tocat «…».» + hint; attempt 2 wrong → the answer. On phones, as soon as there is a hint or the
+  answer, the question shrinks to the size of the text (`.llegida`) and the wrong option goes away: the room is for what has to be read now and for the paper.
 - Landscape (≥ 640 px): board on the left, photo on the right, as in the menu (David, 2026-12-24); otherwise the board is below.
 - Menu: list on the left, chosen paper on the right. Pointing changes nothing; a click chooses and «Començar» goes
   to the cover. Coming back from a paper, it is still chosen. Upright tablet: photo above, the three groups side by side below. Phone (no room for the photo):
@@ -376,7 +376,7 @@ document: every line explained, every question answerable with what is on screen
 give the answer, formulas with balanced braces, levels in order, sliders that can be solved, plus the noise of each paper: readings, shares, litres
 per day, repayment tables, sums of the payslip, and the claims made in the texts), `nivells` (every answer above ESO calculated again from the printed figures,
 without the model or its formulas, and every number or comparison that their explanations claim), `repo` (house rules, ink on top of the sheets),
-`tools/versio.py --comprova`. UI checked with Playwright by playing every activity with mistakes at 360×640, 390×780, tablets,
+`tools/versio.py --comprova`. UI checked with Playwright by playing every activity with mistakes at 360×640, 390×664 (what a phone browser really leaves), 390×780, tablets,
 landscape phones and desktop (nothing scrolls, lit zones fit, tap targets), axe WCAG 2.1 AA light/dark, keyboard, wheel and pinch, CSP,
 printing (two A4 pages per paper).
 
