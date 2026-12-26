@@ -35,6 +35,9 @@ function mesosExactes(deute, tin, quota) {
     return mesos + (deute * (1 + tin / 1200)) / quota;
 }
 const mesosPagant = (...prestec) => Math.ceil(mesosExactes(...prestec) - 1e-4);
+/** El que valen avui unes quantes quotes, si un any de temps val un `puja` %. */
+const avui = (quota, mesos, puja) =>
+    de(1, mesos, 1).reduce((total, mes) => total + quota / (1 + puja / 100) ** (mes / 12), 0);
 
 const APART = {
     tiquet() {
@@ -271,6 +274,53 @@ const APART = {
         };
     },
 
+    prestec() {
+        const [mestral, garbi] = [quotaDe(6000, 6.5, 60), quotaDe(6000, 7.25, 36)];
+        const totalGarbi = 36 * garbi;
+        const enQuatreAnys = quotaDe(6000, 7.25, 48);
+        const taeGarbi = 100 * ((1 + 0.0725 / 12) ** 12 - 1);
+        // Al Banc Mestral, després de dos anys; al cèntim cada mes, com el quadre que hi ha imprès
+        const queden = de(1, 24, 1).reduce(queda => cent(queda + cent((queda * 6.5) / 1200) - mestral), 6000);
+        const abaixant = (max, pas) => de(0, max, pas).reverse();
+        return {
+            respostes: [
+                (100 * cent((6000 * 6.5) / 1200)) / mestral,
+                null,
+                mesosPagant(6000, 7.25, 150),
+                60 * (mestral + 6.9) + 150,
+                null,
+                36 - mesosPagant(6000, 7.25, garbi + 50),
+                enQuatreAnys,
+                null,
+                taeGarbi,
+                queden + cent(queden / 100),
+                null,
+                100 * ((1 + taeGarbi / 100) / 1.03 - 1),
+                de(0, 60, 1).find(mes => deu(6000, 6.5, mestral, mes) <= 3000),
+                abaixant(10, 0.25).find(tin => 60 * quotaDe(6000, tin, 60) + 150 <= totalGarbi),
+                de(0, 12, 0.5).find(dona => 150 + avui(mestral, 60, dona) < avui(garbi, 36, dona)),
+                cent(abaixant(2.5, 0.1).find(comissio => avui(mestral, 60, taeGarbi) <= 60 * (100 - comissio))),
+            ],
+            diuen: {
+                'amb l’assegurança, la TAE passa d’un 7,83 a un 10,47 %':
+                    vora(avui(mestral, 60, 7.83), 5850, 1) && vora(avui(mestral + 6.9, 60, 10.47), 5850, 1),
+                'pagant 50 € més, t’estalvies 160,07 €': vora(
+                    totalGarbi - (garbi + 50) * mesosExactes(6000, 7.25, garbi + 50),
+                    160.07,
+                    0.1
+                ),
+                'en 48 mesos, 41,58 € menys cada mes i 235,56 € més en total':
+                    cent(garbi - enQuatreAnys) === 41.58 && cent(48 * enQuatreAnys - totalGarbi) === 235.56,
+                'si ho tornes tot al cap de dos anys, t’estalvies 396,12 €': cent(36 * mestral - queden) === 396.12,
+                'a la meitat del temps encara es deu més de la meitat': deu(6000, 6.5, mestral, 30) > 3000,
+                'el TIN hauria de ser la meitat': 2 * 3.25 === 6.5,
+                'els estalvis haurien de donar més del que cobren els dos bancs': 8.5 > 7.83 && 8.5 > taeGarbi,
+                'amb la mateixa TAE, encara pagues 7.146 € contra 6.694,20':
+                    cent(60 * mestral + 0.017 * 6000) === 7146 && cent(totalGarbi) === 6694.2,
+            },
+        };
+    },
+
     hipoteca() {
         const PIS = 160000;
         const [llevant, primer, segon] = [
@@ -438,9 +488,6 @@ const APART = {
         const pagatAra = mes => suma(quotes.map(([quota, mesos]) => quota * Math.min(mes, mesos)));
         const pagatNou = mes => 396 + nou * mes;
         const MESOS = de(0, 96, 2);
-        /** El que valen avui unes quantes quotes, si els preus pugen `puja` % cada any. */
-        const avui = (quota, mesos, puja) =>
-            de(1, mesos, 1).reduce((total, mes) => total + quota / (1 + puja / 100) ** (mes / 12), 0);
         const avuiNou = puja => 396 + avui(nou, 96, puja);
         const avuiAra = puja => quotes.reduce((total, [quota, mesos]) => total + avui(quota, mesos, puja), 0);
         const dos = quotaExacta(4800, 9.5, 24);
@@ -488,7 +535,6 @@ const APART = {
 };
 
 for (const [id, doc] of Object.entries(Documents)) {
-    if (!APART[id]) continue;
     suite(doc.nom);
     const model = Model.crea(doc.nodes);
     const { respostes, diuen } = APART[id]();
@@ -498,7 +544,7 @@ for (const [id, doc] of Object.entries(Documents)) {
     eq('hi ha una resposta per pregunta', respostes.length, preguntes.length);
     preguntes.forEach((p, i) => {
         const titol = `«${Preguntes.titolDe(p, model).slice(0, 60)}…»`;
-        if (p.escriu) {
+        if (p.escriu || p.falta) {
             const { valor, node } = Preguntes.esperat(p, model);
             const decimals = Format.decimals(node);
             ok(

@@ -624,7 +624,6 @@ for (const clau of ['Mestral', 'Garbi'])
     comprovaQuadre(Documents.prestec, clau, [{ tin: `tin${clau}`, quota: `quota${clau}` }]);
 {
     const { model, filesDe, nombre } = obre(Documents.prestec);
-    const v = id => model.valor(id);
     cap(
         'el deute de les preguntes és el del quadre d’amortització',
         ['Mestral', 'Garbi'].flatMap(clau =>
@@ -637,23 +636,6 @@ for (const clau of ['Mestral', 'Garbi'])
                 .map(([mes]) => `${clau}, ${mes}`)
         )
     );
-    // El que diuen els textos de Batxillerat i d'universitat
-    ok('l’altre banc dura dos anys més', v('mesosMestral') - v('mesosGarbi') === 24);
-    const exactes = Math.log(1 - (v('capital') * v('tinGarbi')) / 1200 / v('quotaPetita'));
-    ok(
-        `amb ${v('quotaPetita')} € cada mes: amb logaritmes o mes a mes, el mateix`,
-        Math.ceil(-exactes / Math.log(1 + v('tinGarbi') / 1200)) === v('mesosPetita')
-    );
-    const [mes, tin, rendibilitat, comissio] = Documents.prestec.prova.preguntes
-        .filter(p => Preguntes.nivellDe(p) > 1)
-        .map(({ mou, fins }) => model.amb(mou.canvia(fins, model)));
-    ok('a mig camí del Banc Mestral encara es deu més de la meitat', mes.valor('mes') > v('mesosMestral') / 2);
-    ok('el TIN hauria de ser la meitat', tin.valor('tinMestral') === v('tinMestral') / 2);
-    ok(
-        'els estalvis haurien de donar més del que cobren els dos bancs',
-        rendibilitat.valor('rendibilitat') > Math.max(v('taeMestral'), v('taeGarbi'))
-    );
-    ok('amb la mateixa TAE, encara es paga més en total', comissio.valor('totalMestral') > v('totalGarbi'));
 }
 
 suite('El soroll de les ofertes d’hipoteca');
