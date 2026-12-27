@@ -522,7 +522,7 @@ Documents.tiquet = (() => {
                 toca: ['kgPetit'],
                 mira: 'promoCereals',
                 pista: 'No comparis el preu dels dos paquets, perquè no pesen el mateix. Compara el preu d’un quilo amb cada paquet.',
-                perque: 'Amb el paquet petit, que surt a {kgPetit}. En canvi, el paquet gran, que diu «format estalvi», surt a {kgGran}. Per llei, a l’etiqueta del prestatge també hi ha d’haver el preu d’un quilo.',
+                perque: 'Et surt més barat amb el paquet petit, a {kgPetit}. En canvi, amb el paquet gran, que diu «format estalvi», et surt a {kgGran}. Per llei, a l’etiqueta del prestatge també hi ha d’haver el preu d’un quilo.',
                 blau: ['kgGran'],
             },
             {
@@ -768,7 +768,7 @@ Documents.tiquet = (() => {
                 fins: 2400,
                 resultats: [{ id: 'pctIvaSou', nom: 'IVA, del sou' }],
                 mira: 'corbaSou',
-                perque: 'A partir de {sou} cada mes. Paga el mateix IVA, però en un sou més alt pesa menys. És veritat que qui guanya el doble sol gastar més en menjar, però no en gasta el doble.',
+                perque: 'Hauria de guanyar {sou} cada mes. Paga el mateix IVA, però en un sou més alt pesa menys. És veritat que qui guanya el doble sol gastar més en menjar, però no en gasta el doble.',
             },
             {
                 nivell: 3,
@@ -786,7 +786,7 @@ Documents.tiquet = (() => {
                 fins: 8,
                 resultats: [{ id: 'valCalaix', nom: 'El que hi compraràs' }],
                 mira: 'corbaCalaix',
-                perque: 'D’aquí a {anysCalaix}. Al calaix hi continuarà havent 100 €, però només podràs comprar les coses que avui valen {valCalaix}. Al cap de n anys, el valor d’aquests 100 € és:',
+                perque: 'Passarà d’aquí a {anysCalaix}. Al calaix hi continuarà havent 100 €, però només podràs comprar les coses que avui valen {valCalaix}. Al cap de n anys, el valor d’aquests 100 € és:',
                 formula: '{100}/{1,03^{n}}',
             },
         ],

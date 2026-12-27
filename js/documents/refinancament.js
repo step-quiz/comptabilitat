@@ -668,7 +668,7 @@ Documents.refinancament = (() => {
                 resultats: pagats,
                 mira: 'corbaPagat',
                 perque: m =>
-                    `A partir del mes ${m.valor('mes')}. Amb els deutes d’ara, la gràfica deixa de pujar al mes 36. Amb el préstec nou, la gràfica puja més a poc a poc, però no s’atura fins al mes 96. Per això es creuen.`,
+                    `Passaria a partir del mes ${m.valor('mes')}. Amb els deutes d’ara, la gràfica deixa de pujar al mes 36. Amb el préstec nou, puja més a poc a poc, però no s’atura fins al mes 96. Per això es creuen.`,
             },
             {
                 nivell: 2,

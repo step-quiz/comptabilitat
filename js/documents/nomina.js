@@ -816,7 +816,7 @@ Documents.nomina = (() => {
                     { id: 'pctUltim', nom: 'De l’últim euro' },
                 ],
                 mira: 'corbaIrpf',
-                perque: 'Amb una base de {baseIrpf}. L’últim euro ja paga un {pctUltim}, però els primers euros continuen pagant un 19 %. Per això, el tant per cent de tota la base és més baix que el de l’últim euro.',
+                perque: 'Hi arribaries amb una base de {baseIrpf}. L’últim euro ja paga un {pctUltim}, però els primers euros continuen pagant un 19 %. Per això, el tant per cent de tota la base és més baix que el de l’últim euro.',
             },
             {
                 nivell: 2,
