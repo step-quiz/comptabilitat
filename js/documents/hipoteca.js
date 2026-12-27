@@ -392,7 +392,7 @@ Documents.hipoteca = (() => {
                 marge: 0.05,
                 mira: 'full2',
                 mostra: ['pagamentsTramuntana', 'quadreTramuntana'],
-                pista: 'Busca a la taula de reemborsament quants diners deus després del mes 12. Després, calcula la quota nova amb la fórmula, i resta-hi la quota d’ara, que és al formulari.',
+                pista: 'Busca a la taula de reemborsament quants diners deus després del mes 12. Després, calcula la quota nova amb la fórmula, i resta’n la quota d’ara, que és al formulari.',
                 perque: m =>
                     `La quota puja {resposta} cada mes, que són més de 1.000 € en un any. El TIN passa d’un ${m.numero('tinDespres')} % a un ${dec(m.valor('tinDespres') + 1, 3)} %.`,
                 formula: m => [

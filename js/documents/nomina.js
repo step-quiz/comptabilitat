@@ -287,7 +287,7 @@ Documents.nomina = (() => {
     const investiga = {
         obre: {
             titol: 'Ha arribat la nòmina',
-            text: 'Treballes en un forn i el contracte diu que rebs {brutAny} bruts l’any. Hi ha un munt de nombres als papers. No et preocupis, perquè seguint uns quants passos et mostrarem on van a parar aquests diners.',
+            text: 'Treballes en un forn i el contracte diu que reps {brutAny} bruts l’any. Hi ha un munt de nombres als papers. No et preocupis, perquè seguint uns quants passos et mostrarem on van a parar aquests diners.',
             accio: 'Investiguem-la',
         },
         preguntes: [
@@ -433,7 +433,7 @@ Documents.nomina = (() => {
             titol: 'Ja saps on va a parar el teu sou',
             text: {
                 'Uns 1.750 €': `Has dividit {brutAny} entre 12, però cobres {pagues}, i també et treuen les deduccions. ${CONSELL}`,
-                'Uns 1.500 €': `Uns 1.500 € és el sou brut de cada paga, i d’aquests diners encara t’han de treure les deduccions. ${CONSELL}`,
+                'Uns 1.500 €': `Els 1.500 € són el sou brut de cada paga, i d’aquests diners encara t’han de treure les deduccions. ${CONSELL}`,
                 'Uns 1.250 €': `Ho has encertat: t’han arribat {liquid}, que són uns 1.250 €. ${CONSELL}`,
             },
             apunts,

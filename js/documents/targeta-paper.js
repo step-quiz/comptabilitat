@@ -18,6 +18,7 @@ Documents.targeta.paper = model => {
     const PUNTS = Math.floor(model.valor('compres')); // un per cada euro
     const valen = punts => Format.text((2 * punts) / 1000, { unitat: '€' });
     const marca = { tipus: 'marca', logo: 'ponent', nom: 'Ponent' };
+    const PEU = 'Aquest extracte no és de ningú: l’hem inventat perquè aprenguis a llegir els extractes de veritat.';
     const membret = (full, opcions) => ({
         id: `cap${full}`,
         estil: 'membret',
@@ -227,7 +228,7 @@ Documents.targeta.paper = model => {
                 },
             ],
         ],
-        [[peu('peu1')]],
+        [[{ ...peu('peu1'), que: PEU }]],
     ];
 
     const previsio = [
@@ -486,7 +487,7 @@ Documents.targeta.paper = model => {
                     ],
                 },
             ],
-            [peu('peu2')],
+            [{ ...peu('peu2'), que: PEU }],
         ],
     ];
 

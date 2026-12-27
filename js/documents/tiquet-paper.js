@@ -189,7 +189,7 @@ Documents.tiquet.paper = model => {
         {
             id: 'client',
             nom: 'El club de la botiga',
-            que: 'Si tornes a comprar en aquest súper, els punts et fan un petit descompte. A canvi, el súper sap tot el que compres.',
+            que: 'Si tornes a comprar en aquest súper, amb els punts et fan un petit descompte. A canvi, el súper sap tot el que compres.',
             cal: '',
             cos: [
                 files(

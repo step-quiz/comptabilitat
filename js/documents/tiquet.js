@@ -395,7 +395,7 @@ Documents.tiquet = (() => {
                 text: 'A primera vista, quina d’aquestes tres ofertes creus que rebaixa més el preu?',
                 vota: ['3 × 2', 'La 2a unitat, a meitat de preu', 'La 2a unitat, un 70 % més barata'],
                 mira: 'tot',
-                perque: 'Al final sabràs si ho has encertat. Abans, però, mirem el tiquet de compra, per comprovar si t’han aplicat totes les ofertes.',
+                perque: 'Al final sabràs si ho has encertat. Abans, però, et mostrarem com pots comprovar si t’han aplicat totes les ofertes.',
             },
             {
                 text: 'Els macarrons tenen l’oferta 3 × 2: t’emportes tres paquets i en pagues dos. Quants euros t’han descomptat dels macarrons?',
@@ -531,7 +531,7 @@ Documents.tiquet = (() => {
                 pista: 'Els dos paquets junts pesen mig quilo. Per tant, per saber què val un quilo de cafè, multiplica per dos el preu dels dos paquets.',
             },
             {
-                text: 'L’anunci diu «un 50 % més, gratis»: t’emportes 12 iogurts i en pagues 8. Quin descompte et fan, de debò?',
+                text: 'L’anunci diu «un 50 % més, gratis»: t’emportes 12 iogurts i en pagues 8. Quin descompte et fan, de veritat?',
                 tria: ['Un 33 %', 'Un 50 %', 'Un 25 %'],
                 mira: 'promoIogurts',
                 pista: 'Calcula quants iogurts et regalen, i divideix-los entre tots els iogurts que t’emportes.',
@@ -768,7 +768,7 @@ Documents.tiquet = (() => {
                 fins: 2400,
                 resultats: [{ id: 'pctIvaSou', nom: 'IVA, del sou' }],
                 mira: 'corbaSou',
-                perque: 'A partir de {sou} cada mes. Paga el mateix IVA, però en un sou més alt pesa menys. És veritat que qui guanya més sol gastar més, però no en menjar ni en sabó.',
+                perque: 'A partir de {sou} cada mes. Paga el mateix IVA, però en un sou més alt pesa menys. És veritat que qui guanya el doble sol gastar més en menjar, però no en gasta el doble.',
             },
             {
                 nivell: 3,
@@ -786,7 +786,7 @@ Documents.tiquet = (() => {
                 fins: 8,
                 resultats: [{ id: 'valCalaix', nom: 'El que hi compraràs' }],
                 mira: 'corbaCalaix',
-                perque: 'D’aquí a {anysCalaix}. Al calaix hi continuarà havent 100 €, però només podràs comprar les coses que avui valen {valCalaix}. Si n és el nombre d’anys, el que valen és:',
+                perque: 'D’aquí a {anysCalaix}. Al calaix hi continuarà havent 100 €, però només podràs comprar les coses que avui valen {valCalaix}. Al cap de n anys, el valor d’aquests 100 € és:',
                 formula: '{100}/{1,03^{n}}',
             },
         ],

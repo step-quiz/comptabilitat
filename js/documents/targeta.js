@@ -442,7 +442,7 @@ Documents.targeta = (() => {
             {
                 falta: 'deute',
                 mira: 'resum',
-                pista: 'Comença pels diners que devies abans. Suma-hi els interessos i les compres, i resta-hi la quota que has pagat.',
+                pista: 'Comença pels diners que devies abans. Suma-hi els interessos i les compres, i resta’n la quota que has pagat.',
             },
             {
                 text: 'Si la quota fos de 19 €, quan acabaries de pagar?',

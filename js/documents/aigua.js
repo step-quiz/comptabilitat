@@ -463,7 +463,7 @@ Documents.aigua = (() => {
                 unitat: 'm³',
                 mira: 'full2',
                 mostra: TOTA_LA_FACTURA,
-                pista: 'Comença pel final. Als 60 €, resta-hi la taxa de residus, treu-ne l’IVA i resta-hi les dues quotes fixes. Els euros que queden són per pagar els m³.',
+                pista: 'Comença pel final. Dels 60 €, resta’n la taxa de residus. Després, treu-ne l’IVA i les dues quotes fixes. Els euros que queden són per pagar els m³.',
                 perque: m => {
                     const maxim = maximAmb(PRESSUPOST)(m);
                     return `Com a màxim, en pots gastar {resposta}, i pagaries ${casa(m, maxim).text('total')}. Si gastessis un m³ més, ja pagaries ${casa(m, maxim + 1).text('total')}.`;
