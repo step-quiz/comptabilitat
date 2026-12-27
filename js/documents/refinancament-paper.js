@@ -120,7 +120,7 @@ Documents.refinancament.paper = model => {
                         '31 de desembre de 2026',
                         {
                             id: 'validesa',
-                            que: 'Tens temps de comparar aquesta oferta amb la d’un banc. Si una empresa et fa córrer per signar, és un mal senyal.',
+                            que: 'Tens temps de comparar aquesta oferta amb l’oferta d’un banc. Si una empresa et fa córrer per signar, és un mal senyal.',
                         },
                     ]
                 ),

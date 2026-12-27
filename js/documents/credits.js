@@ -80,7 +80,7 @@ const Credits = (() => {
             unitat: '€',
             op: 'suma',
             de: [`quotes${clau}`, `comissio${clau}`],
-            que: `És tot el que hauràs pagat quan s’acabi el préstec. Compara aquest nombre ${compara}.`,
+            que: `És tot el que hauràs pagat quan s’acabi el préstec. Compara aquest total ${compara}.`,
         },
         [`cost${clau}`]: {
             nom: 'Cost total del crèdit',

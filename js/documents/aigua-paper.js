@@ -397,7 +397,7 @@ Documents.aigua.paper = model => {
                 {
                     id: 'tarifesCanon',
                     titol: 'Preus del cànon, cada dos mesos',
-                    que: 'El cànon també es paga per trams, però no són els mateixos trams que els de l’aigua. Aquests preus els fixa la Generalitat.',
+                    que: 'El cànon també es paga per trams, però aquests trams són diferents dels trams de l’aigua. Aquests preus els fixa la Generalitat.',
                     cal: 'no',
                     cos: [preusPerTrams('Canon', 4)],
                 },

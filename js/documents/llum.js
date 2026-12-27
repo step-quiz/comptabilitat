@@ -338,7 +338,7 @@ Documents.llum = (() => {
                 toca: ['energia'],
                 mira: 'resum',
                 pista: 'Mira els quatre imports que hi ha just a sobre del total, i compara’ls.',
-                perque: 'L’import més gran és el de l’energia, {energia}: més de la meitat del total. És el que pagues per la llum que has gastat.',
+                perque: 'L’import més gran és l’energia, {energia}: més de la meitat del total. És el que pagues per la llum que has gastat.',
             },
             {
                 text: 'El preu de la llum canvia segons l’hora. Per això hi ha tres períodes, que es diuen punta, pla i vall. En quin període és més barata?',
@@ -613,7 +613,7 @@ Documents.llum = (() => {
                 mira: 'tot',
                 mostra: 'consum',
                 pista: 'Pensa què has de saber de les altres cases, per poder-les comparar amb casa teva.',
-                perque: 'En aquesta mitjana, un pis on viu una persona compta igual que un pis on viuen cinc persones. Si vols saber si gastes més que abans, compara aquesta factura amb la del mateix mes de l’any passat.',
+                perque: 'En aquesta mitjana, un pis on viu una persona compta igual que un pis on viuen cinc persones. Si vols saber si gastes més que abans, compara aquesta factura amb la factura del mateix mes de l’any passat.',
                 blau: ['kwhTotal'],
             },
             {
@@ -856,7 +856,7 @@ Documents.llum = (() => {
             // ── Universitat ────────────────────────────────────────────────
             {
                 nivell: 3,
-                text: 'Una altra companyia ven la llum sempre a {preuUnic}. Passa kWh al període vall, fins que la teva factura sigui més barata que la de l’altra companyia.',
+                text: 'Una altra companyia ven la llum sempre a {preuUnic}. Passa kWh al període vall, fins que la teva factura sigui més barata que la factura de l’altra companyia.',
                 mou: mouCapALaVall,
                 fet: m =>
                     m.valor('total') < m.valor('totalUnic') &&

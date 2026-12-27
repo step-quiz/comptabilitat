@@ -122,7 +122,7 @@ Documents.hipoteca.paper = model => {
                         'Sí, amb qui vulguis',
                         {
                             id: `llar${clau}`,
-                            que: 'Has de tenir una assegurança de la llar, però no cal que sigui la del banc. El banc ha d’acceptar l’assegurança d’una altra empresa, si cobreix el mateix.',
+                            que: 'Has de tenir una assegurança de la llar, però no cal que la contractis al banc. El banc ha d’acceptar l’assegurança d’una altra empresa, si cobreix el mateix.',
                         },
                     ],
                     [

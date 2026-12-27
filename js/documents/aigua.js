@@ -282,7 +282,7 @@ Documents.aigua = (() => {
                 toca: ['preuAigua3'],
                 mira: 'detallAigua',
                 pista: 'A cada línia hi ha el preu d’un tram: és el nombre que acaba en €/m³. Compara els tres preus.',
-                perque: 'El preu més alt és el del tram 3, {preuAigua3}. Però només has pagat aquest preu pels últims {m3Aigua3}. En canvi, els primers {m3Aigua1} t’han costat {preuAigua1}.',
+                perque: 'El preu més alt és {preuAigua3}, que és el preu del tram 3. Però només has pagat aquest preu pels últims {m3Aigua3}. En canvi, els primers {m3Aigua1} t’han costat {preuAigua1}.',
                 blau: ['m3Aigua3'],
             },
             {
@@ -397,7 +397,7 @@ Documents.aigua = (() => {
             {
                 falta: 'consum',
                 mira: 'lectures',
-                pista: 'Al paper hi ha dues lectures del comptador: la d’ara i la de fa dos mesos. Resta la lectura més petita de la més gran.',
+                pista: 'Al paper hi ha dues lectures del comptador: la lectura d’ara i la lectura de fa dos mesos. Resta la lectura més petita de la lectura més gran.',
             },
             {
                 text: 'En aquesta factura has arribat fins al tram 3. A quin preu pagues l’aigua que has gastat?',
@@ -745,7 +745,7 @@ Documents.aigua = (() => {
                 fins: 18,
                 resultats: [{ id: 'preuMitja', nom: 'Cada m³, de mitjana' }],
                 mira: 'corbaMitja',
-                perque: 'Has de gastar {consum}. Si gastes menys, la part fixa es reparteix entre pocs m³. En canvi, si gastes més, els últims m³ són més cars. Si T(x) és el total, aquest gràfic és el de la funció:',
+                perque: 'Has de gastar {consum}. Si gastes menys, la part fixa es reparteix entre pocs m³. En canvi, si gastes més, els últims m³ són més cars. Si T(x) és el total, aquest és el gràfic de la funció:',
                 formula: '{T(x)}/{x}',
             },
             {

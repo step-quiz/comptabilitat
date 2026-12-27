@@ -434,7 +434,7 @@ Documents.gas.paper = model => {
                                 'Inclou',
                                 '1 revisió cada any',
                                 {
-                                    que: 'La caldera s’ha de revisar cada dos anys. La revisió la pot fer qualsevol tècnic autoritzat, i no només el de l’empresa del gas.',
+                                    que: 'La caldera s’ha de revisar cada dos anys. La revisió la pot fer qualsevol tècnic autoritzat, i no només el tècnic de l’empresa del gas.',
                                 },
                             ],
                             [

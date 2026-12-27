@@ -228,7 +228,7 @@ Documents.tiquet = (() => {
             '€/kg',
             'quocient',
             ['lotMacarrons', 'pesMacarrons'],
-            'És el que et costa un quilo de macarrons si n’agafes tres paquets. Aquest és el nombre que has de comparar amb el d’una altra marca.'
+            'És el que et costa un quilo de macarrons si n’agafes tres paquets. Et serveix per comparar aquests macarrons amb els macarrons d’una altra marca.'
         ),
         pesCafe: pes('El que pesen dos paquets', 0.5),
         lotCafe: opera(
@@ -577,7 +577,7 @@ Documents.tiquet = (() => {
                 decimals: 1,
                 mira: 'tot',
                 mostra: 'total',
-                pista: 'Si els preus s’apugen el mateix tant per cent cada any, el total es multiplica dues vegades pel mateix nombre. Divideix el total d’ara entre el de fa dos anys, i fes-ne l’arrel quadrada.',
+                pista: 'Si els preus s’apugen el mateix tant per cent cada any, el total es multiplica dues vegades pel mateix nombre. Divideix el total d’ara entre el total de fa dos anys, i fes-ne l’arrel quadrada.',
                 perque: m =>
                     `S’han apujat un {resposta} cada any. En dos anys, la pujada és d’un ${dec(100 * (m.valor('total') / FA_DOS_ANYS - 1), 1)} %, una mica més del doble, perquè el segon any es calcula sobre uns preus que ja havien pujat.`,
                 formula: m => `({${m.numero('total')}}/{${dec(FA_DOS_ANYS)}})^{1/2} − 1 = ${dec(pujada(m), 3)}`,

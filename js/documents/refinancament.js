@@ -472,7 +472,7 @@ Documents.refinancament = (() => {
                 unitat: 'mesos',
                 mira: 'tot',
                 mostra: 'deutes',
-                pista: 'A cada fila, calcula quants diners deus: els de la fila d’abans, més una dotzena part del TIN, menys tot el que pagues.',
+                pista: 'A cada fila, calcula quants diners deus: els que devies a la fila d’abans, més una dotzena part del TIN, menys tot el que pagues.',
                 perque: m =>
                     `Acabes en {resposta}, la meitat que ara, i t’estalvies ${dec(mesLaTargeta(m).estalvia)} €. Després, amb els ${dec(m.valor('quotaTargeta') + DE_MES)} € que ja no pagues a la targeta, pots avançar el deute següent.`,
                 formula: m =>

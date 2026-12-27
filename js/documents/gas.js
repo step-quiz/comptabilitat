@@ -327,7 +327,7 @@ Documents.gas = (() => {
                 blau: ['mitjana'],
             },
             {
-                text: 'És millor comparar aquesta factura amb la dels mateixos mesos de l’any passat. Has gastat més gas o menys gas que l’any passat?',
+                text: 'És millor comparar aquesta factura amb la factura dels mateixos mesos de l’any passat. Has gastat més gas o menys gas que l’any passat?',
                 tria: m => {
                     const diferencia = Format.text(m.valor('kwhPassat') - m.valor('kwh'), { unitat: 'kWh' });
                     return [`${diferencia} menys`, `${diferencia} més`, 'El mateix'];
@@ -435,7 +435,7 @@ Documents.gas = (() => {
         ],
         final: {
             titol: 'Ja saps llegir una factura del gas',
-            text: 'Quan arribi a casa teva una factura del gas, compara els kWh amb els de l’any passat, i mira si pagues algun servei que no vols. La part del paper que ara no es veu bé te la pots saltar.',
+            text: 'Quan arribi a casa teva una factura del gas, compara els kWh amb els kWh de l’any passat, i mira si pagues algun servei que no vols. La part que ara no es veu bé te la pots saltar.',
         },
     };
 

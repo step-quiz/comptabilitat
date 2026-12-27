@@ -31,7 +31,7 @@ Documents.prestec = (() => {
             valor: 6000,
             que: 'Són els diners que et deixa el banc. Els hauràs de tornar tots.',
         },
-        ...perCada(BANCS, banc => Credits.nodes({ ...banc, compara: 'amb el de l’altre banc' })),
+        ...perCada(BANCS, banc => Credits.nodes({ ...banc, compara: 'amb el total de l’altre banc' })),
         diferencia: {
             nom: 'Diferència entre els dos bancs',
             unitat: '€',
@@ -292,7 +292,7 @@ Documents.prestec = (() => {
                 unitat: 'mesos',
                 mira: 'tot',
                 mostra: 'dretsGarbi',
-                pista: 'A cada fila, calcula quants diners deus: els de la fila d’abans, més una dotzena part del TIN, menys la quota i els {avanc}.',
+                pista: 'A cada fila, calcula quants diners deus: els que devies a la fila d’abans, més una dotzena part del TIN, menys la quota i els {avanc}.',
                 perque: 'Acabaràs {mesosMenys} abans, en només {mesosAvanc}, i t’estalviaràs {estalviAvanc}. Al Banc Garbí, avançar diners és gratis. En canvi, el Banc Mestral et cobra un {pctAnticipat} dels diners que avances.',
                 formula: m => `D_{n + 1} = D_{n} · (1 + i) − (Q + ${m.numero('avanc')})`,
                 blau: ['anticipatGarbi'],

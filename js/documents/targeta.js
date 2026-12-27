@@ -400,7 +400,7 @@ Documents.targeta = (() => {
                 unitat: 'mesos',
                 mira: 'tot',
                 mostra: 'credit',
-                pista: 'A cada fila, calcula quants diners deus: els de la fila d’abans, més els interessos, més les compres, menys la quota.',
+                pista: 'A cada fila, calcula quants diners deus: els que devies a la fila d’abans, més els interessos, més les compres, menys la quota.',
                 perque: m =>
                     `Hi arribaràs en {resposta}. Llavors ja no podràs comprar res més amb la targeta, però continuaràs devent {limit}. Amb una quota de {quota}, trigaries ${sencer(mesosFinsAcabar.calcula(m.valor('limit'), m.valor('tin'), m.valor('quota')) / 12)} anys a tornar aquests diners.`,
                 formula: m =>

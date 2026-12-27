@@ -794,7 +794,7 @@ Documents.hipoteca = (() => {
                 fins: 5.314,
                 resultats: [{ id: 'quotaDespres', nom: 'Quota' }],
                 mira: 'quotes',
-                perque: 'Amb un euríbor del {euribor}, com el de l’estiu del 2008, pagaries {quotaDespres} cada mes. En canvi, la quota del Banc Llevant no ha canviat.',
+                perque: 'Amb un euríbor del {euribor}, com l’estiu del 2008, pagaries {quotaDespres} cada mes. En canvi, la quota del Banc Llevant no ha canviat.',
             },
             {
                 text: 'Ara baixa l’euríbor, fins que en total el Banc Tramuntana surti més barat que el Banc Llevant.',

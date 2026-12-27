@@ -67,7 +67,7 @@ Documents.rapid = (() => {
             unitat: '€',
             op: 'suma',
             de: ['capital', 'interessos'],
-            que: 'És tot el que has de tornar: els diners que et deixen, i els interessos. Compara aquest nombre amb el de l’altre paper.',
+            que: 'És tot el que has de tornar: els diners que et deixen, i els interessos. Compara aquest total amb el total de l’altre paper.',
         },
         taeRapid: {
             nom: 'TAE, taxa anual equivalent',
@@ -128,7 +128,7 @@ Documents.rapid = (() => {
             unitat: '€',
             op: 'suma',
             de: ['avui', 'termini', 'termini'],
-            que: 'És tot el que hauràs pagat pel mòbil quan s’acabin els terminis. Compara aquest nombre amb el de l’altre paper.',
+            que: 'És tot el que hauràs pagat pel mòbil quan s’acabin els terminis. Compara aquest total amb el total de l’altre paper.',
         },
         diesTerminis: {
             nom: 'Durada del contracte',
@@ -457,7 +457,7 @@ Documents.rapid = (() => {
                 perque: 'Et cobrarà 15 € de més, i encara hauràs de pagar el termini. És més del triple que les despeses de gestió.',
             },
             {
-                text: 'Un altre anunci diu: «Et deixem 50 € i, al cap de 15 dies, en tornes 65». Aquest préstec és més car que el de Xaloc?',
+                text: 'Un altre anunci diu: «Et deixem 50 € i, al cap de 15 dies, en tornes 65». Aquest préstec és més car que el préstec de Xaloc?',
                 tria: ['Sí: és un 30 % en la meitat de dies', 'No: només són 15 €', 'No: un 30 % és menys que un 33 %'],
                 mira: 'calcul',
                 pista: 'Pagues 15 € de més per 50 €, que és un 30 %. Però també has de comparar els dies que tens els diners.',
@@ -476,7 +476,7 @@ Documents.rapid = (() => {
                 mira: 'full1',
                 mostra: 'costosRapid',
                 pista: `Busca per quin nombre es multiplica el deute cada ${ANUNCI.dies} dies, i calcula quantes vegades hi ha ${ANUNCI.dies} dies en un any. El segon nombre és l’exponent.`,
-                perque: 'Té una TAE d’un {resposta}, semblant a la de Xaloc. Deu euros semblen molt pocs diners, però són un 10 % en només deu dies.',
+                perque: 'Té una TAE d’un {resposta}, semblant a la TAE de Xaloc. Deu euros semblen molt pocs diners, però són un 10 % en només deu dies.',
                 formula: `1,1^{365/10} − 1 = ${dec(taeAnunci / 100)}`,
                 blau: ['taeRapid'],
             },
@@ -547,7 +547,7 @@ Documents.rapid = (() => {
         ],
         final: {
             titol: 'Ja saps comparar dues maneres de pagar',
-            text: 'Si una empresa et deixa diners de pressa, mira quants diners has de tornar, i quin dia. Si pagues a terminis, suma tots els terminis, i també els de les altres compres.',
+            text: 'Si una empresa et deixa diners de pressa, mira quants diners has de tornar, i quin dia. Si pagues a terminis, suma tots els terminis, i també els terminis de les altres compres.',
         },
     };
 
