@@ -27,7 +27,7 @@ Documents.rapid.paper = model => {
     const CASELLES = {
         producte: {
             titol: '2. Característiques del crèdit',
-            que: 'Quants diners et deixen, quan els has de tornar i quant hauràs pagat al final.',
+            que: 'Aquí diu quants diners et deixen, quin dia els has de tornar, i quants diners hauràs pagat al final.',
             cal: 'sempre',
             etiquetes: [
                 'Tipus de crèdit',
@@ -39,7 +39,7 @@ Documents.rapid.paper = model => {
         },
         costos: {
             titol: '3. Costos del crèdit',
-            que: 'Què et costa que et deixin els diners. La TAE ho resumeix tot en un sol nombre.',
+            que: 'Aquí diu què et costa que et deixin els diners. La TAE ho resumeix tot en un sol nombre.',
             etiquetes: [
                 'Tipus deutor (TIN)',
                 'Interessos, en total',
@@ -91,12 +91,12 @@ Documents.rapid.paper = model => {
         web: 'xaloc.example',
         membret: {
             nom: 'L’empresa',
-            que: 'El nom de l’empresa, el número de l’oferta i la data. No és un banc: només es dedica a deixar diners per uns quants dies.',
+            que: 'Aquí hi ha el nom de l’empresa, el número de l’oferta i la data. No és un banc, sinó una empresa que només deixa diners durant uns quants dies.',
         },
         registre:
-            'No és un banc. Quan es va fer aquest paper, encara no calia cap permís del Banc d’Espanya per deixar diners així. A partir del 2027, sí.',
+            'No és un banc. Quan es va fer aquest paper, encara no calia cap permís del Banc d’Espanya per deixar diners així. En canvi, a partir del 2027 sí que cal.',
         anunci: {
-            que: 'El que l’empresa vol que vegis primer: que és ràpid i fàcil. El que costa és més avall, en lletra normal.',
+            que: 'És el que l’empresa vol que miris primer: que és ràpid i fàcil. El que et costa és més avall, amb lletres més petites.',
             cos: [
                 { tipus: 'dibuix', nom: 'llampec' },
                 text('crit', 'Diners en 10 minuts!'),
@@ -105,14 +105,17 @@ Documents.rapid.paper = model => {
             ],
         },
         producte: [
-            ['D’un sol pagament', { que: 'No hi ha quotes: el dia que toca, ho has de tornar tot de cop.', cal: '' }],
+            [
+                'D’un sol pagament',
+                { que: 'Vol dir que no hi ha quotes. El dia que toca, has de tornar tots els diners de cop.', cal: '' },
+            ],
             ['{capital}'],
             ['{dies}'],
             [
                 '1, el 8/1/2027',
                 {
                     id: 'pagamentsRapid',
-                    que: 'Aquell dia et cobraran {tornar} de la targeta. Si no hi són, comencen els recàrrecs.',
+                    que: 'Aquell dia et cobraran {tornar} de la targeta. Si no tens aquests diners, hauràs de pagar recàrrecs.',
                 },
             ],
             ['{tornar}', TOTAL],
@@ -124,7 +127,7 @@ Documents.rapid.paper = model => {
                 RES,
                 {
                     id: 'gestioRapid',
-                    que: 'Aquí no en cobren: el que fa car aquest préstec són els interessos.',
+                    que: 'Aquesta empresa no et cobra despeses de gestió. El que fa car aquest préstec són els interessos.',
                     cal: '',
                 },
             ],
@@ -133,7 +136,7 @@ Documents.rapid.paper = model => {
                 '30 € i un 1 % cada dia',
                 {
                     id: 'retardRapid',
-                    que: 'El primer dia de retard, 30 €. I cada dia que passa, un 1 % dels diners que et van deixar: 3 € més.',
+                    que: 'El primer dia de retard, et cobren 30 €. A més, cada dia que passa et cobren un 1 % dels diners que et van deixar, que són 3 €.',
                 },
             ],
         ],
@@ -141,7 +144,7 @@ Documents.rapid.paper = model => {
             {
                 id: 'retard',
                 titol: 'Si no el pots tornar a temps',
-                que: 'El que passa si aquell dia no tens els diners. És quan aquests préstecs surten més cars.',
+                que: 'Aquí diu què passa si aquell dia no tens els diners. És quan aquests préstecs et surten més cars.',
                 cal: 'sempre',
                 cos: [
                     files(
@@ -151,7 +154,7 @@ Documents.rapid.paper = model => {
                             'Fitxer de morosos',
                             {
                                 id: 'morosos',
-                                que: 'T’apunten en una llista de gent que deu diners. Mentre hi surtis, et pot costar que et donin una targeta, un altre préstec o un contracte de telèfon.',
+                                que: 'T’apunten en una llista de gent que deu diners. Mentre surtis en aquesta llista, et pot costar que et donin una targeta, un altre préstec o un contracte de telèfon.',
                             },
                         ]
                     ),
@@ -161,7 +164,7 @@ Documents.rapid.paper = model => {
                 id: 'codiSms',
                 estil: 'opcio',
                 nom: 'El codi per signar',
-                que: 'Escriure aquest codi al web és signar el contracte. A partir d’aquell moment, ja deus els diners.',
+                que: 'Si escrius aquest codi al web, ja has signat el contracte. A partir d’aquell moment, ja deus els diners.',
                 cal: 'sempre',
                 cos: [text('casella', 'El teu codi: 0000'), 'Escriu-lo al web i els diners ja venen de camí.'],
             },
@@ -171,7 +174,7 @@ Documents.rapid.paper = model => {
                 id: 'cartaRapid',
                 estil: 'carta',
                 nom: 'La carta de l’empresa',
-                que: 'El primer préstec el fan sense interessos perquè en demanis un altre. Aquest ja és el segon, i es paga. I cada vegada te’n deixen més.',
+                que: 'El primer préstec no tenia interessos, perquè en demanessis un altre. Aquest ja és el segon, i l’has de pagar. A més, cada vegada et deixen més diners.',
                 cos: [
                     'Hola una altra vegada!',
                     'El teu primer préstec, sense interessos, el vas tornar el dia que tocava. Moltes gràcies! Per això, ara te’n podem deixar fins a 600 €.',
@@ -182,7 +185,7 @@ Documents.rapid.paper = model => {
             {
                 id: 'calcul',
                 titol: 'Com es calculen els interessos',
-                que: 'Es compten dia a dia: com més trigues a tornar els diners, més en pagues.',
+                que: 'Els interessos es compten dia a dia. Per tant, com més dies trigues a tornar els diners, més interessos pagues.',
                 cos: [
                     files(
                         ['{interesDia} de {capital}, cada dia', '{preuDia}'],
@@ -193,7 +196,7 @@ Documents.rapid.paper = model => {
             {
                 id: 'preus',
                 titol: 'Quant has de tornar, amb els interessos',
-                que: 'Trobes els diners a l’esquerra i els dies a dalt. El doble de diners o el doble de dies són el doble d’interessos.',
+                que: 'Busca els diners a l’esquerra, i els dies a dalt. Si demanes el doble de diners, o els tens el doble de dies, pagues el doble d’interessos.',
                 cal: '',
                 cos: [
                     taula(
@@ -209,13 +212,13 @@ Documents.rapid.paper = model => {
                 id: 'mobilRapid',
                 estil: 'mobil',
                 nom: 'Un codi per al mòbil',
-                que: 'Serviria per baixar-te l’app. És de mostra i no porta enlloc.',
+                que: 'En un paper de veritat, aquest codi serviria per baixar-te l’app. Aquest codi és de mostra, i no et porta enlloc.',
                 cal: 'no',
                 cos: [{ tipus: 'qr' }, 'Baixa’t l’app: el pròxim préstec, amb un sol toc!'],
             },
         ],
         asterisc: {
-            que: 'L’asterisc de l’anunci porta aquí. Hi ha el que l’anunci no diu en gros: els dies, quant has de tornar i la TAE.',
+            que: 'L’asterisc de l’anunci et porta fins aquí. Aquí hi ha el que l’anunci no diu amb lletres grosses: els dies, quants diners has de tornar i la TAE.',
             text: '* Exemple: {capital} a tornar en {dies}, en un sol pagament de {tornar}. Interès, {interesDia} cada dia; TIN, {tinRapid}; TAE, {taeRapid}. El primer préstec no té interessos si es torna a temps.',
         },
     });
@@ -231,11 +234,12 @@ Documents.rapid.paper = model => {
         inverteix: true,
         membret: {
             nom: 'L’empresa',
-            que: 'El nom de l’empresa, el número de l’oferta i la data. No és la botiga on compres el mòbil: és qui l’hi paga.',
+            que: 'Aquí hi ha el nom de l’empresa, el número de l’oferta i la data. No és la botiga on compres el mòbil, sinó l’empresa que paga el mòbil a la botiga.',
         },
-        registre: 'L’empresa que paga el mòbil a la botiga. És a ella, i no a la botiga, a qui deus els terminis.',
+        registre:
+            'És l’empresa que paga el mòbil a la botiga. Per tant, deus els terminis a aquesta empresa, i no a la botiga.',
         anunci: {
-            que: 'El que l’empresa vol que vegis primer: que no hi ha interessos. És veritat, però l’asterisc avisa que hi ha despeses.',
+            que: 'És el que l’empresa vol que miris primer: que no hi ha interessos. És veritat, però l’asterisc t’avisa que hi ha despeses.',
             cos: [
                 { tipus: 'dibuix', nom: 'monedes' },
                 text('crit', 'Emporta-te’l avui i paga’l a terminis'),
@@ -247,20 +251,23 @@ Documents.rapid.paper = model => {
             [
                 'Compra a terminis',
                 {
-                    que: 'T’emportes el mòbil avui i el vas pagant. Als papers, això també és un crèdit.',
+                    que: 'Avui t’emportes el mòbil, i el vas pagant a poc a poc. Encara que no ho sembli, això també és un crèdit.',
                     cal: '',
                 },
             ],
             [
                 '{preu}',
-                { id: 'creditTerminis', que: 'El que val el mòbil. L’empresa ho paga a la botiga, i tu li ho tornes.' },
+                {
+                    id: 'creditTerminis',
+                    que: 'És el que val el mòbil. L’empresa paga aquests diners a la botiga, i tu els tornes a l’empresa.',
+                },
             ],
             ['{diesTerminis}'],
             [
                 '3, un cada 30 dies',
                 {
                     id: 'pagamentsTerminis',
-                    que: 'Es cobren sols, de la targeta amb què has pagat avui.',
+                    que: 'L’empresa et cobra els terminis automàticament, de la targeta amb què has pagat avui.',
                 },
             ],
             ['{totalTerminis}', TOTAL],
@@ -274,7 +281,7 @@ Documents.rapid.paper = model => {
                 '15 € per termini',
                 {
                     id: 'retardTerminis',
-                    que: 'El que et cobren cada vegada que un termini no es pot cobrar. S’afegeix al termini següent. I si no pagues, també et poden apuntar en una llista de morosos.',
+                    que: 'És el que et cobren cada vegada que no poden cobrar un termini, i s’afegeix al termini següent. Si no pagues, també et poden apuntar en una llista de morosos.',
                 },
             ],
         ],
@@ -282,21 +289,21 @@ Documents.rapid.paper = model => {
             {
                 id: 'compra',
                 titol: 'La teva compra',
-                que: 'El que t’emportes i el que val si ho pagues ara mateix.',
+                que: 'Aquí diu què has comprat, i quant val si ho pagues ara mateix.',
                 cos: [
                     files(
                         [
                             'Botiga',
                             'Telefonia Vilaexemple',
                             {
-                                que: 'Qui et ven el mòbil. Si surt defectuós, reclama a la botiga i avisa també l’empresa que cobra els terminis.',
+                                que: 'És la botiga que et ven el mòbil. Si el mòbil no funciona bé, reclama a la botiga, i avisa també l’empresa que et cobra els terminis.',
                                 cal: 'gestions',
                             },
                         ],
                         [
                             'Article',
                             'Telèfon mòbil',
-                            { que: 'El que t’emportes avui, encara que no l’hagis acabat de pagar.', cal: 'no' },
+                            { que: 'És el que t’emportes avui, encara que no ho hagis acabat de pagar.', cal: 'no' },
                         ],
                         ['Preu al comptat', '{preu}']
                     ),
@@ -307,7 +314,7 @@ Documents.rapid.paper = model => {
             {
                 id: 'calendari',
                 titol: 'El teu calendari de pagaments',
-                que: 'Quan et cobraran, i quant cada vegada.',
+                que: 'Aquí diu quins dies et cobraran, i quants euros et cobraran cada dia.',
                 cal: 'sempre',
                 cos: [
                     taula(
@@ -317,13 +324,19 @@ Documents.rapid.paper = model => {
                             'Segon termini',
                             '8/1/2027',
                             '{termini:2}',
-                            { id: 'termini2', que: 'El que pagaràs d’aquí a 30 dies. És la tercera part del preu.' },
+                            {
+                                id: 'termini2',
+                                que: 'És el que pagaràs d’aquí a 30 dies: una tercera part del preu del mòbil.',
+                            },
                         ],
                         [
                             'Tercer termini',
                             '7/2/2027',
                             '{termini:2}',
-                            { id: 'termini3', que: 'El que pagaràs d’aquí a 60 dies. Amb aquest, ja no deus res.' },
+                            {
+                                id: 'termini3',
+                                que: 'És el que pagaràs d’aquí a 60 dies. Quan paguis aquest termini, ja no deuràs res.',
+                            },
                         ],
                         ['Total', '3 pagaments', '{totalTerminis}', TOTAL]
                     ),
@@ -333,7 +346,7 @@ Documents.rapid.paper = model => {
                 id: 'saldo',
                 estil: 'opcio',
                 nom: 'Un anunci dins del paper',
-                que: 'Aquests 700 € no són teus: és el que encara et deixarien deure. Amb unes quantes compres a terminis alhora, és fàcil perdre el compte.',
+                que: 'Aquests 700 € no són teus, sinó els diners que l’empresa encara et deixaria. Si fas unes quantes compres a terminis al mateix temps, és fàcil perdre el compte.',
                 cos: [
                     text('casella', 'Encara tens 700 € per gastar!'),
                     'Fes-los servir a més de 2.000 botigues. Pagues un terç avui i la resta, més endavant.',
@@ -344,13 +357,13 @@ Documents.rapid.paper = model => {
                 id: 'mobilTerminis',
                 estil: 'mobil',
                 nom: 'Un codi per al mòbil',
-                que: 'Serviria per veure els terminis a l’app. És de mostra i no porta enlloc.',
+                que: 'En un paper de veritat, aquest codi serviria per veure els terminis a l’app. Aquest codi és de mostra, i no et porta enlloc.',
                 cal: 'no',
                 cos: [{ tipus: 'qr' }, 'T’avisarem tres dies abans de cada termini. A l’app els veuràs tots.'],
             },
         ],
         asterisc: {
-            que: 'L’asterisc de l’anunci porta aquí. Hi ha el que l’anunci no diu en gros: les despeses, la TAE i el total.',
+            que: 'L’asterisc de l’anunci et porta fins aquí. Aquí hi ha el que l’anunci no diu amb lletres grosses: les despeses, la TAE i el total.',
             text: '* Exemple: compra de {preu} en 3 terminis de {termini}, el primer avui i els altres cada 30 dies. TIN, {tinTerminis}; despeses de gestió, {gestio}; TAE, {taeTerminis}; import total degut, {totalTerminis}.',
         },
     });
