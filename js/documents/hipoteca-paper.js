@@ -30,7 +30,7 @@ Documents.hipoteca.paper = model => {
                 id: `prestec${clau}`,
                 estil: 'producte',
                 titol: '3. Característiques principals del préstec',
-                que: 'Quants diners et deixen, durant quants anys i quant hauràs pagat al final.',
+                que: 'Aquí diu quants diners et deixen, durant quants anys has de pagar, i quants diners hauràs pagat al final.',
                 cal: 'sempre',
                 cos: [
                     files(
@@ -48,7 +48,7 @@ Documents.hipoteca.paper = model => {
                 id: `interes${clau}`,
                 estil: 'despeses',
                 titol: '4. Tipus d’interès i altres despeses',
-                que: 'Quin interès pagaràs i què més hauràs de pagar. La TAE ho resumeix tot en un sol nombre.',
+                que: 'Aquí diu quin interès pagaràs, i què més hauràs de pagar. La TAE ho resumeix tot en un sol nombre.',
                 cal: 'sempre',
                 cos: [
                     files(
@@ -62,7 +62,7 @@ Documents.hipoteca.paper = model => {
                             'Notaria, registre i impost de la hipoteca',
                             'El banc',
                             {
-                                que: 'Vol dir que els paga el banc: ho diu la llei des del 2019. Els impostos de comprar el pis són a part, i els pagues tu.',
+                                que: 'Vol dir que aquestes despeses les paga el banc, perquè ho diu la llei des del 2019. En canvi, els impostos de comprar el pis els pagues tu, a part.',
                                 cal: '',
                             },
                         ],
@@ -74,7 +74,7 @@ Documents.hipoteca.paper = model => {
                 id: `pagaments${clau}`,
                 estil: 'pagaments',
                 titol: '6. Import de cada quota',
-                que: 'El que pagaràs cada mes: ara, d’aquí a un any i si les coses van malament.',
+                que: 'Aquí diu què pagaràs cada mes: ara, d’aquí a un any, i si les coses van malament.',
                 cal: 'sempre',
                 cos: [
                     files(
@@ -98,7 +98,7 @@ Documents.hipoteca.paper = model => {
                     { tin: model.valor(tins[1]), quota: model.valor(quotes[1]) },
                 ],
                 mesos: [1, 12, 13, 60, 120, 240],
-                que: 'Què hi ha dins de cada quota. Al principi, una bona part són interessos, perquè deus molts diners. Cada any n’hi ha menys, i tornes més diners.',
+                que: 'Aquí pots veure què hi ha dins de cada quota. Al principi, una bona part són interessos, perquè deus molts diners. Cada any pagues menys interessos, i tornes més diners.',
                 petita: 'Entremig, les altres 294 quotes.',
             }),
         ];
@@ -106,7 +106,7 @@ Documents.hipoteca.paper = model => {
             id: `obligacions${clau}`,
             estil: 'obligacions',
             titol: '8. Altres obligacions',
-            que: 'El que has de fer, a més de pagar, perquè no et canviïn les condicions.',
+            que: 'Aquí diu què has de fer, a més de pagar les quotes, perquè el banc no et canviï les condicions.',
             cos: [
                 files(
                     [
@@ -114,7 +114,7 @@ Documents.hipoteca.paper = model => {
                         nomina,
                         {
                             id: `nomina${clau}`,
-                            que: 'L’interès del formulari només val si hi portes el sou. Si algun dia te l’endús a un altre banc, puja.',
+                            que: 'L’interès del formulari només val si cobres el sou en aquest banc. Si algun dia portes el sou a un altre banc, l’interès puja.',
                         },
                     ],
                     [
@@ -122,7 +122,7 @@ Documents.hipoteca.paper = model => {
                         'Sí, amb qui vulguis',
                         {
                             id: `llar${clau}`,
-                            que: 'N’has de tenir una, però no cal que sigui la del banc. Ha d’acceptar la d’una altra empresa, si cobreix el mateix.',
+                            que: 'Has de tenir una assegurança de la llar, però no cal que sigui la del banc. El banc ha d’acceptar l’assegurança d’una altra empresa, si cobreix el mateix.',
                         },
                     ],
                     [
@@ -130,7 +130,7 @@ Documents.hipoteca.paper = model => {
                         'No',
                         {
                             id: `vida${clau}`,
-                            que: 'No és obligatòria. Si te la presenten com si ho fos, demana que t’ho ensenyin escrit.',
+                            que: 'L’assegurança de vida no és obligatòria. Si et diuen que ho és, demana que t’ho ensenyin per escrit.',
                         },
                     ]
                 ),
@@ -144,7 +144,7 @@ Documents.hipoteca.paper = model => {
                 id: `reemborsament${clau}`,
                 estil: 'reemborsament',
                 titol: '9. Reemborsament anticipat',
-                que: 'Què et cobren si tornes una part dels diners, o tots, abans d’hora.',
+                que: 'Aquí diu què et cobren si tornes una part dels diners abans d’hora, o si els tornes tots.',
                 cos: [
                     files(
                         [
@@ -152,7 +152,7 @@ Documents.hipoteca.paper = model => {
                             reemborsament[0],
                             {
                                 id: `anticipat${clau}`,
-                                que: `Tornar diners abans d’hora t’estalvia interessos, però el banc te’n cobra una part. ${reemborsament[2]}`,
+                                que: `Si tornes diners abans d’hora, t’estalvies interessos, però el banc et cobra una comissió. ${reemborsament[2]}`,
                             },
                         ],
                         [
@@ -160,7 +160,7 @@ Documents.hipoteca.paper = model => {
                             reemborsament[1],
                             {
                                 id: `anticipatDespres${clau}`,
-                                que: 'Passats aquests primers anys, et cobren menys per tornar diners abans d’hora.',
+                                que: 'És el que et cobren per tornar diners abans d’hora, quan ja han passat els primers anys. Sempre és menys que al principi.',
                             },
                         ]
                     ),
@@ -170,7 +170,7 @@ Documents.hipoteca.paper = model => {
                 id: `drets${clau}`,
                 estil: 'drets',
                 titol: '11. Altres drets del prestatari',
-                que: 'El que pots fer abans de signar i mentre duri la hipoteca. El «prestatari» ets tu.',
+                que: 'Aquí diu què pots fer abans de signar, i mentre duri la hipoteca. El «prestatari» ets tu, perquè ets qui demana els diners.',
                 cos: [
                     files(
                         [
@@ -178,7 +178,7 @@ Documents.hipoteca.paper = model => {
                             '14 dies',
                             {
                                 id: `reflexio${clau}`,
-                                que: 'Fins que no han passat, no pots signar. Serveixen per llegir-t’ho i comparar. A Catalunya en són 14; en altres llocs, 10.',
+                                que: 'Fins que no han passat aquests dies, no pots signar. Et serveixen per llegir l’oferta, i per comparar-la. A Catalunya són 14 dies, i en altres llocs són 10.',
                             },
                         ],
                         [
@@ -186,7 +186,7 @@ Documents.hipoteca.paper = model => {
                             'Gratis',
                             {
                                 id: `notari${clau}`,
-                                que: 'Abans de signar, el notari t’ha d’explicar la hipoteca i respondre els teus dubtes. No treballa per al banc, i el tries tu.',
+                                que: 'Abans de signar, el notari t’ha d’explicar la hipoteca, i ha de respondre els teus dubtes. El notari no treballa per al banc, i el pots triar tu.',
                             },
                         ],
                         [
@@ -194,7 +194,7 @@ Documents.hipoteca.paper = model => {
                             'Sí',
                             {
                                 id: `subrogacio${clau}`,
-                                que: 'Si d’aquí a uns anys un altre banc te la deixa més barata, te la pots endur. El nom oficial és «subrogació».',
+                                que: 'Si d’aquí a uns anys un altre banc t’ofereix una hipoteca més barata, pots canviar la teva hipoteca de banc. El nom oficial és «subrogació».',
                             },
                         ]
                     ),
@@ -204,7 +204,7 @@ Documents.hipoteca.paper = model => {
                 id: `impagament${clau}`,
                 estil: 'impagament',
                 titol: '13. Incompliment',
-                que: 'Què passa si no pagues. És la part més dura del paper.',
+                que: 'Aquí diu què passa si no pagues. És la part més dura de tot el paper.',
                 cos: [
                     files(
                         [
@@ -212,7 +212,7 @@ Documents.hipoteca.paper = model => {
                             'TIN + 3 punts',
                             {
                                 id: `demora${clau}`,
-                                que: 'L’interès que et cobren per les quotes que no has pagat a temps. És el que diu la llei.',
+                                que: 'És l’interès que et cobren per les quotes que no has pagat a temps. Aquest interès el fixa la llei.',
                             },
                         ],
                         [
@@ -220,7 +220,7 @@ Documents.hipoteca.paper = model => {
                             'Pots perdre el pis',
                             {
                                 id: `perdre${clau}`,
-                                que: 'El pis és la garantia. Si deus moltes quotes, el banc el pot fer vendre per cobrar. Si veus que no hi arribes, parla-hi abans.',
+                                que: 'El pis és la garantia del préstec. Si deus moltes quotes, el banc pot fer vendre el pis per cobrar. Si veus que no pots pagar, parla amb el banc tan aviat com puguis.',
                             },
                         ]
                     ),
@@ -232,7 +232,7 @@ Documents.hipoteca.paper = model => {
             ...banc,
             titol: {
                 nom: 'El formulari europeu',
-                que: 'Tots els bancs l’han de donar abans de signar, amb els mateixos apartats i en el mateix ordre. Per això serveix per comparar. El de debò té més pàgines.',
+                que: 'Tots els bancs t’han de donar aquest formulari abans de signar, amb els mateixos apartats. Per això et serveix per comparar ofertes. El formulari de veritat té més pàgines.',
                 cos: ['Fitxa europea d’informació normalitzada (FEIN)'],
             },
             formulari,
@@ -253,7 +253,7 @@ Documents.hipoteca.paper = model => {
                 telefon: '000 000 400',
                 web: 'bancllevant.example',
                 anunci: {
-                    que: 'El que el banc vol que vegis primer: que la quota no canviarà mai. L’interès no és el més baix, però també el diu en gros.',
+                    que: 'És el que el banc vol que miris primer: que la quota no canviarà mai. L’interès no és el més baix, però el banc també l’ensenya amb xifres grosses.',
                     cos: [
                         { tipus: 'dibuix', nom: 'pis' },
                         text('crit', 'Dorm tranquil'),
@@ -265,7 +265,7 @@ Documents.hipoteca.paper = model => {
                     'Fix',
                     {
                         id: 'tipusLlevant',
-                        que: 'Vol dir que l’interès no canviarà en 25 anys, i la quota tampoc. Per comparar, mira què hi diu l’altra oferta.',
+                        que: 'Vol dir que l’interès no canviarà en 25 anys, i la quota tampoc no canviarà. Compara-ho amb el que diu l’altra oferta.',
                     },
                 ],
                 tins: ['tinLlevant', 'tinLlevant'],
@@ -273,20 +273,20 @@ Documents.hipoteca.paper = model => {
                     'No en depèn',
                     {
                         id: 'despresLlevant',
-                        que: 'L’euríbor és un interès que puja i baixa. Aquesta hipoteca és fixa, i no l’afecta.',
+                        que: 'L’euríbor és un interès que puja i baixa. Però aquesta hipoteca és fixa, i no depèn de l’euríbor.',
                         cal: '',
                     },
                 ],
                 quotes: ['quotaLlevant', 'quotaLlevant', 'quotaLlevant'],
                 trams: {
-                    primer: 'El que pagues cada mes: una part dels diners que deus i els interessos d’aquell mes.',
-                    segon: 'La mateixa. En una hipoteca fixa, la quota no depèn de l’euríbor.',
-                    maxim: 'També la mateixa. L’euríbor pot pujar tant com vulgui: tu pagaràs igual.',
+                    primer: 'És el que pagues cada mes: una part dels diners que deus, i els interessos d’aquell mes.',
+                    segon: 'És la mateixa quota. En una hipoteca fixa, la quota no depèn de l’euríbor.',
+                    maxim: 'També és la mateixa quota. Encara que l’euríbor pugi molt, tu pagaràs el mateix.',
                 },
                 reemborsament: [
                     '2 %, els 10 primers anys',
                     '1,5 %',
-                    'En una hipoteca fixa, la llei deixa cobrar un 2 % com a màxim.',
+                    'En una hipoteca fixa, la llei permet cobrar un 2 %, com a màxim.',
                 ],
                 nomina: 'Sí, o el TIN puja 0,5',
                 extra: [
@@ -294,7 +294,7 @@ Documents.hipoteca.paper = model => {
                         id: 'cartaLlevant',
                         estil: 'carta',
                         nom: 'La carta del banc',
-                        que: 'Diu el que té de bo: que no canvia. No diu que, si els interessos baixessin molt, tu continuaries pagant el mateix.',
+                        que: 'La carta explica el que té de bo aquesta hipoteca: que no canvia. Però no diu que, si els interessos baixessin molt, tu continuaries pagant el mateix.',
                         cal: 'no',
                         cos: [
                             'Hola,',
@@ -305,7 +305,7 @@ Documents.hipoteca.paper = model => {
                         id: 'vidaOpcionalLlevant',
                         estil: 'opcio',
                         nom: 'Una assegurança opcional',
-                        que: `Si et morissis, pagaria els diners que encara deguessis. No és obligatòria. En 25 anys serien ${euros(ASSEGURANCA_VIDA * model.valor('mesos'))} €: demana’n preu també a una altra empresa.`,
+                        que: `Si et morissis, l’assegurança pagaria els diners que encara deguessis al banc. No és obligatòria, i en 25 anys et costaria ${euros(ASSEGURANCA_VIDA * model.valor('mesos'))} €. Demana també el preu a una altra empresa.`,
                         cos: [
                             text('casella', '☐ Afegeix-hi l’assegurança de vida!'),
                             `Per només ${euros(ASSEGURANCA_VIDA)} € al mes, la teva família no haurà de patir.`,
@@ -313,7 +313,7 @@ Documents.hipoteca.paper = model => {
                     },
                 ],
                 asterisc: {
-                    que: 'L’asterisc de l’anunci porta aquí. Hi ha el que l’anunci no diu en gros: la TAE, els mesos i el total.',
+                    que: 'L’asterisc de l’anunci et porta fins aquí. Aquí hi ha tot el que l’anunci no diu amb lletres grosses: la TAE, els mesos i el total.',
                     text: '* Exemple per a {capital} a tornar en {mesos}: TIN fix {tinLlevant}, TAE {taeLlevant}, quota {quotaLlevant}, import total a reemborsar {totalLlevant}. Cal portar-hi la nòmina. El pis és la garantia del préstec.',
                 },
             }),
@@ -328,7 +328,7 @@ Documents.hipoteca.paper = model => {
                 web: 'banctramuntana.example',
                 inverteix: true,
                 anunci: {
-                    que: 'El que el banc vol que vegis primer: un interès molt baix. No és mentida, però «per començar» i l’asterisc avisen que després canvia.',
+                    que: 'És el que el banc vol que miris primer: un interès molt baix. No és mentida, però les paraules «per començar» i l’asterisc t’avisen que després l’interès canvia.',
                     cos: [
                         { tipus: 'dibuix', nom: 'claus' },
                         text('crit', 'Comença pagant menys'),
@@ -340,7 +340,7 @@ Documents.hipoteca.paper = model => {
                     'Variable',
                     {
                         id: 'tipusTramuntana',
-                        que: 'Vol dir que l’interès canvia amb l’euríbor. Cada any el banc torna a calcular la quota, i pot pujar o baixar.',
+                        que: 'Vol dir que l’interès canvia quan canvia l’euríbor. Cada any, el banc torna a calcular la quota, que pot pujar o pot baixar.',
                     },
                 ],
                 tins: ['tinPrimer', 'tinDespres'],
@@ -348,19 +348,19 @@ Documents.hipoteca.paper = model => {
                     '{euribor} + {diferencial}',
                     {
                         id: 'despresTramuntana',
-                        que: 'L’euríbor és l’interès amb què els bancs es deixen diners entre ells: canvia sempre. El diferencial és el que hi afegeix el teu banc: no canvia mai.',
+                        que: 'L’euríbor és l’interès que paguen els bancs quan es deixen diners entre ells, i canvia sempre. En canvi, el diferencial és el que hi afegeix el teu banc, i no canvia mai.',
                     },
                 ],
                 quotes: ['quotaPrimer', 'quotaDespres', 'quotaMax'],
                 trams: {
-                    primer: 'El que pagues cada mes durant el primer any, amb l’interès de l’anunci.',
-                    segon: 'El que pagaries si l’euríbor es quedés com ara. És un exemple: d’aquí a un any serà un altre.',
-                    maxim: 'El que pagaries si l’euríbor pugés tant com el 2008. Podries pagar-ho? És la pregunta més important d’una hipoteca variable.',
+                    primer: 'És el que pagues cada mes durant el primer any, amb l’interès de l’anunci.',
+                    segon: 'És el que pagaries si l’euríbor es quedés com ara. Només és un exemple, perquè d’aquí a un any l’euríbor serà diferent.',
+                    maxim: 'És el que pagaries si l’euríbor pugés tant com el 2008. Abans de signar una hipoteca variable, pensa si podries pagar aquesta quota.',
                 },
                 reemborsament: [
                     '0,15 %, els 5 primers anys',
                     'Res',
-                    'En una hipoteca variable, la llei només en deixa cobrar molt poc.',
+                    'En una hipoteca variable, la llei només permet cobrar una comissió molt petita.',
                 ],
                 nomina: 'Sí, o el TIN puja 0,5',
                 extra: [
@@ -368,7 +368,7 @@ Documents.hipoteca.paper = model => {
                         id: 'euriborTramuntana',
                         estil: 'euribor',
                         titol: 'L’euríbor, el novembre de cada any (%)',
-                        que: 'Quant ha canviat l’euríbor en vuit anys. La quota d’una hipoteca variable puja i baixa com aquestes barres.',
+                        que: 'Aquí pots veure com ha canviat l’euríbor en vuit anys. La quota d’una hipoteca variable puja i baixa com aquestes barres.',
                         cos: [
                             {
                                 tipus: 'barres',
@@ -385,7 +385,7 @@ Documents.hipoteca.paper = model => {
                     },
                 ],
                 asterisc: {
-                    que: 'L’asterisc de l’anunci porta aquí. Hi ha el que l’anunci no diu en gros: que el primer interès només dura un any.',
+                    que: 'L’asterisc de l’anunci et porta fins aquí. Aquí hi ha el que l’anunci no diu amb lletres grosses: que el primer interès només dura un any.',
                     text: '* TIN {tinPrimer} els primers {mesosPrimer} i, després, euríbor + {diferencial}, amb revisió anual. TAE variable {taeTramuntana}, calculada amb l’euríbor de novembre de 2026 ({euribor}), per a {capital} a tornar en {mesos}. Cal portar-hi la nòmina.',
                 },
             }),
