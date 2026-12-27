@@ -265,14 +265,6 @@ const Paper = (() => {
             nomDe: full => fulls[full - 1].nom,
             /** La zona d'aquest lloc ('full2', per exemple) on hi ha una línia amb un d'aquests ids. */
             onEs: ids => vista.clares.find(({ linies }) => linies.some(l => l.ids.some(id => ids.includes(id)))),
-            /** Quants nombres hi ha escrits, comptant-hi els codis (un per codi) i la lletra petita. */
-            quants() {
-                const textos = document.createNodeIterator(foto.node, NodeFilter.SHOW_TEXT);
-                let total = 0;
-                while (textos.nextNode())
-                    total += (textos.referenceNode.data.match(/\d[\d.,]*( \d[\d.,]*)*/g) ?? []).length;
-                return total;
-            },
         };
     }
 

@@ -14,7 +14,7 @@ const Portada = (() => {
     const { el, icona, ambValors } = Dom;
 
     /**
-     * `activitats(nivell)`: [{ nom, adreca, estat, passos }]; `estat` és «3 de 8», «✓» o res.
+     * `activitats(nivell)`: [{ nom, adreca, estat }]; `estat` és «3 de 8», «✓» o res.
      * `nivells`: si se'n pot triar un, { llista, ara, tria(nivell) }. `enllac`: { nom, adreca }.
      */
     function crea({ doc, model, paper, marc, activitats, nivells, enllac }) {
@@ -27,8 +27,7 @@ const Portada = (() => {
         /** El que depèn del nivell. */
         function pinta(nivell) {
             const [primera, ...resta] = activitats(nivell);
-            const quants = { nombres: Math.floor(paper.quants() / 10) * 10, passos: primera.passos };
-            text.replaceChildren(...ambValors(obre.text, id => String(quants[id] ?? model.text(id))));
+            text.replaceChildren(...ambValors(obre.text, model.text));
             investiga.href = primera.adreca;
             investiga.replaceChildren(
                 ...[primera.comencada ? 'Continua' : obre.accio, estatDe(primera)].filter(Boolean)

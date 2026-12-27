@@ -81,7 +81,7 @@ const ModeRonda = (() => {
             const nivell = Preguntes.nivellDe(p);
             // Fora de l'ESO no s'il·lumina on és la resposta: el paper es mira per lliure
             const lliure = nivell > 1 && tipus !== 'mou';
-            const titol = el('h2', { tabindex: -1 }, diu(p.text ?? 'Quin nombre falta?'));
+            const titol = el('h2', { tabindex: -1 }, diu(p.text ?? 'Quin nombre falta al paper?'));
             const ajuda = el('p', { class: 'petit' });
             const missatge = el('div', { 'class': 'missatge', 'aria-live': 'polite' });
             const discret = !p.vota && boto('No ho sé', noHoSe, 'discret');
@@ -115,7 +115,7 @@ const ModeRonda = (() => {
             }
 
             ajuda.textContent = enganxa(
-                delModel(p.ajuda) ?? resposta.demana ?? (lliure ? 'Toca el paper per acostar-t’hi.' : '')
+                delModel(p.ajuda) ?? resposta.demana ?? (lliure ? 'Pots tocar el paper per acostar-t’hi.' : '')
             );
             marc.progres(ronda.index + 1, preguntes.length, nivell > 1 && Preguntes.NIVELLS[nivell - 1]);
             marc.posa(

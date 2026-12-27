@@ -32,14 +32,14 @@ const Respostes = (() => {
         }
         function zona({ zona: tocada }) {
             if (tocada !== paper.onEs(p.toca)) return encaraNo(`Això és «${tocada.nom}».`);
-            demana('És en aquesta part. Toca la línia.');
+            demana('La resposta és en aquesta part. Ara toca-la.');
             paper.escolta(linia);
             paper.mira(tocada.id);
         }
-        if (lliure) return { demana: 'Busca-ho al paper i toca la línia.', toca: linia };
+        if (lliure) return { demana: 'Busca la resposta al paper, i toca-la.', toca: linia };
         const perZones = paper.esFull(p.mira);
         paper.escolta(perZones ? zona : linia);
-        return { demana: perZones ? 'Toca la part del paper on deu ser.' : 'Toca-ho al paper.' };
+        return { demana: perZones ? 'Toca la part del paper on creus que és.' : 'Toca la resposta al paper.' };
     }
 
     function escriu({ p, model, respon, encaraNo }) {
@@ -50,12 +50,12 @@ const Respostes = (() => {
             const nombre = Format.llegeix(camp.value);
             if (Number.isNaN(nombre)) return camp.focus();
             respon(nombre, () => {
-                encaraNo(`No és ${camp.value.trim()}.`);
+                encaraNo(`La resposta no és ${camp.value.trim()}.`);
                 camp.select();
             });
         }
         return {
-            demana: p.falta && `${node.nom}, on hi ha un «?».`,
+            demana: p.falta && `Al lloc del «?» hi ha d’haver aquest nombre: «${node.nom}».`,
             controls: [el('form', { onsubmit: envia }, camp, node.unitat, el('button', { class: 'boto' }, 'Comprova'))],
             camp,
             acaba: () => ({ textos: { resposta: Format.text(valor, node) } }),

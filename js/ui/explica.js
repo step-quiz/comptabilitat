@@ -27,7 +27,7 @@ const ModeExplica = (() => {
                 marc.posa(
                     [
                         el('h2', { tabindex: -1 }, 'Toca el que no entenguis'),
-                        el('p', {}, 'T’hi acostaràs i veuràs què és cada cosa.'),
+                        el('p', {}, 'El paper s’acostarà, i t’explicarem què és cada cosa.'),
                     ],
                     [moure]
                 );
@@ -47,7 +47,7 @@ const ModeExplica = (() => {
                     compte,
                     !linia &&
                         zona.linies.length > 0 &&
-                        el('p', { class: 'petit' }, 'Toca una línia i et diré què vol dir.'),
+                        el('p', { class: 'petit' }, 'Toca una línia, i t’explicarem què vol dir.'),
                     ...(revisa && !linia ? zona.linies.map(deLinia) : []),
                 ],
                 [moure]

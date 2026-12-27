@@ -118,7 +118,6 @@
                 CLAUS.map(clau => ({
                     nom: nomDe(clau),
                     adreca: adreca(clau),
-                    passos: preguntesDe(clau, n)?.length,
                     ...estatDe(sessioDe(clau, n)),
                 })),
             nivells: !fixat && nivells.length > 1 && { llista: nivells, ara: nivell, tria: n => (nivellTriat = n) },

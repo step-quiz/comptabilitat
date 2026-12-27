@@ -81,7 +81,7 @@ const ModeEnllac = (() => {
                 marc.posa(
                     [
                         el('h2', { tabindex: -1 }, 'Un enllaç per a la classe'),
-                        el('p', {}, 'Qui l’obri anirà directament a les preguntes.'),
+                        el('p', {}, 'L’alumnat que obri aquest enllaç anirà directament a les preguntes.'),
                         el('div', { class: 'formulari' }, que.node, nivell.node, pregunta.node),
                         enllac,
                     ],

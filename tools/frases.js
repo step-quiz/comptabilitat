@@ -47,7 +47,7 @@ function textosDe(id) {
             ...Object.entries(obre ?? {}).map(([camp, font]) => ({ camp: `obre.${camp}`, font })),
             ...[final.titol, ...finals].filter(Boolean).map((font, i) => ({ camp: `final[${i}]`, font })),
         ]
-            .map(x => ({ ...x, text: omple(x.font, model, { encerts: '…', total: '…', nombres: '…', passos: '…' }) }))
+            .map(x => ({ ...x, text: omple(x.font, model) }))
             .concat(
                 preguntes.flatMap((p, i) =>
                     dePregunta(p, model).map(x => ({ ...x, camp: `pregunta ${i + 1}, ${x.camp}` }))
