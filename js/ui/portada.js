@@ -12,6 +12,7 @@
 
 const Portada = (() => {
     const { el, icona, ambValors } = Dom;
+    const UNA_FRASE = 60; // un títol amb més lletres és tota una frase, i va més petit
 
     /**
      * `activitats(nivell)`: [{ nom, adreca, estat }]; `estat` és «3 de 8», «✓» o res.
@@ -57,7 +58,12 @@ const Portada = (() => {
             entra() {
                 pinta(nivells?.ara);
                 marc.posa(
-                    [el('h2', { class: 'gran', tabindex: -1 }, obre.titol), text, investiga, altres],
+                    [
+                        el('h2', { class: UNA_FRASE < obre.titol.length ? null : 'gran', tabindex: -1 }, obre.titol),
+                        text,
+                        investiga,
+                        altres,
+                    ],
                     [
                         nivells &&
                             el(
