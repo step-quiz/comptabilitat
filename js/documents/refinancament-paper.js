@@ -24,7 +24,7 @@ Documents.refinancament.paper = model => {
         web: 'creditmigjorn.example',
         membret: {
             nom: 'L’empresa',
-            que: 'El nom de l’empresa, el número de l’oferta i la data. No és un banc: és una financera, una empresa que només es dedica a deixar diners.',
+            que: 'Aquí hi ha el nom de l’empresa, el número de l’oferta i la data. No és un banc, sinó una financera, que és una empresa que només es dedica a deixar diners.',
         },
     };
     const caselles = Credits.consum(model, {
@@ -48,7 +48,7 @@ Documents.refinancament.paper = model => {
         {
             id: 'deutes',
             titol: 'Els teus deutes d’ara',
-            que: 'Els tres deutes que has dit a l’empresa: quant deus de cada un, l’interès, la quota i els mesos que queden.',
+            que: 'Aquí hi ha els tres deutes que has explicat a l’empresa: quant deus de cada deute, quin interès pagues, quina quota pagues i quants mesos et queden.',
             cal: 'sempre',
             cos: [
                 taula(
@@ -56,17 +56,17 @@ Documents.refinancament.paper = model => {
                     deute(
                         'Cotxe',
                         'Préstec del cotxe',
-                        'L’interès és el més baix dels tres. És el que menys convé canviar per un altre préstec.'
+                        'Aquest deute té l’interès més baix dels tres. Per tant, és el que menys et convé canviar per un altre préstec.'
                     ),
                     deute(
                         'Mobles',
                         'Mobles a terminis',
-                        'És el que s’acaba abans. D’aquí a un any i mig, cada mes tindràs aquests diners lliures.'
+                        'Aquest deute és el que s’acaba abans. D’aquí a un any i mig, ja no hauràs de pagar aquesta quota.'
                     ),
                     deute(
                         'Targeta',
                         'Targeta de crèdit',
-                        'Les targetes que es paguen a poc a poc solen tenir l’interès més alt de tots. Aquest deute sí que convé treure-se’l de sobre.'
+                        'Les targetes que es paguen a poc a poc solen tenir l’interès més alt de tots. Per això, aquest és el primer deute que et convé acabar.'
                     )
                 ),
                 files(['Deus, en total', '{capital}'], ['Pagues, cada mes', '{quotaAra}', { classe: 'cap' }]),
@@ -75,7 +75,7 @@ Documents.refinancament.paper = model => {
         {
             id: 'proposta',
             titol: 'Amb Crèdit Migjorn',
-            que: 'Compara només el que pagues cada mes. No hi surt ni durant quants mesos ni quant pagaries en total.',
+            que: 'Aquí només comparen el que pagues cada mes. No diuen durant quants mesos hauries de pagar, ni quants diners pagaries en total.',
             cal: 'sempre',
             cos: [
                 files(
@@ -88,7 +88,7 @@ Documents.refinancament.paper = model => {
         {
             id: 'condicions',
             titol: 'Condicions',
-            que: 'El que passaria amb els deutes d’ara, i què et cobren per fer-ho.',
+            que: 'Aquí diu què passaria amb els deutes que tens ara, i què et cobren per ajuntar-los.',
             cos: [
                 files(
                     [
@@ -96,7 +96,7 @@ Documents.refinancament.paper = model => {
                         'Gratis',
                         {
                             id: 'preuEstudi',
-                            que: 'Ha de ser gratis. Si algú et demana diners només per mirar si et pot ajudar, no els hi donis: és una estafa habitual.',
+                            que: 'L’estudi ha de ser gratis. Si algú et demana diners només per mirar si et pot ajudar, no els hi donis, perquè és una estafa habitual.',
                         },
                     ],
                     [
@@ -104,7 +104,7 @@ Documents.refinancament.paper = model => {
                         'Nosaltres',
                         {
                             id: 'quiPaga',
-                            que: 'El deute no desapareix: canvia de mans. Deixes de deure diners a tres empreses i els deus tots a aquesta.',
+                            que: 'El deute no desapareix. Deixes de deure diners a tres empreses, però ara deus tots aquests diners a Crèdit Migjorn.',
                         },
                     ],
                     [
@@ -112,7 +112,7 @@ Documents.refinancament.paper = model => {
                         'A càrrec teu',
                         {
                             id: 'cancelar',
-                            que: 'Per tornar un préstec abans d’hora et poden cobrar fins a un 1 %. Aquests diners no estan comptats en cap dels dos fulls: pregunta quants són.',
+                            que: 'Per tornar un préstec abans d’hora, et poden cobrar fins a un 1 % de comissió. Cap dels dos fulls no compta aquests diners. Per tant, pregunta quants euros són.',
                         },
                     ],
                     [
@@ -120,7 +120,7 @@ Documents.refinancament.paper = model => {
                         '31 de desembre de 2026',
                         {
                             id: 'validesa',
-                            que: 'Tens temps de comparar-la amb la d’un banc. Que et facin córrer per signar és un mal senyal.',
+                            que: 'Tens temps de comparar aquesta oferta amb la d’un banc. Si una empresa et fa córrer per signar, és un mal senyal.',
                         },
                     ]
                 ),
@@ -131,7 +131,7 @@ Documents.refinancament.paper = model => {
         {
             id: 'carta',
             nom: 'La carta de l’empresa',
-            que: 'Només parla de cada mes. Quan et diguin què t’estalvies al mes, busca durant quants mesos i quant pagaràs en total.',
+            que: 'La carta només parla del que pagues cada mes. Quan et diguin què t’estalvies al mes, busca durant quants mesos hauràs de pagar, i quants diners pagaràs en total.',
             cal: 'no',
             cos: [
                 'Hola!',
@@ -142,7 +142,7 @@ Documents.refinancament.paper = model => {
         {
             id: 'grafic',
             titol: 'Mira quina diferència!',
-            que: 'Les barres estan ben fetes, però només comparen el que pagues en un mes.',
+            que: 'Les dues barres estan ben dibuixades, però només comparen el que pagues en un mes, i no el que pagues en total.',
             cos: [
                 {
                     tipus: 'barres',
@@ -157,7 +157,7 @@ Documents.refinancament.paper = model => {
         {
             id: 'passos',
             titol: 'Només són tres passos',
-            que: 'Com funciona. Que sigui fàcil de signar no vol dir que et convingui.',
+            que: 'Aquí diu com funciona. És molt fàcil signar l’oferta, però això no vol dir que et convingui.',
             cal: 'no',
             cos: [
                 '1. Ens dius quins deutes tens.',
@@ -168,7 +168,7 @@ Documents.refinancament.paper = model => {
         {
             id: 'documents',
             titol: 'Què has de portar',
-            que: 'Els papers que necessiten per saber si podràs pagar. No els enviïs fins que t’hagis decidit: hi ha moltes dades teves.',
+            que: 'Són els papers que l’empresa necessita per saber si podràs pagar. No els enviïs fins que t’hagis decidit, perquè hi ha moltes dades teves.',
             cal: 'gestions',
             cos: ['El DNI, les tres últimes nòmines, els contractes dels tres deutes i l’últim rebut de cada un.'],
         },
@@ -176,7 +176,7 @@ Documents.refinancament.paper = model => {
             id: 'truca',
             estil: 'mobil',
             nom: 'Un codi per al mòbil',
-            que: 'Serviria per demanar que et truquin. És de mostra i no porta enlloc.',
+            que: 'En una oferta de veritat, aquest codi serviria per demanar que et truquin. Aquest codi és de mostra, i no et porta enlloc.',
             cal: 'no',
             cos: [{ tipus: 'qr' }, 'Vols que et truquem? Fes una foto al codi i digues-nos a quina hora et va bé.'],
         },
@@ -192,7 +192,7 @@ Documents.refinancament.paper = model => {
                 full: 'el full 1',
                 ...EMPRESA,
                 anunci: {
-                    que: 'El que l’empresa vol que vegis primer: que la quota baixa molt. No és mentida, però l’asterisc avisa que falta una part.',
+                    que: 'És el que l’empresa vol que miris primer: que la quota baixa molt. No és mentida, però l’asterisc t’avisa que falta una part de la informació.',
                     cos: [
                         { tipus: 'dibuix', nom: 'ajunta' },
                         text('crit', 'Respira! Tots els deutes, en un de sol.'),
@@ -203,13 +203,13 @@ Documents.refinancament.paper = model => {
                 },
                 titol: {
                     nom: 'El títol de l’estudi',
-                    que: 'Aquest full el fa l’empresa com vol. El que és obligatori, i el que has de llegir, és l’altre.',
+                    que: 'Aquest full el fa l’empresa com vol. El full obligatori és l’altre, i és el que has de llegir per decidir.',
                     cos: ['El teu estudi personalitzat, gratis i sense compromís'],
                 },
                 formulari: estudi,
                 resta: publicitat,
                 asterisc: {
-                    que: `L’asterisc de l’anunci porta aquí: hauries de pagar durant ${model.text('mesosNou')}. És el nombre més important del full, i el més petit.`,
+                    que: `L’asterisc de l’anunci et porta fins aquí. Aquí diu que hauries de pagar durant ${model.text('mesosNou')}. És el nombre més important del full, i està escrit amb la lletra més petita.`,
                     text: caselles.exemple,
                 },
             }),
@@ -221,7 +221,7 @@ Documents.refinancament.paper = model => {
                 anunci: {
                     estil: 'cupo',
                     nom: 'Un altre anunci',
-                    que: 'És publicitat, i no té res a veure amb el teu préstec.',
+                    que: 'És un anunci de l’empresa. No té res a veure amb el teu préstec.',
                     cal: 'no',
                     cos: [
                         text('crit', 'Tens amics amb deutes?'),
@@ -236,7 +236,7 @@ Documents.refinancament.paper = model => {
                     {
                         id: 'legal',
                         titol: '5. Informació addicional',
-                        que: 'A qui et pots queixar i en quina llengua.',
+                        que: 'Aquí diu on pots reclamar, i en quina llengua és el contracte.',
                         cal: 'gestions',
                         cos: [
                             files(
@@ -245,7 +245,7 @@ Documents.refinancament.paper = model => {
                                     'atencio@creditmigjorn.example',
                                     {
                                         id: 'reclamacions',
-                                        que: 'Si tens cap problema, reclama primer aquí. T’han de respondre en un mes, com a màxim.',
+                                        que: 'Si tens algun problema, en primer lloc has de reclamar aquí. L’empresa t’ha de respondre en un mes, com a màxim.',
                                     },
                                 ],
                                 [
@@ -253,7 +253,7 @@ Documents.refinancament.paper = model => {
                                     'Banc d’Espanya',
                                     {
                                         id: 'supervisor',
-                                        que: 'Si l’empresa no et respon, o no t’agrada el que et diu, pots portar la reclamació al Banc d’Espanya. És gratis.',
+                                        que: 'Si l’empresa no et respon, o la resposta no et convenç, pots portar la reclamació al Banc d’Espanya. És gratis.',
                                     },
                                 ],
                                 [
@@ -261,7 +261,7 @@ Documents.refinancament.paper = model => {
                                     'Català',
                                     {
                                         id: 'llengua',
-                                        que: 'A Catalunya tens dret que et donin el contracte en català.',
+                                        que: 'A Catalunya, tens dret que l’empresa et doni el contracte en català.',
                                     },
                                 ]
                             ),
@@ -271,7 +271,7 @@ Documents.refinancament.paper = model => {
                         id: 'proteccio',
                         estil: 'opcio',
                         nom: 'Una assegurança opcional',
-                        que: `Si et quedes sense feina, paga unes quantes quotes. No és obligatòria, i per això no surt a la TAE. En ${model.text('mesosNou')} serien ${Format.numero(ASSEGURANCA * model.valor('mesosNou'), { unitat: '€' })} € més.`,
+                        que: `Si et quedes sense feina, l’assegurança paga unes quantes quotes. No és obligatòria, i per això la TAE no la compta. En ${model.text('mesosNou')}, pagaries ${Format.numero(ASSEGURANCA * model.valor('mesosNou'), { unitat: '€' })} € més.`,
                         cos: [
                             text('casella', '☐ Vull l’assegurança de pagaments!'),
                             `Per si et quedes sense feina. Només ${Format.numero(ASSEGURANCA, { unitat: '€' })} € al mes.`,
@@ -280,7 +280,7 @@ Documents.refinancament.paper = model => {
                     caselles.signatura,
                 ],
                 asterisc: {
-                    que: 'Un resum del formulari, en lletra petita. És igual que el del primer full.',
+                    que: 'És un resum del formulari, amb lletra petita. És el mateix text que hi ha al primer full.',
                     text: caselles.exemple.replace(/^\* /, ''),
                 },
             }),
