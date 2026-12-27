@@ -231,7 +231,7 @@ for (const [id, doc] of Object.entries(Documents)) {
     const { cares } = doc.paper(model);
     ok(
         `«Mira ${cares[0].nom}», «Mira ${cares[1].nom}»`,
-        cares.length === 2 && cares.every(({ nom }) => /^(el|la) \S/.test(nom)) && cares[0].nom !== cares[1].nom
+        cares.length === 2 && cares.every(({ nom }) => /^((el|la) \S|[A-Z])/.test(nom)) && cares[0].nom !== cares[1].nom
     );
     cap('cap zona no es diu igual que una altra', repetits(zones.map(z => z.id)));
     cap(

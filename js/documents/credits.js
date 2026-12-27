@@ -311,10 +311,10 @@ const Credits = (() => {
      * zones de cada columna; `asterisc` ({ que, text }), on porta l'asterisc de l'anunci; `membret`, si no és
      * un banc, i `estil`, si el full no és un formulari. Amb `inverteix`, el formulari va a l'esquerra: així,
      * amb els dos fulls de costat, les caselles queden juntes. `full`: com se'n diu, si els dos són de la
-     * mateixa empresa.
+     * mateixa empresa; si no, porta el nom de l'empresa («el Banc Garbí», «Xaloc»).
      */
     const full = ({ clau, estil = 'oferta', anunci, titol, formulari, resta, asterisc, inverteix, ...empresa }) => ({
-        nom: empresa.full ?? `el de ${empresa.nom}`,
+        nom: empresa.full ?? empresa.nom.replace(/^Banc/, 'el Banc'),
         marca: empresa.marca,
         estil,
         franges: [

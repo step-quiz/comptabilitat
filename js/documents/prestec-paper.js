@@ -44,7 +44,6 @@ Documents.prestec.paper = model => {
             oferta({
                 clau: 'Mestral',
                 nom: 'Banc Mestral',
-                full: 'el del Banc Mestral',
                 marca: 'mestral',
                 codi: 'BM-2026-004821',
                 seu: 'C. Major, 3, Vilaexemple',
@@ -83,7 +82,6 @@ Documents.prestec.paper = model => {
             oferta({
                 clau: 'Garbi',
                 nom: 'Banc Garbí',
-                full: 'el del Banc Garbí',
                 marca: 'garbi',
                 codi: '26/12/000937',
                 seu: 'Av. de Catalunya, 8, Vilaexemple',

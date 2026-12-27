@@ -320,7 +320,6 @@ Documents.hipoteca.paper = model => {
             oferta({
                 clau: 'Tramuntana',
                 nom: 'Banc Tramuntana',
-                full: 'el del Banc Tramuntana',
                 marca: 'tramuntana',
                 codi: 'HV/2026/3307',
                 seu: 'C. de Sant Pere, 11, Vilaexemple',
