@@ -293,9 +293,9 @@ a.boto {
     white-space: nowrap;
 }
 
-/* Al mòbil, quan ja hi ha una pista o la resposta, la pregunta es fa petita i l'opció que no era se'n va: el
-   lloc és per al que s'ha de llegir ara i per al paper */
-@media (max-width: 639px), (max-height: 460px) {
+/* Al mòbil i en un portàtil petit, quan ja hi ha una pista o la resposta, la pregunta es fa petita i l'opció que no
+   era se'n va: el lloc és per al que s'ha de llegir ara i per al paper */
+@media (max-width: 639px), (max-height: 720px) {
     .cos .llegida {
         font-size: 1em;
     }
@@ -308,12 +308,15 @@ a.boto {
 @media (max-width: 639px) and (max-height: 680px) {
     .pissarra {
         --baix: 10px;
+        max-height: 66dvh;
+        font-size: 16px;
+        line-height: 1.4;
     }
     .cos {
         padding-block: 10px 4px;
     }
     .cos h2 {
-        font-size: 19px;
+        font-size: 18px;
     }
     .cos > * + * {
         margin-top: 7px;

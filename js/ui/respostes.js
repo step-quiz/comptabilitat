@@ -50,7 +50,7 @@ const Respostes = (() => {
             const nombre = Format.llegeix(camp.value);
             if (Number.isNaN(nombre)) return camp.focus();
             respon(nombre, () => {
-                encaraNo(`La resposta no és ${camp.value.trim()}.`);
+                encaraNo(); // el nombre que ha escrit encara és a la casella
                 camp.select();
             });
         }

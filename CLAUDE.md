@@ -73,6 +73,27 @@ generic sentence where it does not apply; never a rule that is approved but not 
 **No exercise in disguise** (David, 2026-12-26, about lines and slopes for the offers of a supermarket: «No és realista […] ningú hi pensa en aquests termes»): a question must be one that
 somebody with that paper in the hand would really ask, and its text gives the reason («No vols pagar més de 60 €», «Hi ha sequera», «Et diuen que…»).
 
+**His voice** (2026-12-27). He rewrote the ten covers on the site («jo sóc humà i conec molt millor que tu els meus alumnes. Tu has d'aprendre del meu estil») and answered four
+doubts; every other text of the board was rewritten that day with what follows. Write any new text like this, and learn from `investiga.obre` of each paper, which is his own wording (I only
+replaced the counts of numbers and questions that were left):
+
+- **Whole sentences**: subject, verb and complement, one idea each. No telegraphic fragments, no noun phrase standing for a sentence, nothing that only makes sense with the title.
+  «El vas gastar al gener: 281» → «Vas gastar més llum al gener: 281 kWh».
+- **Repeat the noun** instead of a weak pronoun or an article alone: «la quota del Banc Llevant», not «la del Llevant»; «l'oferta del cafè», not «la del cafè».
+- **The situation first, then the consequence**, linked: «Per tant», «Per això», «perquè», «En canvi». «En primer lloc, … Després, …» for steps. A comma before the second half if it helps to breathe.
+- **Say what for.** The explanation of a printed line starts with «És…», «Són…», «Aquí diu…», «Aquí pots veure…», «Vol dir que…» or «Truca a aquest telèfon si…».
+- **Everyday words**: «un munt de», «el que toca», «et surt més a compte», «van a parar», «de veritat» (not «de debò»), «en lloc de» (not «en comptes de»).
+- **«Tu» all the time**; «nosaltres» only to present what comes («T'ensenyarem…», «Et mostrarem…»), never to do something together.
+- **No trace of an exam**: no count of numbers or questions («90 nombres», «6 preguntes»), no score at the end. Reassure only with a reason («No et preocupis, perquè…»).
+- **When it does not fit** in 40 words: the main idea, well explained, and the secondary detail goes away (his choice).
+- **Hints say what to do** («Busca la línia que…», «Multiplica…»), never a riddle (his choice).
+- **The same voice at the three levels** (his choice): university is not drier.
+- Short on purpose, and not rewritten: options, block titles, names of numbers, `mou.nom`, `resultats.nom`, `font`. What is printed on the papers keeps its official vocabulary.
+- **Fixed wording**, the same everywhere: `ajuda` «Escriu un decimal. Pots tocar el paper per acostar-t'hi.», «Pots fer servir un full de càlcul.», «Compta també…»; `perque` of a vote «Al final sabràs… Abans, però, et
+  mostrarem…»; first slider «Aquesta és la mateixa factura, passada a net. Aquí pots canviar els nombres, i veuràs com canvia el total.»; «Imagina't que…» for what is not true; «la i, que és el TIN
+  dividit entre 12»; asterisks «L'asterisc de l'anunci et porta fins aquí. Aquí hi ha el que l'anunci no diu amb lletres grosses: …»; codes «Aquest codi és de mostra, i no et porta enlloc.»
+- In a question with options, the right one is printed in bold before `perque`: `perque` adds the reason and does not repeat it.
+
 ### Hard constraints (same as compas/peces)
 
 - Classic scripts, works from `file://`; no ES modules, `fetch`, network, `Math.random`, `innerHTML`, inline
@@ -400,21 +421,16 @@ printing (two A4 pages per paper).
 1. ~~Water bill~~, ~~repo and Cloudflare Pages~~, ~~near-photograph of the three documents~~, ~~questions that ask to find something~~ done.
 2. ~~Menu first and one thing per screen~~ (published 2026-12-23; David: «la UI UX ha millorat espectacularment»). ~~The menu again~~: photo and list, chosen by him among
    three pictures (published 2026-12-24). ~~List and board on the left, choose with a click, «Començar»~~ (his request, published 2026-12-24).
-3. **Review of all the texts, on the site** with `?frases=1` (since 2026-12-26; see «Reviewing the texts»). There are about 3,600 different sentences, and none has been reviewed yet. The
-   first idea was an artifact, «Textos de Comptes clars» (slug `b2f8356d-3f5e-4f4c-ae89-28c31525701a`), with a sample of 33 sentences from 10 screens and the writing rules. He never
-   answered it, and it has the old names of the banks. If he ever does, it is all in its database (`db_list`):
-   - `frases/r1-<code>`: `{ codi, on, original, nou, via }` if he changed it (`via`: 'escrita', or which of the two versions offered he
-     picked); `{ codi, on, original, refer: true, motius? }` if I have to rewrite it. **No document = approved as it is.** N1–N8 are the rules.
-   - `comentaris/r1-<letter>`: `{ on, text }`, one per screen. `respostes/r1-<code or letter>`: `{ text }`, my answer, shown beside it.
+3. **Review of all the texts, on the site** with `?frases=1` (since 2026-12-26; see «Reviewing the texts»). On 2026-12-27 he reviewed the ten covers (`investiga.obre`: his wording, final) and asked to
+   rewrite all the other texts imitating it: done the same day, with the rules of «His voice». **The rewritten texts (about 2,300) are drafts until he reads them**: he goes on paper by paper with
+   `?frases=1`; what he changes teaches the rest. The first artifact, «Textos de Comptes clars» (slug `b2f8356d-3f5e-4f4c-ae89-28c31525701a`), is obsolete: he never answered it.
 
-4. ~~Gas, mortgage, joining debts~~ (published 2026-12-24, at his request, with the sentences as they are: not reviewed yet).
-5. ~~Payslip~~, ~~`rapid` and `targeta`~~, ~~`tiquet`, with the menu in three columns~~ (his choices; published 2026-12-24, sentences not reviewed
-   yet). Ideas that he has not chosen: an activity «Troba les errades», with an invented pupils' work like the PDF above; a paper about savings (a
+4. ~~Gas, mortgage, joining debts~~ (published 2026-12-24, at his request).
+5. ~~Payslip~~, ~~`rapid` and `targeta`~~, ~~`tiquet`, with the menu in three columns~~ (his choices; published 2026-12-24). Ideas that he has not chosen: an activity «Troba les errades», with an invented pupils' work like the PDF above; a paper about savings (a
    deposit and an account that pays interest: compound interest and inflation).
 6. ~~Three levels~~ (David, 2026-12-23; decisions above). ~~The loan~~ (published 2026-12-24). ~~The other nine papers~~: he answered the 20 points of his private artifact «Tres
    nivells per a Comptes clars» (slug `32a7f586-a43f-4d14-bd81-471239eda8d6`, database `decisions/n1-<id>`, my answers in `respostes/n1-<id>`) on 2026-12-26: 19 «sí» and one «no» (C1,
-   Batxillerat of `tiquet`); published the same day. One of the approved samples was wrong and has been changed (S1: three degrees less do not save 19.6 %; see the facts). The
-   sentences are not reviewed yet: that is point 3.
+   Batxillerat of `tiquet`); published the same day. One of the approved samples was wrong and has been changed (S1: three degrees less do not save 19.6 %; see the facts).
 7. **Numbers that differ per pupil** (David, 2026-12-23), like `errades`: different for each pupil or the same for the whole
    class, depending on the link. Seeded generator (no `Math.random`) → `model.amb(dades)`. Before that, turn every literal
    that depends on the data into a function of the model: `toca` answers (`mesGen`, `preuVall`, `preuAigua3`, `euribor2023`, `tinTargeta`…), «més de la

@@ -49,6 +49,12 @@ button {
 [hidden] {
     display: none !important;
 }
+/* Un mòbil de costat: hi ha poca alçada i sobra amplada */
+@media (max-height: 460px) and (min-width: 640px) {
+    html {
+        --ample: clamp(20rem, 50vw, 28rem);
+    }
+}
 @media (prefers-reduced-motion: reduce) {
     * {
         transition: none !important; /* la càmera ja ho mira: js/ui/foto.js */

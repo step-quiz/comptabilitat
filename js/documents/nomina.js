@@ -348,20 +348,20 @@ Documents.nomina = (() => {
             // ── Batxillerat ────────────────────────────────────────────────
             {
                 nivell: 2,
-                text: 'Com més diners guanyes, més IRPF pagues. Quina forma té la gràfica de l’IRPF, segons els diners que guanyes?',
+                text: 'Com més diners guanyes, més IRPF pagues. Quina forma té la gràfica?',
                 ajuda: 'L’IRPF va per trams. Cada part dels diners que guanyes en un any paga un tant per cent diferent:',
                 dada: TRAMS_IRPF,
                 tria: ['Una línia trencada, sense cap salt', 'Una escala, amb un salt a cada tram', 'Una recta'],
                 mira: 'full1',
                 mostra: 'deduccions',
-                pista: 'Imagina’t dues persones: la primera guanya 20.200 €, i la segona guanya un euro més. Calcula quant paga de més la segona persona.',
+                pista: 'Una persona guanya 20.200 €, i una altra guanya un euro més. Calcula quant paga de més la segona persona.',
                 perque: 'Si passes al tram següent per un euro, només aquell euro paga el tant per cent nou. Per tant, la gràfica no fa cap salt, i ningú no perd diners quan li apugen el sou.',
                 blau: ['pctIrpfSou'],
             },
             {
                 nivell: 2,
                 text: 'Si la teva base és de {baseIrpf}, l’últim euro paga un 30 % d’IRPF, però els primers euros paguen menys. Quin tant per cent pagues de tota la base?',
-                ajuda: 'La base són els diners que guanyes en un any, menys les cotitzacions i algunes reduccions. Cada part de la base paga un tant per cent diferent:',
+                ajuda: 'La base és el sou de tot l’any, menys les cotitzacions i algunes reduccions. Va per trams:',
                 dada: TRAMS_IRPF,
                 escriu: m => m.valor('pctMitja'),
                 unitat: '%',
