@@ -518,7 +518,7 @@ Documents.aigua = (() => {
             // ── Universitat ────────────────────────────────────────────────
             {
                 nivell: 3,
-                text: `En un pis viuen dues persones, que gasten ${DUES} m³. En un altre pis viuen tres persones, que gasten ${TRES} m³. Si visquessin totes cinc al mateix pis, i gastessin la mateixa aigua, quants euros s’estalviarien?`,
+                text: `En un pis viuen dues persones, que gasten ${DUES} m³. En un altre pis viuen tres persones, que gasten ${TRES} m³. Si visquessin totes cinc al mateix pis, amb el mateix consum, quants euros s’estalviarien?`,
                 ajuda: 'Pots fer servir un full de càlcul. Si al contracte hi consten cinc persones, els trams són més llargs:',
                 dada: tramsDeCinc,
                 escriu: m =>

@@ -181,6 +181,11 @@ button {
 .torna:focus-visible {
     outline-offset: -4px;
 }
+@media (max-height: 460px) {
+    .torna {
+        min-height: 40px;
+    }
+}
 /* Si no hi cap tot, es talla el nom del paper i no el que en falta */
 .torna span {
     overflow: hidden;

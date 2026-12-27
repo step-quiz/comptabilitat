@@ -368,7 +368,7 @@ Documents.nomina = (() => {
                 decimals: 1,
                 mira: 'full1',
                 mostra: 'deduccions',
-                pista: 'Mira quants euros de la base cauen a cada tram, i calcula quant paga cada part. Després, suma-ho tot i divideix el resultat entre la base.',
+                pista: 'Calcula quants euros de la base cauen a cada tram, i quant paga cada part. Després, suma-ho tot i divideix-ho entre la base.',
                 perque: 'Pagues un {resposta}. El 30 % només el paguen els 4.800 € que passen de 20.200 €. Si algú et diu que paga un 30 %, pregunta-li si el paga de tot, o només de l’últim euro.',
                 formula: ['12.450 · 0,19 + 7.750 · 0,24 + 4.800 · 0,30 = 5.665,50', '{5.665,50}/{25.000} = 0,227'],
                 blau: ['pctIrpfSou'],

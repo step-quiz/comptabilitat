@@ -17,8 +17,8 @@ const Dom = (() => {
     // L'espai de noms de l'SVG surt de la pàgina: cap adreça http al codi.
     const SVG = document.querySelector('svg').namespaceURI;
 
-    /** «2,30 kW», «20 %», «1 kWh»: amb un espai que no es pot partir. */
-    const enganxa = text => text.replace(/(\d) (?=[€%hk]|m³|W\b)/g, '$1\u00a0');
+    /** «2,30 kW», «20 %», «1 kWh», «3 × 2»: amb un espai que no es pot partir. */
+    const enganxa = text => text.replace(/(\d) (?=[€%hk×]|m³|W\b)/g, '$1\u00a0').replace(/× (?=\d)/g, '×\u00a0');
 
     /** Atributs: les funcions són esdeveniments (onclick); null, undefined i false no es posen. */
     function omple(node, atributs, fills) {
