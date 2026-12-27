@@ -38,7 +38,7 @@ Documents.targeta.paper = model => {
             `{aPagar${pct}}`,
             {
                 id: `mes${pct}`,
-                que: `Amb ${mes} més cada mes, acabaries ${abans} mesos abans i t’estalviaries ${menys}.`,
+                que: `Si cada mes paguessis ${mes} més, acabaries ${abans} mesos abans, i t’estalviaries ${menys}.`,
             },
         ];
     };
@@ -48,7 +48,7 @@ Documents.targeta.paper = model => {
             [
                 membret(1, {
                     nom: 'L’empresa de la targeta',
-                    que: 'L’empresa que et deixa els diners quan pagues amb la targeta. No cal que sigui el teu banc: cobra la quota del compte que tu li dius.',
+                    que: 'És l’empresa que et deixa els diners quan pagues amb la targeta. No té per què ser el teu banc: et cobra la quota del compte que tu li has dit.',
                 }),
             ],
         ],
@@ -58,7 +58,7 @@ Documents.targeta.paper = model => {
                 {
                     id: 'titular',
                     titol: 'La teva targeta',
-                    que: 'De qui és la targeta i quin número té.',
+                    que: 'Aquí diu de qui és la targeta, i quin número té.',
                     cal: 'gestions',
                     cos: [
                         files(
@@ -66,7 +66,7 @@ Documents.targeta.paper = model => {
                                 'Titular',
                                 'Nom Cognom Cognom',
                                 {
-                                    que: 'Qui ha de pagar el deute, encara que la targeta la faci servir una altra persona.',
+                                    que: 'És la persona que ha de pagar el deute, encara que la targeta la faci servir una altra persona.',
                                 },
                             ],
                             [
@@ -74,14 +74,14 @@ Documents.targeta.paper = model => {
                                 '**** **** **** 0000',
                                 {
                                     id: 'numTargeta',
-                                    que: 'Només se’n veuen les últimes xifres, perquè no la pugui copiar ningú. L’empresa no et demanarà mai el número sencer per telèfon.',
+                                    que: 'Només es veuen les últimes xifres, perquè ningú no pugui copiar el número. L’empresa no et demanarà mai el número sencer per telèfon.',
                                 },
                             ],
                             [
                                 'Caduca',
                                 '00/00',
                                 {
-                                    que: 'El mes i l’any que deixarà de funcionar. Te n’enviaran una de nova; el deute, en canvi, no caduca.',
+                                    que: 'És el mes i l’any en què la targeta deixarà de funcionar. Llavors t’enviaran una targeta nova. En canvi, el deute no caduca.',
                                     cal: 'no',
                                 },
                             ]
@@ -96,7 +96,7 @@ Documents.targeta.paper = model => {
                     id: 'quotaGran',
                     estil: 'anunci',
                     nom: 'La quota, ben grossa',
-                    que: 'El nombre més gros del paper només és el que pagues aquest mes. El que deus de debò és més avall, en lletra normal.',
+                    que: 'El nombre més gros del paper només és el que pagues aquest mes. Tot el que deus és més avall, amb xifres més petites.',
                     cos: [
                         { tipus: 'dibuix', nom: 'plastic' },
                         text('crit', 'A pagar el 31 de desembre'),
@@ -111,7 +111,7 @@ Documents.targeta.paper = model => {
                 {
                     id: 'resum',
                     titol: 'Resum del mes',
-                    que: 'Com ha canviat el que deus durant el novembre.',
+                    que: 'Aquí pots veure com ha canviat el teu deute durant el novembre.',
                     cal: 'sempre',
                     cos: [
                         files(
@@ -127,14 +127,17 @@ Documents.targeta.paper = model => {
                 {
                     id: 'credit',
                     titol: 'El teu crèdit',
-                    que: 'El que et deixen deure com a màxim, el que ja deus i el que queda.',
+                    que: 'Aquí diu el màxim que pots deure, el que ja deus, i el que encara pots gastar.',
                     cos: [
                         files(
                             ['Límit de crèdit', '{limit}'],
                             [
                                 'Crèdit utilitzat',
                                 '{deute}',
-                                { id: 'utilitzat', que: 'El que ja deus. És el mateix nombre que el saldo pendent.' },
+                                {
+                                    id: 'utilitzat',
+                                    que: 'És el que ja deus. És el mateix nombre que el saldo pendent.',
+                                },
                             ],
                             ['Crèdit disponible', '{disponible}', { classe: 'cap' }]
                         ),
@@ -143,7 +146,7 @@ Documents.targeta.paper = model => {
                 {
                     id: 'evolucio',
                     titol: 'El teu saldo pendent, mes a mes',
-                    que: 'El que devies a final de cada mes. Tots els mesos has pagat la quota i, tot i així, cada vegada deus més.',
+                    que: 'Cada barra és el que devies a final de mes. Has pagat la quota tots els mesos, però cada vegada deus més diners.',
                     cos: [
                         {
                             tipus: 'barres',
@@ -164,7 +167,7 @@ Documents.targeta.paper = model => {
                 {
                     id: 'moviments',
                     titol: 'Moviments',
-                    que: 'Tot el que s’ha pagat amb la targeta. Si hi ha cap compra que no has fet, avisa l’empresa de seguida: te n’han de tornar els diners.',
+                    que: 'És tot el que s’ha pagat amb la targeta. Si hi ha alguna compra que tu no has fet, avisa l’empresa de seguida, perquè t’ha de tornar els diners.',
                     cal: 'sempre',
                     cos: [
                         taula(
@@ -180,7 +183,7 @@ Documents.targeta.paper = model => {
                 {
                     id: 'pagament',
                     titol: 'Forma de pagament',
-                    que: 'Com tornes els diners. D’això depèn que paguis interessos o no.',
+                    que: 'Aquí diu com tornes els diners. Segons la manera que hagis triat, pagues interessos o no en pagues.',
                     cal: 'sempre',
                     cos: [
                         files(
@@ -189,19 +192,23 @@ Documents.targeta.paper = model => {
                                 'Quota fixa (revolving)',
                                 {
                                     id: 'modalitat',
-                                    que: 'Cada mes pagues el mateix, i la resta la continues devent, amb interessos. Hi ha targetes que ja venen així: es pot canviar.',
+                                    que: 'Vol dir que cada mes pagues el mateix, i que continues devent la resta, amb interessos. Hi ha targetes que ja venen així, però ho pots canviar.',
                                 },
                             ],
                             ['Quota mensual', '{quota}'],
                             [
                                 'Data de càrrec',
                                 '31 de desembre de 2026',
-                                { que: 'El dia que et cobraran la pròxima quota.', cal: 'no' },
+                                { que: 'És el dia en què et cobraran la pròxima quota.', cal: 'no' },
                             ],
                             [
                                 'IBAN',
                                 'ES00 0000 0000 00** **** 0000',
-                                { id: 'iban', que: 'El número del compte d’on surt la quota.', cal: 'no' },
+                                {
+                                    id: 'iban',
+                                    que: 'És el número del compte d’on surten els diners de la quota.',
+                                    cal: 'no',
+                                },
                             ]
                         ),
                     ],
@@ -209,7 +216,7 @@ Documents.targeta.paper = model => {
                 {
                     id: 'interes',
                     titol: 'Tipus d’interès',
-                    que: 'El que costa deure diners amb aquesta targeta.',
+                    que: 'Aquí diu què et costa deure diners amb aquesta targeta.',
                     cos: [
                         files(
                             ['Interès nominal anual (TIN)', '{tin}'],
@@ -228,7 +235,7 @@ Documents.targeta.paper = model => {
             [
                 membret(2, {
                     nom: 'La capçalera del segon full',
-                    que: 'L’empresa i el número de l’extracte es repeteixen a cada full, per si es barregen amb els d’un altre mes.',
+                    que: 'El nom de l’empresa i el número de l’extracte es repeteixen a cada full. Així, si es barregen els fulls de dos mesos, pots saber de quin mes és cada full.',
                 }),
             ],
         ],
@@ -238,7 +245,7 @@ Documents.targeta.paper = model => {
                     id: 'titolPrevisio',
                     estil: 'titol',
                     nom: 'El títol del segon full',
-                    que: 'Cada tres mesos, l’empresa ha d’explicar a qui paga amb quota fixa quan acabarà i quant haurà pagat. Ho mana la llei.',
+                    que: 'Si pagues amb una quota fixa, cada tres mesos l’empresa t’ha d’explicar quan acabaràs, i quants diners hauràs pagat. Ho diu la llei.',
                     cal: 'sempre',
                     cos: ['Informació trimestral del teu crèdit revolving'],
                 },
@@ -249,7 +256,7 @@ Documents.targeta.paper = model => {
                 {
                     id: 'previsio',
                     titol: 'Si continues igual',
-                    que: 'Quan acabaràs de pagar si no canvies la quota ni compres res més.',
+                    que: 'Aquí diu quan acabaràs de pagar, si no canvies la quota ni compres res més.',
                     cal: 'sempre',
                     cos: [
                         files(
@@ -268,7 +275,7 @@ Documents.targeta.paper = model => {
                 {
                     id: 'augments',
                     titol: 'Si apugessis la quota',
-                    que: 'Què passaria si paguessis més cada mes. La llei obliga l’empresa a posar aquests exemples.',
+                    que: 'Aquí diu què passaria si cada mes paguessis més diners. La llei obliga l’empresa a posar aquests exemples.',
                     cal: 'sempre',
                     cos: [
                         taula(['Quota', 'Durant', 'En total'], ...[20, 50, 100].map(augment), [
@@ -278,7 +285,7 @@ Documents.targeta.paper = model => {
                             '{aPagarAny}',
                             {
                                 id: 'enUnAny',
-                                que: 'La quota que hauries de pagar per no deure res d’aquí a un any.',
+                                que: 'És la quota que hauries de pagar cada mes, per no deure res d’aquí a un any.',
                             },
                         ]),
                     ],
@@ -289,7 +296,7 @@ Documents.targeta.paper = model => {
                     capital: model.valor('deute'),
                     trams: [{ tin: model.valor('tin'), quota: model.valor('quota') }],
                     mesos: [1, 2, 3, 12, 24, 36, 47],
-                    que: 'Què hi ha dins de cada quota: els interessos del mes i un tros del que deus. Al principi, més de la meitat són interessos.',
+                    que: 'Aquí pots veure què hi ha dins de cada quota: els interessos del mes, i una part del que deus. Al principi, més de la meitat de la quota són interessos.',
                     petita: 'Si vols el quadre complet, mes a mes, demana’l a l’app: és gratis.',
                 }),
             ],
@@ -297,7 +304,7 @@ Documents.targeta.paper = model => {
                 {
                     id: 'maneres',
                     titol: 'Altres formes de pagament',
-                    que: 'Les maneres de tornar els diners. Pots passar de l’una a l’altra quan vulguis, des de l’app.',
+                    que: 'Aquí hi ha les maneres de tornar els diners. Pots canviar d’una manera a una altra quan vulguis, des de l’app.',
                     cal: 'sempre',
                     cos: [
                         files(
@@ -306,7 +313,7 @@ Documents.targeta.paper = model => {
                                 'TIN 0 %',
                                 {
                                     id: 'deCop',
-                                    que: 'Cada mes pagues de cop tot el que has gastat, i no et cobren cap interès.',
+                                    que: 'Cada mes pagues de cop tot el que has gastat, i no et cobren interessos.',
                                 },
                             ],
                             [
@@ -314,7 +321,7 @@ Documents.targeta.paper = model => {
                                 'TIN 12,92 %',
                                 {
                                     id: 'aTerminis',
-                                    que: 'Tries una compra i la pagues en 3, 6 o 12 mesos. També té interessos, però saps quan s’acaba.',
+                                    que: 'Tries una compra, i la pagues en 3, 6 o 12 mesos. També pagues interessos, però saps quan acabaràs.',
                                 },
                             ],
                             [
@@ -322,7 +329,7 @@ Documents.targeta.paper = model => {
                                 'TIN {tin:2}',
                                 {
                                     id: 'revolving',
-                                    que: 'La que tens ara. És la més cara, i cada compra nova allarga el deute.',
+                                    que: 'És la manera que tens ara. És la més cara, i cada compra nova fa que el deute duri més temps.',
                                 },
                             ],
                             [
@@ -330,7 +337,7 @@ Documents.targeta.paper = model => {
                                 'Sense comissió',
                                 {
                                     id: 'extra',
-                                    que: 'A més de la quota, pots tornar un tros del deute quan vulguis. Aquell tros ja no fa més interessos.',
+                                    que: 'A més de la quota, pots tornar una part del deute quan vulguis. Per aquella part, ja no pagaràs més interessos.',
                                 },
                             ]
                         ),
@@ -339,20 +346,20 @@ Documents.targeta.paper = model => {
                 {
                     id: 'comissions',
                     titol: 'Comissions',
-                    que: 'El que et cobren per fer certes coses amb la targeta.',
+                    que: 'Aquí diu què et cobren per fer algunes coses amb la targeta.',
                     cos: [
                         files(
                             [
                                 'Tenir la targeta',
                                 'Gratis',
-                                { que: 'Tenir-la no costa res. El que costa és deure-hi diners.' },
+                                { que: 'Tenir la targeta no et costa res. El que et costa és deure diners.' },
                             ],
                             [
                                 'Treure diners d’un caixer',
                                 '{pctCaixer}, mínim {minimCaixer}',
                                 {
                                     id: 'caixer',
-                                    que: 'El que et cobren cada vegada. A més, no són diners teus: són deute, i fan interessos des del primer dia.',
+                                    que: 'És el que et cobren cada vegada que treus diners d’un caixer. A més, no són diners teus: els has de tornar, i pagues interessos des del primer dia.',
                                 },
                             ],
                             [
@@ -360,7 +367,7 @@ Documents.targeta.paper = model => {
                                 '3 %',
                                 {
                                     id: 'moneda',
-                                    que: 'Si viatges o compres en un web de fora. Per una compra de 100 €, 3 € més.',
+                                    que: 'És el que et cobren si pagues en una altra moneda, quan viatges o quan compres en un web de fora. Per una compra de 100 €, pagues 3 € més.',
                                 },
                             ],
                             [
@@ -368,7 +375,7 @@ Documents.targeta.paper = model => {
                                 '35 €',
                                 {
                                     id: 'impagada',
-                                    que: 'Si aquell dia no hi ha prou diners al compte. És gairebé com pagar dues quotes i, mentre no pagues, l’interès puja 2 punts.',
+                                    que: 'És el que et cobren si aquell dia no hi ha prou diners al compte. És gairebé com pagar dues quotes. A més, mentre no pagues, l’interès puja 2 punts.',
                                 },
                             ]
                         ),
@@ -377,7 +384,7 @@ Documents.targeta.paper = model => {
                 {
                     id: 'punts',
                     titol: 'Punts Ponent',
-                    que: 'Un premi per gastar. Sembla que hi guanyis, però compara el que valen els punts amb els interessos.',
+                    que: 'Són un premi per gastar diners. Sembla que hi guanyes, però compara el que valen els punts amb el que pagues d’interessos.',
                     cal: 'no',
                     cos: [
                         files(
@@ -386,13 +393,16 @@ Documents.targeta.paper = model => {
                                 String(PUNTS),
                                 {
                                     id: 'puntsMes',
-                                    que: `Un punt per cada euro que gastes. Aquests valen ${valen(PUNTS)}; aquest mes, els interessos són {interessos}.`,
+                                    que: `Et donen un punt per cada euro que gastes. Aquests punts valen ${valen(PUNTS)}. En canvi, aquest mes has pagat {interessos} d’interessos.`,
                                 },
                             ],
                             [
                                 'Punts que tens',
                                 '1.340',
-                                { id: 'puntsTots', que: 'Els que has anat acumulant. Solen caducar.' },
+                                {
+                                    id: 'puntsTots',
+                                    que: 'Són tots els punts que has acumulat. Els punts solen caducar.',
+                                },
                             ],
                             ['Valen', valen(1340), { id: 'puntsValen', que: 'Per cada 1.000 punts et donen 2 €.' }]
                         ),
@@ -401,7 +411,7 @@ Documents.targeta.paper = model => {
                 {
                     id: 'telefons',
                     titol: 'Telèfons',
-                    que: 'Per si tens algun problema amb la targeta.',
+                    que: 'Aquí diu on has de trucar si tens algun problema amb la targeta.',
                     cal: 'gestions',
                     cos: [
                         files(
@@ -410,7 +420,7 @@ Documents.targeta.paper = model => {
                                 '000 000 900',
                                 {
                                     id: 'atencio',
-                                    que: 'Per canviar la forma de pagament, apujar la quota o preguntar per una compra.',
+                                    que: 'Truca a aquest telèfon si vols canviar la forma de pagament, apujar la quota o preguntar per una compra.',
                                 },
                             ],
                             [
@@ -418,7 +428,7 @@ Documents.targeta.paper = model => {
                                 '000 000 901',
                                 {
                                     id: 'robada',
-                                    que: 'Truca-hi de seguida. Des del moment que avises, si algú la fa servir, ja no ho pagues tu.',
+                                    que: 'Truca a aquest telèfon de seguida. Des del moment que avises, si algú fa servir la targeta, ja no ho has de pagar tu.',
                                 },
                             ],
                             [
@@ -426,7 +436,7 @@ Documents.targeta.paper = model => {
                                 'reclama@ponent.example',
                                 {
                                     id: 'reclamacions',
-                                    que: 'Primer es reclama aquí. Si no responen, o no et convenç, pots anar al Banc d’Espanya: és gratis.',
+                                    que: 'En primer lloc, has de reclamar aquí. Si no et responen, o la resposta no et convenç, pots reclamar al Banc d’Espanya, i és gratis.',
                                 },
                             ]
                         ),
@@ -436,7 +446,7 @@ Documents.targeta.paper = model => {
                     id: 'mobilTargeta',
                     estil: 'mobil',
                     nom: 'Un codi per al mòbil',
-                    que: 'Serviria per entrar a l’app. És de mostra i no porta enlloc.',
+                    que: 'En un extracte de veritat, aquest codi serviria per entrar a l’app. Aquest codi és de mostra, i no et porta enlloc.',
                     cal: 'no',
                     cos: [
                         { tipus: 'qr' },
@@ -451,7 +461,7 @@ Documents.targeta.paper = model => {
                     id: 'anunciLimit',
                     estil: 'cupo',
                     nom: 'Un anunci',
-                    que: 'No et regalen res: et deixarien deure el doble. No has de dir que sí.',
+                    que: 'No et regalen res, sinó que et deixen deure el doble de diners. Pots dir que no.',
                     cal: 'no',
                     cos: [
                         text('crit', 'T’apugem el límit fins a 4.000 €!'),
@@ -466,7 +476,7 @@ Documents.targeta.paper = model => {
                     id: 'quiHiHa',
                     estil: 'lletraPetita',
                     nom: 'La lletra petita',
-                    que: 'Qui et deixa els diners de debò. Moltes targetes porten el nom d’una app o d’un supermercat, però el deute el tens amb una altra empresa.',
+                    que: 'Aquí diu qui et deixa els diners de veritat. Moltes targetes porten el nom d’una app o d’un supermercat, però els diners els deus a una altra empresa.',
                     cal: 'gestions',
                     cos: [
                         text(
