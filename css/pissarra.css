@@ -323,7 +323,6 @@ a.boto {
 @media (max-width: 639px) and (max-height: 680px) {
     .pissarra {
         --baix: 10px;
-        max-height: 66dvh;
         font-size: 16px;
         line-height: 1.4;
     }

@@ -255,9 +255,12 @@ kind of calculation = one entry in `Operacions`. A new way of answering = one en
   changes as a consequence), green = right, pink = wrong; always with text.
 - The main button is always at the bottom right; «No ho sé» at the bottom left, so that a double tap never skips an explanation. The button that moves
   the photo in a question («Tot el paper», «Mira el contracte») is in the same place but never yellow: it does not go on.
-- Attempt 1 wrong → «Encara no. Has tocat «…».» + hint; attempt 2 wrong → the answer. On phones, as soon as there is a hint or the
-  answer, the question shrinks to the size of the text (`.llegida`) and the wrong option goes away: the room is for what has to be read now and for the paper.
-- Landscape (≥ 640 px): board on the left, photo on the right, as in the menu (David, 2026-12-24); otherwise the board is below.
+- Attempt 1 wrong → «Encara no. Has tocat «…».» + hint (a wrong number is still in its box: it is not said again); attempt 2 wrong → the answer. On phones and small laptops
+  (≤ 720 px high), as soon as there is a hint or the answer, the question shrinks to the size of the text (`.llegida`) and the wrong option goes away: the room is for what has to
+  be read now and for the paper.
+- Landscape (≥ 640 px): board on the left, photo on the right, as in the menu (David, 2026-12-24); otherwise the board is below. A phone on its side gives half of its width to the board.
+- His sentences are long and must fit: smaller letter on small phones (16 px) and small laptops (a Chromebook leaves about 1366×625 to the page). A cover title of more than 60 letters is a whole
+  sentence and is printed smaller. The board may scroll a few px only at 360×640 or on a phone on its side, after a mistake, in the longest questions of Batxillerat.
 - Menu: list on the left, chosen paper on the right. Pointing changes nothing; a click chooses and «Començar» goes
   to the cover. Coming back from a paper, it is still chosen. Upright tablet: photo above, the three groups side by side below. Phone (no room for the photo):
   only the list, and each name goes straight to the cover, which has the photo and the button. A low phone on its side: three columns, no photo. It never
@@ -413,7 +416,7 @@ give the answer, formulas with balanced braces, levels in order, sliders that ca
 per day, repayment tables, sums of the payslip, and the claims made in the texts), `nivells` (every answer above ESO calculated again from the printed figures,
 without the model or its formulas, and every number or comparison that their explanations claim), `repo` (house rules, ink on top of the sheets),
 `tools/versio.py --comprova`. UI checked with Playwright by playing every activity with mistakes at 360×640, 390×664 (what a phone browser really leaves), 390×780, tablets,
-landscape phones and desktop (nothing scrolls, lit zones fit, tap targets), axe WCAG 2.1 AA light/dark, keyboard, wheel and pinch, CSP,
+landscape phones, 1366×625 (Chromebook) and desktop (nothing scrolls, lit zones fit, tap targets), axe WCAG 2.1 AA light/dark, keyboard, wheel and pinch, CSP,
 printing (two A4 pages per paper).
 
 ### Roadmap

@@ -120,7 +120,7 @@ button {
 .pissarra {
     display: grid;
     grid-template-rows: minmax(0, 1fr) auto;
-    max-height: 62dvh;
+    max-height: 66dvh;
 }
 /* Si es mira la foto de lluny, s'hi han de veure els dos fulls sencers: o tan ampla com la pantalla
    o, si la pissarra necessita lloc, més petita i al mig. La resta, per a la pissarra */
