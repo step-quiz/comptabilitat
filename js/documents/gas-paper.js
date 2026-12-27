@@ -487,7 +487,7 @@ Documents.gas.paper = model => {
                                 'Vigència',
                                 'de l’1/10 al 31/12/2026',
                                 {
-                                    que: 'El Govern canvia aquests preus cada tres mesos. Per tant, poden pujar o poden baixar.',
+                                    que: 'El Govern canvia aquests preus cada tres mesos: poden pujar o poden baixar.',
                                 },
                             ]
                         ),

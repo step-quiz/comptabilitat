@@ -193,7 +193,7 @@ Documents.refinancament = (() => {
                 toca: ['mesosCotxe'],
                 mira: 'deutes',
                 pista: 'Busca la línia del cotxe, i mira la columna que es diu «Queden».',
-                perque: 'Et falten {mesosCotxe}, que són 3 anys. Els mobles i la targeta els acabes de pagar abans. Per tant, d’aquí a 3 anys no deuràs res a ningú.',
+                perque: 'Et falten {mesosCotxe}, que són 3 anys. Els mobles i la targeta els acabes de pagar abans, i d’aquí a 3 anys no deuràs res a ningú.',
             },
             {
                 text: 'I amb el préstec nou, durant quants mesos hauries de pagar?',
@@ -213,7 +213,7 @@ Documents.refinancament = (() => {
             },
             {
                 text: 'Encara has de pagar els mobles durant {mesosMobles}, a {quotaMobles} cada mes. Quants euros et falten per pagar?',
-                ajuda: 'El paper no ho diu. Per tant, ho has de calcular.',
+                ajuda: 'El paper no ho diu: ho has de calcular tu.',
                 escriu: m => m.valor('faltaMobles'),
                 unitat: '€',
                 mira: 'deutes',
@@ -332,7 +332,7 @@ Documents.refinancament = (() => {
                 toca: ['tinTargeta'],
                 mira: 'deutes',
                 pista: 'L’interès és a la columna del TIN. Compara els tres nombres.',
-                perque: 'Per la targeta pagues un {tinTargeta}, més del doble que pels altres deutes. Per tant, si un mes et sobren diners, la targeta és el primer deute que et convé acabar.',
+                perque: 'Per la targeta pagues un {tinTargeta}, més del doble que pels altres deutes. Si un mes et sobren diners, la targeta és el primer deute que et convé acabar.',
                 blau: ['tinCotxe', 'tinMobles'],
             },
             {
@@ -357,7 +357,7 @@ Documents.refinancament = (() => {
                 ],
                 mira: 'grafic',
                 pista: 'Pensa quantes vegades hauries de pagar cada una d’aquestes dues quotes.',
-                perque: 'Amb Crèdit Migjorn pagaries {totalNou}. En canvi, ara et falten {faltaAra}. Per tant, un gràfic pot estar ben fet, i no ensenyar-te el que més t’interessa.',
+                perque: 'Amb Crèdit Migjorn pagaries {totalNou}. En canvi, ara et falten {faltaAra}. Un gràfic pot estar ben fet, i no ensenyar-te el que més t’interessa.',
                 groc: ['quotaNou'],
                 blau: ['quotaAra'],
             },
@@ -445,7 +445,7 @@ Documents.refinancament = (() => {
                 mira: 'tot',
                 mostra: 'producteNou',
                 pista: 'La comissió la pagues avui, i no canvia. En canvi, has de dividir cada quota pel que hauran pujat els preus fins aquell mes. Després, suma-ho tot.',
-                perque: 'Val uns {resposta}. En canvi, el que et falta per pagar ara val avui {valorAra}. Per tant, encara que els diners de demà valguin menys, el préstec nou et surt gairebé 3.000 € més car.',
+                perque: 'Val uns {resposta}. En canvi, el que et falta per pagar ara val avui {valorAra}. Encara que els diners de demà valguin menys, el préstec nou et surt gairebé 3.000 € més car.',
                 formula: m =>
                     `${sencer(m.valor('comissioNou'))} + {${m.numero('quotaNou')}}/{1,03^{1/12}} + … + {${m.numero('quotaNou')}}/{1,03^{96/12}}`,
                 blau: ['quotaNou', 'mesosNou'],
@@ -621,7 +621,7 @@ Documents.refinancament = (() => {
                     { id: 'quotaAra', nom: 'Quota d’ara' },
                 ],
                 mira: 'dibuixParts',
-                perque: 'Amb {mesosNou}, el total baixa fins a {totalNou}, gairebé com ara. Per tant, el préstec nou era car perquè durava massa mesos.',
+                perque: 'Amb {mesosNou}, el total baixa fins a {totalNou}, gairebé com ara. El préstec nou era car perquè durava massa mesos.',
             },
             {
                 text: 'El préstec nou dura {mesosNou}. Quin interès hauria de tenir, perquè et sortís més barat que els deutes d’ara?',
@@ -638,7 +638,7 @@ Documents.refinancament = (() => {
                 fins: 2,
                 resultats: totals,
                 mira: 'dibuixParts',
-                perque: 'Hauria de tenir un interès del {tinNou}, però els préstecs d’aquesta mena són molt més cars. Per tant, si el préstec dura tants mesos, ajuntar els deutes no et surt a compte.',
+                perque: 'Hauria de tenir un interès del {tinNou}, però els préstecs d’aquesta mena són molt més cars. Si el préstec dura tants mesos, ajuntar els deutes no et surt a compte.',
             },
             {
                 text: 'Ara no ajuntis els deutes. Baixa només l’interès de la targeta fins a un 9,92 %, amb els mateixos mesos.',
@@ -701,7 +701,7 @@ Documents.refinancament = (() => {
                     { id: 'totalNou', nom: 'Total nou' },
                 ],
                 mira: 'corbaMesos',
-                perque: 'Has de triar {mesosNou}. Et costa {diferencia} més que ara, en lloc de 4.511,64 €. Per tant, si has d’ajuntar deutes, tria el mínim de mesos que necessitis.',
+                perque: 'Has de triar {mesosNou}. Et costa {diferencia} més que ara, en lloc de 4.511,64 €. Si has d’ajuntar deutes, tria el mínim de mesos que necessitis.',
             },
             {
                 nivell: 3,

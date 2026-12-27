@@ -379,7 +379,7 @@ Documents.gas = (() => {
                 mira: 'full2',
                 mostra: ['detallServeis', 'detallImpostos', 'detallTotal'],
                 pista: 'En primer lloc, afegeix el 21 % d’IVA al que pagues pel servei. Després, divideix el resultat entre el total.',
-                perque: 'És un {resposta} del total. A l’estiu, la factura és més petita, però la quota del servei és la mateixa. Per tant, a l’estiu aquest tant per cent encara és més alt.',
+                perque: 'És un {resposta} del total. A l’estiu, la factura és més petita, però la quota del servei és la mateixa. Per això, aquest tant per cent encara és més alt.',
                 formula: m =>
                     `{${m.numero('servei')} · ${dec(ivaDe(m))}}/{${m.numero('total')}} = ${dec((m.valor('servei') * ivaDe(m)) / m.valor('total'), 3)}`,
                 blau: ['servei', 'tipusIva', 'total'],
@@ -518,7 +518,7 @@ Documents.gas = (() => {
                 mira: 'full1',
                 mostra: 'consell',
                 pista: 'Calcula quants graus de diferència hi ha entre dins de casa i el carrer, amb 21 °C i amb 20 °C. Després, compara les dues diferències.',
-                perque: 'Estalvies un {resposta}. Per tant, el paper té raó: la diferència passa de 14 a 13 graus. En canvi, si al carrer fa 14 °C, estalvies el doble, perquè la diferència només és de 7 graus.',
+                perque: 'Estalvies un {resposta}, i el paper té raó: la diferència passa de 14 a 13 graus. En canvi, si al carrer fa 14 °C, estalvies el doble, perquè la diferència només és de 7 graus.',
                 formula: '{21 − 20}/{21 − 7} = {1}/{14} = 0,071',
                 blau: ['pctGrau'],
             },
@@ -586,7 +586,7 @@ Documents.gas = (() => {
                 mira: 'tot',
                 mostra: 'contracte',
                 pista: 'Busca aquesta data a les dades del contracte, i mira què hi diu al costat.',
-                perque: 'El contracte es renova cada any. Si els preus canvien, l’empresa t’ha d’avisar un mes abans. A més, el contracte no té permanència. Per tant, pots marxar quan vulguis, sense pagar res.',
+                perque: 'El contracte es renova cada any. Si els preus canvien, l’empresa t’ha d’avisar un mes abans. A més, el contracte no té permanència: pots marxar quan vulguis, sense pagar res.',
             },
         ],
         final: {
