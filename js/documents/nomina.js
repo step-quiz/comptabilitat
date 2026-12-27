@@ -47,7 +47,12 @@ Documents.nomina = (() => {
             23.6,
             'És la part que paga l’empresa. Per cada euro que pagues tu, l’empresa en paga una mica més de cinc.',
         ],
-        ['Mei', 'MEI', 0.75, 'És la part que paga l’empresa. El seu tant per cent és exactament cinc vegades més gran que el teu.'],
+        [
+            'Mei',
+            'MEI',
+            0.75,
+            'És la part que paga l’empresa. El seu tant per cent és exactament cinc vegades més gran que el teu.',
+        ],
         [
             'Accidents',
             'Accidents de treball',
@@ -276,7 +281,8 @@ Documents.nomina = (() => {
             ['T’ha arribat (net)', 'liquid'],
         ],
     };
-    const CONSELL = 'Quan et diguin quin és el sou d’una feina, pregunta si és brut o net, i en quantes pagues te’l paguen.';
+    const CONSELL =
+        'Quan et diguin quin és el sou d’una feina, pregunta si és brut o net, i en quantes pagues te’l paguen.';
 
     const investiga = {
         obre: {
@@ -451,7 +457,8 @@ Documents.nomina = (() => {
             {
                 falta: 'irpf',
                 mira: 'deduccions',
-                pista: m => `L’IRPF és un ${m.text('pctIrpfSou')} del sou brut. Per calcular-lo, divideix ${m.numero('meritat')} entre 100, i multiplica el resultat per ${m.numero('pctIrpfSou')}.`,
+                pista: m =>
+                    `L’IRPF és un ${m.text('pctIrpfSou')} del sou brut. Per calcular-lo, divideix ${m.numero('meritat')} entre 100, i multiplica el resultat per ${m.numero('pctIrpfSou')}.`,
             },
             {
                 text: `T’ofereixen una altra feina: ${euros(ALTRA_PAGA)} bruts cada mes, en 12 pagues. En quina feina guanyaries més diners en un any?`,
@@ -533,7 +540,11 @@ Documents.nomina = (() => {
             {
                 nivell: 3,
                 text: 'Una amiga teva només ha treballat dos mesos, a l’estiu. Ha guanyat 3.000 €, i li han tret un 2 % d’IRPF. Com pot recuperar els diners de l’IRPF?',
-                tria: ['Ha de presentar la declaració de la renda', 'Els ha de demanar a l’empresa', 'No els pot recuperar'],
+                tria: [
+                    'Ha de presentar la declaració de la renda',
+                    'Els ha de demanar a l’empresa',
+                    'No els pot recuperar',
+                ],
                 mira: 'tot',
                 mostra: 'deduccions',
                 pista: 'L’IRPF que et treuen del sou és un avançament. Pensa en quin moment es mira si has pagat massa o massa poc.',

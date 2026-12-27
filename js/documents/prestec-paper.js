@@ -31,7 +31,7 @@ Documents.prestec.paper = model => {
                 { id: `extra${clau}`, ...extra },
             ],
             asterisc: {
-                que: 'L’asterisc de l’anunci porta aquí. Hi ha el que l’anunci no diu en gros: els mesos, la comissió, la TAE i el total.',
+                que: 'L’asterisc de l’anunci et porta fins aquí. Aquí hi ha tot el que l’anunci no diu amb lletres grosses: els mesos, la comissió, la TAE i el total.',
                 text: caselles.exemple,
             },
         });
@@ -53,7 +53,7 @@ Documents.prestec.paper = model => {
                 anticipat: 'Sí, amb un {pctAnticipat} de comissió',
                 demora: 'TIN + 2 punts, i 35 € per avís',
                 anunci: {
-                    que: 'El que el banc vol que vegis primer: una quota petita. No és mentida, però l’asterisc avisa que falta una part.',
+                    que: 'És el que el banc vol que miris primer: una quota petita. No és mentida, però l’asterisc t’avisa que falta una part de la informació.',
                     cos: [
                         { tipus: 'dibuix', nom: 'moto' },
                         text('crit', 'La moto que vols, ara mateix!'),
@@ -62,7 +62,7 @@ Documents.prestec.paper = model => {
                     ],
                 },
                 carta: {
-                    que: '«Preaprovat» vol dir que el banc te’l vol vendre, no que et convingui. I el casc de regal no fa més barat el préstec.',
+                    que: '«Preaprovat» vol dir que el banc et vol vendre el préstec, i no que aquest préstec et convingui. A més, el casc de regal no fa que el préstec sigui més barat.',
                     cos: [
                         'Benvolgut client,',
                         'Bones notícies! El teu préstec per a la moto ja està preaprovat. No cal que t’ho pensis gaire: signa aquesta setmana i estrena-la.',
@@ -73,7 +73,7 @@ Documents.prestec.paper = model => {
                 extra: {
                     estil: 'opcio',
                     nom: 'Una assegurança opcional',
-                    que: 'No és obligatòria, i per això no surt a la TAE. Sembla poca cosa, però en {mesosMestral} serien {asseguranca} més.',
+                    que: 'Aquesta assegurança no és obligatòria, i per això la TAE no la compta. Sembla que costa poc, però en {mesosMestral} pagaries {asseguranca} més.',
                     cos: [
                         text('casella', '☐ Sí, vull l’assegurança de pagaments!'),
                         'Tranquil·litat total per només {assegurancaMes} al mes.',
@@ -93,7 +93,7 @@ Documents.prestec.paper = model => {
                 demora: 'TIN + 2 punts',
                 inverteix: true,
                 anunci: {
-                    que: 'El que el banc vol que vegis primer: que no cobra comissió. La quota és més alta, però també hi diu quants anys són.',
+                    que: 'És el que el banc vol que miris primer: que no et cobra cap comissió. La quota és més alta, però l’anunci també diu quants anys hauràs de pagar.',
                     cos: [
                         { tipus: 'dibuix', nom: 'calendari' },
                         text('crit', 'Zero comissions'),
@@ -102,7 +102,7 @@ Documents.prestec.paper = model => {
                     ],
                 },
                 carta: {
-                    que: 'Una carta més tranquil·la que la de l’altre banc. Però el que compta no és el to: són els nombres del formulari.',
+                    que: 'Aquesta carta és més tranquil·la que la carta de l’altre banc. Però, per decidir, no has de mirar el to de la carta, sinó els nombres del formulari.',
                     cos: [
                         'Hola,',
                         'Aquí tens l’oferta que ens vas demanar per a la moto. Llegeix-la amb calma i compara-la amb d’altres.',
@@ -116,7 +116,7 @@ Documents.prestec.paper = model => {
                 extra: {
                     estil: 'mobil',
                     nom: 'Un codi per al mòbil',
-                    que: 'Serviria per veure l’oferta al mòbil. És de mostra i no porta enlloc.',
+                    que: 'En una oferta de veritat, aquest codi serviria per veure l’oferta al mòbil. Aquest codi és de mostra, i no et porta enlloc.',
                     cal: 'no',
                     cos: [
                         { tipus: 'qr' },
