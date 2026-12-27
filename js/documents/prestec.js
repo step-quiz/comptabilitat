@@ -144,8 +144,8 @@ Documents.prestec = (() => {
 
     const investiga = {
         obre: {
-            titol: 'Vols una moto i no tens els diners',
-            text: 'Dos bancs te’ls deixen. Entre els dos papers hi ha més de {nombres} nombres, però en {passos} preguntes sabràs quin et surt més barat.',
+            titol: 'Vols una moto i no tens els diners per comprar-la al comptat: vas a un banc perquè t’avancin diners.',
+            text: 'Dos bancs et fan un préstec de diners. Seguint uns quants passos, et mostrarem quina és l’oferta que et surt més a compte.',
             accio: 'Investiguem-los',
         },
         preguntes: [

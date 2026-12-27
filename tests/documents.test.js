@@ -181,7 +181,7 @@ const ESPERAT = {
 const MAX_PARAULES = 40;
 const CAL = [undefined, '', 'sempre', 'gestions', 'no'];
 const GRUPS = ['casa', 'banc', 'deutes']; // de js/ui/menu.js
-const MARQUES_PROPIES = ['nombres', 'passos', 'resposta', 'abans', 'encerts', 'total']; // de js/ui/ronda.js
+const MARQUES_PROPIES = ['resposta', 'abans']; // de js/ui/ronda.js
 
 const paraules = text => text.split(/\s+/).filter(Boolean).length;
 const cap = (nom, dolents) => ok(nom, !dolents.length, dolents.join(', '));

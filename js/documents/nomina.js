@@ -281,7 +281,7 @@ Documents.nomina = (() => {
     const investiga = {
         obre: {
             titol: 'Ha arribat la nòmina',
-            text: 'Treballes en un forn i el contracte diu {brutAny} bruts l’any. Als dos papers hi ha més de {nombres} nombres, però en {passos} preguntes sabràs quant t’arriba al banc i on va la resta.',
+            text: 'Treballes en un forn i el contracte diu que rebs {brutAny} bruts l’any. Hi ha un munt de nombres als papers. No et preocupis, perquè seguint uns quants passos et mostrarem on van a parar aquests diners.',
             accio: 'Investiguem-la',
         },
         preguntes: [

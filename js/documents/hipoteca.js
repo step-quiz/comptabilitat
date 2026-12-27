@@ -313,8 +313,8 @@ Documents.hipoteca = (() => {
 
     const investiga = {
         obre: {
-            titol: 'Un pis i dues hipoteques',
-            text: 'Vols comprar un pis i dos bancs et deixen els diners. Als dos papers hi ha més de {nombres} nombres, però en {passos} preguntes sabràs què pagaries amb cada un.',
+            titol: 'Ofertes d’hipoteques per a comprar un pis',
+            text: 'Vols comprar un pis i demanes informació a dos bancs diferents, per demanar un avanç de diners per poder-lo comprar. Et mostrarem, en pocs passos, què ofereix cada banc, perquè puguis decidir amb quina oferta et quedaries.',
             accio: 'Investiguem-les',
         },
         preguntes: [

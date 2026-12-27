@@ -58,15 +58,12 @@ const ModeRonda = (() => {
         // ── L'última pantalla ──────────────────────────────────────────────
         function acaba() {
             sessio.feta = true;
-            const fetes = ronda.resultats.filter(Boolean); // si s'ha començat a mitges, n'hi ha que no
-            const encerts = fetes.filter(resultat => resultat === 'primera').length;
-            const comptes = { encerts: String(encerts), total: String(fetes.length) };
             const { titol, text, apunts } = final;
             // Si al començament s'ha votat, hi ha un final per a cada opció
             const finals = typeof text === 'object' ? (revisa ? Object.values(text) : [text[sessio.vot]]) : [text];
             marc.progres();
             marc.posa([
-                el('h2', { class: 'gran' }, diu(titol, model, comptes)),
+                el('h2', { class: 'gran' }, diu(titol)),
                 apunts && Comptes.apunts(model, apunts),
                 finals.filter(Boolean).map(frase => el('p', {}, diu(frase))),
                 el('a', { class: 'boto principal', href: seguent.adreca }, seguent.nom),

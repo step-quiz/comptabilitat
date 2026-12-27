@@ -26,7 +26,7 @@ Documents.llum.paper = () => {
         `{${id}}`,
         {
             nom: `Lectura del període ${nom.toLowerCase()}`,
-            que: `El comptador marcava ${abans} i ara marca ${ara}. La diferència és el que has gastat.`,
+            que: `Fa un mes, el comptador marcava ${abans}, i ara marca ${ara}. Si restes aquests dos nombres, sabràs quants kWh has gastat en aquest període.`,
         },
     ];
 
@@ -36,7 +36,7 @@ Documents.llum.paper = () => {
                 {
                     id: 'empresa',
                     nom: 'Qui t’envia la factura',
-                    que: 'És la comercialitzadora, l’empresa que et ven la llum. La pots canviar. Els cables i el comptador són d’una altra empresa, la distribuïdora, i aquesta no es tria.',
+                    que: 'És la comercialitzadora, que és l’empresa que et ven la llum. La pots canviar quan vulguis. En canvi, els cables i el comptador són d’una altra empresa, la distribuïdora, i aquesta empresa no la pots triar.',
                     cos: [
                         marca,
                         text(
@@ -55,7 +55,7 @@ Documents.llum.paper = () => {
                 {
                     id: 'dades',
                     titol: 'Dades de la factura',
-                    que: 'El més important de tot: quant has de pagar i de quins dies.',
+                    que: 'Aquí hi ha el més important de la factura: quant has de pagar, i quins dies estàs pagant.',
                     cal: 'sempre',
                     cos: [
                         files(['Import de la factura', '{total}', { classe: 'gros' }]),
@@ -67,7 +67,7 @@ Documents.llum.paper = () => {
                                 'de l’1/11/2026 al 30/11/2026',
                                 {
                                     id: 'periode',
-                                    que: 'Del primer a l’últim dia que cobreix la factura: tot el novembre. La llum que gastes al desembre anirà a la següent.',
+                                    que: 'És el primer dia i l’últim dia que cobreix la factura. En aquest cas, cobreix tot el novembre. La llum que gastis al desembre, la pagaràs a la factura següent.',
                                 },
                             ],
                             ['Dies facturats', '{dies}'],
@@ -82,7 +82,7 @@ Documents.llum.paper = () => {
                 {
                     id: 'resum',
                     titol: 'Resum de la factura',
-                    que: 'Els quatre imports que, sumats, fan el total. Al segon full es veu d’on surt cada un.',
+                    que: 'Si sumes aquests quatre imports, tens el total. Al segon full pots veure d’on surt cada import.',
                     cal: 'sempre',
                     cos: [
                         files(
@@ -100,7 +100,7 @@ Documents.llum.paper = () => {
                 {
                     id: 'pagament',
                     titol: 'Dades de pagament',
-                    que: 'De quin compte surten els diners i quin dia.',
+                    que: 'Aquí diu de quin compte sortiran els diners, i quin dia.',
                     cal: 'no',
                     cos: [
                         files(
@@ -120,7 +120,7 @@ Documents.llum.paper = () => {
                 {
                     id: 'grafic',
                     titol: 'Consum dels últims 12 mesos (kWh)',
-                    que: 'Hi ha una barra per a cada mes. La ratlla de punts és la mitjana de l’any.',
+                    que: 'Cada barra és la llum que has gastat en un mes. La ratlla de punts és la mitjana de l’any.',
                     cos: [
                         { tipus: 'barres', barres, mitjana, eix: 60 },
                         files(
@@ -134,7 +134,7 @@ Documents.llum.paper = () => {
                 {
                     id: 'consum',
                     titol: 'Informació del consum',
-                    que: 'Serveix per comparar el que gastes amb altres mesos i amb els veïns.',
+                    que: 'Aquí pots veure si aquest mes has gastat molta llum o poca, i comparar-ho amb el que gasten els teus veïns.',
                     cos: [
                         files(
                             ['Consum del període', '{kwhTotal}'],
@@ -144,7 +144,7 @@ Documents.llum.paper = () => {
                                 'Potència màxima, punta',
                                 '2,87 kW',
                                 {
-                                    que: 'El màxim que has arribat a fer servir alhora, de dia. Si sempre queda molt per sota de la potència contractada, potser en pots contractar menys i estalviar.',
+                                    que: 'És la potència més alta que has fet servir al mateix temps, de dia. Si sempre és molt més baixa que la potència que tens contractada, potser pots contractar menys potència i estalviar diners.',
                                     cal: 'gestions',
                                 },
                             ],
@@ -152,14 +152,14 @@ Documents.llum.paper = () => {
                                 'Potència màxima, vall',
                                 '2,31 kW',
                                 {
-                                    que: 'El màxim que has arribat a fer servir alhora, de nit o en cap de setmana.',
+                                    que: 'És la potència més alta que has fet servir al mateix temps, de nit o en cap de setmana.',
                                     cal: 'gestions',
                                 },
                             ],
                             [
                                 'Consum mitjà del teu codi postal',
                                 '238 kWh',
-                                { que: 'El que gasta de mitjana cada casa del teu codi postal.', cal: 'no' },
+                                { que: 'És la llum que gasta cada casa del teu codi postal, de mitjana.', cal: 'no' },
                             ]
                         ),
                         text(
@@ -175,7 +175,7 @@ Documents.llum.paper = () => {
                 {
                     id: 'anunci',
                     nom: 'Publicitat',
-                    que: 'És un anunci: no forma part del que has de pagar.',
+                    que: 'És un anunci de l’empresa. No té res a veure amb el que has de pagar.',
                     cal: 'no',
                     cos: [
                         text('crit', 'Passa’t a la factura digital!'),
@@ -193,7 +193,7 @@ Documents.llum.paper = () => {
                 {
                     id: 'telefons',
                     titol: 'Atenció al client',
-                    que: 'Hi ha un telèfon per a cada cosa, i no tots són de la mateixa empresa.',
+                    que: 'Hi ha un telèfon diferent per a cada cosa, i no tots els telèfons són de la mateixa empresa.',
                     cal: 'gestions',
                     cos: [
                         files(
@@ -202,7 +202,7 @@ Documents.llum.paper = () => {
                                 '000 000 000',
                                 {
                                     id: 'telConsultes',
-                                    que: 'Per preguntar pel preu, canviar de tarifa o donar-te de baixa.',
+                                    que: 'Truca a aquest telèfon si vols fer preguntes sobre el preu, canviar de tarifa o donar-te de baixa.',
                                 },
                             ],
                             ['Reclamacions', '000 000 001', COMUNES.reclamacions],
@@ -211,7 +211,7 @@ Documents.llum.paper = () => {
                                 '000 000 002',
                                 {
                                     id: 'telAvaries',
-                                    que: 'Si et quedes sense llum. Hi contesta la distribuïdora, que és qui porta els cables fins a casa.',
+                                    que: 'Truca a aquest telèfon si et quedes sense llum. Hi contesta la distribuïdora, que és l’empresa que porta els cables fins a casa teva.',
                                 },
                             ],
                             ['Web', 'electravilaexemple.example', COMUNES.web]
@@ -231,7 +231,7 @@ Documents.llum.paper = () => {
                 {
                     id: 'contracte',
                     titol: 'Dades del contracte',
-                    que: 'Quina tarifa tens i fins quan. Ho necessitaràs si vols canviar d’empresa.',
+                    que: 'Aquí diu quina tarifa tens, i fins quin dia. Necessitaràs aquestes dades si vols canviar d’empresa.',
                     cal: 'gestions',
                     cos: [
                         files(
@@ -241,21 +241,21 @@ Documents.llum.paper = () => {
                                 'Tarifa',
                                 'Llar, 3 períodes',
                                 {
-                                    que: 'El nom que l’empresa ha posat a la teva tarifa. «3 períodes» vol dir que el preu canvia segons l’hora: punta, pla i vall.',
+                                    que: 'És el nom que l’empresa ha posat a la teva tarifa. «3 períodes» vol dir que el preu de la llum canvia segons l’hora: punta, pla i vall.',
                                 },
                             ],
                             [
                                 'Tipus de contracte',
                                 'Mercat lliure',
                                 {
-                                    que: 'El preu el posa l’empresa. L’altra opció és la tarifa regulada, el PVPC, que només ofereixen unes quantes empreses.',
+                                    que: 'Vol dir que el preu de la llum el decideix l’empresa. L’altra opció és el PVPC, una tarifa que regula l’Estat i que només ofereixen unes quantes empreses.',
                                 },
                             ],
                             [
                                 'Referència del contracte',
                                 '0000 0000 0000',
                                 {
-                                    que: 'El número del teu contracte amb l’empresa que et ven la llum. Si en canvies, en tindràs un altre.',
+                                    que: 'És el número del teu contracte amb l’empresa que et ven la llum. Si canvies d’empresa, el nou contracte tindrà un altre número.',
                                 },
                             ],
                             ['Final (renovació anual)', '14/03/2027', COMUNES.finalContracte],
@@ -268,21 +268,24 @@ Documents.llum.paper = () => {
                 {
                     id: 'subministrament',
                     titol: 'Dades del subministrament',
-                    que: 'Les dades de la connexió de casa teva. No canvien encara que canviïs d’empresa.',
+                    que: 'Són les dades de la connexió de casa teva. No canvien, encara que canviïs d’empresa.',
                     cal: 'gestions',
                     cos: [
                         files(
                             [
                                 'Adreça',
                                 'C. de la Mostra, 12, 3r 2a',
-                                { que: 'On arriba la llum. No sempre és on arriba la carta.', cal: 'no' },
+                                {
+                                    que: 'És l’adreça del pis on arriba la llum. De vegades, la factura s’envia a una altra adreça.',
+                                    cal: 'no',
+                                },
                             ],
                             [
                                 'CUPS',
                                 'ES00 0000 0000 0000 0000 AA 0F',
                                 {
                                     id: 'cups',
-                                    que: 'El codi del punt on arriba la llum a casa teva. És com la matrícula del pis: te’l demanaran per a gairebé totes les gestions.',
+                                    que: 'És el codi del punt on arriba la llum a casa teva, com si fos la matrícula del pis. Te’l demanaran per fer gairebé totes les gestions.',
                                 },
                             ],
                             [
@@ -290,7 +293,7 @@ Documents.llum.paper = () => {
                                 '{kwPunta} · {kwVall}',
                                 {
                                     nom: 'Potència punta i potència vall',
-                                    que: 'La potència que tens contractada, de dia i de nit. Marca quants aparells poden funcionar alhora: si et passes, se’n va la llum.',
+                                    que: 'És la potència que tens contractada, de dia i de nit. Com més potència contractis, més aparells podràs engegar al mateix temps. Si et passes, se’n va la llum.',
                                 },
                             ],
                             [
@@ -298,7 +301,7 @@ Documents.llum.paper = () => {
                                 '2.0TD · 1',
                                 {
                                     nom: 'Peatge i segment de càrrecs',
-                                    que: 'El tipus de connexió. Gairebé totes les cases tenen la 2.0TD.',
+                                    que: 'És el tipus de connexió que tens. Gairebé totes les cases tenen el mateix tipus, que es diu 2.0TD.',
                                     cal: 'no',
                                 },
                             ],
@@ -306,14 +309,17 @@ Documents.llum.paper = () => {
                                 'Distribuïdora',
                                 'Xarxes de l’Exemple, SA',
                                 {
-                                    que: 'L’empresa dels cables i del comptador. N’hi ha una a cada zona, i no es pot triar.',
+                                    que: 'És l’empresa que s’encarrega dels cables i del comptador. A cada zona només n’hi ha una, i no la pots triar.',
                                     cal: 'no',
                                 },
                             ],
                             [
                                 'Contracte d’accés',
                                 '000000000000',
-                                { que: 'El número amb què la distribuïdora identifica la teva connexió.', cal: 'no' },
+                                {
+                                    que: 'És el número que fa servir la distribuïdora per identificar la teva connexió.',
+                                    cal: 'no',
+                                },
                             ],
                             ['Núm. de comptador', '00 000 000 000', COMUNES.numComptador]
                         ),
@@ -328,7 +334,7 @@ Documents.llum.paper = () => {
                     estil: 'detall',
                     titol: 'Detall de la factura',
                     nom: 'Potència contractada',
-                    que: 'La primera part del detall. Cada línia és una multiplicació: kW × dies × preu.',
+                    que: 'Aquí pots veure d’on surt l’import de la potència. A cada línia has de multiplicar tres nombres: els kW contractats, els dies i el preu de cada kW.',
                     cos: [
                         files(
                             ['Potència contractada', '{potencia}', { classe: 'cap' }],
@@ -341,7 +347,7 @@ Documents.llum.paper = () => {
                     id: 'detallEnergia',
                     estil: 'detall',
                     nom: 'Energia consumida',
-                    que: 'La segona part del detall: els kWh que has gastat, separats per hores. Cada línia és una multiplicació: kWh × preu.',
+                    que: 'Aquí pots veure d’on surt l’import de l’energia. Cada línia és un període, i has de multiplicar els kWh que has gastat pel preu de cada kWh.',
                     cal: 'sempre',
                     cos: [
                         files(
@@ -356,7 +362,7 @@ Documents.llum.paper = () => {
                     id: 'detallAltres',
                     estil: 'detall',
                     nom: 'Altres conceptes',
-                    que: 'La tercera part del detall: dos imports petits, que es paguen per dia.',
+                    que: 'Aquí hi ha dos imports petits, que pagues cada dia, encara que no gastis gens de llum.',
                     cos: [
                         files(
                             ['Altres conceptes', '{altres}', { classe: 'cap' }],
@@ -369,7 +375,7 @@ Documents.llum.paper = () => {
                     id: 'detallImpostos',
                     estil: 'detall',
                     nom: 'Impostos',
-                    que: 'L’última part del detall: dos impostos, que són un tant per cent de la resta.',
+                    que: 'Aquí hi ha els dos impostos que has de pagar. Cada impost és un tant per cent, que es calcula sobre els imports que hi ha més amunt.',
                     cos: [
                         files(
                             ['Impostos', '{impostos}', { classe: 'cap' }],
@@ -382,7 +388,7 @@ Documents.llum.paper = () => {
                     id: 'detallTotal',
                     estil: 'detall',
                     nom: 'El total',
-                    que: 'El mateix total que al primer full. A sota, la part que va a parar a la xarxa elèctrica: ja és dins dels preus, i no s’ha de sumar.',
+                    que: 'És el mateix total que hi ha al primer full. A sota diu quina part va a parar a la xarxa elèctrica. Aquesta part ja va dins dels preus. Per tant, no l’has de sumar.',
                     cos: [
                         files(['Import total de la factura', '{total}', { classe: 'total' }]),
                         text(
@@ -396,7 +402,7 @@ Documents.llum.paper = () => {
                 {
                     id: 'lectures',
                     titol: 'Lectures del comptador (kWh)',
-                    que: 'El que marcava el comptador el primer dia i l’últim. Si restes, surten els kWh que has gastat.',
+                    que: 'És el que marcava el comptador el primer dia i l’últim dia. Si restes les dues lectures, sabràs quants kWh has gastat.',
                     cal: 'no',
                     cos: [
                         {
@@ -413,7 +419,7 @@ Documents.llum.paper = () => {
                 {
                     id: 'desti',
                     titol: 'Destinació de l’import',
-                    que: 'A on van els diners que pagues, en tant per cent.',
+                    que: 'Aquí diu on van a parar els diners que pagues, en tant per cent.',
                     cal: 'no',
                     cos: [
                         { tipus: 'tires', parts: [50.1, 16.4, 10.9, 21.3, 1.3] },
@@ -423,7 +429,7 @@ Documents.llum.paper = () => {
                                 '50,1 %',
                                 {
                                     classe: 'tira-1',
-                                    que: 'El que costa la llum i el que hi guanya l’empresa que te la ven.',
+                                    que: 'És el que costa la llum, i també el que hi guanya l’empresa que te la ven.',
                                 },
                             ],
                             [
@@ -431,7 +437,7 @@ Documents.llum.paper = () => {
                                 '{pctPeatges}',
                                 {
                                     classe: 'tira-2',
-                                    que: 'El que es paga per fer servir els cables, des de les centrals fins a casa. No ho decideix l’empresa que et ven la llum.',
+                                    que: 'És el que pagues per fer servir els cables, des de les centrals elèctriques fins a casa teva. Aquest preu no el decideix l’empresa que et ven la llum.',
                                 },
                             ],
                             [
@@ -439,14 +445,17 @@ Documents.llum.paper = () => {
                                 '{pctCarrecs}',
                                 {
                                     classe: 'tira-3',
-                                    que: 'Altres costos del sistema elèctric, com ara les ajudes a les energies renovables. Els fixa el Ministeri.',
+                                    que: 'Són altres costos del sistema elèctric: per exemple, les ajudes a les energies renovables. Els fixa el Ministeri.',
                                 },
                             ],
                             ['Impostos', '{pctImpostos}', { classe: 'tira-4', nom: 'Impostos' }],
                             [
                                 'Lloguer del comptador',
                                 '1,3 %',
-                                { classe: 'tira-5', que: 'El que es paga a la distribuïdora pel comptador.' },
+                                {
+                                    classe: 'tira-5',
+                                    que: 'És el que pagues a la distribuïdora pel lloguer del comptador.',
+                                },
                             ]
                         ),
                     ],
@@ -461,7 +470,7 @@ Documents.llum.paper = () => {
                 {
                     id: 'regulats',
                     titol: 'Peatges i càrrecs per períodes',
-                    que: 'El que costa fer servir la xarxa elèctrica. Ho fixa l’administració, i ja és dins dels preus del detall: no s’ha de sumar.',
+                    que: 'És el que costa fer servir la xarxa elèctrica. Aquests preus els fixa l’administració, i ja van dins dels preus de la factura. Per tant, no els has de sumar.',
                     cal: 'no',
                     cos: [
                         {
@@ -479,7 +488,7 @@ Documents.llum.paper = () => {
                 {
                     id: 'maximes',
                     titol: 'Potències màximes de l’últim any (kW)',
-                    que: 'El màxim que has arribat a fer servir alhora, i quin dia. Si sempre queda molt per sota de la potència contractada, potser en pots contractar menys.',
+                    que: 'És la potència més alta que has fet servir al mateix temps, i el dia en què va passar. Si sempre és molt més baixa que la potència contractada, potser pots contractar menys potència.',
                     cal: 'gestions',
                     cos: [
                         {
@@ -499,7 +508,7 @@ Documents.llum.paper = () => {
                 {
                     id: 'origen',
                     titol: 'Origen i impacte de l’electricitat',
-                    que: 'Com contamina l’electricitat que compra l’empresa. La A és la millor nota i la G, la pitjor; la D és la mitjana del país.',
+                    que: 'Aquí diu com contamina l’electricitat que compra l’empresa. La lletra A és la millor nota, i la lletra G és la pitjor. La lletra D és la mitjana del país.',
                     cal: 'no',
                     cos: [
                         {

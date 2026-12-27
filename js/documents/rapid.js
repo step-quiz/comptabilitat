@@ -244,8 +244,8 @@ Documents.rapid = (() => {
 
     const investiga = {
         obre: {
-            titol: 'Vols un mòbil i no tens els diners',
-            text: 'Val {preu}. Una empresa te’ls deixa en 10 minuts; una altra te’l deixa pagar en tres terminis. En {passos} preguntes sabràs quant et costa cada manera.',
+            titol: 'Vols un mòbil i vols finançar la seva compra',
+            text: 'Val {preu}. Una empresa et deixa els diners i els tens disponibles en només 10 minuts; una altra empresa t’ofereix pagar el mòbil en TRES terminis. Et mostrarem quant et costa el mòbil, seguint una oferta o l’altra oferta.',
             accio: 'Investiguem-ho',
         },
         preguntes: [

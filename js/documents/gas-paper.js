@@ -26,7 +26,7 @@ Documents.gas.paper = model => {
                 {
                     id: 'empresa',
                     nom: 'Qui t’envia la factura',
-                    que: 'És la comercialitzadora, l’empresa que et ven el gas. La pots canviar. Les canonades i el comptador són d’una altra empresa, la distribuïdora, i aquesta no es tria.',
+                    que: 'És la comercialitzadora, que és l’empresa que et ven el gas. La pots canviar quan vulguis. En canvi, les canonades i el comptador són d’una altra empresa, la distribuïdora, i aquesta empresa no la pots triar.',
                     cos: [
                         marca,
                         text(
@@ -41,7 +41,7 @@ Documents.gas.paper = model => {
                 {
                     id: 'dades',
                     titol: 'Dades de la factura',
-                    que: 'El més important de tot: quant has de pagar i de quins mesos.',
+                    que: 'Aquí hi ha el més important de la factura: quant has de pagar, i quins mesos estàs pagant.',
                     cal: 'sempre',
                     cos: [
                         files(['Import de la factura', '{total}', { classe: 'gros' }]),
@@ -61,7 +61,7 @@ Documents.gas.paper = model => {
                 {
                     id: 'lectures',
                     titol: 'Lectures i consum',
-                    que: 'Del comptador als kWh. El comptador mesura m³ i, amb el factor de conversió, es passen a kWh, que és el que es paga.',
+                    que: 'El comptador mesura el gas en m³, però tu el pagues en kWh. Aquí pots veure com es passa d’una unitat a l’altra, amb el factor de conversió.',
                     cos: [
                         files(
                             ['Lectura anterior (30/09/2026)', '{lecturaAbans}'],
@@ -81,7 +81,7 @@ Documents.gas.paper = model => {
                 {
                     id: 'resum',
                     titol: 'Resum de la factura',
-                    que: 'Els quatre imports que, sumats, fan el total. Al segon full es veu d’on surt cada un.',
+                    que: 'Si sumes aquests quatre imports, tens el total. Al segon full pots veure d’on surt cada import.',
                     cal: 'sempre',
                     cos: [
                         files(
@@ -101,7 +101,7 @@ Documents.gas.paper = model => {
                 {
                     id: 'grafic',
                     titol: 'Consum de l’últim any (kWh)',
-                    que: 'Hi ha una barra per a cada factura, de dos mesos. La ratlla de punts és la mitjana de l’any.',
+                    que: 'Cada barra és una factura de dos mesos. La ratlla de punts és la mitjana de l’any.',
                     cos: [
                         { tipus: 'barres', barres, mitjana, eix: 600 },
                         files(
@@ -113,7 +113,7 @@ Documents.gas.paper = model => {
                 {
                     id: 'consell',
                     titol: 'Consells per gastar menys',
-                    que: 'Moltes factures porten consells com aquests. No diuen res del que has de pagar.',
+                    que: 'Moltes factures porten consells com aquests. No tenen res a veure amb el que has de pagar.',
                     cal: 'no',
                     cos: [
                         files(
@@ -121,7 +121,7 @@ Documents.gas.paper = model => {
                                 'Temperatura recomanada a l’hivern',
                                 'de 19 a 21 °C',
                                 {
-                                    que: 'De dia i quan hi ha algú a casa. A la nit, als dormitoris, n’hi ha prou amb uns 16 °C.',
+                                    que: 'És la temperatura que recomanen de dia, quan hi ha algú a casa. A la nit, als dormitoris n’hi ha prou amb uns 16 °C.',
                                 },
                             ],
                             ['Un grau menys de calefacció', '{pctGrau} menys de gas']
@@ -133,7 +133,7 @@ Documents.gas.paper = model => {
                 {
                     id: 'comparacio',
                     titol: 'Informació del consum',
-                    que: 'Serveix per saber si has gastat més o menys del normal.',
+                    que: 'Et serveix per saber si has gastat més gas del normal, o menys.',
                     cos: [
                         files(
                             ['Consum del període', '{kwh}'],
@@ -144,7 +144,7 @@ Documents.gas.paper = model => {
                                 'Cost mitjà de cada dia',
                                 Format.text(model.valor('total') / DIES, { unitat: '€' }),
                                 {
-                                    que: 'El total, repartit entre els dies de la factura. Va bé per comparar dues factures que no duren el mateix.',
+                                    que: 'És el total, dividit entre els dies que cobreix la factura. Et serveix per comparar dues factures que no cobreixen els mateixos dies.',
                                 },
                             ]
                         ),
@@ -153,26 +153,29 @@ Documents.gas.paper = model => {
                 {
                     id: 'inspeccio',
                     titol: 'Inspecció periòdica de la instal·lació',
-                    que: 'És obligatòria cada cinc anys. La fa la distribuïdora, que t’avisa per escrit i la cobra a la factura.',
+                    que: 'Aquesta inspecció és obligatòria cada cinc anys. La fa la distribuïdora, que t’avisa per escrit i te la cobra a la factura.',
                     cos: [
                         files(
                             [
                                 'Última inspecció',
                                 '14/05/2024',
-                                { que: 'L’últim dia que van venir a mirar la instal·lació de gas de casa.', cal: 'no' },
+                                {
+                                    que: 'És l’últim dia que van venir a revisar la instal·lació de gas de casa teva.',
+                                    cal: 'no',
+                                },
                             ],
                             [
                                 'Pròxima inspecció',
                                 'any 2029',
                                 {
-                                    que: 'T’avisaran per escrit uns mesos abans. Si no t’ha arribat cap avís, no has de deixar entrar ningú.',
+                                    que: 'T’avisaran per escrit uns mesos abans. Per tant, si no has rebut cap avís, no has de deixar entrar ningú.',
                                 },
                             ],
                             [
                                 'Com es paga',
                                 'a la factura',
                                 {
-                                    que: 'Mai a la porta ni en efectiu. Si algú et demana diners a casa, és una estafa.',
+                                    que: 'La inspecció no es paga mai a la porta, ni en efectiu. Si algú et demana diners a casa teva, és una estafa.',
                                     cal: 'sempre',
                                 },
                             ]
@@ -186,7 +189,7 @@ Documents.gas.paper = model => {
                 {
                     id: 'pagament',
                     titol: 'Dades de pagament',
-                    que: 'De quin compte surten els diners i quin dia.',
+                    que: 'Aquí diu de quin compte sortiran els diners, i quin dia.',
                     cal: 'no',
                     cos: [
                         files(
@@ -202,7 +205,7 @@ Documents.gas.paper = model => {
                 {
                     id: 'telefons',
                     titol: 'Atenció al client',
-                    que: 'Hi ha un telèfon per a cada cosa, i no tots són de la mateixa empresa.',
+                    que: 'Hi ha un telèfon diferent per a cada cosa, i no tots els telèfons són de la mateixa empresa.',
                     cal: 'gestions',
                     cos: [
                         files(
@@ -211,7 +214,7 @@ Documents.gas.paper = model => {
                                 '000 000 400',
                                 {
                                     id: 'telConsultes',
-                                    que: 'Per preguntar pel preu, canviar de tarifa o treure un servei.',
+                                    que: 'Truca a aquest telèfon si vols fer preguntes sobre el preu, canviar de tarifa o donar-te de baixa d’un servei.',
                                 },
                             ],
                             ['Reclamacions', '000 000 401', COMUNES.reclamacions],
@@ -220,7 +223,7 @@ Documents.gas.paper = model => {
                                 '000 000 402',
                                 {
                                     id: 'telUrgencies',
-                                    que: 'Si fa olor de gas. Hi contesta la distribuïdora, a qualsevol hora.',
+                                    que: 'Truca a aquest telèfon si fa olor de gas. Hi contesta la distribuïdora, a qualsevol hora.',
                                     cal: 'sempre',
                                 },
                             ],
@@ -235,7 +238,7 @@ Documents.gas.paper = model => {
                 {
                     id: 'anunci',
                     nom: 'Publicitat',
-                    que: 'És un anunci: no forma part del que has de pagar.',
+                    que: 'És un anunci de l’empresa. No té res a veure amb el que has de pagar.',
                     cal: 'no',
                     cos: [
                         { tipus: 'dibuix', nom: 'gas' },
@@ -250,7 +253,7 @@ Documents.gas.paper = model => {
                 {
                     id: 'asterisc',
                     nom: 'L’asterisc de l’anunci',
-                    que: 'La part de l’anunci que gairebé ningú no llegeix: amb què comparen la caldera nova i què no hi és inclòs.',
+                    que: 'És la part de l’anunci que gairebé ningú no llegeix. Aquí diu amb quina caldera comparen la caldera nova, i què has de pagar a part.',
                     cal: '',
                     cos: [
                         text(
@@ -271,7 +274,7 @@ Documents.gas.paper = model => {
                 {
                     id: 'contracte',
                     titol: 'Dades del contracte',
-                    que: 'Quina tarifa tens i fins quan. Ho necessitaràs si vols canviar d’empresa.',
+                    que: 'Aquí diu quina tarifa tens, i fins quin dia. Necessitaràs aquestes dades si vols canviar d’empresa.',
                     cal: 'gestions',
                     cos: [
                         files(
@@ -281,7 +284,7 @@ Documents.gas.paper = model => {
                                 'Tarifa',
                                 'Preu Fix 12',
                                 {
-                                    que: 'El nom que l’empresa ha posat a la teva tarifa. El 12 vol dir que el preu no canvia durant dotze mesos.',
+                                    que: 'És el nom que l’empresa ha posat a la teva tarifa. El 12 vol dir que el preu no canvia durant dotze mesos.',
                                 },
                             ],
                             [
@@ -289,7 +292,7 @@ Documents.gas.paper = model => {
                                 'Mercat lliure',
                                 {
                                     id: 'mercat',
-                                    que: 'El preu el posa l’empresa. L’altra opció és la tarifa regulada, la TUR: el preu el fixa el Govern i canvia cada tres mesos.',
+                                    que: 'Vol dir que el preu del gas el decideix l’empresa. L’altra opció és la TUR, una tarifa regulada: el preu el fixa el Govern, i canvia cada tres mesos.',
                                     cal: 'sempre',
                                 },
                             ],
@@ -297,7 +300,7 @@ Documents.gas.paper = model => {
                                 'Referència del contracte',
                                 '0000 0000 0000',
                                 {
-                                    que: 'El número del teu contracte amb l’empresa que et ven el gas. Si en canvies, en tindràs un altre.',
+                                    que: 'És el número del teu contracte amb l’empresa que et ven el gas. Si canvies d’empresa, el nou contracte tindrà un altre número.',
                                 },
                             ],
                             ['Final (renovació anual)', '30/06/2027', COMUNES.finalContracte],
@@ -310,28 +313,31 @@ Documents.gas.paper = model => {
                 {
                     id: 'subministrament',
                     titol: 'Dades del subministrament',
-                    que: 'Les dades de la connexió de casa teva. No canvien encara que canviïs d’empresa.',
+                    que: 'Són les dades de la connexió de casa teva. No canvien, encara que canviïs d’empresa.',
                     cal: 'gestions',
                     cos: [
                         files(
                             [
                                 'Adreça',
                                 'C. de la Mostra, 12, 3r 2a',
-                                { que: 'On arriba el gas. No sempre és on arriba la carta.', cal: 'no' },
+                                {
+                                    que: 'És l’adreça del pis on arriba el gas. De vegades, la factura s’envia a una altra adreça.',
+                                    cal: 'no',
+                                },
                             ],
                             [
                                 'CUPS',
                                 'ES00 0000 0000 0000 0000 AA',
                                 {
                                     id: 'cups',
-                                    que: 'El codi del punt on arriba el gas a casa teva. No és el mateix que el de la llum: cada un té el seu.',
+                                    que: 'És el codi del punt on arriba el gas a casa teva. No és el mateix codi que el de la llum: el gas té un codi, i la llum en té un altre.',
                                 },
                             ],
                             [
                                 'Tipus de gas',
                                 'Natural',
                                 {
-                                    que: 'El que arriba per una canonada. El de les bombones és un altre, el butà, i no té factura com aquesta.',
+                                    que: 'És el gas que arriba a casa per una canonada. El gas de les bombones és diferent: es diu butà, i no es paga amb una factura com aquesta.',
                                     cal: 'no',
                                 },
                             ],
@@ -339,7 +345,7 @@ Documents.gas.paper = model => {
                                 'Pressió',
                                 '22 mbar',
                                 {
-                                    que: 'La força amb què arriba el gas. És la normal en un pis, i no canvia el que pagues.',
+                                    que: 'És la força amb què arriba el gas. Aquesta és la pressió normal en un pis, i no fa canviar el que pagues.',
                                     cal: 'no',
                                 },
                             ],
@@ -347,7 +353,7 @@ Documents.gas.paper = model => {
                                 'Peatge d’accés',
                                 'RL.2',
                                 {
-                                    que: 'El grup on ets segons el gas que gastes en un any. El RL.2 és el dels pisos amb calefacció: de 5.000 a 15.000 kWh.',
+                                    que: 'És el grup que et toca, segons el gas que gastes en un any. El grup RL.2 és el dels pisos amb calefacció, que gasten entre 5.000 i 15.000 kWh.',
                                     cal: 'no',
                                 },
                             ],
@@ -355,7 +361,7 @@ Documents.gas.paper = model => {
                                 'Distribuïdora',
                                 'Canonades de l’Exemple, SA',
                                 {
-                                    que: 'L’empresa de les canonades i del comptador. N’hi ha una a cada zona, i no es pot triar.',
+                                    que: 'És l’empresa que s’encarrega de les canonades i del comptador. A cada zona només n’hi ha una, i no la pots triar.',
                                     cal: 'no',
                                 },
                             ]
@@ -371,7 +377,7 @@ Documents.gas.paper = model => {
                     estil: 'detall',
                     titol: 'Detall de la factura',
                     nom: 'Gas natural',
-                    que: 'La primera part del detall: una quota fixa i els kWh que has gastat. Cada línia és una multiplicació.',
+                    que: 'Aquí pots veure d’on surt l’import del gas: una quota fixa, i els kWh que has gastat. A cada línia has de fer una multiplicació.',
                     cal: 'sempre',
                     cos: [
                         files(
@@ -385,7 +391,7 @@ Documents.gas.paper = model => {
                     id: 'detallServeis',
                     estil: 'detall',
                     nom: 'Serveis i comptador',
-                    que: 'La segona part del detall. Mira-la bé: aquí surten els serveis que has contractat a part, i te’ls pots treure.',
+                    que: 'Aquí hi ha el lloguer del comptador, i també els serveis que has contractat a part. Mira bé aquests serveis, perquè te’n pots donar de baixa.',
                     cal: 'sempre',
                     cos: [
                         files(
@@ -399,7 +405,7 @@ Documents.gas.paper = model => {
                     id: 'detallImpostos',
                     estil: 'detall',
                     nom: 'Impostos',
-                    que: 'La tercera part del detall: un impost que es paga per cada kWh i l’IVA, que és un tant per cent de la resta.',
+                    que: 'Aquí hi ha els dos impostos: un impost que pagues per cada kWh, i l’IVA, que és un tant per cent de tota la resta de la factura.',
                     cos: [
                         files(
                             ['Impostos', '{impostos}', { classe: 'cap' }],
@@ -412,7 +418,7 @@ Documents.gas.paper = model => {
                     id: 'detallTotal',
                     estil: 'detall',
                     nom: 'El total',
-                    que: 'El mateix total que al primer full.',
+                    que: 'És el mateix total que hi ha al primer full.',
                     cos: [files(['Import total de la factura', '{total}', { classe: 'total' }])],
                 },
             ],
@@ -420,7 +426,7 @@ Documents.gas.paper = model => {
                 {
                     id: 'servei',
                     titol: 'El teu Servei Caldera Plus',
-                    que: 'Un servei de manteniment, que no és obligatori. Aquí diu què inclou i com te’n pots donar de baixa.',
+                    que: 'És un servei de manteniment, que no és obligatori. Aquí diu què inclou aquest servei, i com te’n pots donar de baixa.',
                     cal: 'gestions',
                     cos: [
                         files(
@@ -428,7 +434,7 @@ Documents.gas.paper = model => {
                                 'Inclou',
                                 '1 revisió cada any',
                                 {
-                                    que: 'La caldera s’ha de revisar cada dos anys. Ho pot fer qualsevol tècnic autoritzat: no cal que sigui el de l’empresa del gas.',
+                                    que: 'La caldera s’ha de revisar cada dos anys. La revisió la pot fer qualsevol tècnic autoritzat, i no només el de l’empresa del gas.',
                                 },
                             ],
                             [
@@ -436,19 +442,19 @@ Documents.gas.paper = model => {
                                 '{preuServei}',
                                 {
                                     nom: 'Quota del servei',
-                                    que: 'El que pagues cada mes, vinguin a revisar la caldera o no. Falta afegir-hi l’IVA.',
+                                    que: 'És el que pagues cada mes, tant si et venen a revisar la caldera com si no. A aquest preu, encara hi has d’afegir l’IVA.',
                                 },
                             ],
                             [
                                 'Renovació',
                                 'automàtica, cada any',
-                                { que: 'Si no dius res, continues pagant un any més.' },
+                                { que: 'Vol dir que, si no dius res, continuaràs pagant aquest servei un any més.' },
                             ],
                             [
                                 'Baixa',
                                 'per telèfon, sense cost',
                                 {
-                                    que: 'Truca al telèfon de consultes i demana que t’ho confirmin per escrit.',
+                                    que: 'Si et vols donar de baixa, truca al telèfon de consultes, i demana que t’ho confirmin per escrit.',
                                 },
                             ]
                         ),
@@ -457,7 +463,7 @@ Documents.gas.paper = model => {
                 {
                     id: 'desti',
                     titol: 'Destinació de l’import',
-                    que: 'A on van els diners que pagues, en tant per cent.',
+                    que: 'Aquí diu on van a parar els diners que pagues, en tant per cent.',
                     cal: 'no',
                     cos: [
                         { tipus: 'tires', parts: ['pctConsum', 'pctFixos', 'pctImpostos'].map(model.valor) },
@@ -471,7 +477,7 @@ Documents.gas.paper = model => {
                 {
                     id: 'regulada',
                     titol: 'Preus de la tarifa regulada (TUR 2)',
-                    que: 'El que costaria el gas a la tarifa que fixa el Govern. Si el preu del teu contracte és molt més alt, val la pena comparar.',
+                    que: 'És el que costaria el gas amb la tarifa que fixa el Govern. Si el preu del teu contracte és molt més alt, val la pena que comparis les dues tarifes.',
                     cal: 'gestions',
                     cos: [
                         files(
@@ -480,7 +486,9 @@ Documents.gas.paper = model => {
                             [
                                 'Vigència',
                                 'de l’1/10 al 31/12/2026',
-                                { que: 'El Govern els canvia cada tres mesos: poden pujar o baixar.' },
+                                {
+                                    que: 'El Govern canvia aquests preus cada tres mesos. Per tant, poden pujar o poden baixar.',
+                                },
                             ]
                         ),
                     ],
@@ -492,7 +500,7 @@ Documents.gas.paper = model => {
                 {
                     id: 'seguretat',
                     titol: 'Si fa olor de gas',
-                    que: 'Què has de fer si hi ha una fuita, i en quin ordre. És l’únic de la factura que val la pena saber-se de memòria.',
+                    que: 'Aquí diu què has de fer si hi ha una fuita de gas, i en quin ordre. És l’única part de la factura que val la pena saber de memòria.',
                     cal: 'sempre',
                     cos: [
                         '1. No encenguis cap llum, cap foc ni cap aparell.',

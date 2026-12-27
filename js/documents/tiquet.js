@@ -44,17 +44,17 @@ Documents.tiquet = (() => {
             '€',
             'producte',
             ['llets', 'preuLlet'],
-            'Sis brics d’un litre. Primer hi ha quants n’has agafat; després, el preu d’un, i al final, el de tots sis.'
+            'Has comprat sis brics de llet d’un litre. El primer nombre diu quants brics has agafat; el segon, el preu d’un bric, i l’últim, el preu de tots sis.'
         ),
         ous: euros(
             'Ous',
             2.85,
-            'Una dotzena d’ous grossos, de la mida L. La lletra del final diu quin IVA paguen: la A és un 4 %.'
+            'Has comprat una dotzena d’ous grossos: la lletra L és la mida. La lletra del final diu quin IVA paguen, i la A vol dir un 4 %.'
         ),
         oli: euros(
             'Oli d’oliva',
             5,
-            'Aquí surt al preu normal. La rebaixa del fullet és més avall, amb les altres ofertes.'
+            'Aquí l’oli surt al preu normal. La rebaixa que anuncia el fullet és més avall, amb les altres ofertes.'
         ),
         pesPlatans: pes('Quilos de plàtans', 0.862, 3),
         preuPlatans: { nom: 'Preu d’un quilo', unitat: '€/kg', valor: 1.95 },
@@ -63,27 +63,39 @@ Documents.tiquet = (() => {
             '€',
             'producte',
             ['pesPlatans', 'preuPlatans'],
-            'Es venen a pes: la caixa multiplica els quilos pel preu d’un quilo i arrodoneix al cèntim.'
+            'Els plàtans es venen a pes. La caixa multiplica els quilos que has agafat pel preu d’un quilo, i arrodoneix el resultat al cèntim.'
         ),
-        mandarines: euros('Mandarines', 2.9, 'Una malla de 2 quilos. A la caixa no es pesa: es paga la malla sencera.'),
-        pa: euros('Pa de pagès', 2.6, 'El pa paga un 4 % d’IVA. La brioixeria i les galetes, un 10 %.'),
+        mandarines: euros(
+            'Mandarines',
+            2.9,
+            'Has comprat una malla de 2 quilos. A la caixa no la pesen, perquè la malla sencera té un preu fix.'
+        ),
+        pa: euros('Pa de pagès', 2.6, 'El pa paga un 4 % d’IVA. En canvi, la brioixeria i les galetes paguen un 10 %.'),
         quantsMacarrons: { nom: 'Paquets de macarrons', unitat: 'paquets', valor: 3 },
-        preuMacarrons: euros('Preu d’un paquet', 1.05, 'El preu normal: el que pagues si n’agafes un o dos.'),
+        preuMacarrons: euros(
+            'Preu d’un paquet',
+            1.05,
+            'És el preu normal d’un paquet de macarrons. Si només n’agafes un o dos, no tens dret a l’oferta i pagues aquest preu per cada paquet.'
+        ),
         macarrons: opera(
             'Macarrons',
             '€',
             'producte',
             ['quantsMacarrons', 'preuMacarrons'],
-            'Els tres paquets, al preu normal. El que no pagues es resta més avall, a les ofertes.'
+            'Són els tres paquets de macarrons, al preu normal. El que no has de pagar es resta més avall, a la part de les ofertes.'
         ),
         quantsCafe: { nom: 'Paquets de cafè', unitat: 'paquets', valor: 2 },
-        preuCafe: euros('Preu d’un paquet', 3.9, 'El preu normal: el que pagues pel primer.'),
+        preuCafe: euros(
+            'Preu d’un paquet',
+            3.9,
+            'És el preu normal d’un paquet de cafè, i és el que pagues pel primer paquet.'
+        ),
         cafe: opera(
             'Cafè',
             '€',
             'producte',
             ['quantsCafe', 'preuCafe'],
-            'Dos paquets, al preu normal. Segons el fullet, el segon anava a meitat de preu.'
+            'Són els dos paquets de cafè, al preu normal. Segons el fullet, el segon paquet havia de valer la meitat.'
         ),
         pesPollastre: pes('Quilos de pollastre', 0.54, 3),
         preuPollastre: { nom: 'Preu d’un quilo', unitat: '€/kg', valor: 7.5 },
@@ -92,36 +104,40 @@ Documents.tiquet = (() => {
             '€',
             'producte',
             ['pesPollastre', 'preuPollastre'],
-            'A pes, com els plàtans. La carn i el peix paguen un 10 % d’IVA.'
+            'El pollastre es ven a pes, com els plàtans. La carn i el peix paguen un 10 % d’IVA.'
         ),
         cereals: euros(
             'Cereals',
             2.95,
-            'El paquet de mig quilo. Al fullet hi ha les dues mides i el que val un quilo de cada una.'
+            'Has comprat el paquet de mig quilo. Al fullet hi ha els dos paquets que ven la botiga, i també què et costa un quilo amb cada paquet.'
         ),
         quantsDetergent: { nom: 'Ampolles de detergent', unitat: 'ampolles', valor: 2 },
-        preuDetergent: euros('Preu d’una ampolla', 6.5, 'El preu normal: el que pagues per la primera.'),
+        preuDetergent: euros(
+            'Preu d’una ampolla',
+            6.5,
+            'És el preu normal d’una ampolla de detergent, i és el que pagues per la primera ampolla.'
+        ),
         detergent: opera(
             'Detergent',
             '€',
             'producte',
             ['quantsDetergent', 'preuDetergent'],
-            'Dues ampolles, al preu normal. La rebaixa de la segona és més avall, a les ofertes.'
+            'Són les dues ampolles de detergent, al preu normal. La rebaixa de la segona ampolla és més avall, a la part de les ofertes.'
         ),
         paperWc: euros(
             'Paper higiènic',
             4.2,
-            'Un paquet de 12 rotllos. Tot i que fa falta a totes les cases, paga un 21 % d’IVA.'
+            'Has comprat un paquet de 12 rotllos. El paper higiènic fa falta a totes les cases, però paga un 21 % d’IVA, el més alt de tots.'
         ),
         refresc: euros(
             'Refresc de cola',
             1.85,
-            'Les begudes amb sucre o amb edulcorants paguen un 21 % d’IVA. L’aigua, un 10 %.'
+            'Les begudes amb sucre o amb edulcorants paguen un 21 % d’IVA. En canvi, l’aigua paga un 10 %.'
         ),
         bossa: euros(
             'Bossa',
             0.15,
-            'Des del 2018, gairebé cap bossa de plàstic no es pot regalar: ho diu la llei. Si en portes una de casa, te l’estalvies.'
+            'Des del 2018, la llei diu que les botigues no poden regalar gairebé cap bossa de plàstic. Si portes una bossa de casa, no has de pagar res.'
         ),
 
         // ── El que es rebaixa ──────────────────────────────────────────────
@@ -131,7 +147,7 @@ Documents.tiquet = (() => {
             '€',
             'percentatge',
             ['rebaixaOli', 'oli'],
-            'La més fàcil d’entendre: el 20 % del que valia, n’agafis un o n’agafis deu.'
+            'És la rebaixa més fàcil d’entendre: et descompten el 20 % del preu de cada ampolla, encara que només n’agafis una.'
         ),
         gratis: { nom: 'Paquets que no pagues', unitat: 'paquets', valor: 1 },
         dteMacarrons: opera(
@@ -139,7 +155,7 @@ Documents.tiquet = (() => {
             '€',
             'producte',
             ['gratis', 'preuMacarrons'],
-            'El preu d’un paquet: n’agafes tres i en pagues dos.'
+            'És el preu d’un paquet de macarrons, perquè n’agafes tres i només en pagues dos.'
         ),
         rebaixaDetergent: { nom: 'Rebaixa de la 2a ampolla', unitat: '%', decimals: 0, valor: 70 },
         dteDetergent: opera(
@@ -147,7 +163,7 @@ Documents.tiquet = (() => {
             '€',
             'percentatge',
             ['rebaixaDetergent', 'preuDetergent'],
-            'El 70 % d’una sola ampolla, la segona. De tot el que valen les dues, és un {pctDetergent}.'
+            'És el 70 % del preu d’una ampolla, la segona. Si ho compares amb el preu de les dues ampolles juntes, la rebaixa és d’un {pctDetergent}.'
         ),
         rebaixaCafe: { nom: 'Rebaixa del 2n paquet', unitat: '%', decimals: 0, valor: 50 },
         dteCafe: opera('El que falta descomptar', '€', 'percentatge', ['rebaixaCafe', 'preuCafe']),
@@ -173,21 +189,21 @@ Documents.tiquet = (() => {
             '€',
             'suma',
             ['sumaA', 'sumaB', 'sumaC'],
-            'El que hauries pagat sense cap oferta.'
+            'És el que hauries pagat si no hi hagués cap oferta.'
         ),
         rebaixat: opera(
             'Total de les rebaixes',
             '€',
             'suma',
             ['dteOli', 'dteMacarrons', 'dteDetergent'],
-            'La suma de les tres rebaixes que hi ha una mica més amunt.'
+            'És la suma de les tres rebaixes que hi ha una mica més amunt.'
         ),
         total: opera(
             'Total a pagar',
             '€',
             'resta',
             ['suma', 'rebaixat'],
-            'El que has pagat, amb les rebaixes fetes i l’IVA a dins.'
+            'És el que has pagat: les rebaixes ja estan descomptades i l’IVA ja hi està inclòs.'
         ),
         bases: opera('Total sense IVA', '€', 'suma', ['baseA', 'baseB', 'baseC']),
         iva: opera(
@@ -195,7 +211,7 @@ Documents.tiquet = (() => {
             '€',
             'suma',
             ['quotaA', 'quotaB', 'quotaC'],
-            'Tots els impostos que has pagat amb aquesta compra. Sense IVA t’hauria costat {bases}.'
+            'Són tots els impostos que has pagat amb aquesta compra. Sense l’IVA, la compra t’hauria costat {bases}.'
         ),
 
         // ── El fullet: el que val un quilo, per poder comparar ─────────────
@@ -205,14 +221,14 @@ Documents.tiquet = (() => {
             '€',
             'resta',
             ['macarrons', 'dteMacarrons'],
-            'El que pagues pels tres: el preu de dos.'
+            'És el que pagues pels tres paquets de macarrons: el preu de dos paquets.'
         ),
         kgMacarrons: opera(
             'Un quilo de macarrons, amb l’oferta',
             '€/kg',
             'quocient',
             ['lotMacarrons', 'pesMacarrons'],
-            'El que et surt un quilo si n’agafes tres. És el nombre que has de comparar amb els d’una altra marca.'
+            'És el que et costa un quilo de macarrons si n’agafes tres paquets. Aquest és el nombre que has de comparar amb el d’una altra marca.'
         ),
         pesCafe: pes('El que pesen dos paquets', 0.5),
         lotCafe: opera(
@@ -220,14 +236,14 @@ Documents.tiquet = (() => {
             '€',
             'resta',
             ['cafe', 'dteCafe'],
-            'El que has de pagar pels dos: un de sencer i un a meitat de preu.'
+            'És el que has de pagar pels dos paquets de cafè: un paquet sencer i un altre paquet a meitat de preu.'
         ),
         kgCafe: opera(
             'Un quilo de cafè, amb l’oferta',
             '€/kg',
             'quocient',
             ['lotCafe', 'pesCafe'],
-            'El que et surt un quilo si n’agafes dos. Quan hi ha una oferta, també l’han de posar.'
+            'És el que et costa un quilo de cafè si n’agafes dos paquets. Quan hi ha una oferta, la botiga també ha de posar el preu del quilo.'
         ),
         rentades: { nom: 'Rentades de dues ampolles', unitat: 'rentades', valor: 80 },
         lotDetergent: opera(
@@ -235,21 +251,21 @@ Documents.tiquet = (() => {
             '€',
             'resta',
             ['detergent', 'dteDetergent'],
-            'El que pagues per les dues: una de sencera i l’altra, un 70 % més barata.'
+            'És el que pagues per les dues ampolles: la primera, sencera, i la segona, un 70 % més barata.'
         ),
         rentada: opera(
             'Una rentada, amb l’oferta',
             '€',
             'quocient',
             ['lotDetergent', 'rentades'],
-            'El detergent es compara per rentades, no per litres: si és més concentrat, amb una ampolla petita en fas més.'
+            'Els detergents es comparen per rentades, i no per litres. Si un detergent és més concentrat, amb una ampolla petita pots fer més rentades.'
         ),
         oliOferta: opera(
             'Oli d’oliva, amb la rebaixa',
             '€',
             'resta',
             ['oli', 'dteOli'],
-            'El preu que has de pagar. Com que l’ampolla és d’un litre, també és el preu d’un litre.'
+            'És el que has de pagar per l’ampolla. Com que l’ampolla és d’un litre, també és el preu d’un litre d’oli.'
         ),
         cerealsPetit: euros('Paquet petit de cereals', 2.1),
         pesPetit: pes('El que pesa el paquet petit', 0.375, 3),
@@ -258,7 +274,7 @@ Documents.tiquet = (() => {
             '€/kg',
             'quocient',
             ['cerealsPetit', 'pesPetit'],
-            'El paquet petit val menys, i el quilo també: és el que surt més barat dels dos.'
+            'El paquet petit val menys diners que el gran, i a més cada quilo de cereals et surt més barat.'
         ),
         pesGran: pes('El que pesa el paquet gran', 0.5),
         kgGran: opera(
@@ -266,24 +282,24 @@ Documents.tiquet = (() => {
             '€/kg',
             'quocient',
             ['cereals', 'pesGran'],
-            'Encara que hi digui «format estalvi», el quilo surt més car que amb el paquet petit. Passa més vegades del que sembla.'
+            'Encara que el paquet digui «format estalvi», cada quilo et surt més car que amb el paquet petit. Passa més sovint del que sembla.'
         ),
         quantsIogurts: { nom: 'Iogurts del paquet', unitat: 'iogurts', valor: 12 },
         pesIogurts: pes('El que pesen 12 iogurts', 1.5),
-        iogurts: euros('Dotze iogurts', 2.4, 'El que pagues pel paquet: el preu de vuit iogurts.'),
+        iogurts: euros('Dotze iogurts', 2.4, 'És el que pagues pel paquet de 12 iogurts, i és el preu de 8 iogurts.'),
         cadaIogurt: opera(
             'Un iogurt',
             '€',
             'quocient',
             ['iogurts', 'quantsIogurts'],
-            'El que et surt cada un, comptant-hi els que et regalen.'
+            'És el que et costa cada iogurt, si comptes també els iogurts que et regalen.'
         ),
         kgIogurts: opera(
             'Un quilo de iogurt',
             '€/kg',
             'quocient',
             ['iogurts', 'pesIogurts'],
-            'Serveix per comparar-lo amb un pot gran: el mateix iogurt sol ser més barat en un pot d’un quilo.'
+            'Et serveix per comparar aquests iogurts amb un pot gran: el mateix iogurt sol ser més barat en un pot d’un quilo.'
         ),
         pesMalla: pes('El que pesa la malla', 2, 0),
         kgMalla: opera(
@@ -291,15 +307,15 @@ Documents.tiquet = (() => {
             '€/kg',
             'quocient',
             ['mandarines', 'pesMalla'],
-            'Surten més barates que soltes, si te les menges totes.'
+            'Les mandarines de la malla et surten més barates que les mandarines soltes, si te les menges totes.'
         ),
         kgGranel: {
             nom: 'Un quilo de mandarines soltes',
             unitat: '€/kg',
             valor: 1.69,
-            que: 'El quilo és més car, però només n’agafes les que vols.',
+            que: 'Cada quilo et surt més car, però pots agafar només les mandarines que et menjaràs.',
         },
-        formatge: euros('Formatge, abans', 2.6, 'El que paga qui no té la targeta de la botiga.'),
+        formatge: euros('Formatge, abans', 2.6, 'És el preu que paga qui no té la targeta de la botiga.'),
         rebaixaFormatge: { nom: 'Rebaixa amb la targeta', unitat: '%', decimals: 0, valor: 25 },
         dteFormatge: opera('Rebaixa del formatge', '€', 'percentatge', ['rebaixaFormatge', 'formatge']),
         formatgeSoci: opera(
@@ -307,7 +323,7 @@ Documents.tiquet = (() => {
             '€',
             'resta',
             ['formatge', 'dteFormatge'],
-            'El que pagues si ensenyes la targeta de client a la caixa. Si te la deixes, no te’l rebaixen.'
+            'És el que pagues si ensenyes la targeta de client a la caixa. Si te la deixes a casa, pagues el preu normal.'
         ),
         pesFormatge: pes('El que pesa el formatge', 0.2),
         kgFormatge: opera(
@@ -315,7 +331,7 @@ Documents.tiquet = (() => {
             '€/kg',
             'quocient',
             ['formatgeSoci', 'pesFormatge'],
-            'Amb aquest nombre el pots comparar amb un formatge sencer, que surt més barat que tallat.'
+            'Amb aquest nombre pots comparar aquest formatge amb un formatge sencer, que sol ser més barat que el formatge tallat.'
         ),
 
         // ── «I si…?»: tres ofertes per a les mateixes galetes ──────────────
@@ -371,99 +387,103 @@ Documents.tiquet = (() => {
     const investiga = {
         obre: {
             titol: 'El tiquet del súper',
-            text: 'Has gastat {total}. Entre el tiquet i el fullet d’ofertes hi ha més de {nombres} nombres. En {passos} preguntes sabràs si t’han cobrat bé.',
+            text: 'Has gastat {total}. El tiquet de compra i el fullet d’ofertes tenen un munt de nombres. En uns quants passos sabràs si t’han cobrat el que toca, i si has aprofitat bé les ofertes.',
             accio: 'Investiguem-ho',
         },
         preguntes: [
             {
-                text: 'Quina d’aquestes ofertes creus que rebaixa més?',
+                text: 'A primera vista, quina d’aquestes tres ofertes creus que rebaixa més el preu?',
                 vota: ['3 × 2', 'La 2a unitat, a meitat de preu', 'La 2a unitat, un 70 % més barata'],
                 mira: 'tot',
-                perque: 'Al final ho sabràs. Primer mirem si, al tiquet, te les han descomptat.',
+                perque: 'Al final sabràs si ho has encertat. Abans, però, mirem el tiquet de compra, per comprovar si t’han aplicat totes les ofertes.',
             },
             {
-                text: 'Els macarrons van a 3 × 2, i n’has agafat tres paquets. Quant t’han descomptat?',
+                text: 'Els macarrons tenen l’oferta 3 × 2: t’emportes tres paquets i en pagues dos. Quants euros t’han descomptat dels macarrons?',
                 toca: ['dteMacarrons'],
                 mira: 'ofertes',
-                pista: 'Busca-hi els macarrons.',
-                perque: 'Són {dteMacarrons}: el preu d’un paquet. En aquest tiquet, primer surt tot al preu normal i, al final, les rebaixes.',
+                pista: 'Al tiquet hi ha una part que es diu «Ofertes aplicades». Busca-hi la línia dels macarrons.',
+                perque: 'T’han descomptat {dteMacarrons}, que és el que val un paquet de macarrons. En aquest tiquet, primer hi ha tots els productes al preu normal, i les rebaixes surten totes juntes al final.',
             },
             {
-                text: 'També has agafat dos detergents, i el segon anava un 70 % més barat. Quant t’han descomptat?',
+                text: 'També has comprat dues ampolles de detergent, i la segona ampolla tenia una rebaixa del 70 %. Quants euros t’han descomptat del detergent?',
                 toca: ['dteDetergent'],
                 mira: 'ofertes',
-                pista: 'Busca-hi el detergent.',
-                perque: 'Són {dteDetergent}, el 70 % d’una ampolla. Però n’has comprat dues: de tot el que valen, només és un {pctDetergent}.',
+                pista: 'Torna a mirar la part que es diu «Ofertes aplicades», i busca-hi la línia del detergent.',
+                perque: 'T’han descomptat {dteDetergent}, que és el 70 % del preu d’una ampolla. Però n’has comprat dues: si compares la rebaixa amb el preu de les dues ampolles, només és d’un {pctDetergent}.',
             },
             {
-                text: 'Segons el fullet, tenien oferta l’oli, els macarrons, el cafè i el detergent. Te les han descomptat totes?',
-                tria: ['No, falta la del cafè', 'Sí, hi són totes', 'No, falta la de l’oli'],
+                text: 'Segons el fullet, aquella setmana hi havia ofertes d’oli, de macarrons, de cafè i de detergent. T’han descomptat totes quatre ofertes?',
+                tria: ['No, falta l’oferta del cafè', 'Sí, hi són totes quatre', 'No, falta l’oferta de l’oli'],
                 mira: 'ofertes',
-                pista: 'Busca-les una per una.',
-                perque: 'Pot passar: el 2011, l’OCU, una organització de consumidors, va comprar ofertes a 91 súpers, i en 1 de cada 5 n’hi havia alguna de mal cobrada.',
+                pista: 'Fixa’t en la part que es diu «Ofertes aplicades», i busca-hi els quatre productes, un per un.',
+                perque: 'Aquestes coses passen. El 2011, una organització de consumidors, l’OCU, va comprar ofertes en 91 súpers, i en un de cada cinc n’hi havia alguna de mal cobrada.',
             },
             {
-                text: 'Aquesta era l’oferta del cafè. Quant havies de pagar pels dos paquets?',
+                text: 'Aquesta és l’oferta del cafè que hi ha al fullet. Quant havies de pagar pels dos paquets de cafè?',
                 toca: ['lotCafe'],
                 mira: 'promoCafe',
-                pista: 'És el preu dels dos junts, amb l’oferta.',
-                perque: 'Havien de ser {lotCafe}, i te n’han cobrat {cafe}: dos paquets sencers.',
+                pista: 'A l’oferta hi ha el preu d’un paquet i el preu dels dos paquets junts. Tu n’has comprat dos.',
+                perque: 'Pels dos paquets havies de pagar {lotCafe}. En canvi, te n’han cobrat {cafe}, com si el cafè no tingués cap oferta.',
                 blau: ['preuCafe'],
             },
             {
-                text: 'Quant t’han de tornar?',
+                text: 'Quants euros t’ha de tornar la botiga?',
                 escriu: m => m.valor('dteCafe'),
                 unitat: '€',
                 mira: 'promoCafe',
-                pista: 'És el que t’havien de rebaixar: la meitat d’un paquet.',
-                perque: 'Són {resposta}. Ves al taulell d’atenció al client amb el tiquet i el fullet: el que diu un fullet d’ofertes, la botiga ho ha de complir.',
+                pista: 'T’havien de rebaixar el segon paquet de cafè, i no ho han fet. Calcula la meitat del que val un paquet.',
+                perque: 'T’han de tornar {resposta}. Ves al taulell d’atenció al client amb el tiquet i amb el fullet, i reclama’ls: la botiga està obligada a complir les ofertes que anuncia.',
                 blau: ['preuCafe'],
             },
             {
-                text: 'I de tot el que has pagat, quant són impostos?',
+                text: 'De tots els diners que has pagat, quants euros són d’impostos?',
                 toca: ['iva'],
                 mira: 'iva',
-                pista: 'És la suma de les tres quotes.',
-                perque: 'Són {iva}, i ja anaven dins dels preus. La lletra de cada producte diu quin IVA paga: A, un 4 %; B, un 10 %, i C, un 21 %.',
+                pista: 'A la part de l’IVA hi ha tres quotes, una per a cada lletra. Busca el total de les tres quotes.',
+                perque: 'Has pagat {iva} d’IVA, que ja anaven dins dels preus. La lletra de cada producte diu quin IVA porta: la A, un 4 %; la B, un 10 %, i la C, un 21 %.',
             },
 
             // ── Universitat ────────────────────────────────────────────────
             {
                 nivell: 3,
-                text: 'El fullet diu que l’oli, abans, valia {oli}. Quin preu «d’abans» hi pot posar la botiga?',
-                tria: ['El més baix de l’últim mes', 'El més alt de l’últim any', 'El que ella vulgui'],
+                text: 'El fullet diu que l’oli, abans de l’oferta, valia {oli}. Segons la llei, quin preu «d’abans» hi ha de posar la botiga?',
+                tria: [
+                    'El preu més baix de l’últim mes',
+                    'El preu més alt de l’últim any',
+                    'El preu que la botiga vulgui',
+                ],
                 mira: 'tot',
                 mostra: 'promoOli',
-                pista: 'Pensa què passaria si apugessin l’oli uns dies abans de l’oferta.',
-                perque: 'Així no serveix de res apujar-lo uns dies abans perquè la rebaixa sembli més gran. Si tens un tiquet de fa dues setmanes amb un preu més baix, pots reclamar.',
+                pista: 'La llei vol evitar un truc: apujar el preu de l’oli uns dies abans de l’oferta, perquè la rebaixa sembli més gran. Quin d’aquests tres preus evita aquest truc?',
+                perque: 'Així, no serveix de res apujar el preu uns dies abans de l’oferta. Si guardes un tiquet de fa dues setmanes on l’oli era més barat que aquest preu «d’abans», pots reclamar.',
                 font: 'Llei 7/1996, d’ordenació del comerç al detall, article 20.',
                 blau: ['oli'],
             },
             {
                 nivell: 3,
-                text: `Agafes un cafè de {preuCafe} i un altre de ${dec(CAFE_CAR)} €, i l’oferta val per a tots dos. Quant pagaràs?`,
+                text: `Compres un paquet de cafè de {preuCafe} i un altre paquet de ${dec(CAFE_CAR)} €, i l’oferta serveix per a tots dos. Quant pagaràs en total?`,
                 escriu: m => CAFE_CAR + (1 - m.valor('rebaixaCafe') / 100) * m.valor('preuCafe'),
                 unitat: '€',
                 mira: 'tot',
                 mostra: 'condicions',
-                pista: 'La segona unitat va a meitat de preu, però quina és la segona? Ho diu la lletra petita del fullet.',
+                pista: 'La segona unitat val la meitat, però quina és la segona unitat? Busca-ho a la lletra petita del fullet, a la part de baix.',
                 perque: m =>
-                    `{resposta}: es rebaixa la més barata de les dues. Si rebaixessin l’altra, pagaries ${dec(m.valor('preuCafe') + CAFE_CAR / 2)} €. Per això, amb aquestes ofertes convé agafar dues coses que valguin igual.`,
+                    `Pagaràs {resposta}, perquè la botiga rebaixa el paquet més barat dels dos. Si rebaixés l’altre paquet, pagaries ${dec(m.valor('preuCafe') + CAFE_CAR / 2)} €. Per això, amb aquestes ofertes et surt més a compte agafar dos paquets que valguin igual.`,
                 formula: m => `${dec(CAFE_CAR)} + {${m.numero('preuCafe')}}/{2}`,
                 blau: [],
             },
             {
                 nivell: 3,
-                text: 'Una família guanya {sou} al mes i en gasta {despesa} en compres com aquesta. Quin tant per cent del sou se li’n va en l’IVA d’aquestes compres?',
-                ajuda: 'Amb un decimal. Toca el paper per acostar-t’hi.',
+                text: 'Una família guanya {sou} cada mes, i en gasta {despesa} en compres com aquesta. Quin tant per cent del sou paga en l’IVA d’aquestes compres?',
+                ajuda: 'Escriu un decimal. Pots tocar el paper per acostar-t’hi.',
                 escriu: m => (100 * partIva(m) * m.valor('despesa')) / m.valor('sou'),
                 unitat: '%',
                 decimals: 1,
                 mira: 'tot',
                 mostra: 'iva',
-                pista: 'En aquest tiquet, quina part del total és IVA?',
+                pista: 'En primer lloc, divideix l’IVA d’aquest tiquet entre el total. Després, multiplica el resultat per {despesa}: ja saps quant IVA paga la família cada mes. Compara’l amb el sou.',
                 perque: m =>
-                    `Un {resposta}. Si en guanyés 4.000 i gastés el mateix, només un ${dec((100 * partIva(m) * m.valor('despesa')) / 4000, 1)} %. Per això es diu que l’IVA és un impost regressiu: pesa més a qui guanya menys.`,
+                    `Paga un {resposta} del sou. En canvi, si guanyés 4.000 € i gastés el mateix, només seria un ${dec((100 * partIva(m) * m.valor('despesa')) / 4000, 1)} %. Per això es diu que l’IVA és un impost regressiu: pesa més a qui guanya menys.`,
                 formula: m =>
                     `{${m.numero('iva')}}/{${m.numero('total')}} · {${m.numero('despesa')}}/{${m.numero('sou')}} = ${dec((partIva(m) * m.valor('despesa')) / m.valor('sou'), 3)}`,
                 blau: ['iva', 'total'],
@@ -473,11 +493,11 @@ Documents.tiquet = (() => {
             titol: 'Has de reclamar {dteCafe}',
             text: {
                 '3 × 2':
-                    'Rebaixa molt, però només si en necessites tres. Si en vols un, cap de les tres no et serveix.',
+                    'Has triat el 3 × 2. Rebaixa molt, però no és l’oferta que rebaixa més, i has de comprar tres paquets. Si només en necessites un, cap de les tres ofertes no et serveix.',
                 'La 2a unitat, a meitat de preu':
-                    'No és la meitat, és una quarta part: el primer el pagues sencer. Si en vols un, cap de les tres no et serveix.',
+                    'Sembla que pagues la meitat, però només és una rebaixa d’una quarta part, perquè el primer paquet el pagues sencer. Si només en necessites un, cap de les tres ofertes no et serveix.',
                 'La 2a unitat, un 70 % més barata':
-                    'És la que rebaixa més, però no un 70 %: el primer el pagues sencer. Si en vols un, cap de les tres no et serveix.',
+                    'Ho has encertat: és l’oferta que rebaixa més. Però no rebaixa un 70 %, perquè la primera unitat la pagues sencera. Si només en necessites una, cap de les tres ofertes no et serveix.',
             },
             apunts: {
                 columnes: ['Rebaixa real'],
@@ -495,107 +515,107 @@ Documents.tiquet = (() => {
             {
                 falta: 'platans',
                 mira: 'compraA',
-                pista: 'Multiplica els quilos pel preu d’un quilo.',
+                pista: 'Multiplica els quilos de plàtans que has comprat pel preu d’un quilo.',
             },
             {
-                text: 'Hi ha dos paquets de cereals. Amb quin et surt més barat cada quilo?',
+                text: 'El súper ven els mateixos cereals en dos paquets, un de petit i un de gran. Amb quin paquet et surt més barat cada quilo de cereals?',
                 toca: ['kgPetit'],
                 mira: 'promoCereals',
-                pista: 'No miris el preu del paquet: mira el d’un quilo.',
-                perque: 'Amb el petit: {kgPetit}. El gran, que diu «format estalvi», surt a {kgGran}. El preu del quilo també és a l’etiqueta del prestatge: hi ha de ser per llei.',
+                pista: 'No comparis el preu dels dos paquets, perquè no pesen el mateix. Compara el preu d’un quilo amb cada paquet.',
+                perque: 'Amb el paquet petit, que surt a {kgPetit}. En canvi, el paquet gran, que diu «format estalvi», surt a {kgGran}. Per llei, a l’etiqueta del prestatge també hi ha d’haver el preu d’un quilo.',
                 blau: ['kgGran'],
             },
             {
                 falta: 'kgCafe',
                 mira: 'promoCafe',
-                pista: 'Dos paquets fan mig quilo. Quant valdria un quilo sencer?',
+                pista: 'Els dos paquets junts pesen mig quilo. Per tant, per saber què val un quilo de cafè, multiplica per dos el preu dels dos paquets.',
             },
             {
-                text: 'L’anunci diu «un 50 % més, gratis»: 12 iogurts pel preu de 8. Quin descompte és?',
+                text: 'L’anunci diu «un 50 % més, gratis»: t’emportes 12 iogurts i en pagues 8. Quin descompte et fan, de debò?',
                 tria: ['Un 33 %', 'Un 50 %', 'Un 25 %'],
                 mira: 'promoIogurts',
-                pista: 'De 12 iogurts, quants te’n regalen?',
-                perque: 'Te’n regalen 4 de 12, una tercera part: és un 3 × 2 amb un altre nom. Un 50 % més de iogurts no és la meitat de preu.',
+                pista: 'Calcula quants iogurts et regalen, i divideix-los entre tots els iogurts que t’emportes.',
+                perque: 'Dels 12 iogurts que t’emportes, te’n regalen 4, que són una tercera part. És com un 3 × 2, però amb un altre nom. Fixa’t que un 50 % més de iogurts no és la meitat de preu.',
             },
             {
-                text: 'Has comprat massa detergent i en vols tornar un. Quants dies tens?',
+                text: 'Has comprat massa detergent, i vols tornar una ampolla a la botiga. Quants dies tens per tornar-la?',
                 toca: ['diesTornar'],
                 mira: 'full1',
-                pista: 'Busca on parla de canvis i devolucions.',
-                perque: 'Quinze, amb el tiquet. Si el producte està bé, cap llei no obliga la botiga a acceptar-lo: cada una hi posa les seves normes.',
+                pista: 'Busca la part del tiquet que parla de canvis i devolucions.',
+                perque: 'Tens 15 dies, i hi has d’anar amb el tiquet. Si el producte està bé, cap llei no obliga la botiga a acceptar-lo: cada botiga posa les seves normes.',
             },
             {
-                text: 'De les coses de la lletra C has pagat {totalC}. Per què l’IVA no és el 21 % de {totalC}?',
+                text: 'Pels productes de la lletra C has pagat {totalC}, i aquests productes porten un 21 % d’IVA. Per què l’IVA no és el 21 % de {totalC}?',
                 tria: [
                     'Perquè el 21 % es calcula sobre la base',
                     'Perquè han arrodonit els cèntims',
-                    'Perquè n’hi ha que paguen un 10 %',
+                    'Perquè alguns productes paguen un 10 %',
                 ],
                 mira: 'iva',
-                pista: 'La base és el preu sense IVA.',
-                perque: 'L’IVA s’afegeix al preu que hi havia abans. Per treure’l, divideix per 1,21: {totalC} : 1,21 = {baseC}. La resta, {quotaC}, és l’IVA.',
+                pista: 'Al tiquet hi ha una columna que es diu «Base»: és el que valen els productes sense l’IVA. Calcula el 21 % de la base de la lletra C i compara’l amb la quota.',
+                perque: 'L’IVA s’afegeix al preu que tenien els productes abans. Per trobar aquest preu, divideix per 1,21: {totalC} : 1,21 = {baseC}. Els {quotaC} que falten fins a {totalC} són l’IVA.',
                 groc: ['quotaC'],
                 blau: ['baseC', 'totalC'],
             },
             {
-                text: 'Si haguessis pagat amb tres bitllets de 20 €, quant t’haurien de tornar?',
+                text: 'Si pagues aquesta compra amb tres bitllets de 20 €, quant t’han de tornar?',
                 escriu: m => BITLLETS * 20 - m.valor('total'),
                 unitat: '€',
                 mira: 'total',
-                pista: 'Tres bitllets de 20 € són 60 €.',
-                perque: 'Són {resposta}. Ho pots fer de cap: de 51,34 a 52 hi van 66 cèntims i, de 52 a 60, 8 euros.',
+                pista: 'Tres bitllets de 20 € són 60 €. Resta’n el total de la compra.',
+                perque: 'T’han de tornar {resposta}. Ho pots calcular mentalment: de 51,34 € a 52 € hi falten 66 cèntims, i de 52 € a 60 € hi falten 8 €.',
                 blau: ['total'],
             },
 
             // ── Universitat ────────────────────────────────────────────────
             {
                 nivell: 3,
-                text: `Fa dos anys, aquesta mateixa compra valia ${dec(FA_DOS_ANYS)} €. Quin tant per cent s’ha apujat cada any, de mitjana?`,
-                ajuda: 'Amb un decimal. Toca el paper per acostar-t’hi.',
+                text: `Fa dos anys, aquesta mateixa compra et costava ${dec(FA_DOS_ANYS)} €. Quin tant per cent s’han apujat els preus cada any, de mitjana?`,
+                ajuda: 'Escriu un decimal. Pots tocar el paper per acostar-t’hi.',
                 escriu: m => 100 * pujada(m),
                 unitat: '%',
                 decimals: 1,
                 mira: 'tot',
                 mostra: 'total',
-                pista: 'Si cada any s’apuja el mateix tant per cent, el preu es multiplica dues vegades pel mateix nombre.',
+                pista: 'Si els preus s’apugen el mateix tant per cent cada any, el total es multiplica dues vegades pel mateix nombre. Divideix el total d’ara entre el de fa dos anys, i fes-ne l’arrel quadrada.',
                 perque: m =>
-                    `Un {resposta} cada any. En dos anys, un ${dec(100 * (m.valor('total') / FA_DOS_ANYS - 1), 1)} %, una mica més del doble, perquè el segon any la pujada es calcula sobre un preu que ja havia pujat.`,
+                    `S’han apujat un {resposta} cada any. En dos anys, la pujada és d’un ${dec(100 * (m.valor('total') / FA_DOS_ANYS - 1), 1)} %, una mica més del doble, perquè el segon any es calcula sobre uns preus que ja havien pujat.`,
                 formula: m => `({${m.numero('total')}}/{${dec(FA_DOS_ANYS)}})^{1/2} − 1 = ${dec(pujada(m), 3)}`,
                 blau: ['total'],
             },
             {
                 nivell: 3,
-                text: 'Amb la targeta de client, la botiga apunta tot el que compres. Li pots demanar que t’ho ensenyi?',
+                text: 'Amb la targeta de client, la botiga apunta tot el que compres. Pots demanar a la botiga que t’ensenyi aquestes dades?',
                 tria: [
                     'Sí: gratis, i en un mes com a màxim',
-                    'Sí, però t’ho pot cobrar',
+                    'Sí, però la botiga t’ho pot cobrar',
                     'No: les dades són de la botiga',
                 ],
                 mira: 'tot',
                 mostra: 'client',
-                pista: 'De qui són, aquestes dades?',
-                perque: 'Són dades teves, encara que les guardi la botiga, i també pots demanar que les esborri. Els descomptes de la targeta no són un regal: els pagues amb aquesta informació.',
+                pista: 'Pensa de qui són aquestes dades: de la botiga que les guarda, o de la persona que compra?',
+                perque: 'Les dades són teves, encara que les guardi la botiga, i també pots demanar que les esborrin. Per tant, els descomptes de la targeta no són un regal: els pagues amb aquesta informació.',
                 font: 'Reglament (UE) 2016/679, de protecció de dades, articles 12, 15 i 17.',
             },
             {
                 nivell: 3,
-                text: 'Les mandarines surten més barates en malla que soltes, però potser alguna es farà malbé. Quin tant per cent en pots llençar, com a màxim, perquè la malla et surti a compte?',
-                ajuda: 'Amb un decimal. Toca el paper per acostar-t’hi.',
+                text: 'Les mandarines en malla són més barates que les mandarines soltes, però potser alguna se’t farà malbé. Quin tant per cent en pots llençar, com a màxim, perquè la malla et surti a compte?',
+                ajuda: 'Escriu un decimal. Pots tocar el paper per acostar-t’hi.',
                 escriu: m => 100 * malbaratat(m),
                 unitat: '%',
                 decimals: 1,
                 mira: 'tot',
                 mostra: 'promoMandarines',
-                pista: 'Amb el que val la malla, quants quilos en compraries de soltes?',
+                pista: 'Calcula quants quilos de mandarines soltes podries comprar amb el que val la malla. Després, compara aquests quilos amb els quilos que hi ha a la malla.',
                 perque: m =>
-                    `Un {resposta}: de {pesMalla}, uns ${Format.numero(1000 * m.valor('pesMalla') * malbaratat(m), {})} grams, tres o quatre mandarines. Si en llences més, val més comprar-les soltes.`,
+                    `En pots llençar un {resposta}. Com que la malla pesa {pesMalla}, són uns ${Format.numero(1000 * m.valor('pesMalla') * malbaratat(m), {})} grams: tres o quatre mandarines. Si creus que en llençaràs més, et surt més a compte comprar-les soltes.`,
                 formula: m => `1 − {${m.numero('kgMalla')}}/{${m.numero('kgGranel')}} = ${dec(malbaratat(m), 3)}`,
                 blau: ['kgMalla', 'kgGranel'],
             },
         ],
         final: {
-            titol: '{encerts} de {total} a la primera',
-            text: 'Si dos paquets no són iguals, compara el preu d’un quilo. I si una oferta et fa agafar-ne més, mira què et rebaixen de tot plegat.',
+            titol: 'Ja saps comparar els preus d’un súper',
+            text: 'Quan vagis a comprar, compara el preu d’un quilo. I si una oferta et fa agafar més paquets, calcula quant et rebaixen de tots els paquets junts.',
         },
     };
 
@@ -675,7 +695,7 @@ Documents.tiquet = (() => {
         ],
         preguntes: [
             {
-                text: 'Tres ofertes per a les mateixes galetes. Fes que la més barata sigui el 3 × 2.',
+                text: 'Tens tres ofertes per a les mateixes galetes. Canvia els paquets que agafes fins que el 3 × 2 sigui l’oferta més barata.',
                 mou: {
                     nom: 'Paquets que agafes',
                     unitat: 'paquets',
@@ -689,10 +709,10 @@ Documents.tiquet = (() => {
                 fins: 3,
                 resultats: [{ id: 'cada3x2', nom: 'Cada un, amb el 3 × 2' }],
                 mira: 'dibuixOfertes',
-                perque: 'Amb {paquets}, cada un surt a {cada3x2}. Però va de tres en tres: si n’agafes un més, aquell el pagues sencer.',
+                perque: 'Si agafes {paquets}, cada paquet et costa {cada3x2}. Però aquesta oferta va de tres en tres: si n’agafes un més, aquell paquet el pagues sencer.',
             },
             {
-                text: 'Agafes dos paquets. Fes que rebaixar només el segon sigui com un 30 % de tots dos.',
+                text: 'Agafes dos paquets de galetes, i només et rebaixen el segon. Quina rebaixa ha de tenir el segon paquet perquè sigui com un 30 % de tots dos?',
                 mou: {
                     nom: 'Rebaixa del segon paquet',
                     unitat: '%',
@@ -710,10 +730,10 @@ Documents.tiquet = (() => {
                     { id: 'pagaTots', nom: 'Amb un 30 % menys' },
                 ],
                 mira: 'dibuixOfertes',
-                perque: 'Cal un {rebaixaSegon}: només te’n rebaixen un dels dos i, de tot plegat, és la meitat.',
+                perque: 'El segon paquet ha de tenir una rebaixa del {rebaixaSegon}. Com que només et rebaixen un dels dos paquets, la rebaixa de tota la compra és la meitat.',
             },
             {
-                text: 'El paquet val igual, però hi posen menys galetes. Fes que el quilo sigui un 25 % més car.',
+                text: 'El paquet de galetes val el mateix, però ara hi posen menys galetes. Treu-ne fins que el quilo sigui un 25 % més car.',
                 mou: {
                     nom: 'El que hi ha a dins',
                     unitat: 'g',
@@ -727,13 +747,13 @@ Documents.tiquet = (() => {
                 fins: 400,
                 resultats: [{ id: 'kgGaletes', nom: 'Preu d’un quilo' }],
                 mira: 'paquet',
-                perque: 'Hi ha una cinquena part menys de galetes, i el quilo és una quarta part més car. En diuen «reduflació».',
+                perque: 'Amb una cinquena part menys de galetes, el quilo ja és una quarta part més car. És un truc que costa de veure, perquè el preu del paquet no canvia. Se’n diu «reduflació».',
             },
 
             // ── Universitat ────────────────────────────────────────────────
             {
                 nivell: 3,
-                text: 'En una família que guanya {sou} al mes, l’IVA d’aquestes compres és un {pctIvaSou} del sou. Amb quin sou seria menys d’un 2 %, si gastés el mateix?',
+                text: 'Una família guanya {sou} cada mes, i l’IVA d’aquestes compres és un {pctIvaSou} del sou. Si gastés el mateix, a partir de quin sou seria menys d’un 2 %?',
                 mou: {
                     nom: 'El que guanya en un mes',
                     unitat: '€',
@@ -748,11 +768,11 @@ Documents.tiquet = (() => {
                 fins: 2400,
                 resultats: [{ id: 'pctIvaSou', nom: 'IVA, del sou' }],
                 mira: 'corbaSou',
-                perque: 'A partir de {sou}. L’IVA és el mateix, però pesa menys en un sou més alt. Qui guanya més sol gastar més, però no en menjar i sabó.',
+                perque: 'A partir de {sou} cada mes. Paga el mateix IVA, però en un sou més alt pesa menys. És veritat que qui guanya més sol gastar més, però no en menjar ni en sabó.',
             },
             {
                 nivell: 3,
-                text: 'Guardes 100 € en un calaix, i els preus pugen un {inflacio} cada any. D’aquí a quants anys hi compraràs menys del que avui val 80 €?',
+                text: 'Guardes 100 € en un calaix, i els preus pugen un {inflacio} cada any. D’aquí a quants anys podràs comprar menys coses que les que avui valen 80 €?',
                 mou: {
                     nom: 'Anys al calaix',
                     unitat: 'anys',
@@ -766,13 +786,13 @@ Documents.tiquet = (() => {
                 fins: 8,
                 resultats: [{ id: 'valCalaix', nom: 'El que hi compraràs' }],
                 mira: 'corbaCalaix',
-                perque: 'D’aquí a {anysCalaix}. Al calaix hi continuarà havent 100 €, però hi compraràs el que avui val {valCalaix}. Si n són els anys:',
+                perque: 'D’aquí a {anysCalaix}. Al calaix hi continuarà havent 100 €, però només podràs comprar les coses que avui valen {valCalaix}. Si n és el nombre d’anys, el que valen és:',
                 formula: '{100}/{1,03^{n}}',
             },
         ],
         final: {
-            titol: 'Quants en vols, de debò?',
-            text: 'Si només en vols un, el 30 % és l’única oferta que et serveix. I si n’agafes tres, el 3 × 2 rebaixa una mica més.',
+            titol: 'Tot depèn dels paquets que necessites',
+            text: 'Si només vols un paquet, l’única oferta que et serveix és la del 30 %. En canvi, si en vols tres, el 3 × 2 rebaixa una mica més.',
             apunts: {
                 columnes: ['Rebaixa real'],
                 files: [

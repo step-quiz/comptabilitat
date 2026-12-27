@@ -47,7 +47,7 @@ Documents.tiquet.paper = model => {
         {
             id: 'botiga',
             nom: 'La botiga',
-            que: 'El nom, el NIF i l’adreça de la botiga hi han de ser per llei: si has de reclamar, és a qui ho has de dir.',
+            que: 'Són el nom, el NIF i l’adreça de la botiga. Hi han de ser per llei, perquè sàpigues a qui has de reclamar si hi ha algun problema.',
             cal: 'gestions',
             cos: [
                 marca,
@@ -59,7 +59,7 @@ Documents.tiquet.paper = model => {
                         '0042-003-118274',
                         {
                             id: 'numTiquet',
-                            que: '«Factura simplificada» és el nom legal del tiquet. El número és el d’aquesta compra, i te’l demanaran si reclames.',
+                            que: '«Factura simplificada» és el nom legal del tiquet de compra. El número identifica aquesta compra, i te’l demanaran si has de reclamar.',
                         },
                     ],
                     [
@@ -68,7 +68,7 @@ Documents.tiquet.paper = model => {
                         {
                             id: 'dataTiquet',
                             nom: 'El dia i l’hora',
-                            que: 'Serveixen per saber si una oferta encara valia i fins quin dia pots tornar una cosa.',
+                            que: 'És el dia i l’hora en què vas pagar. Et serveixen per saber si una oferta encara era vàlida, i fins quin dia pots tornar un producte.',
                         },
                     ],
                     [
@@ -77,7 +77,7 @@ Documents.tiquet.paper = model => {
                         {
                             id: 'caixa',
                             nom: 'La caixa',
-                            que: 'Per quina caixa vas passar i quina compra d’aquell dia era. Només ho fa servir la botiga.',
+                            que: 'Diuen per quina caixa vas passar, i quina compra d’aquell dia era la teva. Són dades que només fa servir la botiga.',
                             cal: 'no',
                         },
                     ]
@@ -86,7 +86,7 @@ Documents.tiquet.paper = model => {
         },
         compra(
             'A',
-            'Cada línia és un producte: quants n’has agafat, què val cada un i quant sumen. Els de la lletra A són els més bàsics, i paguen un 4 % d’IVA.',
+            'Cada línia és un producte: quantes unitats n’has agafat, quant val cada unitat i quant sumen. Els productes de la lletra A són els més bàsics, i paguen un 4 % d’IVA.',
             ['{llets:sol} LLET SENCERA 1 L', '{preuLlet:sol}', 'llet'],
             ['1 OUS L, UNA DOTZENA', '', 'ous'],
             ['1 OLI D’OLIVA V. EXTRA 1 L', '', 'oli'],
@@ -96,7 +96,7 @@ Documents.tiquet.paper = model => {
         ),
         compra(
             'B',
-            'La resta del menjar: la carn, la pasta, el cafè, les galetes… La lletra B vol dir que paga un 10 % d’IVA.',
+            'Aquí hi ha la resta del menjar: la carn, la pasta, el cafè, els cereals… La lletra B vol dir que aquests productes paguen un 10 % d’IVA.',
             ['{quantsMacarrons:sol} MACARRONS 500 g', '{preuMacarrons:sol}', 'macarrons'],
             ['{quantsCafe:sol} CAFÈ MÒLT 250 g', '{preuCafe:sol}', 'cafe'],
             ['PIT DE POLLASTRE {pesPollastre}', '{preuPollastre}', 'pollastre'],
@@ -104,7 +104,7 @@ Documents.tiquet.paper = model => {
         ),
         compra(
             'C',
-            'El que no és menjar i les begudes amb sucre. La lletra C vol dir que paguen un 21 % d’IVA, com la roba o un mòbil.',
+            'Aquí hi ha les begudes amb sucre i tot el que no és menjar. La lletra C vol dir que aquests productes paguen un 21 % d’IVA, com la roba o un mòbil.',
             ['{quantsDetergent:sol} DETERGENT 40 RENTADES', '{preuDetergent:sol}', 'detergent'],
             ['1 PAPER HIGIÈNIC, 12 ROTLLOS', '', 'paperWc'],
             ['1 REFRESC DE COLA 2 L', '', 'refresc'],
@@ -113,7 +113,7 @@ Documents.tiquet.paper = model => {
         {
             id: 'ofertes',
             titol: 'Ofertes aplicades',
-            que: 'El que t’han rebaixat. A molts tiquets, com aquest, no surt al costat del producte: s’ha d’anar a buscar al final.',
+            que: 'Són els euros que t’han rebaixat. En molts tiquets, com en aquest, les rebaixes no surten al costat de cada producte, i les has d’anar a buscar al final.',
             cal: 'sempre',
             cos: [
                 files(
@@ -126,7 +126,7 @@ Documents.tiquet.paper = model => {
         {
             id: 'total',
             nom: 'El total',
-            que: 'El compte final: tot al preu normal, menys les rebaixes. És el que has pagat.',
+            que: 'És el que has pagat: el preu normal de tots els productes, menys les rebaixes.',
             cal: 'sempre',
             cos: [
                 files(
@@ -138,7 +138,7 @@ Documents.tiquet.paper = model => {
                         String(ARTICLES),
                         {
                             id: 'articles',
-                            que: `Quantes coses has comprat. Compta-les a casa: si no en tens ${ARTICLES}, potser n’han passat alguna dues vegades.`,
+                            que: `És el nombre de productes que has comprat. Quan arribis a casa, compta’ls: si no en tens ${ARTICLES}, potser te n’han cobrat algun dues vegades.`,
                             cal: '',
                         },
                     ],
@@ -147,7 +147,7 @@ Documents.tiquet.paper = model => {
                         '**** 0000',
                         {
                             id: 'targeta',
-                            que: 'Amb quina targeta has pagat. Només hi ha les últimes xifres perquè ningú no la pugui copiar.',
+                            que: 'És la targeta amb què has pagat. Només hi surten les últimes xifres, perquè ningú no pugui copiar el número sencer.',
                             cal: 'no',
                         },
                     ],
@@ -156,7 +156,7 @@ Documents.tiquet.paper = model => {
                         '000000',
                         {
                             id: 'autoritzacio',
-                            que: 'El número amb què el banc ha acceptat el pagament. Serveix per reclamar si te’l cobren dues vegades.',
+                            que: 'És el número amb què el banc ha acceptat el pagament. Et serveix per reclamar, si algun dia et cobren la mateixa compra dues vegades.',
                             cal: 'gestions',
                         },
                     ]
@@ -166,21 +166,21 @@ Documents.tiquet.paper = model => {
         {
             id: 'iva',
             titol: 'IVA inclòs',
-            que: 'L’impost que ja anava dins dels preus. La botiga el cobra i el passa a Hisenda: no se’l queda.',
+            que: 'L’IVA és un impost que ja anava dins dels preus. La botiga te’l cobra, però no se’l queda: després l’ha de pagar a Hisenda.',
             cos: [
                 taula(
                     ['Base', 'Quota', 'Total'],
                     filaIva(
                         'A',
-                        'De les coses de la lletra A has pagat {totalA}: {baseA} són el preu i {quotaA}, l’impost.'
+                        'Pels productes de la lletra A has pagat {totalA}: {baseA} són el preu, i {quotaA} són l’impost.'
                     ),
                     filaIva(
                         'B',
-                        'De les coses de la lletra B has pagat {totalB}: {baseB} són el preu i {quotaB}, l’impost.'
+                        'Pels productes de la lletra B has pagat {totalB}: {baseB} són el preu, i {quotaB} són l’impost.'
                     ),
                     filaIva(
                         'C',
-                        'És la lletra amb què menys has gastat, {totalC}, i la que més impost paga: {quotaC}, més de la meitat de tot l’IVA.'
+                        'Amb els productes de la lletra C has gastat menys diners que amb els altres: {totalC}. En canvi, són els que paguen més impost: {quotaC}, més de la meitat de tot l’IVA.'
                     ),
                     ['Total', '{bases:sol}', '{iva:sol}', '{total:sol}', { classe: 'cap', nombre: 'iva' }]
                 ),
@@ -189,7 +189,7 @@ Documents.tiquet.paper = model => {
         {
             id: 'client',
             nom: 'El club de la botiga',
-            que: 'Els punts et tornen una mica del que gastes si hi tornes a comprar. A canvi, el súper sap tot el que compres.',
+            que: 'Si tornes a comprar en aquest súper, els punts et fan un petit descompte. A canvi, el súper sap tot el que compres.',
             cal: '',
             cos: [
                 files(
@@ -198,21 +198,24 @@ Documents.tiquet.paper = model => {
                         '0000 0000 0000',
                         {
                             id: 'numClient',
-                            que: 'El teu número de client. Cada vegada que l’ensenyes, la botiga hi apunta què t’has endut.',
+                            que: 'És el teu número de client. Cada vegada que ensenyes la targeta, la botiga apunta què has comprat.',
                             cal: 'no',
                         },
                     ],
                     [
                         'Punts d’avui',
                         Format.numero(punts, {}),
-                        { id: 'puntsAvui', que: 'En aquesta botiga, un punt per cada euro. Els cèntims no compten.' },
+                        {
+                            id: 'puntsAvui',
+                            que: 'En aquesta botiga et donen un punt per cada euro que gastes. Els cèntims no compten.',
+                        },
                     ],
                     [
                         'Punts que tens',
                         Format.numero(totsElsPunts, {}),
                         {
                             id: 'puntsTots',
-                            que: `Cada 100 punts són 1 €, i ara en tens per ${Format.text(totsElsPunts / 100, { unitat: '€' })}. És com si et rebaixessin un 1 % de tot, però més tard.`,
+                            que: `Cada 100 punts valen 1 €. Per tant, els punts que tens ara valen ${Format.text(totsElsPunts / 100, { unitat: '€' })}. És com un descompte de l’1 % en totes les compres, però te’l fan més endavant.`,
                         },
                     ]
                 ),
@@ -222,14 +225,14 @@ Documents.tiquet.paper = model => {
             id: 'cupo',
             estil: 'val',
             nom: 'Un cupó',
-            que: 'Si en gastes 50 €, 5 € són un 10 %. Però si en gastes 100, els mateixos 5 € ja només són un 5 %.',
+            que: 'Si gastes 50 €, un descompte de 5 € és un 10 %. En canvi, si gastes 100 €, els mateixos 5 € només són un 5 %.',
             cal: '',
             cos: [text('crit', 'Cupó de 5 €'), 'en una compra de 50 € o més, del 7 al 20 de desembre'],
         },
         {
             id: 'devolucions',
             nom: 'Canvis i devolucions',
-            que: 'Fins quan pots tornar el que has comprat, i el codi amb què la caixa troba la teva compra.',
+            que: 'Aquí diu fins quin dia pots tornar el que has comprat. El codi de barres serveix perquè la caixa trobi la teva compra.',
             cal: 'gestions',
             cos: [
                 files(
@@ -238,7 +241,7 @@ Documents.tiquet.paper = model => {
                         '15 dies, amb tiquet',
                         {
                             id: 'diesTornar',
-                            que: 'Si el producte està bé, cap llei no obliga la botiga a acceptar-lo: cada una hi posa les seves normes. Si està espatllat, sí que te l’han de canviar.',
+                            que: 'Si el producte està bé, cap llei no obliga la botiga a acceptar-lo: cada botiga posa les seves normes. En canvi, si el producte està espatllat, te l’ha de canviar.',
                         },
                     ],
                     [
@@ -246,7 +249,7 @@ Documents.tiquet.paper = model => {
                         'No es canvien',
                         {
                             id: 'frescos',
-                            que: 'La botiga no pot saber com els has guardat. Però si ja eren dolents quan els vas comprar, te n’han de tornar els diners.',
+                            que: 'La botiga no pot saber si a casa has guardat bé aquests aliments. Però si ja eren dolents quan els vas comprar, t’ha de tornar els diners.',
                         },
                     ]
                 ),
@@ -258,7 +261,7 @@ Documents.tiquet.paper = model => {
             id: 'mostra1',
             estil: 'mostra1',
             nom: 'L’avís de mostra',
-            que: 'Aquest tiquet no és de ningú: és fet per aprendre. Els de debò s’esborren amb la calor: si n’has de guardar un, fes-li una foto.',
+            que: 'Aquest tiquet no és de ningú: l’hem inventat perquè aprenguis a llegir els tiquets de veritat. La tinta dels tiquets s’esborra amb la calor. Per tant, si n’has de guardar un, fes-li una foto.',
             cal: 'no',
             cos: [text('centre', MOSTRA)],
         },
@@ -281,7 +284,7 @@ Documents.tiquet.paper = model => {
                 titol: 'Macarrons, 500 g',
                 dibuix: 'pasta',
                 crit: '3 × 2',
-                que: 'En pagues dos i te n’emportes tres: de tot plegat, un {pctMacarrons} menys. Si només en vols un o dos, no et rebaixen res.',
+                que: 'Pagues dos paquets i te n’emportes tres. Per tant, el descompte és d’un {pctMacarrons}. Però si només vols un paquet o dos, no et rebaixen res.',
                 cos: files(
                     ['1 paquet', '{preuMacarrons}'],
                     ['3 paquets, {pesMacarrons}', '{lotMacarrons}', PREU],
@@ -293,7 +296,7 @@ Documents.tiquet.paper = model => {
                 titol: 'Cafè mòlt, 250 g',
                 dibuix: 'cafe',
                 crit: '2a unitat −50 %',
-                que: 'El segon paquet va a meitat de preu, però el primer el pagues sencer: de tots dos junts, un {pctCafe} menys.',
+                que: 'El segon paquet val la meitat, però el primer paquet el pagues sencer. Per tant, si comptes els dos paquets junts, el descompte només és d’un {pctCafe}.',
                 cos: files(
                     ['1 paquet', '{preuCafe}'],
                     ['2 paquets, {pesCafe}', '{lotCafe}', PREU],
@@ -307,7 +310,7 @@ Documents.tiquet.paper = model => {
                 titol: 'Detergent, 40 rentades',
                 dibuix: 'detergent',
                 crit: '2a unitat −70 %',
-                que: 'El 70 % només és de la segona ampolla. De totes dues juntes, un {pctDetergent} menys.',
+                que: 'La rebaixa del 70 % només és per a la segona ampolla. Si comptes les dues ampolles juntes, el descompte és d’un {pctDetergent}.',
                 cos: files(
                     ['1 ampolla', '{preuDetergent}'],
                     ['2 ampolles, {rentades}', '{lotDetergent}', PREU],
@@ -319,14 +322,14 @@ Documents.tiquet.paper = model => {
                 titol: 'Oli d’oliva verge extra, 1 L',
                 dibuix: 'oli',
                 crit: '−{rebaixaOli}',
-                que: 'Una rebaixa de les de tota la vida: te la fan encara que només n’agafis una ampolla.',
+                que: 'És una rebaixa de les de tota la vida: te la fan encara que només compris una ampolla d’oli.',
                 cos: files(
                     [
                         'Abans',
                         '{oli}',
                         {
                             nom: 'Preu d’abans',
-                            que: 'Per llei, ha de ser el preu més baix de l’últim mes. Així no el poden apujar uns dies abans perquè la rebaixa sembli més gran.',
+                            que: 'Per llei, ha de ser el preu més baix que ha tingut l’oli durant l’últim mes. Així, la botiga no pot apujar el preu uns dies abans perquè la rebaixa sembli més gran.',
                         },
                     ],
                     ['Ara', '{oliOferta}', PREU]
@@ -339,7 +342,7 @@ Documents.tiquet.paper = model => {
                 titol: 'Cereals de blat de moro',
                 dibuix: 'cereals',
                 crit: 'Format estalvi!',
-                que: 'La mateixa marca, en dues mides. No és cap oferta: per saber quin surt més barat, compara el preu d’un quilo.',
+                que: 'Són els mateixos cereals, en paquets de dues mides. No és cap oferta: per saber quin paquet et surt més a compte, compara el preu d’un quilo.',
                 cal: 'sempre',
                 cos: taula(
                     ['El paquet', '1 kg'],
@@ -353,7 +356,7 @@ Documents.tiquet.paper = model => {
                 dibuix: 'iogurt',
                 crit: '12 pel preu de 8',
                 sobre: 'Un 50 % més, gratis!',
-                que: 'Te’n regalen 4 de 12, una tercera part. És com un 3 × 2: un 33 % menys, no la meitat.',
+                que: 'Dels 12 iogurts que t’emportes, te’n regalen 4, que són una tercera part. Per tant, pagues un 33 % menys, i no la meitat. És com un 3 × 2.',
                 cos: files(
                     ['12 iogurts, {pesIogurts}', '{iogurts}', PREU],
                     ['1 iogurt', '{cadaIogurt}'],
@@ -367,7 +370,7 @@ Documents.tiquet.paper = model => {
                 titol: 'Mandarines',
                 dibuix: 'mandarina',
                 crit: 'Ara és el temps!',
-                que: 'La mateixa fruita, en malla o solta. Si no te les has de menjar totes, potser la malla no et surt a compte.',
+                que: 'Són les mateixes mandarines, en una malla o soltes. Si no te les has de menjar totes, potser la malla no et surt a compte.',
                 cos: taula(
                     ['La malla', '1 kg'],
                     ['Malla de {pesMalla}', '{mandarines}', '{kgMalla}', { nombre: 'kgMalla' }],
@@ -380,7 +383,7 @@ Documents.tiquet.paper = model => {
                 dibuix: 'formatge',
                 crit: '−{rebaixaFormatge}',
                 sobre: 'Només amb la targeta de client',
-                que: 'Una rebaixa només per als qui tenen la targeta de la botiga. És gratis, però amb la targeta saben què compres.',
+                que: 'Aquesta rebaixa només és per a qui té la targeta de la botiga. La targeta és gratis, però a canvi la botiga sap què compres.',
                 cos: files(
                     ['Abans', '{formatge}'],
                     ['Amb la targeta', '{formatgeSoci}', PREU],
@@ -395,7 +398,7 @@ Documents.tiquet.paper = model => {
                 {
                     id: 'portada',
                     nom: 'Els dies de les ofertes',
-                    que: 'Vas anar a comprar el dia 5: totes les ofertes encara valien. Un fullet d’ofertes és un compromís: si hi diu un preu, l’han de complir.',
+                    que: 'Vas anar a comprar el dia 5. Per tant, totes les ofertes encara eren vàlides. Si un fullet anuncia un preu, la botiga està obligada a complir-lo.',
                     cal: 'sempre',
                     cos: [
                         { tipus: 'dibuix', nom: 'nevera' },
@@ -412,7 +415,7 @@ Documents.tiquet.paper = model => {
                 {
                     id: 'condicions',
                     nom: 'La lletra petita del fullet',
-                    que: 'Els límits de les ofertes. «Fins que s’acabin» vol dir que no et garanteixen que en quedi.',
+                    que: 'Són els límits de les ofertes. «Fins que s’acabin» vol dir que la botiga no et garanteix que en quedi quan hi vagis.',
                     cal: '',
                     cos: [
                         text(
@@ -426,7 +429,7 @@ Documents.tiquet.paper = model => {
                 {
                     id: 'mostra2',
                     nom: 'L’avís de mostra',
-                    que: 'Aquest fullet no és de cap botiga: és fet per aprendre.',
+                    que: 'Aquest fullet no és de cap botiga: l’hem inventat perquè aprenguis a llegir els fullets de veritat.',
                     cal: 'no',
                     cos: [text('mostra', MOSTRA)],
                 },
