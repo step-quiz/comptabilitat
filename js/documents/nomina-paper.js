@@ -43,16 +43,16 @@ Documents.nomina.paper = () => {
         ...capcalera(
             'Nomina',
             'Nòmina 2026/11 · Novembre de 2026',
-            'L’empresa on treballes i el mes de la nòmina. Te n’han de donar una cada vegada que et paguen.',
+            'És l’empresa on treballes, i el mes de la nòmina. L’empresa t’ha de donar una nòmina cada vegada que et paga.',
             'Rebut individual justificatiu del pagament de salaris',
-            'El nom oficial de la nòmina. Guarda-les totes: si et falten diners, tens un any per reclamar-los.'
+            'És el nom oficial de la nòmina. Guarda totes les nòmines, perquè si et falten diners, tens un any per reclamar-los.'
         ),
         [
             [
                 {
                     id: 'empresa',
                     titol: 'Empresa',
-                    que: 'Les dades de l’empresa que et paga. Només les necessitaràs si fas algun tràmit.',
+                    que: 'Són les dades de l’empresa que et paga. Només les necessitaràs si has de fer algun tràmit.',
                     cal: 'gestions',
                     cos: [
                         files(
@@ -60,25 +60,30 @@ Documents.nomina.paper = () => {
                                 'Nom',
                                 'El Pa de Cada Dia, SL',
                                 {
-                                    que: 'El nom legal de l’empresa. De vegades no s’assembla al que hi ha escrit a la porta.',
+                                    que: 'És el nom legal de l’empresa. De vegades no s’assembla al nom que hi ha escrit a la porta.',
                                     cal: 'no',
                                 },
                             ],
                             [
                                 'Domicili',
                                 'Pl. del Forn, 1, Vilaexemple',
-                                { que: 'L’adreça de l’empresa. No sempre és on treballes.', cal: 'no' },
+                                {
+                                    que: 'És l’adreça de l’empresa. De vegades, el lloc on treballes té una altra adreça.',
+                                    cal: 'no',
+                                },
                             ],
                             [
                                 'CIF',
                                 'B-00000000',
-                                { que: 'El número que identifica l’empresa a Hisenda, com el DNI d’una persona.' },
+                                {
+                                    que: 'És el número que identifica l’empresa a Hisenda, com si fos el DNI d’una persona.',
+                                },
                             ],
                             [
                                 'CCC',
                                 '08 0000000 00',
                                 {
-                                    que: 'Codi de compte de cotització: el número que l’empresa té a la Seguretat Social.',
+                                    que: 'Vol dir «codi de compte de cotització». És el número que té l’empresa a la Seguretat Social.',
                                     cal: 'no',
                                 },
                             ]
@@ -88,7 +93,7 @@ Documents.nomina.paper = () => {
                 {
                     id: 'periodeNomina',
                     titol: 'Període de liquidació',
-                    que: 'Els dies que et paguen amb aquesta nòmina.',
+                    que: 'Són els dies que et paguen amb aquesta nòmina.',
                     cal: '',
                     cos: [
                         files(
@@ -96,14 +101,14 @@ Documents.nomina.paper = () => {
                                 'Mes',
                                 'de l’1 al 30/11/2026',
                                 {
-                                    que: 'Tot el mes. Si haguessis començat a mig mes, només hi hauria els dies des que vas entrar.',
+                                    que: 'Et paguen tot el mes. Si haguessis començat a treballar a mig mes, només et pagarien a partir del dia que vas entrar.',
                                 },
                             ],
                             [
                                 'Total de dies',
                                 '30',
                                 {
-                                    que: 'Si el sou és per mes, s’acostuma a comptar 30 dies cada mes: al febrer cobres el mateix que al març.',
+                                    que: 'Quan el sou és mensual, s’acostumen a comptar 30 dies cada mes. Per això, al febrer cobres el mateix que al març.',
                                     cal: 'no',
                                 },
                             ]
@@ -115,32 +120,39 @@ Documents.nomina.paper = () => {
                 {
                     id: 'treballador',
                     titol: 'Treballador/a',
-                    que: 'Les teves dades. Si n’hi ha cap de malament, digues-ho: podrien estar cotitzant per una altra persona.',
+                    que: 'Són les teves dades. Si alguna dada està malament, digues-ho a l’empresa, perquè potser estan pagant les cotitzacions d’una altra persona.',
                     cal: 'gestions',
                     cos: [
                         files(
-                            ['Nom', 'Nom Cognom Cognom', { que: 'Qui cobra aquesta nòmina.', cal: 'no' }],
-                            ['NIF', '***0000**', { que: 'El teu DNI, amb xifres tapades.', cal: 'no' }],
+                            ['Nom', 'Nom Cognom Cognom', { que: 'És la persona que cobra aquesta nòmina.', cal: 'no' }],
+                            [
+                                'NIF',
+                                '***0000**',
+                                {
+                                    que: 'És el teu DNI. Hi ha xifres tapades, perquè ningú no el pugui copiar.',
+                                    cal: 'no',
+                                },
+                            ],
                             [
                                 'Núm. de la Seguretat Social',
                                 '08 0000000000',
                                 {
                                     id: 'afiliacio',
-                                    que: 'Te’l donen amb la primera feina i és per a tota la vida, encara que canviïs d’empresa.',
+                                    que: 'Et donen aquest número quan tens la primera feina, i és el mateix tota la vida, encara que canviïs d’empresa.',
                                 },
                             ],
                             [
                                 'Grup professional',
                                 GRUP,
                                 {
-                                    que: 'El tipus de feina que fas. El conveni diu quin és el sou mínim de cada grup.',
+                                    que: 'És el tipus de feina que fas. El conveni diu quin és el sou mínim de cada grup.',
                                 },
                             ],
                             [
                                 'Grup de cotització',
                                 '5',
                                 {
-                                    que: 'Un número de l’1 a l’11, segons la feina. Serveix per saber entre quins límits ha d’estar la base de cotització.',
+                                    que: 'És un número de l’1 a l’11, que depèn de la feina que fas. Serveix per saber entre quins límits ha d’estar la base de cotització.',
                                     cal: 'no',
                                 },
                             ],
@@ -148,7 +160,7 @@ Documents.nomina.paper = () => {
                                 'Antiguitat',
                                 '1/10/2025',
                                 {
-                                    que: 'El dia que vas començar. Si et fessin fora, la indemnització dependria dels anys que fa que hi treballes.',
+                                    que: 'És el dia que vas començar a treballar. Si l’empresa et fes fora, la indemnització dependria dels anys que hi has treballat.',
                                 },
                             ],
                             ['Descendents (model 145)', '{fills}']
@@ -162,7 +174,7 @@ Documents.nomina.paper = () => {
                 {
                     id: 'meritacions',
                     titol: 'I. Meritacions',
-                    que: 'El que has guanyat aquest mes. «Meritar» vol dir guanyar-se el dret de cobrar una cosa.',
+                    que: 'És el que has guanyat aquest mes. «Meritar» vol dir guanyar-se el dret de cobrar una cosa.',
                     cal: 'sempre',
                     cos: [
                         files(
@@ -173,7 +185,7 @@ Documents.nomina.paper = () => {
                                 RES,
                                 {
                                     id: 'horesExtres',
-                                    que: 'Aquest mes no n’has fet cap. Si en fas, te les han de pagar o canviar per descans.',
+                                    que: 'Aquest mes no has fet cap hora extraordinària. Si algun mes en fas, l’empresa te les ha de pagar, o bé les ha de canviar per hores de descans.',
                                 },
                             ],
                             [
@@ -181,7 +193,7 @@ Documents.nomina.paper = () => {
                                 RES,
                                 {
                                     id: 'noSalarials',
-                                    que: 'Diners que no són sou. Per exemple, si et tornen el que has gastat viatjant per feina.',
+                                    que: 'Són diners que no formen part del sou. Per exemple, si l’empresa et torna el que has gastat en un viatge de feina.',
                                     cal: 'no',
                                 },
                             ],
@@ -192,7 +204,7 @@ Documents.nomina.paper = () => {
                 {
                     id: 'resum',
                     titol: 'Líquid total a percebre',
-                    que: 'El que t’arriba al banc: el que has guanyat menys les deduccions.',
+                    que: 'Són els diners que t’arriben al banc: el que has guanyat, menys les deduccions.',
                     cal: 'sempre',
                     cos: [
                         files(['A. Total meritat', '{meritat}'], ['B. Total a deduir', '{deduir}']),
@@ -204,7 +216,7 @@ Documents.nomina.paper = () => {
                 {
                     id: 'deduccions',
                     titol: 'II. Deduccions',
-                    que: 'El que l’empresa treu del teu sou i paga en nom teu: les cotitzacions, a la Seguretat Social, i l’IRPF, a Hisenda.',
+                    que: 'És el que l’empresa et treu del sou, i paga en nom teu. Les cotitzacions van a parar a la Seguretat Social, i l’IRPF va a parar a Hisenda.',
                     cal: 'sempre',
                     cos: [
                         files(
@@ -220,7 +232,7 @@ Documents.nomina.paper = () => {
                                 {
                                     id: 'bestretes',
                                     nom: 'Bestretes',
-                                    que: 'Diners del sou que has demanat abans de final de mes. Tens dret a demanar-los per la feina que ja has fet.',
+                                    que: 'Són diners del sou que cobres abans de final de mes, perquè els has demanat. Tens dret a demanar una bestreta per la feina que ja has fet.',
                                     cal: '',
                                 },
                             ],
@@ -235,7 +247,7 @@ Documents.nomina.paper = () => {
                 {
                     id: 'titolBases',
                     nom: 'El títol de la segona part',
-                    que: 'Un títol oficial molt llarg. Vol dir: d’on surten els nombres de dalt i què hi posa l’empresa.',
+                    que: 'És un títol oficial, i és molt llarg. Vol dir que en aquesta part diu d’on surten els nombres de dalt, i què paga l’empresa per tu.',
                     cal: 'no',
                     cos: [
                         'Determinació de les bases de cotització a la Seguretat Social i conceptes de recaptació conjunta, i de la base subjecta a retenció de l’IRPF i aportació de l’empresa',
@@ -248,7 +260,7 @@ Documents.nomina.paper = () => {
                 {
                     id: 'bases',
                     titol: 'Bases de cotització i de l’IRPF',
-                    que: 'Els nombres que es fan servir per calcular les deduccions. No són diners que cobris ni que paguis.',
+                    que: 'Són els nombres que serveixen per calcular les deduccions. No són diners que cobres, ni tampoc diners que pagues.',
                     cos: [
                         files(
                             ['Remuneració mensual', '{meritat}'],
@@ -260,7 +272,7 @@ Documents.nomina.paper = () => {
                                 {
                                     id: 'baseProfessionals',
                                     nom: 'Base de contingències professionals',
-                                    que: 'És per a l’atur, els cursos i els accidents. Només és diferent de l’altra si fas hores extres.',
+                                    que: 'Aquesta base serveix per a l’atur, els cursos i els accidents. Només és diferent de l’altra base si fas hores extraordinàries.',
                                     cal: 'no',
                                 },
                             ],
@@ -270,7 +282,7 @@ Documents.nomina.paper = () => {
                                 {
                                     id: 'baseHores',
                                     nom: 'Base d’hores extraordinàries',
-                                    que: 'Aquest mes no n’has fet cap.',
+                                    que: 'Aquest mes no has fet cap hora extraordinària.',
                                     cal: 'no',
                                 },
                             ],
@@ -280,7 +292,7 @@ Documents.nomina.paper = () => {
                                 {
                                     id: 'baseIrpf',
                                     nom: 'Base subjecta a l’IRPF',
-                                    que: 'L’IRPF es treu del que cobres ara. El de les pagues extres es treu quan arriben.',
+                                    que: 'L’IRPF es calcula sobre els diners que cobres aquest mes. L’IRPF de les pagues extres te’l trauran quan les cobris.',
                                 },
                             ]
                         ),
@@ -289,20 +301,20 @@ Documents.nomina.paper = () => {
                 {
                     id: 'pagament',
                     titol: 'Pagament',
-                    que: 'Com i quan t’han pagat.',
+                    que: 'Aquí diu com t’han pagat, i quin dia.',
                     cal: 'gestions',
                     cos: [
                         files(
                             [
                                 'Forma de pagament',
                                 'Transferència',
-                                { que: 'L’empresa envia els diners al teu compte.', cal: 'no' },
+                                { que: 'Vol dir que l’empresa envia els diners al teu compte del banc.', cal: 'no' },
                             ],
                             [
                                 'Data',
                                 '30 de novembre de 2026',
                                 {
-                                    que: 'El sou s’ha de pagar cada mes. Si te’l paguen tard, pots reclamar interessos.',
+                                    que: 'És el dia que t’han pagat. El sou s’ha de pagar cada mes. Si l’empresa et paga tard, pots reclamar interessos.',
                                 },
                             ],
                             [
@@ -310,7 +322,7 @@ Documents.nomina.paper = () => {
                                 'ES00 0000 0000 00** **** 0000',
                                 {
                                     id: 'iban',
-                                    que: 'El número del compte on t’arriba el sou. Si canvies de banc, avisa l’empresa amb temps.',
+                                    que: 'És el número del compte on t’arriba el sou. Si canvies de banc, avisa l’empresa uns quants dies abans.',
                                 },
                             ]
                         ),
@@ -321,7 +333,7 @@ Documents.nomina.paper = () => {
                 {
                     id: 'aportacio',
                     titol: 'Aportació de l’empresa',
-                    que: 'El que l’empresa paga a la Seguretat Social per tenir-te contractat. No surt del teu sou.',
+                    que: 'És el que l’empresa paga per tu a la Seguretat Social. Aquests diners no surten del teu sou.',
                     cos: [
                         files(
                             cotitzacio('empresa', 'Contingències comunes', 'Comunes'),
@@ -339,7 +351,7 @@ Documents.nomina.paper = () => {
                     id: 'signaturaNomina',
                     estil: 'signatura',
                     nom: 'Lloc per signar',
-                    que: 'Si et paguen per transferència, no cal que la signis: la prova que has cobrat és el rebut del banc.',
+                    que: 'Si et paguen per transferència, no cal que signis la nòmina, perquè el rebut del banc ja és la prova que has cobrat.',
                     cal: 'no',
                     cos: ['Signatura i segell de l’empresa', marca, firma, 'He rebut'],
                 },
@@ -350,14 +362,19 @@ Documents.nomina.paper = () => {
                 {
                     id: 'avisPlantilla',
                     nom: 'Un avís de l’empresa',
-                    que: 'És per a tota la gent que hi treballa. No té res a veure amb el que cobres.',
+                    que: 'És un avís per a tota la gent que treballa al forn. No té res a veure amb el que cobres.',
                     cal: 'no',
                     cos: [
                         'Torns de Nadal: apunteu-vos al full de la rebotiga abans del 12 de desembre. I qui vulgui fer tortells, que ho digui!',
                     ],
                 },
             ],
-            [{ ...peu('peuNomina', 'Full 1 de 1'), que: 'Aquesta nòmina no és de ningú: és feta per aprendre.' }],
+            [
+                {
+                    ...peu('peuNomina', 'Full 1 de 1'),
+                    que: 'Aquesta nòmina no és de ningú: l’hem inventada perquè aprenguis a llegir les nòmines de veritat.',
+                },
+            ],
         ],
     ];
 
@@ -365,16 +382,16 @@ Documents.nomina.paper = () => {
         ...capcalera(
             'Contracte',
             'Contracte FO-25-0007 · Full 1 de 3',
-            'El nom de l’empresa i el número del contracte. Te n’has de quedar una còpia signada.',
+            'És el nom de l’empresa, i el número del contracte. T’has de quedar una còpia signada del contracte.',
             'Contracte de treball indefinit',
-            '«Indefinit» vol dir que no té data de final. Si en tingués, seria «temporal».'
+            '«Indefinit» vol dir que el contracte no té data de final. En canvi, si tingués data de final, seria un contracte «temporal».'
         ),
         [
             [
                 {
                     id: 'signants',
                     titol: 'Dades de les parts',
-                    que: 'Qui signa el contracte: l’empresa i tu. El que hi ha escrit us obliga tots dos.',
+                    que: 'Aquí diu qui signa el contracte: l’empresa i tu. Tant l’empresa com tu heu de complir el que hi ha escrit.',
                     cos: [
                         text(
                             'petita',
@@ -384,18 +401,20 @@ Documents.nomina.paper = () => {
                             [
                                 'Empresa',
                                 'El Pa de Cada Dia, SL',
-                                { que: 'Qui et contracta. Ha de ser la mateixa que surt a la nòmina.' },
+                                {
+                                    que: 'És l’empresa que et contracta. Ha de ser la mateixa empresa que surt a la nòmina.',
+                                },
                             ],
                             [
                                 'Representada per',
                                 'Nom Cognom Cognom',
-                                { que: 'La persona que signa en nom de l’empresa.', cal: 'no' },
+                                { que: 'És la persona que signa el contracte en nom de l’empresa.', cal: 'no' },
                             ],
                             [
                                 'Treballador/a',
                                 'Nom Cognom Cognom',
                                 {
-                                    que: 'Ets tu. Amb 16 o 17 anys també cal el permís dels pares o tutors, si vius amb ells.',
+                                    que: 'Aquesta persona ets tu. Si tens 16 o 17 anys, i vius amb els teus pares o tutors, també necessites el seu permís.',
                                 },
                             ]
                         ),
@@ -404,7 +423,7 @@ Documents.nomina.paper = () => {
                 {
                     id: 'feina',
                     titol: 'Primera. Lloc de treball',
-                    que: 'Què has de fer i on.',
+                    que: 'Aquí diu quina feina has de fer, i en quin lloc.',
                     cos: [
                         text(
                             'petita',
@@ -415,7 +434,7 @@ Documents.nomina.paper = () => {
                                 'Ocupació',
                                 'Dependent/a de botiga',
                                 {
-                                    que: 'La feina que has de fer. Si te’n demanen una de molt diferent, mira què diu aquí.',
+                                    que: 'És la feina que has de fer. Si l’empresa et demana una feina molt diferent, mira què diu aquí.',
                                 },
                             ],
                             [
@@ -423,14 +442,14 @@ Documents.nomina.paper = () => {
                                 GRUP,
                                 {
                                     id: 'grupContracte',
-                                    que: 'Ha de ser el mateix que a la nòmina: el sou mínim en depèn.',
+                                    que: 'Ha de ser el mateix grup que hi ha a la nòmina, perquè el sou mínim depèn d’aquest grup.',
                                     cal: 'gestions',
                                 },
                             ],
                             [
                                 'Centre de treball',
                                 'Pl. del Forn, 1, Vilaexemple',
-                                { que: 'L’adreça on aniràs a treballar.', cal: 'no' },
+                                { que: 'És l’adreça del lloc on aniràs a treballar.', cal: 'no' },
                             ]
                         ),
                     ],
@@ -438,7 +457,7 @@ Documents.nomina.paper = () => {
                 {
                     id: 'jornada',
                     titol: 'Segona. Jornada',
-                    que: 'Quantes hores fas i quan.',
+                    que: 'Aquí diu quantes hores has de treballar, i quins dies.',
                     cal: 'sempre',
                     cos: [
                         text(
@@ -449,13 +468,15 @@ Documents.nomina.paper = () => {
                             [
                                 'Tipus de jornada',
                                 'Completa',
-                                { que: 'Si fos parcial, faries menys hores i cobraries menys, en proporció.' },
+                                {
+                                    que: 'Vol dir que treballes totes les hores. En canvi, si la jornada fos parcial, treballaries menys hores i cobraries menys, en proporció.',
+                                },
                             ],
                             [
                                 'Hores',
                                 '40 per setmana',
                                 {
-                                    que: 'És el màxim que deixa la llei, de mitjana en un any. Les que facis de més són hores extraordinàries.',
+                                    que: 'És el màxim d’hores que permet la llei, de mitjana en un any. Si treballes més hores, són hores extraordinàries.',
                                 },
                             ],
                             [
@@ -471,7 +492,7 @@ Documents.nomina.paper = () => {
                 {
                     id: 'durada',
                     titol: 'Tercera. Durada',
-                    que: 'Quan comences i si el contracte s’acaba algun dia.',
+                    que: 'Aquí diu quin dia comences a treballar, i si el contracte té data de final.',
                     cos: [
                         text(
                             'petita',
@@ -482,20 +503,20 @@ Documents.nomina.paper = () => {
                                 'Data d’inici',
                                 '1 d’octubre de 2025',
                                 {
-                                    que: 'El primer dia de feina. Abans, l’empresa t’ha d’haver donat d’alta a la Seguretat Social.',
+                                    que: 'És el primer dia de feina. Abans d’aquest dia, l’empresa t’ha d’haver donat d’alta a la Seguretat Social.',
                                 },
                             ],
                             [
                                 'Data de finalització',
                                 'Cap (indefinit)',
-                                { que: 'El contracte dura fins que tu o l’empresa l’acabeu.' },
+                                { que: 'Vol dir que el contracte dura fins que tu o l’empresa decidiu acabar-lo.' },
                             ],
                             [
                                 'Període de prova',
                                 '2 mesos',
                                 {
                                     id: 'prova',
-                                    que: 'Mentre dura, tu o l’empresa podeu acabar el contracte qualsevol dia, sense dir per què.',
+                                    que: 'Durant aquests dos mesos, tu o l’empresa podeu acabar el contracte qualsevol dia, sense dir per quin motiu.',
                                     cal: 'sempre',
                                 },
                             ]
@@ -507,7 +528,7 @@ Documents.nomina.paper = () => {
                 {
                     id: 'retribucio',
                     titol: 'Quarta. Retribució',
-                    que: 'El sou: quant guanyes en un any i en quantes vegades t’ho paguen. Compara-ho amb la nòmina.',
+                    que: 'Aquí diu quin sou guanyes en un any, i en quantes pagues el cobres. Compara aquestes dades amb la nòmina.',
                     cal: 'sempre',
                     cos: [
                         text(
@@ -523,7 +544,7 @@ Documents.nomina.paper = () => {
                                 'juny i desembre',
                                 {
                                     id: 'quanExtres',
-                                    que: 'Aquests dos mesos cobres dues vegades: la paga normal i l’extra.',
+                                    que: 'Al juny i al desembre cobres dues pagues: la paga de cada mes, i una paga extra.',
                                     cal: '',
                                 },
                             ],
@@ -532,7 +553,7 @@ Documents.nomina.paper = () => {
                                 'l’últim de cada mes',
                                 {
                                     id: 'diaPagament',
-                                    que: 'El dia que l’empresa t’ha d’enviar els diners.',
+                                    que: 'És el dia en què l’empresa t’ha d’enviar els diners.',
                                     cal: '',
                                 },
                             ]
@@ -542,7 +563,7 @@ Documents.nomina.paper = () => {
                 {
                     id: 'descans',
                     titol: 'Cinquena. Vacances i permisos',
-                    que: 'Els dies que no treballes i cobres igualment.',
+                    que: 'Aquí diu quins dies no has d’anar a treballar, però els cobres igualment.',
                     cal: 'gestions',
                     cos: [
                         text(
@@ -555,7 +576,7 @@ Documents.nomina.paper = () => {
                                 '30 dies naturals',
                                 {
                                     id: 'vacances',
-                                    que: '«Naturals» vol dir que també hi compten els dissabtes i els diumenges. És el mínim que marca la llei.',
+                                    que: '«Naturals» vol dir que també compten els dissabtes i els diumenges. Per llei, has de tenir 30 dies naturals de vacances, com a mínim.',
                                     cal: 'sempre',
                                 },
                             ],
@@ -563,24 +584,28 @@ Documents.nomina.paper = () => {
                                 'Dates de les vacances',
                                 'fixades 2 mesos abans',
                                 {
-                                    que: 'Les decidiu entre tu i l’empresa, i les has de saber dos mesos abans.',
+                                    que: 'Les dates de les vacances les heu de decidir entre tu i l’empresa, i les has de saber dos mesos abans.',
                                 },
                             ],
                             [
                                 'Permís per matrimoni',
                                 '15 dies naturals',
-                                { que: 'Si et cases. També val si us registreu com a parella de fet.' },
+                                {
+                                    que: 'Són els dies de permís que tens si et cases, o si us registreu com a parella de fet.',
+                                },
                             ],
                             [
                                 'Permís per trasllat de domicili',
                                 '1 dia',
-                                { que: 'El dia que et canvies de casa no treballes i el cobres igualment.' },
+                                {
+                                    que: 'El dia que et canvies de casa no has d’anar a treballar, però el cobres igualment.',
+                                },
                             ],
                             [
                                 'Permís per malaltia d’un familiar',
                                 '5 dies',
                                 {
-                                    que: 'Si és greu o l’han d’operar. També val per a qui viu amb tu, encara que no sigui família.',
+                                    que: 'Tens aquests dies si un familiar té una malaltia greu, o si l’han d’operar. També els tens si la persona malalta viu amb tu, encara que no sigui de la teva família.',
                                 },
                             ]
                         ),
@@ -589,7 +614,7 @@ Documents.nomina.paper = () => {
                 {
                     id: 'extincio',
                     titol: 'Sisena. Extinció del contracte',
-                    que: '«Extinció» vol dir final. Aquí diu què ha de fer qui el vulgui acabar.',
+                    que: '«Extinció» vol dir «final». Aquí diu què heu de fer, tu o l’empresa, si voleu acabar el contracte.',
                     cal: 'gestions',
                     cos: [
                         text(
@@ -602,14 +627,14 @@ Documents.nomina.paper = () => {
                                 'preavís de 15 dies',
                                 {
                                     id: 'preavis',
-                                    que: 'Si vols deixar la feina, avisa 15 dies abans. Si no, l’empresa et pot descomptar els dies que falten.',
+                                    que: 'Si vols deixar la feina, has d’avisar 15 dies abans. Si no ho fas, l’empresa et pot descomptar del sou els dies que falten.',
                                 },
                             ],
                             [
                                 'Acomiadament',
                                 'per escrit i amb els motius',
                                 {
-                                    que: 'Si t’acomiaden i no hi estàs d’acord, tens 20 dies feiners per reclamar. Després, ja no hi ets a temps.',
+                                    que: 'Si l’empresa et fa fora, i no hi estàs d’acord, tens 20 dies feiners per reclamar. Després d’aquests dies, ja no pots reclamar.',
                                 },
                             ]
                         ),
@@ -618,7 +643,7 @@ Documents.nomina.paper = () => {
                 {
                     id: 'normes',
                     titol: 'Setena. Conveni aplicable',
-                    que: 'El que no diu el contracte ho diu el conveni.',
+                    que: 'Aquí diu quin és el conveni. Tot el que no diu el contracte, ho diu el conveni.',
                     cal: 'gestions',
                     cos: [
                         text(
@@ -631,13 +656,13 @@ Documents.nomina.paper = () => {
                                 'Forns i pastisseries',
                                 {
                                     id: 'conveni',
-                                    que: 'Un acord entre sindicats i empreses: sous mínims, horaris i permisos. El contracte els pot millorar, però no empitjorar.',
+                                    que: 'És un acord entre els sindicats i les empreses, que fixa els sous mínims, els horaris i els permisos. El teu contracte pot millorar el conveni, però no el pot empitjorar.',
                                 },
                             ],
                             [
                                 'Text del conveni',
                                 'web de la Generalitat',
-                                { que: 'Els convenis són públics, i es poden llegir sense pagar res.' },
+                                { que: 'Els convenis són públics. Per tant, els pots llegir sense pagar res.' },
                             ]
                         ),
                     ],
@@ -649,7 +674,7 @@ Documents.nomina.paper = () => {
                 {
                     id: 'proteccioDades',
                     titol: 'Vuitena. Protecció de dades',
-                    que: 'Hi és perquè ho mana la llei: l’empresa no pot fer servir les teves dades per a res més.',
+                    que: 'La llei obliga a posar aquesta part al contracte. L’empresa no pot fer servir les teves dades per a cap altra cosa.',
                     cal: 'no',
                     cos: [
                         text(
@@ -664,7 +689,7 @@ Documents.nomina.paper = () => {
                     id: 'signaturaContracte',
                     estil: 'signatura',
                     nom: 'Lloc per signar',
-                    que: 'Abans de signar pots demanar una còpia i llegir-te-la a casa amb calma.',
+                    que: 'Abans de signar el contracte, pots demanar una còpia, i llegir-la a casa amb calma.',
                     cos: ['L’empresa', marca, firma, 'El treballador o la treballadora', firma],
                 },
             ],
@@ -673,7 +698,7 @@ Documents.nomina.paper = () => {
             [
                 {
                     ...peu('peuContracte', 'Contracte, full 1 de 3'),
-                    que: 'Aquest contracte no és de ningú: és fet per aprendre.',
+                    que: 'Aquest contracte no és de ningú: l’hem inventat perquè aprenguis a llegir els contractes de veritat.',
                 },
             ],
         ],
