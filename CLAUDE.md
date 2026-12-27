@@ -78,9 +78,10 @@ doubts; every other text of the board was rewritten that day with what follows. 
 replaced the counts of numbers and questions that were left):
 
 - **Whole sentences**: subject, verb and complement, one idea each. No telegraphic fragments, no noun phrase standing for a sentence, nothing that only makes sense with the title.
-  «El vas gastar al gener: 281» → «Vas gastar més llum al gener: 281 kWh».
+  «Al gener: 281 kWh.» → «Vas gastar més llum al gener: 281 kWh.»
 - **Repeat the noun** instead of a weak pronoun or an article alone: «la quota del Banc Llevant», not «la del Llevant»; «l'oferta del cafè», not «la del cafè».
-- **The situation first, then the consequence**, linked: «Per tant», «Per això», «perquè», «En canvi». «En primer lloc, … Després, …» for steps. A comma before the second half if it helps to breathe.
+- **The situation first, then the consequence**, linked: «Per tant», «Per això», «perquè», «En canvi». «En primer lloc, … Després, …» for steps. A comma before the second half if it helps to breathe. Only for a real
+  consequence or contrast: «Per tant» and «En canvi» are each in one text of twenty, as in his own texts, and never in several answers in a row.
 - **Say what for.** The explanation of a printed line starts with «És…», «Són…», «Aquí diu…», «Aquí pots veure…», «Vol dir que…» or «Truca a aquest telèfon si…».
 - **Everyday words**: «un munt de», «el que toca», «et surt més a compte», «van a parar», «de veritat» (not «de debò»), «en lloc de» (not «en comptes de»).
 - **«Tu» all the time**; «nosaltres» only to present what comes («T'ensenyarem…», «Et mostrarem…»), never to do something together.
