@@ -172,7 +172,7 @@ middle of the sheet, with room at both sides for the calculations.
 nom, grup: menu heading; 'casa', 'banc' or 'deutes', the three groups of the menu (the order is that of the scripts in index.html)
 nodes:     id → { nom, que?, unitat, decimals? } + ( { valor } | { op, de: [ids] } )      que: only if some line shows it
 paper:     model => { descripcio, foto?, cares: [ { nom, marca, estil?, franges: [ band: [ column: [ zone ] ] ] } ] }   two sheets
-           nom: what the sheet is called, with its article, for the button «Mira el contracte» (phones show one sheet at a time)
+           nom: what the sheet is called, for the button «Mira el contracte» (phones show one sheet at a time): with its article, or the name of a company («Mira Xaloc»)
            estil: 'oferta' = an official form (boxes), 'nomina' = a payslip, 'contracte' = a contract (a legal sentence and, below, filled-in
            blanks), 'extracte' = a card statement, 'tiquet' = a till receipt, 'fullet' = a leaflet; without it, only the look of its company
            zone: { id, titol?, nom?, estil? (CSS class; default id), que, cal?, cos: [ text | { tipus, … } ] }
