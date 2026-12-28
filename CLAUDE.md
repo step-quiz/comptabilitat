@@ -426,7 +426,7 @@ printing (two A4 pages per paper).
 2. ~~Menu first and one thing per screen~~ (published 2026-12-23; David: «la UI UX ha millorat espectacularment»). ~~The menu again~~: photo and list, chosen by him among
    three pictures (published 2026-12-24). ~~List and board on the left, choose with a click, «Començar»~~ (his request, published 2026-12-24).
 3. **Review of all the texts, on the site** with `?frases=1` (since 2026-12-26; see «Reviewing the texts»). On 2026-12-27 he reviewed the ten covers (`investiga.obre`: his wording, final) and asked to
-   rewrite all the other texts imitating it: done the same day, with the rules of «His voice». **The rewritten texts (about 2,300) are drafts until he reads them**: he goes on paper by paper with
+   rewrite all the other texts imitating it: done the same day, with the rules of «His voice», and published on 2026-12-28. **The rewritten texts (about 2,300) are drafts until he reads them**: he goes on paper by paper with
    `?frases=1`; what he changes teaches the rest. The first artifact, «Textos de Comptes clars» (slug `b2f8356d-3f5e-4f4c-ae89-28c31525701a`), is obsolete: he never answered it.
 
 4. ~~Gas, mortgage, joining debts~~ (published 2026-12-24, at his request).
